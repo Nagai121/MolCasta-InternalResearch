@@ -1,0 +1,26 @@
+{
+ "variant": "gnn",
+ "no_mp": false,
+ "parameters": 23809,
+ "val_auc_best": 0.933201902969064,
+ "test": {
+  "auc": 0.8829607503019228,
+  "brier": 0.07779527856988167,
+  "logloss": 0.24369413679399926,
+  "ece": 0.034694890548748046
+ },
+ "comparators": {
+  "gbm_v2_7prot": {
+   "auc": 0.9201,
+   "brier": 0.0651,
+   "logloss": 0.201,
+   "ece": 0.0055
+  },
+  "distance_only_logreg": {
+   "auc": 0.896,
+   "brier": 0.0716,
+   "logloss": 0.2211,
+   "ece": 0.0047
+  }
+ }
+}

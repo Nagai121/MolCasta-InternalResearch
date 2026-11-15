@@ -363,3 +363,43 @@ Findings:
   from added proteins (HB formation 50 ns: +0.035 from 1 to 13)
   but still saturate - the bottleneck remains the information in
   a single structure, not data volume.
+
+## GNN (coordinate-input) vs hand-crafted features (2026-11-15 night)
+
+Question from Echizen: if parameters/representation learning are
+the lever, does a model that learns from coordinates beat the
+hand-crafted features? Setup: residue-graph GNN - AA embedding,
+2 GINE-style message-passing layers (hidden 48; edges C-alpha
+<= 12 A with RBF features of CA-CA / N-O / O-N distances), pair
+head on [h_i, h_j, h_i*h_j, raw pair geometry]; 23,809 params.
+Ablation: same head without message passing (12,001 params).
+Task identical to the v2 study (backbone H-bond formation,
+lag 10 = 1 ns, train 13 proteins, test 1mix_A); candidate counts
+and positives verified to match the v1 caches exactly.
+
+| model | AUC | Brier | LogLoss | ECE |
+|---|---|---|---|---|
+| distance-only logreg | 0.896 | 0.0716 | 0.2211 | 0.0047 |
+| NN, pair geometry only (no MP) | 0.8985 | 0.0707 | 0.2210 | 0.0076 |
+| GNN, early stop on replica-val | 0.8830 | 0.0778 | 0.2437 | 0.0347 |
+| GNN, early stop on protein-val | 0.8882 | 0.0742 | 0.2271 | 0.0151 |
+| HistGBM + hand features v2 | 0.9201 | 0.0651 | 0.2010 | 0.0055 |
+
+Findings:
+- Message passing learns protein-specific context: with
+  replica-level validation its val AUC reached 0.9332 - the
+  known within-protein ceiling (0.931-0.933) - while test
+  (unseen protein) fell to 0.8830, below even the no-context
+  ablation. With honest protein-level validation (2b0a_A and
+  1j8r_A fully held out; val AUC 0.9118) test is 0.8882: the
+  failure is not an artefact of model selection.
+- The hand-crafted context features are worth +0.022 AUC over
+  pair geometry alone (0.8985 -> 0.9201) and they transfer
+  across proteins; the learned context at this scale does not.
+- Conclusion: at this data scale (~7k frames) and architecture
+  scale (~24k params, no pretraining, no equivariance), learned
+  representations show no headroom over hand-crafted physical
+  features. This supports the reading that the ceiling is the
+  information content of a single structure, not the feature
+  design. A much larger pretrained model remains a different,
+  untested claim.
