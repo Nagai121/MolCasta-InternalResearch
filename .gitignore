@@ -1,0 +1,14 @@
+# Large local data: sample caches and converted trajectory workspaces
+# are reproducible from code/ and are not tracked here.
+*.npz
+*.npy
+*.xtc
+*.gro
+atlas-ws/
+atlas_list/
+conv_work/
+traj_*/
+go-ws/
+__pycache__/
+*.log
+!LOG.md

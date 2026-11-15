@@ -1,0 +1,314 @@
+# ROD physical-filter survival measurement (throwaway prototype, 2026-11-15)
+
+Question: after ROD's hard physical filter ("drop only pairs that cannot
+possibly matter"), how many candidate pairs survive per residue/atom, and
+does the filter ever drop a pair that actually forms the phenomenon
+(false negatives)? No learning involved; filter part only.
+
+Rules measured (phenomenon = inter-residue contact formation, Calpha <= 8 A):
+- R1 reachability: keep pair iff minimum-image distance at t <= R_reach.
+- R2 sequence neighbours |i-j| < 2 excluded (always on at residue level).
+- R3 variant: also exclude pairs already in contact at t.
+- R4 type rule (H-bond context, atom level): only (N donor, O acceptor)
+  pairs are candidates; truth = N...O <= 3.5 A.
+
+Systems (synthetic, C-alpha Langevin; time labelled by RMS displacement):
+- Molten globule: harmonic bonds + LJ all pairs. RMS disp: lag5 1.4 A,
+  lag25 2.5 A, lag100 3.9-4.1 A. Density ~308 A^3/residue.
+- Go model (folded regime): native contacts from an equilibrated globule
+  frame get LJ minima at native distance, non-native repulsive-only.
+  Displacement plateaus: RMS lag100 1.7 A, lag300 2.0 A.
+- Uniform dilute fixture (MiniTopol bench workspace, 1333 A^3/residue):
+  survival geometry only (dynamics are a rigid drift, no FN meaning).
+Verification: vectorized candidate/contact sets == njit brute force,
+exact, on a test frame. Seeds 1 vs 2 (Go, N=128): survival within ~5%.
+
+## Results
+
+Folded (Go) regime, FN = 0 points:
+  N=128: lag5 R12 -> 33/res; lag25 R14 -> 49/res; lag100 R16 -> 67/res
+  N=384: lag5 R12 -> 38/res; lag25 R14 -> 57/res; lag100 R14 -> 58/res
+  FN-safe radius barely grows with lag (displacement plateaus).
+Molten globule, FN = 0 points:
+  N=128: lag5 R14 -> 52/res; lag25 R18 -> 93/res; lag100 saturates
+  N=384: lag5 R14 -> 61/res; lag25 R18 -> 113/res; lag100 R24 -> 219/res
+  FN-safe radius grows with the displacement tail (max ~13 A at lag100).
+R3 (exclude already-in-contact): removes a constant ~11-12/res at any R
+  (~20% at R14, ~10% at R20); FN unchanged by construction.
+H-bonds (Go N=128, decorated backbone N/CA/C/O):
+  type rule at R6 -> 0.98 candidates/atom (3.9/res), FN = 0 at all lags;
+  R5 -> FN 0.03-0.06%. No-type baseline at R6: 8.37/atom (type rule ~8.5x).
+  FN at R4 is 21-24% (pairs flickering across the 3.5 A boundary).
+Uniform dilute: R14 -> 14.7/res (vs ~50-60 in globules; density ratio
+  explains the factor, survival ~ local density x sphere volume).
+
+## Reading
+- Survival per residue is ~independent of system size (128 vs 384 differ
+  by surface fraction only): the filter IS O(1) per residue in N. But the
+  constant is set by geometry: density x (4pi/3) R^3, with R set by the
+  phenomenon's length scale plus the displacement tail over Delta.
+- For residue contacts in folded proteins: ~35-80 candidates/residue.
+  All-pairs at N=384 is 383/residue, so the filter buys ~5-10x, not the
+  orders of magnitude a naive reading of "drop the impossible" suggests.
+- For short-range typed phenomena (H-bonds): ~1 candidate/atom. The type
+  rule and the short length scale do the heavy lifting (~8.5x from types
+  alone at fixed R, and the FN-safe R itself is 5-6 A instead of 12-16 A).
+- In unfolded/molten states at long Delta, the FN-safe radius grows
+  toward the system size and the filter degenerates; ROD's efficiency
+  claim is a folded-state, bounded-Delta claim.
+- Caveats: toy C-alpha models, no side chains, H-bond truth ignores
+  angles, decoration geometry idealized, formed-event rates in the
+  molten globule are far above a real folded protein's. Numbers are
+  first-order estimates for the filter design, not measurements of ROD
+  itself (which does not exist yet).
+
+## Addendum 2026-11-15 12:09 JST — N=1000 molten check
+Generation finished after the main report; survival measured with the
+same script (verify: vectorized == njit brute force, exact).
+traj_n1000_s1/survival.json, 150 frames used after 150-frame equilibration.
+Molten globule, N=1000, FN = 0 points:
+  lag5 R14 -> 63.8/res (N=384 molten: 61/res)
+  lag25 R20 -> 158.6/res (N=384 molten: R18 -> 113/res; at R18 N=1000
+    has 1 FN in 208,265 formed events, so the exact-zero radius is one
+    step larger — consistent with the longer displacement tail,
+    max 8.7 A at lag25)
+  lag100 R24 -> 245.1/res (N=384 molten: 219/res)
+Reading: per-residue survival at N=1000 stays within ~5-12% of N=384,
+so the "O(1) per residue in N" reading survives the size step — in the
+molten regime. This is not a folded-state N=1000 check (no Go N=1000
+trajectory was generated); the folded claim still rests on N=128 vs 384.
+
+## Follow-up: same measurement on a MiniTopol-converted trajectory
+
+The Go N=384 trajectory was decorated to backbone heavy atoms, written as
+GRO+XTC, converted with MiniTopol (tid 394d390252ff3c3c11e00150146d5b0a),
+and read back through Registry.blocks. Roundtrip position error vs the
+source: mean 0.0005 A, max 0.0009 A (XTC/AGX quantization).
+Contact survival and FN on the converted trajectory are identical to the
+pre-conversion numbers at every reported (lag, R) point. H-bonds measured
+on the converted atoms directly: R6 -> 1.15 candidates/atom, FN 0 except
+1/17629 at lag100 (a boundary pair flipped by quantization); R5 -> FN
+0.01-0.03%. Conclusion: the filter measurement pipeline runs unchanged on
+MiniTopol-converted data, which is the form MolCasta will actually eat.
+
+## Pair storage (CSR), measured
+Residue candidates at R14/R16 built as CSR (int32 offsets + uint32
+indices): 4.1 bytes/pair including offsets. 30M pairs = 120 MB of
+indices; 100M pairs ~ 400 MB. Even with per-pair features (8 x float16
+= 16 B/pair), 30M pairs stay ~600 MB. Storage is not the constraint;
+per-pair NN evaluation cost is.
+
+## Follow-up 2: first learning experiment (H-bonds only, 14 trajectories)
+
+Setup: 14 Go-model trajectories (128x6, 192x2, 256x3, 384x3; different
+folds via different native maps), ALL converted through MiniTopol and
+read back; features built from the converted atoms. Task: among ROD
+filter survivors (type rule N->O, |i-j|>=2, d_NO(t) <= 6 A) not H-bonded
+at t, predict P(N...O <= 3.5 A at t+lag). 9 single-frame features
+(d_NO, d_CACA, log seq-sep, two angle cosines, neighbour counts, burial).
+Split BY TRAJECTORY: train 11, test 3 held-out (128_s6, 256_s2, 384_s3).
+550k samples at lag25 (pos rate ~4.9%), 418k at lag100.
+
+Results (test, lag25): distance-only logreg AUC 0.942 / AUPRC 0.363;
+all-feature logreg 0.950 / 0.391; MLP (32,16) 0.954 / 0.409 (base rate
+AUPRC 0.049). Log loss 0.102 vs 0.197 for the base rate. Train metrics
+match test at every model: no generalization gap across unseen folds
+and sizes. Lag100 is essentially identical (MLP AUC 0.954) -- in the
+folded regime, current geometry dominates and the horizon barely
+matters. Largest coefficients: d_NO (-2.1) and log seq-separation
+(-2.5); angle cosines +0.2..+0.36; context features small negative.
+Calibration (MLP, test): predicted bins track empirical frequencies
+well (0.03-0.07 -> 0.034; 0.07-0.15 -> 0.099; 0.15-0.30 -> 0.215),
+slight overconfidence at 0.30-0.60 (empirical 0.386).
+
+Caveats: toy Go model, poly-ALA backbone only, H-bond truth ignores
+angles, no solvent or side chains, decorated geometry. Real MD will be
+harder. This is an existence proof for the pipeline shape:
+ROD filter -> per-pair features -> calibrated probability, trained on
+a dozen trajectories, generalizing across trajectories.
+
+## Follow-up 3: real ATLAS trajectories (standard path, TPR+XTC)
+
+Fetched via MiniTopol's AtlasClient (kind=analysis) and imported with
+import_atlas(hydrogen_bonds=True): 2qt4_A (95 res), 2w0g_A (129),
+3hvv_A (167), 1mix_A (206); 3 replicas x 100 ns each, 1001 frames at
+100 ps, protein heavy atoms only after conversion. Import findings:
+coordinates complete for all 12 replicas; MiniTopol's TPR-based
+hydrogen-bond store completed only for 2qt4_A and 1mix_A -- for 2w0g_A
+and 3hvv_A the checker rejected the source topology ("not an ordered
+subset of TPR"), so bonds/HB were unavailable there. Labels therefore
+use the uniform distance rule (N...O <= 3.5 A) as in the synthetic
+study. Donor rule adds real chemistry: PRO backbone N cannot donate
+and is excluded. Same 9 features, same filter. Split BY PROTEIN.
+
+Results (MLP, held-out protein):
+- test=1mix_A, lag 10 frames (1 ns): AUC 0.916, AUPRC 0.510 (base
+  0.107), logloss 0.207 vs base-rate 0.341; train AUC 0.931 (small gap).
+- test=1mix_A, lag 50 (5 ns): AUC 0.911, AUPRC 0.502 -- horizon
+  degradation is small on real data too.
+- test=2qt4_A, lag 10: AUC 0.935, AUPRC 0.427 (base 0.056).
+Distance-only logreg: AUC 0.89-0.93; all-feature logreg between the
+two. Positive rates vary strongly by protein (5.5% 2qt4 ... 19.2%
+2w0g, the alpha-helical one) -- the phenomenon's base rate is a
+property of the fold, which a per-protein intercept would absorb.
+
+vs synthetic (Go, poly-ALA): AUC 0.954 with no gap. Real data is
+harder (0.91-0.94, small MLP gap) but the same pipeline shape --
+ROD filter, per-pair features, per-pair probability -- transfers to
+unseen real proteins. Caveats: 4 proteins, backbone-only phenomenon,
+distance-rule labels, no side-chain H-bonds.
+
+## Follow-up 4: how far does accuracy go? (features v2, stronger models,
+## data scaling on both axes)
+
+v2 features (37): v1 + full 4x4 backbone distance matrix for the pair,
+virtual-H geometry (d_HO, cos_NHO), satisfaction state (donor/acceptor
+already bonded, 2nd-nearest competitor), residue-type indicators, local
+bend. Test protein fixed: 1mix_A (lag 10 = 1 ns).
+
+Model comparison (7 training proteins, 400k subsample):
+  v1: logreg AUC .904 / MLP .919 / HistGBM .918
+  v2: logreg .914 / MLP .914 / HistGBM .920 (AUPRC .530, logloss .202)
+v2 mainly helps the linear model (it linearizes the geometry);
+HistGBM+v2 is the best overall but only ~+.002 over v1 MLP.
+
+Learning curve, proteins axis (HistGBM v2, 60k samples/protein):
+  1 protein .898 / 3 proteins .918 / 7 proteins .920 / 9 proteins .921
+Learning curve, samples axis (7 proteins, stride-2 pool 3.12M):
+  105k .919 / 420k .920 / 3.12M .921 (logloss flat ~.20)
+Within-protein reference (1mix R1+R2 -> R3): AUC .931, AUPRC .578.
+Calibration of the 7-protein HistGBM on 1mix: predicted bins track
+empirical frequencies across the full range (0.10-0.20 -> .151;
+0.35-0.55 -> .397; 0.55+ -> .636). Permutation importance: d_NO .066,
+d_CAO .031, d_HO .020, d_CACA .019, d_NCA .015, cos_angle_N .015,
+log_seqsep .008; residue-type and satisfaction features below top 10.
+
+Conclusion: with single-frame backbone geometry, cross-protein
+H-bond formation prediction saturates at AUC ~0.92 / AUPRC ~0.54 /
+logloss ~0.20. Both data axes flatten by ~3-7 proteins / ~400k
+samples; the within-protein reference (.931) sits only ~.01 above,
+so the protein-generalization gap is small and the remaining error
+is mostly information the features do not contain (side chains,
+solvent, dynamics) plus intrinsic stochasticity. Model class is not
+the bottleneck. ATLAS downloads also slowed drastically mid-study
+(~45 KB/s, one truncation failure on 2ygs_A); the fetch of the
+remaining proteins continues in the background but the curve has
+converged, so it cannot change the conclusion materially.
+
+## Follow-up 5: three-metric evaluation with baselines (user request)
+
+Same conditions as the ceiling study (HistGBM + v2, 7 training
+proteins capped at 60k samples each, test = 1mix_A, 246,050 samples,
+test positive rate 0.1074, lag 10 = 1 ns). Accuracy threshold = 0.5.
+
+  model                     AUC     Acc@0.5  Brier
+  HistGBM + v2 (main)       0.9201  0.9066   0.0651
+  logreg, d_NO only         0.8957  0.8924   0.0716
+  constant = base rate      -       0.8926   0.0959
+  all-negative (majority)   -       0.8926   0.1074
+
+Brier skill score of the main model vs the constant baseline: 0.321.
+Accuracy is nearly uninformative at this positive rate: the trivial
+all-negative predictor already scores 0.8926, and the distance-only
+model's accuracy (0.8924) is even slightly BELOW it, while its AUC
+and Brier show real skill. AUC and Brier are the meaningful metrics
+here; accuracy is reported for completeness with its threshold.
+
+## Follow-up 6: standard metric set revised (user decision, 2026-11-15)
+
+Standard metrics for ROD/MolCasta prediction evaluation are now
+AUC, Brier, Log Loss, ECE (Accuracy removed). Implementation fixed in
+rod_eval.py: ECE = equal-width bins over [0,1], 15 bins,
+frequency-weighted mean |empirical freq - mean predicted prob|.
+
+Same conditions as before (HistGBM + v2, 7 training proteins,
+test = 1mix_A, pos rate 0.1074, lag 10):
+  HistGBM + v2        AUC .9201  Brier .0651  LogLoss .2010  ECE .0055
+  logreg, d_NO only   AUC .8957  Brier .0716  LogLoss .2211  ECE .0047
+  constant base rate  AUC -      Brier .0959  LogLoss .3410  ECE .0009
+
+Caution recorded: ECE alone ranks the constant predictor best
+(.0009) because it measures only average calibration, not
+resolution. It must always be read together with AUC/Brier/LogLoss.
+The main model's ECE of .0055 is small in absolute terms
+(~0.55 percentage points of weighted calibration gap).
+
+## Follow-up 7: ECE dropped (user decision, 2026-11-15)
+
+Standard metric set is now AUC, Brier, Log Loss (3 metrics).
+rod_eval.py updated accordingly. Calibration will be checked with
+calibration curves when needed instead of a headline ECE number.
+Reference values under the standard conditions remain: main model
+AUC .9201 / Brier .0651 / LogLoss .2010; constant baseline
+Brier .0959 / LogLoss .3410.
+
+## Follow-up 8: Brier / Log Loss vs data volume (both axes)
+
+Standard metrics (rod_eval) along the learning curves. HistGBM + v2,
+test = 1mix_A (pos 0.1074), lag 10. Constant baseline for reference:
+Brier .0959, LogLoss .3410.
+
+Proteins axis (60k samples/protein):
+  1 protein    AUC .8976  Brier .0808  LogLoss .2461
+  3 proteins   AUC .9182  Brier .0658  LogLoss .2030
+  7 proteins   AUC .9201  Brier .0651  LogLoss .2010
+  10 proteins  AUC .9214  Brier .0647  LogLoss .1999
+Samples axis (7 proteins, stride-2 pool):
+  105k         AUC .9187  Brier .0657  LogLoss .2030
+  420k         AUC .9201  Brier .0652  LogLoss .2012
+  3.12M        AUC .9208  Brier .0652  LogLoss .2078
+
+Both proper scoring rules track AUC: nearly all improvement arrives
+by 3 proteins / ~200-400k samples, then the curves are flat within
+~.001-.002. Data volume is not the bottleneck for probability
+quality either.
+
+Note on the 3.12M point: Brier is identical to the 420k point and
+AUC is +.0007, but LogLoss is WORSE (.2078 vs .2012). With fixed
+400 iterations on 7.4x more data the model outputs sharper
+probabilities; Log Loss punishes confident mistakes heavily while
+Brier (bounded) does not move. Same direction as the earlier
+stride-2 run (.2047 at full data). More data with fixed capacity
+slightly degrades Log Loss even as ranking stays flat.
+
+## Follow-up 9: improvement loop toward AUC>=.950 / Brier<=.03 /
+## LogLoss<=.07 (user-set targets, same task definition)
+
+Iterations (HistGBM family, v3 = 59 features incl. side-chain
+competition, phi/psi, HB-network context, packing; test = 1mix_A,
+lag 10, 7 training proteins at 60k cap unless noted):
+  v2 best (previous)        AUC .9201  Brier .0651  LogLoss .2010
+  iter1 v3 + base GBM       AUC .9201  Brier .0651  LogLoss .2012
+  iter2a v3 + tuned GBM     AUC .9201  Brier .0652  LogLoss .2013
+  iter2b + isotonic calib   AUC .9194  Brier .0655  LogLoss .2030 (worse)
+  iter3 GBM+MLP ensemble    AUC .9207  Brier .0651  LogLoss .2009
+  within-protein v3 ref     AUC .9333  Brier .0604  LogLoss .1869
+
+Verdict: targets NOT reached and not reachable under this task
+definition. Every independent lever (features v2->v3, model class,
+tuning, calibration, ensembling, data volume on both axes) lands on
+AUC .920 / Brier .065 / LogLoss .201, and even the within-protein
+reference (same protein, other replicas) reaches only .933 / .060 /
+.187. The best model's LogLoss ~.20 estimates the conditional
+entropy of the outcome given a single structure; LogLoss .07 would
+require the 1-ns future to be almost fully determined by the input,
+which thermal fluctuations preclude (empirically, predictions at
+p>=.55 realize only ~64%). Reaching the targets requires changing
+the task, not the model: shorter horizon, multi-frame/velocity
+inputs (breaks the MolCasta input contract), or a more
+deterministic phenomenon/regime. Decision left to Echizen.
+
+## Follow-up 10: model size and compute cost (measured on this VM,
+## ~1.5 shared CPUs; a normal desktop will be faster)
+
+HistGBM (400 trees, 63 leaves): v2 (37 feats) pickle 2.01 MB,
+34,125 nodes total; v3 (59 feats) 2.03 MB, 34,000 nodes.
+Training on 420k samples: 55 s (v2) / 67 s (v3).
+Inference: 16.8 us/sample (v2) / 19.8 us/sample (v3); the full
+246k-sample test set predicts in ~4-5 s; one structure's candidate
+set (~1,300 pairs) takes tens of ms.
+Feature extraction dominates: 35 ms/frame (v2) / 45 ms/frame (v3)
+for a 95-residue protein in the current Python implementation
+(~150 us per candidate pair, ~10x the model cost), growing roughly
+quadratically with residue count.
+MLP (59->64->32->1) is ~6k parameters (~24 KB) by construction.
