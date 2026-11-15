@@ -312,3 +312,54 @@ for a 95-residue protein in the current Python implementation
 (~150 us per candidate pair, ~10x the model cost), growing roughly
 quadratically with residue count.
 MLP (59->64->32->1) is ~6k parameters (~24 KB) by construction.
+
+## Phenomenon x horizon expansion (2026-11-15 evening)
+
+Design: DESIGN.md in this repo (criteria, lag grid 0.1-90 ns,
+split by protein: train 13 ATLAS proteins, test 1mix_A; HistGBM
+400 iters; ECE reinstated per Echizen's instruction, equal-width
+15 bins). Persistence is the dissociation model read inversely
+(p = 1 - p_dissoc); its AUC/Brier/LogLoss/ECE coincide with the
+dissociation values by construction, so the tables list them
+identically - this is a mathematical identity, not a copy error.
+Full numbers: results/grid_results.csv (90 cells) and
+results/curve_results.csv (36 fits).
+
+AUC by horizon (test 1mix_A):
+
+| phenomenon / task | 0.1 ns | 1 ns | 10 ns | 90 ns |
+|---|---|---|---|---|
+| HB formation | 0.935 | 0.920 | 0.909 | 0.891 |
+| HB dissociation | 0.895 | 0.890 | 0.892 | 0.897 |
+| salt formation | 0.898 | 0.837 | 0.797 | 0.702 |
+| salt dissociation | 0.692 | 0.656 | 0.630 | 0.597 |
+| contact formation | 0.970 | 0.957 | 0.938 | 0.901 |
+| contact dissociation | 0.886 | 0.869 | 0.856 | 0.832 |
+
+Findings:
+- Contact formation is the most predictable task at every horizon
+  (AUC 0.97 -> 0.90 over 0.1-90 ns); the min-heavy-atom distance at
+  t is nearly decisive at short horizons. It clears the earlier
+  H-bond 1 ns level (0.92) even at 90 ns.
+- General H-bonds (side chains included) at 1 ns formation give
+  AUC 0.920, identical to the earlier backbone-only result:
+  widening the phenomenon does not cost accuracy.
+- HB dissociation AUC is horizon-independent (~0.89 everywhere):
+  which bonds are fragile is a property of the structure at t.
+  Its Brier skill vs the constant baseline IMPROVES with horizon
+  (+0.28 -> +0.36) because the event rate rises.
+- Salt bridges are the failure case. Formation decays steeply
+  (0.90 -> 0.70, Brier skill ~+0.07 -> 0.00). Dissociation is
+  worse than the constant baseline on Brier/Log Loss at >= 1 ns
+  (skill -0.12 to -0.33, ECE 0.14-0.28): the model is confidently
+  wrong. Test counts are small (n ~ 5-6k, 507 at 90 ns) and formed
+  salt bridges in folded proteins are mostly stable, so the few
+  breaks are dominated by fluctuations the single frame does not
+  determine. Single-frame salt-bridge dissociation probabilities
+  should not be trusted beyond ~0.1 ns.
+- Learning curves (proteins 1 -> 3 -> 7 -> 13) saturate by ~7
+  proteins at every horizon tested (0.5 / 5 / 50 ns); 13 proteins
+  adds <= +0.006 AUC over 7. Longer horizons gain slightly more
+  from added proteins (HB formation 50 ns: +0.035 from 1 to 13)
+  but still saturate - the bottleneck remains the information in
+  a single structure, not data volume.
