@@ -403,3 +403,60 @@ Findings:
   information content of a single structure, not the feature
   design. A much larger pretrained model remains a different,
   untested claim.
+
+## Definition-side changes and ROD iterative re-evaluation (2026-11-15)
+
+Design: DESIGN2.md. Authorized by Echizen (change definitions
+freely; try iterative re-evaluation). Task: HB formation on the
+win_hb caches (origins t >= 49, stride 5), HistGBM as before,
+train 13 proteins / test 1mix_A, identical samples for all arms.
+Base-14 on this sample set: AUC 0.9212 / Brier 0.0456 /
+LogLoss 0.1517 at lag 10 - consistent with the 0.9201 reference.
+
+### Experiment A: multi-frame input - large, confirmed gain
+
+Input = base features + distance-series statistics over the
+10- and 50-frame windows ending at t (17 window features).
+
+| test | lag | base14 AUC/Brier/LL | +window AUC/Brier/LL |
+|---|---|---|---|
+| 1mix_A | 10 (1 ns) | 0.9212 / 0.0456 / 0.1517 | 0.9496 / 0.0389 / 0.1270 |
+| 1mix_A | 50 (5 ns) | 0.9119 / 0.0498 / 0.1655 | 0.9411 / 0.0432 / 0.1415 |
+| 2qt4_A | 10 (1 ns) | 0.9151 / 0.0373 / 0.1297 | 0.9591 / 0.0295 / 0.0984 |
+| 2qt4_A | 50 (5 ns) | 0.9036 / 0.0408 / 0.1420 | 0.9517 / 0.0328 / 0.1098 |
+
+Ablation (1mix_A, lag 10): base+w10 only 0.9439, base+w50 only
+0.9492, both 0.9496 - the 5 ns window carries nearly all of the
+gain, and the 1 ns window alone gives most of it.
+
+Reading: the single-structure ceiling was an information
+ceiling. Recent dynamics (fluctuation history of the pair)
+carries information no single frame contains. AUC now reaches
+the 0.950 target on both held-out proteins at 1 ns and Brier
+meets 0.03 on 2qt4_A; LogLoss (0.098-0.127) remains above the
+0.07 target. Note this changes the input definition: MolCasta
+would consume a short trajectory segment, not one structure.
+Whether that trade is acceptable for the main specification is
+Echizen's decision.
+
+### Experiment B: ROD iterative re-evaluation - no effect
+
+Stacked rounds with protein-level cross-fitting; round r adds
+own previous score plus competition statistics (max/mean/sum/
+count/rank/margin vs candidates sharing the donor atom,
+acceptor atom, donor residue, acceptor residue at the same
+origin). Lag 10, test 1mix_A:
+
+| round | AUC | Brier | LogLoss |
+|---|---|---|---|
+| 0 | 0.9212 | 0.0456 | 0.1517 |
+| 1 | 0.9197 | 0.0457 | 0.1524 |
+| 2 | 0.9197 | 0.0459 | 0.1525 |
+| 3 | 0.9196 | 0.0458 | 0.1525 |
+
+Feeding model evaluations back as competition features adds no
+information in this form; if anything it costs a little. The
+static competition counts already in the base features appear
+to exhaust what this channel carries. Recorded as a negative
+result for the stacked-GBM form of re-evaluation; a jointly
+trained iterative model is a different, untested claim.
