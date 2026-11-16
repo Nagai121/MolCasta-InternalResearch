@@ -635,3 +635,44 @@ code/anmwin_build.py, code/anmwin_finalize.py, code/enm_sub_build.py,
 code/subset_eval.py, code/cg_variant_build.py, code/subset_eval3.py,
 results/results_battery1.json, results/results_subset.json,
 results/results_subset3.json.
+
+## DESIGN9: four approaches to dissociation (2026-11-16, in progress)
+
+Question: the dissociation side is the weak side (salt-bridge
+dissociation collapses to AUC 0.66 on 1mix_A; HB dissociation sits
+at ~0.89 from a single structure). Four approaches, criteria fixed
+in advance in DESIGN9.md. Common protocol: train 13 proteins,
+tests 1mix_A and 2qt4_A, lags 10/50/200/900.
+
+Arm 4 (dissociation ROD: iterative re-evaluation over the real
+competition graph, nodes = all candidates, loss/eval on bonded
+pairs only, HB dissociation at lag 10). Verdict rule: T=3 beats
+its own T=0 by >= +0.003 AUC. Results
+(results_diss_rod_1mix_A.json, results_diss_rod_2qt4_A.json):
+1mix_A base14 T0 0.8882 -> T3 0.8876 (delta -0.0006);
+base+win T0 0.9263 -> T3 0.9259 (delta -0.0004).
+2qt4_A base14 T0 0.8506 -> T3 0.8567 (delta +0.0061);
+base+win T0 0.9241 -> T3 0.9240 (delta -0.0001).
+Verdict: NEGATIVE. One isolated cell clears the threshold, the
+other three are zero or negative, and the GBM on the same pairs
+matches or beats every diffusion variant. As with formation, the
+competition information is already in the features. Side result:
+the GBM reference confirms realised-history features help
+dissociation too (base+win vs base14: 0.9266 vs 0.8901 on 1mix_A,
+0.9256 vs 0.8601 on 2qt4_A, AUC at lag 10).
+
+Arms 1+2 (history features; pooled survival-style fit) and arm 3
+(water features for salt bridges, total-format trajectories read
+directly as a user-authorised exception since the MiniTopol
+converter strips solvent by design) are still running; verdicts
+follow in a later entry.
+
+Execution note: diss_eval.py was OOM-killed twice because it held
+all proteins' full candidate arrays in memory at once; fixed by
+restricting to bonded-at-origin rows at load time and splitting
+HB / salt into separate runs.
+
+Files: DESIGN9.md, code/rod_diss.py, code/diss_trans_build.py,
+code/salt_hist_build.py, code/diss_eval.py,
+code/atlas_total_download.py, results/results_diss_rod_1mix_A.json,
+results/results_diss_rod_2qt4_A.json.
