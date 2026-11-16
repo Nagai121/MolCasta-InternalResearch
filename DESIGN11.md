@@ -54,10 +54,20 @@ prediction improves. Failure: no added discrimination after
 stratification, or inconsistent sign (the Coulomb term's
 instability pattern). Note: DESIGN9 arm 3 (raw water counts
 from the total trajectories) is a coarser precursor and runs
-first; H is designed after seeing G, F and arm 3. The
-interrogation answer's literature citations for salt bridges
-and solvent/ions were ambiguous and are NOT used as grounds
-until the literature-check thread verifies them.
+first; H is designed after seeing G, F and arm 3.
+Literature verification (literature-check thread, 2026-11-16,
+recorded in idea_supply/findings.md): one of the interrogation
+answer's citations is identified and usable — Pylaeva, Brehm &
+Sebastiani, Sci Rep 2018, 8:13626 (solvated Li+/Na+ form tight
+ion pairs with Asp-, i.e. counter-ions compete for the Asp
+side), which grounds the counter-ion configuration part of H.
+The "solvent-mediated intermediate state" citation could not
+be identified as a specific paper and is not used; the
+mechanism itself is documented in Tiwary, Mondal & Berne,
+Sci Adv 2017, 3:e1700014 and Brotzakis, J Phys Chem B 2019,
+123:1883-1895, which may be cited explicitly as substitutes
+for the water-access-path part of H, with the caveat that both
+concern interfacial, not buried, salt bridges.
 
 ## Audit 3: label-boundary diagnosis (HB)
 
