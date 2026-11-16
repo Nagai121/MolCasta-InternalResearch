@@ -570,3 +570,68 @@ platform's missing descriptors.
 
 Files: code/salt2_build.py, code/salt2_eval.py,
 results/results_salt2.json.
+
+## DESIGN5: battery of trajectory substitutes (2026-11-16)
+
+Question: can anything computed from a single structure substitute
+for the real past trajectory? The true window (directly preceding
+short trajectory) adds +0.028..+0.044 AUC on H-bond formation at
+lag 10 (1 ns), while two earlier structure-only generators
+recovered ~0% of it (ANM Gaussian features, DESIGN3; Go-model CG
+window, DESIGN4). This battery gives the realised-history reading
+every chance to fail. Arms: rich statics (~100 features), rich
+statics + true window (key control), distillation (window features
+predicted from statics by per-feature GBM regressors), ENM features,
+ANM-sampled window, Go CG stiffened (kbond x5, eps x5), Go CG two
+seeds averaged, Go CG as built in DESIGN4. Test proteins 1mix_A
+and 2qt4_A; HistGBM, protocol unchanged. Judgement is unified by
+the recovery ratio of the real window's AUC gain
+(arm - base) / (base+win - base), computed within each result file
+against its own base14 (base14 differs slightly between runs:
+0.9212/0.9151 in battery1 vs 0.9238/0.9163 in the subset runs).
+
+AUC at lag 10, H-bond formation (recovery ratio in brackets):
+
+results_battery1.json:
+1mix_A base14 0.9212 / base+win 0.9496 [1.00] / rich 0.9269 [0.20] /
+rich_notype 0.9267 [0.19] / rich+win 0.9499 [1.01] /
+base+distill 0.9276 [0.23] / rich+distill 0.9275 [0.22]
+2qt4_A base14 0.9151 / base+win 0.9591 [1.00] / rich 0.9224 [0.16] /
+rich_notype 0.9220 [0.16] / rich+win 0.9593 [1.00] /
+base+distill 0.9225 [0.17] / rich+distill 0.9228 [0.17]
+
+results_subset.json (CG window, ANM window, ENM):
+1mix_A base14 0.9238 / base+win 0.9507 [1.00] / base+cgwin 0.9233 [-0.02] /
+base+anmwin 0.9218 [-0.07] / base+enm 0.9208 [-0.11]
+2qt4_A base14 0.9163 / base+win 0.9587 [1.00] / base+cgwin 0.9149 [-0.03] /
+base+anmwin 0.9166 [+0.01] / base+enm 0.9194 [+0.07]
+
+results_subset3.json (CG variants):
+1mix_A base14 0.9238 / base+win 0.9507 [1.00] / base+cgwin 0.9233 [-0.02] /
+base+cgavg 0.9239 [+0.01] / base+cgstiff 0.9238 [+0.00]
+2qt4_A base14 0.9163 / base+win 0.9587 [1.00] / base+cgwin 0.9149 [-0.03] /
+base+cgavg 0.9162 [-0.00] / base+cgstiff 0.9120 [-0.10]
+
+Verdict: NEGATIVE. No structure-only arm substitutes for the real
+window. Rich statics and distillation recover only ~16-23% of the
+window's AUC gain on both test proteins; the CG / ANM / ENM
+generators recover ~0% (several arms slightly negative, within
+noise). The key control settles it: the true window still adds its
+full gain on top of rich statics (rich+win recovery ~1.01 / 1.00),
+so the window was not compensating for a thin base feature set.
+The gain is the pair's realised recent history, which no function
+of the single structure can supply. The input decision is binary:
+a real short trajectory (AUC ~0.95) or a single structure
+(AUC ~0.92). Brier and Log Loss move with AUC in the same
+direction on every arm; no arm changes the calibration picture.
+
+Execution note: the chain (battery_chain.sh) was killed twice by
+VM reboots mid-stage3 (01:04 and ~01:57 UTC) and restarted each
+time; per-replica caches made the restarts resume where they left
+off. ALL DONE 2026-11-16 12:26:57 JST.
+
+Files: DESIGN5.md, code/rich_build.py, code/battery_eval.py,
+code/anmwin_build.py, code/anmwin_finalize.py, code/enm_sub_build.py,
+code/subset_eval.py, code/cg_variant_build.py, code/subset_eval3.py,
+results/results_battery1.json, results/results_subset.json,
+results/results_subset3.json.
