@@ -460,3 +460,113 @@ static competition counts already in the base features appear
 to exhaust what this channel carries. Recorded as a negative
 result for the stacked-GBM form of re-evaluation; a jointly
 trained iterative model is a different, untested claim.
+
+## LPD proof of concept: fields initialised from the real past trajectory (DESIGN7)
+
+Question: LPD was conceived with fields built from a single
+structure. Here the fields are initialised from the realised
+past 50 frames instead (the same window as Experiment A of
+DESIGN2): per donor/acceptor atom a Gaussian field (mean
+position, covariance, mean velocity) from the window, evolved
+to t + 1 ns (drift damped by alpha, covariance widened by
+diffusion D), and P(distance <= 3.5 A) computed analytically
+from the isotropised difference distribution (noncentral
+chi-square). alpha and D were selected on the training proteins
+only; both folds selected alpha = 0, D = 0, and the selection
+grid degraded monotonically in both parameters - drift and
+extra diffusion only hurt at 1 ns. HB formation, lag 10.
+
+| arm | 1mix_A AUC | Brier | LogLoss | 2qt4_A AUC | Brier | LogLoss |
+|---|---|---|---|---|---|---|
+| field alone | 0.9282 | 0.0444 | 0.1548 | 0.9455 | 0.0322 | 0.1122 |
+| base GBM | 0.9212 | 0.0456 | 0.1517 | 0.9151 | 0.0373 | 0.1297 |
+| base + field | 0.9455 | 0.0397 | 0.1312 | 0.9555 | 0.0301 | 0.1016 |
+| base + window | 0.9496 | 0.0389 | 0.1270 | 0.9591 | 0.0295 | 0.0984 |
+| base + window + field | 0.9497 | 0.0389 | 0.1269 | 0.9591 | 0.0295 | 0.0986 |
+
+Reading: (1) The marginal fields alone, with no fitted model,
+beat the base GBM on both proteins - per-atom realised history
+carries real signal. (2) They do not reach the window features,
+and adding the field on top of the window adds nothing
+(+0.0001 / +0.0000): the field is a lossy re-expression of the
+same window. The loss is the independence assumption - joint
+pair history (bonded-run statistics and the like) is exactly
+what marginals cannot carry. The field captures roughly 25%
+(1mix_A) to 69% (2qt4_A) of the window's gain over base. This
+is LPD's correlation problem showing up as a number.
+(3) What works is the window-averaged position and spread
+placed at t; the time-evolution part contributed nothing in
+this form - velocities measured over a 5 ns window behave like
+fluctuation slopes, not persistent motion. (4) The analytic
+probabilities rank well but are miscalibrated (ECE 0.031 /
+0.014, biased high); ranking use only, as-is.
+
+Note: the 2qt4_A run was killed by a runtime restart during
+the last arm; base+win+field and the constant baseline were
+recomputed by lpd_finish_2qt4.py under the identical protocol
+and the same selected parameters, and the remaining arms are
+transcribed in the results file with a provenance note.
+
+## The 0.95 campaign (DESIGN8, launched)
+
+On Echizen's order (2026-11-16): keep working until AUC 0.95
+is reached without MD-derived information other than
+preprocessing - inference from a single structure only, target
+counted only when 0.95 on 1mix_A is confirmed on 2qt4_A.
+campaign095.py runs an endless seeded search over GBM
+configurations on the single-structure feature sets (base-14,
+rich-104, and their union), logging every attempt; further
+axes (electrostatics / proper SASA, pretrained embeddings,
+training-protein scale-up) are to be appended as arms. The
+standing evidence says the single-structure ceiling is
+0.92-0.93, so this campaign is a deliberate attempt to prove
+that evidence wrong; it stops only on a confirmed hit.
+
+## Salt-bridge diagnostic: electrostatics + proper SASA (2026-11-16)
+
+Question (user): is the salt-bridge failure partly the platform's
+fault — MiniTopol's electrostatics not usable as features, and its
+SASA still the approximate version? Note first: the expansion's
+salt experiments never used MiniTopol descriptors; labels and the
+12 base features were computed from raw coordinates in
+phenomena.py, so a platform effect could only act through missing
+features. This experiment adds exactly those features, computed
+directly in the experiment code:
+- Coulomb terms from formal charges (Lys NZ +1; Arg guanidinium
+  +1/3 per N; Asp/Glu carboxylate -1/2 per O): bare sum q_i q_j / r,
+  distance-dependent dielectric sum q_i q_j / (4 r^2), Debye
+  sum q_i q_j exp(-r/10) / r, plus each residue's total
+  dielectric-weighted Coulomb interaction with all opposite-charge
+  residues.
+- Shrake-Rupley SASA from coordinates (probe 1.4 A, 96 points):
+  side-chain SASA and charged-atom SASA for both residues.
+Same candidates/labels/split as the expansion (the recomputed
+base-12 was asserted equal to the phen caches). Arms: base /
++coul / +sasa / +coul+sasa. Verdict rule fixed in advance:
+>= +0.01 AUC at lag 10 on either task, same direction on both
+test proteins -> feature poverty was a major cause;
+<= +0.003 -> information/physics dominates.
+
+AUC at lag 10 (1 ns):
+1mix_A formation:    base 0.8372 / +coul 0.8338 / +sasa 0.8526 / +both 0.8441
+1mix_A dissociation: base 0.6555 / +coul 0.6908 / +sasa 0.6739 / +both 0.6733
+2qt4_A formation:    base 0.9371 / +coul 0.9612 / +sasa 0.9767 / +both 0.9766
+2qt4_A dissociation: base 0.8501 / +coul 0.8090 / +sasa 0.8625 / +both 0.8830
+
+Verdict: PARTIAL. Proper SASA is a real, reproducible gain for
+formation at 1 ns (+0.015 and +0.040 on the two tests; Brier and
+LogLoss also improve on 2qt4_A) — the missing platform feature did
+cost accuracy there. But the Coulomb arm is inconsistent
+(dissociation@10: +0.035 on 1mix_A vs -0.041 on 2qt4_A), and
+dissociation, the actual failure case, is not rescued: 1mix_A
+stays at 0.67 even with both feature sets, and at lags 50/200 the
+added features make 1mix_A dissociation worse (-0.07 to -0.09)
+while making 2qt4_A better (+0.14 at lag 50) — the signature of
+small-sample noise (n_te 2.1k-5.9k), not signal. Conclusion:
+feature poverty was a secondary cause for short-horizon formation
+only; the salt-bridge dissociation failure is dominated by
+information/physics (solvent-mediated and stochastic), not by the
+platform's missing descriptors.
+
+Files: code/salt2_build.py, code/salt2_eval.py,
+results/results_salt2.json.

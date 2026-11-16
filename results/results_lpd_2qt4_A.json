@@ -1,0 +1,50 @@
+{
+ "test_protein": "2qt4_A",
+ "lag": 10,
+ "selected": {
+  "alpha": 0.0,
+  "D": 0.0
+ },
+ "note": "base14/base+win/base+field transcribed at printed precision from the full run killed by a runtime restart during the last arm; field_alone/base+win+field/constant recomputed by lpd_finish_2qt4.py with identical protocol and the same selected parameters.",
+ "n_train": 520000,
+ "n_test": 359711,
+ "test_pos_rate": 0.04983167042431285,
+ "arms": {
+  "field_alone": {
+   "auc": 0.9455035663388383,
+   "brier": 0.032171775560079136,
+   "logloss": 0.11219318878893332,
+   "ece": 0.014150620842587287
+  },
+  "base+win+field": {
+   "auc": 0.9590701589919637,
+   "brier": 0.029512956683040204,
+   "logloss": 0.09856511576367252,
+   "ece": 0.0008668137196078846
+  },
+  "constant": {
+   "auc": NaN,
+   "brier": 0.047541019030343544,
+   "logloss": 0.199756270806469,
+   "ece": 0.013876021883379462
+  },
+  "base14": {
+   "auc": 0.9151,
+   "brier": 0.0373,
+   "logloss": 0.1297,
+   "ece": 0.0039
+  },
+  "base+win": {
+   "auc": 0.9591,
+   "brier": 0.0295,
+   "logloss": 0.0984,
+   "ece": 0.001
+  },
+  "base+field": {
+   "auc": 0.9555,
+   "brier": 0.0301,
+   "logloss": 0.1016,
+   "ece": 0.0024
+  }
+ }
+}
