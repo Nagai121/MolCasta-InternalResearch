@@ -683,3 +683,12 @@ results/results_diss_rod_2qt4_A.json.
 - 実行形態: レプリカ単位で run 方式（割り当て→実行→解放）。結果は標準出力の base64 で回収する。ドライバーは systemd サービスで常駐し、割り当て拒否時は5分間隔で再試行、完了レプリカはスキップして再開可能。
 - コード: code/md_export.py（入力書き出し）、code/md_colab_template.py（Colab側ワーカー）、code/md_gen_job.py（ジョブ生成）、code/md_colab_driver.sh（ドライバー）。
 - 判定は従来通り、本物の直前の軌道の AUC 利得に対する回収率（テスト 1mix_A / 2qt4_A、部分集合は stride-100）。
+
+## 0.95キャンペーン（DESIGN8）Colab移行の経路検証（2026-11-16）
+- 承認済み設計（状態と変換済みデータを Google Drive に置き、短い実行を繰り返す）について、Drive への経路を3つ検証し、いずれも不可だった。
+  1. run 方式の一時セッションで `drive.mount()`：ValueError: mount failed。
+  2. 常駐セッション＋ CLI の drivemount コマンド：同じく mount failed。なお `run --keep` は Connection was lost で落ち、常駐セッション自体もこの環境では不安定。
+  3. CLI の OAuth 認証情報（drive.file スコープあり）で Drive API を直接利用：403（quota project が必要）。X-Goog-User-Project に公開クライアントの project_id を入れても "Project 'colab-cli' not found" で回避不可。
+- 結論：この実行環境から Google Drive を状態置き場にする経路は存在しない。設計の目的（セッション消失に耐える状態保持、短い実行の繰り返し、外側の監督役）は保ち、置き場所だけを変える代替方式を提案して Echizen の判断待ち：状態はこの計算機のワークスペース（再起動をまたいで残る）、データは 90 MB 以下に分割して一時ストレージ（期限切れ時は元データから再アップロード）、結果は標準出力で回収。
+- キャンペーン現況は不変：試行0〜2完了、ベストは iter 2（base+rich）AUC 0.9275。移行先が決まるまで新規試行は止まっている。
+- 検証コード: code/colab_drive_probe.py
