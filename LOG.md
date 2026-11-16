@@ -676,3 +676,10 @@ Files: DESIGN9.md, code/rod_diss.py, code/diss_trans_build.py,
 code/salt_hist_build.py, code/diss_eval.py,
 code/atlas_total_download.py, results/results_diss_rod_1mix_A.json,
 results/results_diss_rod_2qt4_A.json.
+
+## DESIGN5 追加試行 t3: 短い本物の全原子MD（Colab実行中、2026-11-16）
+- 追加5試行の3件目。単一構造から100 psの本物の全原子MD（Amber ff14SB + GBn2陰溶媒、Langevin 300 K、2 fs、最小化200回、起点ごとに速度シード固定）を回し、2 psごとの50フレームから本物の直前の軌道と同じ17統計量（w10/w50ブロック + Cα距離の標準偏差）を計算する。粗視化MDと同じく前方系列の約束。
+- ローカル計算機では OpenMM CPU で起点あたり約3.75時間（420起点で約1,575時間）と判明し not_executed だったため、Echizenの決定で Google Colab の無料枠 T4 で実行する。OpenMM は Colab 側に無く、セッション内で pip install する。プラットフォームは OpenCL（CUDAプラグインは pip 版に含まれない）。
+- 実行形態: レプリカ単位で run 方式（割り当て→実行→解放）。結果は標準出力の base64 で回収する。ドライバーは systemd サービスで常駐し、割り当て拒否時は5分間隔で再試行、完了レプリカはスキップして再開可能。
+- コード: code/md_export.py（入力書き出し）、code/md_colab_template.py（Colab側ワーカー）、code/md_gen_job.py（ジョブ生成）、code/md_colab_driver.sh（ドライバー）。
+- 判定は従来通り、本物の直前の軌道の AUC 利得に対する回収率（テスト 1mix_A / 2qt4_A、部分集合は stride-100）。
