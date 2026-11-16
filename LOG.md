@@ -699,3 +699,39 @@ results/results_diss_rod_2qt4_A.json.
 - 監督役は VM 再起動で transient unit が消えて止まることがある（試行10記録後に発生、再起動済み）。状態はワークスペースに残るため、再起動しても試行の続きから再開できる。
 - 文献チェックの第1回結果（F2〜F5）：事前学習済み埋め込み（ESM系）は未検証で、文献の裏付けがある（cryptic pocket の対照実験で幾何のみ 0.498 に対し ESM2 のみ 0.817、ATLAS 柔軟性予測で ESM-2 0.824 対 AF2 表現 0.764、動的性質で学習した ESMDance も候補）。埋め込みの入力は配列であり、「単一構造入力」の仕様に含めるかは Echizen の判断待ち。
 - コード: code/colab_campaign/（attempt_template.py、supervisor.py、refresh_uploads.py）
+
+## DESIGN9 arms 1+2: history features and pooled fitting (2026-11-16)
+
+Arm 1 (realised-history features). Win rule: +0.01 AUC at lag 10,
+same direction on both tests.
+HB dissociation, base -> base+win: 1mix_A 0.8904 -> 0.9271
+(+0.037), 2qt4_A 0.8613 -> 0.9272 (+0.066) at lag 10, with gains
+at every lag to 90 ns. Adding break/formation counts on top of
+the window statistics gives ~zero further increment.
+Salt dissociation, base -> base+hist: 1mix_A 0.6717 -> 0.8101
+(+0.138), 2qt4_A 0.8245 -> 0.9326 (+0.108) at lag 10, gains at
+every lag, Brier and Log Loss improving with AUC (2qt4_A Log
+Loss 0.2197 -> 0.1133). Verdict: WIN on both phenomena. The
+salt-bridge dissociation "collapse" was to a large extent
+missing information — the pair's realised history — not only
+solvent stochasticity. 1mix_A remains the harder protein
+(0.81 vs 0.93), so a protein-level gap persists after the
+history is supplied.
+
+Arm 2 (one pooled model over all lags, log10-lag feature).
+Win rule (fixed in advance, on salt dissociation 1mix_A):
+Brier improves at >= 3 of 4 lags vs the per-lag model, with no
+lag losing > 0.005 AUC. HB: pooled and per-lag are
+indistinguishable (delta AUC <= 0.003 everywhere). Salt, base
+features: Brier improves at 1 of 4 lags and AUC drops at 3
+lags. Salt, base+hist: Brier improves at 2 of 4 lags, AUC loses
+0.008 at lag 10. Verdict: NEGATIVE by the pre-set rule on both
+feature sets. The pattern underneath is real but narrower than
+the rule: pooling repairs the long-lag probability quality
+(1mix_A at 90 ns, Log Loss 1.1624 per-lag -> 0.6164 pooled,
+with base+hist) where per-lag data is scarcest, and costs a
+little at short lags where data is plentiful.
+
+Files: code/diss_eval.py, code/diss_trans_build.py,
+code/salt_hist_build.py, results/results_diss_hb.json,
+results/results_diss_salt.json.
