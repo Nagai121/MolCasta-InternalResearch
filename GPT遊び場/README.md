@@ -5,6 +5,8 @@ MolCasta Internal Research の独立した検証・再実験用領域です。Mu
 ## 実験一覧
 - [ATLAS実軌道・MiniTopol変換・水素結合モデル比較（2026-11-19）](./ATLAS-実軌道-2026-11-19/README.md)
 
+再学習は [ATLAS保存済みAの再評価ワークフロー](https://github.com/Nagai121/MolCasta-InternalResearch/actions/workflows/gpt_playground_atlas_replay.yml) から実行できます。元のATLAS ZIP再取得・MiniTopol再変換は行いません。
+
 ## データ保管
 Gitのソースツリーにはコードとテキストの測定結果を保持し、大容量の実軌道・変換済みA表現は、この**同じリポジトリのGitHub Release添付ファイル**に保存します。GitHub Actionsの14日間限定アーティファクトは恒久データの代用にしません。
 
