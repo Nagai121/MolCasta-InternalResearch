@@ -1,0 +1,84 @@
+{
+  "source": "MiniTopol A converted from ATLAS analysis trajectories; downloaded durable GitHub Release",
+  "run_id": 44383695588,
+  "validated_no_redownload_or_reconversion": true,
+  "pythonhashseed": "0",
+  "task": "1ns forward HB D-A <=3.5A, origin candidates 3.5-6.0A, 14 static features",
+  "data_release_tag": "gpt-playground-atlas-20261119-v1",
+  "tests": {
+    "1mix_A": {
+      "n_train": 360000,
+      "n_test": 90000,
+      "positives": 5912,
+      "models": {
+        "binary_HistGBM": {
+          "auc": 0.9194805836987066,
+          "brier": 0.04575236991959664,
+          "logloss": 0.15235202167091233,
+          "train_seconds": 5.36
+        },
+        "continuous_distance_gaussian": {
+          "auc": 0.8731182069441653,
+          "brier": 0.04947675380906521,
+          "logloss": 0.18317623940498234,
+          "train_seconds": 4.65
+        },
+        "soft_distance_teacher": {
+          "auc": 0.9192948841354937,
+          "brier": 0.04595609316087921,
+          "logloss": 0.15371655351309585,
+          "train_seconds": 2.81
+        },
+        "two_stage_latent_distance": {
+          "auc": 0.9199386214329366,
+          "brier": 0.04573983688185267,
+          "logloss": 0.15212058878222717,
+          "train_seconds": 13.26
+        },
+        "quantile_distance_distribution": {
+          "auc": 0.9122771910997551,
+          "brier": 0.04601182552018662,
+          "logloss": 0.161701360995287,
+          "train_seconds": 14.45
+        }
+      }
+    },
+    "2qt4_A": {
+      "n_train": 360000,
+      "n_test": 90000,
+      "positives": 4376,
+      "models": {
+        "binary_HistGBM": {
+          "auc": 0.9173337668038365,
+          "brier": 0.03623203316544851,
+          "logloss": 0.12620950027618225,
+          "train_seconds": 5.34
+        },
+        "continuous_distance_gaussian": {
+          "auc": 0.8759401249389149,
+          "brier": 0.03882635584102086,
+          "logloss": 0.14628922001069664,
+          "train_seconds": 4.61
+        },
+        "soft_distance_teacher": {
+          "auc": 0.9149513359587028,
+          "brier": 0.0362879575104401,
+          "logloss": 0.12899162068815265,
+          "train_seconds": 2.83
+        },
+        "two_stage_latent_distance": {
+          "auc": 0.9166907202887469,
+          "brier": 0.03633088611586979,
+          "logloss": 0.12657117077447433,
+          "train_seconds": 13.32
+        },
+        "quantile_distance_distribution": {
+          "auc": 0.9118479996980122,
+          "brier": 0.03647576942532946,
+          "logloss": 0.1366236913223187,
+          "train_seconds": 14.56
+        }
+      }
+    }
+  }
+}
