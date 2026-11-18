@@ -1,0 +1,45 @@
+name: ATLAS MiniTopol real MD model experiment
+on:
+  push:
+    branches:
+      - experiments/atlas-real-md-20261119
+    paths:
+      - experiments/atlas_minitopol_models.py
+      - .github/workflows/atlas_minitopol_real_md.yml
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install MiniTopol v0.2.0 from its original repository
+        run: |
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install --upgrade pip
+          python -m pip install -e ./MiniTopol "scikit-learn>=1.4"
+      - name: Download 6 ATLAS analysis packages, convert in MiniTopol, and compare 5 models
+        env:
+          ATLAS_EXPERIMENT_DIR: ${{ runner.temp }}/atlas-real
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: |
+          mkdir -p output
+          set -o pipefail
+          python -u experiments/atlas_minitopol_models.py 2>&1 | tee output/execution.log
+      - name: Save reproducible model metrics and raw logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-minitopol-real-md-report
+          path: |
+            output/execution.log
+            ${{ runner.temp }}/atlas-real/report.json
+          if-no-files-found: warn
+          retention-days: 14
