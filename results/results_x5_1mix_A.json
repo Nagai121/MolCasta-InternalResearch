@@ -1,0 +1,26 @@
+{
+ "trial": "X5",
+ "test_protein": "1mix_A",
+ "lag": 10,
+ "val_proteins": [
+  "1j8r_A",
+  "2b0a_A"
+ ],
+ "best_val_auc": 0.9246087873931623,
+ "epochs_done": 30,
+ "n_train": 220000,
+ "n_test": 591546,
+ "test_pos_rate": 0.1333015522038861,
+ "test": {
+  "auc": 0.9428379544793803,
+  "brier": 0.061226823870750124,
+  "logloss": 0.19934489371882613,
+  "ece": 0.018859982196015746
+ },
+ "reference_trial38_1mix": {
+  "auc": 0.9293,
+  "brier": 0.0441,
+  "logloss": 0.1454
+ },
+ "sec": 151.8
+}

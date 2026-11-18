@@ -1,0 +1,21 @@
+{
+ "trial": "X5-B",
+ "test_protein": "1mix_A",
+ "lag": 10,
+ "label": "cumulative formed-by-1ns",
+ "n_train": 220000,
+ "n_test": 591546,
+ "test_pos_rate": 0.1333015522038861,
+ "test": {
+  "auc": 0.9483776933863007,
+  "brier": 0.05806900091522503,
+  "logloss": 0.18791448230003155,
+  "ece": 0.005706935261254279
+ },
+ "x5_survival_same_label": {
+  "auc": 0.9428,
+  "brier": 0.0612,
+  "logloss": 0.1993
+ },
+ "sec": 277.3
+}
