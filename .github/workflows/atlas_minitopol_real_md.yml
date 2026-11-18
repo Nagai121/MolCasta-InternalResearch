@@ -22,7 +22,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
           python -m pip install --upgrade pip
-          python -m pip install -e ./MiniTopol "scikit-learn>=1.4"
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4"
       - name: Download 6 ATLAS analysis packages, convert in MiniTopol, and compare 5 models
         env:
           ATLAS_EXPERIMENT_DIR: ${{ runner.temp }}/atlas-real
