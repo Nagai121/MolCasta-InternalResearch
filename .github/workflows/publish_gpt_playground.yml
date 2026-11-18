@@ -1,0 +1,118 @@
+name: Publish GPT playground ATLAS real MD dataset
+on:
+  push:
+    branches:
+      - experiments/atlas-real-md-20261119
+    paths:
+      - .github/workflows/publish_gpt_playground.yml
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: gpt-playground-atlas-20261119-v1
+      RUN_ID: '44380158214'
+      PLAYGROUND: GPT遊び場/ATLAS-実軌道-2026-11-19
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch verified converted MiniTopol A and experiment report
+        run: |
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name minitopol-A-18-real-atlas-trajectories --dir input/converted
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name atlas-minitopol-real-md-report --dir input/report
+          find input/converted -name manifest.json | wc -l
+      - name: Verify converted A, download and verify the six original ATLAS archives
+        run: |
+          python - <<'PY'
+          import hashlib,json,shutil,zipfile
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          converted=Path('input/converted')
+          manifests=list(converted.rglob('manifest.json'))
+          assert len(manifests)==18, f"Expected 18 A manifests, got {len(manifests)}"
+          for path in manifests:
+              j=json.loads(path.read_text())
+              assert j['status']=='complete', (path,j['status'])
+          assert len(list(converted.rglob('integrated.duckdb')))==1, 'MiniTopol catalog absent'
+          report_path=next(Path('input/report').rglob('report.json'))
+          report=json.loads(report_path.read_text())
+          original=Path('input/atlas-original')
+          original.mkdir(parents=True,exist_ok=True)
+          print('18 complete A manifests; catalog present',flush=True)
+          for name,entry in report['downloads'].items():
+              archive=original/f"{name}_analysis.zip"
+              url=f"https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/analysis/{name}"
+              print('downloading original',name,flush=True)
+              req=Request(url,headers={'User-Agent':'MiniTopol-GPT-playground/0.2','Accept':'application/zip'})
+              with urlopen(req,timeout=120) as response,archive.open('wb') as out:
+                  shutil.copyfileobj(response,out,1024*1024)
+              with archive.open('rb') as inp:
+                  sha=hashlib.file_digest(inp,'sha256').hexdigest()
+              assert sha==entry['sha256'], f"SHA mismatch on {name}: {sha}"
+              with zipfile.ZipFile(archive) as z:
+                  assert z.testzip() is None, 'Bad internal ZIP CRC'
+              print('verified',name,archive.stat().st_size,sha,flush=True)
+          print('all six ZIPs SHA+CRC verified; all 18 A manifests complete',flush=True)
+          PY
+      - name: Package reusable original input and MiniTopol workspace
+        run: |
+          set -eu
+          mkdir -p dist
+          (cd input/atlas-original && zip -q -0 ../../dist/ATLAS-analysis-original-six-proteins-18-replicas.zip ./*.zip)
+          (cd input/converted && zip -q -0 -r ../../dist/MiniTopol-A-converted-18-trajectories.zip .)
+          cp "$(find input/report -name report.json -print -quit)" dist/report.json
+          cp "$(find input/report -name execution.log -print -quit)" dist/execution.log
+          (cd dist && sha256sum ATLAS-analysis-original-six-proteins-18-replicas.zip MiniTopol-A-converted-18-trajectories.zip report.json execution.log > SHA256SUMS.txt)
+          ls -lh dist/
+      - name: Create durable repository Release and attach the data
+        run: |
+          set -eu
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            cat > release-notes.md <<'EOF'
+          # GPT遊び場・ATLAS実軌道セット（2026-11-19）
+
+          実MD軌道（ATLAS analysis、6タンパク質×3レプリカ、各1001フレーム）をMiniTopol 0.2.0でA表現に変換し、水素結合距離の1ns先予測で5モデルを比較した検証一式。
+
+          - ATLAS-analysis-original-six-proteins-18-replicas.zip: 出典ATLASの元ZIP 6個（TPR/PDB/XTC含む）
+          - MiniTopol-A-converted-18-trajectories.zip: MiniTopolのA.zarr、atoms.parquet、manifest.json、integrated.duckdb等
+          - report.json: SHA256、18軌道の情報、モデルごとの実測スコア
+          - execution.log: 完全な再実行ログ
+          - SHA256SUMS.txt: 配布アーカイブのチェックサム
+
+          元データ出典: ATLAS — https://www.dsimb.inserm.fr/ATLAS/ — CC BY-NC 4.0。原本のライセンス条件に従うこと。
+
+          一部TPRの結合グラフ復元に失敗していますが、全18軌道のA座標変換は成功しています。これは水素結合の距離ラベル実験であり、MiniTopolの角度条件付き水素結合定義とは異なります。
+          EOF
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "GPT遊び場 | ATLAS real-MD dataset v1" --notes-file release-notes.md
+          fi
+          gh release upload "$TAG" dist/ATLAS-analysis-original-six-proteins-18-replicas.zip dist/MiniTopol-A-converted-18-trajectories.zip dist/report.json dist/execution.log dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '{url: .url,assets:[.assets[].name]}'
+      - name: Commit small result and run logs to GPT遊び場 on main
+        run: |
+          set -eu
+          mkdir -p /tmp/playground-staged
+          cp dist/report.json /tmp/playground-staged/report.json
+          cp dist/execution.log /tmp/playground-staged/execution.log
+          cp dist/SHA256SUMS.txt /tmp/playground-staged/SHA256SUMS.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git checkout -B gpt-playground-report-publish origin/main
+          mkdir -p "$PLAYGROUND"
+          cp /tmp/playground-staged/* "$PLAYGROUND"/
+          git add "$PLAYGROUND/report.json" "$PLAYGROUND/execution.log" "$PLAYGROUND/SHA256SUMS.txt"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Store real ATLAS model comparison results in GPT遊び場'
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              git fetch origin main
+              git rebase origin/main
+            done
+            exit 1
+          fi
