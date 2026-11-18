@@ -1237,3 +1237,21 @@ Next in DESIGN12: X4 (SE(3)-invariant/equivariant structure GNN).
   matched SHA-256. The remaining 12 parts still use storage URLs.
 - Supervisor code: code/colab_campaign/supervisor3.py,
   code/colab_campaign/attempt_template3.py.
+
+## 2026-11-19 0.95 campaign resumed via repo delivery; X2 fusion clause closed
+
+- Campaign resumed 2026-11-19 04:06 JST after the delivery-route
+  switch. By 08:28 JST, trials 259-284 recorded (20 today, all
+  base+rich+emb). Highest in the batch: iter 259, AUC 0.9263. Best
+  unchanged at 0.9293 (iter 38). 0 hits. Log total 223 records.
+- Colab allocation refusals recurred through the morning (workers
+  backing off up to 900 s), but chunks still completed; free-tier
+  concurrency remains effectively ~2 sessions.
+- Watch item: the remaining 12 storage-URL parts expire around
+  2026-11-20 10:00 UTC; the supervisor will stall in its
+  parts-refresh wait if they are not moved to the repo by the same
+  route (no instruction to move them yet).
+- X2 fusion clause (DESIGN12): the fused form scored AUC 0.9040 on
+  1mix_A, so the ESM2-650M-as-primary-representation direction is
+  closed per its pre-fixed rule. Remaining DESIGN12 candidate is
+  X4 only.
