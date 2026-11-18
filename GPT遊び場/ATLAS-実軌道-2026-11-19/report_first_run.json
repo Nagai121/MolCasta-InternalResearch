@@ -1,0 +1,290 @@
+{
+  "data_source": "ATLAS analysis 1000-frame MD archives, MiniTopol v0.2.0 main",
+  "task": "1ns forward water-free protein HB donor--acceptor distance <= 3.5A, candidates at 3.5--6.0A",
+  "feature_scope": "single-origin structure only, Muse 14 base-style features",
+  "downloads": {
+    "1bgf_A": {
+      "sha256": "fdd6f6a686e5b8697cfdb28d7e258728b3263f16ce94b6ad2c38d7ed9ea8801b",
+      "archive": "/home/runner/work/_temp/atlas-real/workspace/sources/ATLAS/1bgf_A-analysis/1bgf_A_analysis.zip",
+      "bytes": 30856158
+    },
+    "1ifg_A": {
+      "sha256": "89f112dcf37fa1a18ba0c483b7c0bc6b6afa6b6b399f23328d6a82e5eb6b8382",
+      "archive": "/home/runner/work/_temp/atlas-real/workspace/sources/ATLAS/1ifg_A-analysis/1ifg_A_analysis.zip",
+      "bytes": 33505023
+    },
+    "1j8r_A": {
+      "sha256": "6f18583211357f261aaf1b80c6746277522b06eb6def5abec5b5d19acea14d49",
+      "archive": "/home/runner/work/_temp/atlas-real/workspace/sources/ATLAS/1j8r_A-analysis/1j8r_A_analysis.zip",
+      "bytes": 46330604
+    },
+    "2b0a_A": {
+      "sha256": "46b9f41457d06cb646b622eaa5722b477c66f60d3e9b28c93610f1c383324c46",
+      "archive": "/home/runner/work/_temp/atlas-real/workspace/sources/ATLAS/2b0a_A-analysis/2b0a_A_analysis.zip",
+      "bytes": 44723150
+    },
+    "1mix_A": {
+      "sha256": "338afdaf63be051299cd2097f17b9745bfdf0ed894f2c26ce70221ccd97be5a5",
+      "archive": "/home/runner/work/_temp/atlas-real/workspace/sources/ATLAS/1mix_A-analysis/1mix_A_analysis.zip",
+      "bytes": 50402796
+    },
+    "2qt4_A": {
+      "sha256": "829243fff9deaaf52cefa626921b207fdc01be34eff0d0386478ea4d492d830f",
+      "archive": "/home/runner/work/_temp/atlas-real/workspace/sources/ATLAS/2qt4_A-analysis/2qt4_A_analysis.zip",
+      "bytes": 19116651
+    }
+  },
+  "trajectories": {
+    "1bgf_A": {
+      "replicas": [
+        {
+          "trajectory": "atlas-1bgf_A-analysis-R1",
+          "frames": 1001,
+          "atoms": 1019,
+          "samples": 115850,
+          "positives": 11018,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1bgf_A-analysis-R2",
+          "frames": 1001,
+          "atoms": 1019,
+          "samples": 112688,
+          "positives": 10749,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1bgf_A-analysis-R3",
+          "frames": 1001,
+          "atoms": 1019,
+          "samples": 117504,
+          "positives": 11171,
+          "dt_ps_median": 100
+        }
+      ]
+    },
+    "1ifg_A": {
+      "replicas": [
+        {
+          "trajectory": "atlas-1ifg_A-analysis-R1",
+          "frames": 1001,
+          "atoms": 1112,
+          "samples": 123807,
+          "positives": 5765,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1ifg_A-analysis-R2",
+          "frames": 1001,
+          "atoms": 1112,
+          "samples": 125265,
+          "positives": 5870,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1ifg_A-analysis-R3",
+          "frames": 1001,
+          "atoms": 1112,
+          "samples": 124110,
+          "positives": 5518,
+          "dt_ps_median": 100
+        }
+      ]
+    },
+    "1j8r_A": {
+      "replicas": [
+        {
+          "trajectory": "atlas-1j8r_A-analysis-R1",
+          "frames": 1001,
+          "atoms": 1605,
+          "samples": 196576,
+          "positives": 7525,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1j8r_A-analysis-R2",
+          "frames": 1001,
+          "atoms": 1605,
+          "samples": 197235,
+          "positives": 7192,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1j8r_A-analysis-R3",
+          "frames": 1001,
+          "atoms": 1605,
+          "samples": 197997,
+          "positives": 7684,
+          "dt_ps_median": 100
+        }
+      ]
+    },
+    "2b0a_A": {
+      "replicas": [
+        {
+          "trajectory": "atlas-2b0a_A-analysis-R1",
+          "frames": 1001,
+          "atoms": 1487,
+          "samples": 162668,
+          "positives": 8457,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-2b0a_A-analysis-R2",
+          "frames": 1001,
+          "atoms": 1487,
+          "samples": 161554,
+          "positives": 8090,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-2b0a_A-analysis-R3",
+          "frames": 1001,
+          "atoms": 1487,
+          "samples": 164394,
+          "positives": 8218,
+          "dt_ps_median": 100
+        }
+      ]
+    },
+    "1mix_A": {
+      "replicas": [
+        {
+          "trajectory": "atlas-1mix_A-analysis-R1",
+          "frames": 1001,
+          "atoms": 1680,
+          "samples": 197593,
+          "positives": 12973,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1mix_A-analysis-R2",
+          "frames": 1001,
+          "atoms": 1680,
+          "samples": 197884,
+          "positives": 13122,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-1mix_A-analysis-R3",
+          "frames": 1001,
+          "atoms": 1680,
+          "samples": 196069,
+          "positives": 12898,
+          "dt_ps_median": 100
+        }
+      ]
+    },
+    "2qt4_A": {
+      "replicas": [
+        {
+          "trajectory": "atlas-2qt4_A-analysis-R1",
+          "frames": 1001,
+          "atoms": 674,
+          "samples": 113630,
+          "positives": 5642,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-2qt4_A-analysis-R2",
+          "frames": 1001,
+          "atoms": 674,
+          "samples": 114460,
+          "positives": 5614,
+          "dt_ps_median": 100
+        },
+        {
+          "trajectory": "atlas-2qt4_A-analysis-R3",
+          "frames": 1001,
+          "atoms": 674,
+          "samples": 115029,
+          "positives": 5439,
+          "dt_ps_median": 100
+        }
+      ]
+    }
+  },
+  "problems": {},
+  "comparison": {
+    "tests": {
+      "1mix_A": {
+        "n_train": 360000,
+        "n_test": 90000,
+        "positives": 5907,
+        "models": {
+          "binary_HistGBM": {
+            "auc": 0.9189621448458383,
+            "brier": 0.04561228870693211,
+            "logloss": 0.15244075242113742
+          },
+          "continuous_distance_gaussian": {
+            "auc": 0.8709804811919609,
+            "brier": 0.04960769538857648,
+            "logloss": 0.18406334487056955
+          },
+          "soft_distance_teacher": {
+            "auc": 0.9181643812003176,
+            "brier": 0.0460252076784571,
+            "logloss": 0.1544311292056858
+          },
+          "two_stage_latent_distance": {
+            "auc": 0.9191906056204742,
+            "brier": 0.045719870059038194,
+            "logloss": 0.15249749254735231
+          },
+          "quantile_distance_distribution": {
+            "auc": 0.9111890289482178,
+            "brier": 0.04602734670164999,
+            "logloss": 0.16284682621015523
+          }
+        },
+        "train_seconds": {
+          "binary_HistGBM": 6,
+          "continuous_distance_gaussian": 5.38,
+          "soft_distance_teacher": 3.27,
+          "two_stage_latent_distance": 15.71,
+          "quantile_distance_distribution": 18.46
+        }
+      },
+      "2qt4_A": {
+        "n_train": 360000,
+        "n_test": 90000,
+        "positives": 4366,
+        "models": {
+          "binary_HistGBM": {
+            "auc": 0.915394081017499,
+            "brier": 0.036462253056032234,
+            "logloss": 0.12712539135550993
+          },
+          "continuous_distance_gaussian": {
+            "auc": 0.8757027893298812,
+            "brier": 0.038809098125764614,
+            "logloss": 0.14627430685001416
+          },
+          "soft_distance_teacher": {
+            "auc": 0.9150495609204589,
+            "brier": 0.03634282742392748,
+            "logloss": 0.12888670484594456
+          },
+          "two_stage_latent_distance": {
+            "auc": 0.9145492560670399,
+            "brier": 0.036554711941419175,
+            "logloss": 0.1275585973354219
+          },
+          "quantile_distance_distribution": {
+            "auc": 0.9098561535215477,
+            "brier": 0.036535311204504234,
+            "logloss": 0.13790737357483554
+          }
+        },
+        "train_seconds": {
+          "binary_HistGBM": 6.1,
+          "continuous_distance_gaussian": 5.36,
+          "soft_distance_teacher": 3.25,
+          "two_stage_latent_distance": 15.37,
+          "quantile_distance_distribution": 17.6
+        }
+      }
+    }
+  }
+}
