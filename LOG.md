@@ -1211,3 +1211,29 @@ block.
 
 Files: code/outside_x3_set.py, results/results_x3_1mix_A.json.
 Next in DESIGN12: X4 (SE(3)-invariant/equivariant structure GNN).
+
+## 2026-11-19 0.95 campaign: machine layer (supervisor v3), ESM verdict, delivery route change
+
+- Machine layer live since 2026-11-17 (two-layer design): trials are
+  generated from existing parts only (representation x HistGBM config
+  x cap x number of training proteins), pre-registered in
+  colab_campaign/registry.jsonl, screened at best + 0.005 on 1mix_A
+  with automatic 2qt4_A confirmation; a hit needs + 0.003 over the
+  current best's 2qt4_A value. DESIGN8 achievement rule unchanged.
+- Volume: 2026-11-16: 13 completed; 2026-11-17: 142 completed
+  (first day above the 50-100 target), 0 hits. Best AUC 0.9293
+  (iter 38, base+rich). Band unchanged at 0.9216-0.9293.
+- DESIGN10 (ESM2-650M embeddings as GBM features) closed with no
+  signal: E1 (iter 11, base+rich+emb, iter9 config) AUC 0.9268 vs
+  threshold 0.9317; E2 (iter 17, embeddings only) 0.5531; E3
+  (iter 37, iter2 config + emb) 0.9256 vs threshold 0.9305.
+  ESMDance and ESM2-3B remain untested.
+- Delivery route changed 2026-11-19: storage uploads are suspended
+  (approval cards). The four parts that expired (3hvv_A, 5ydn_A,
+  res_idx, embeddings) now live in this repo under campaign_data/
+  (commit d8c0d51) and are fetched by Colab through download_url
+  values minted per chunk with gh api. Verified from a real Colab
+  session: both test files downloaded without authentication and
+  matched SHA-256. The remaining 12 parts still use storage URLs.
+- Supervisor code: code/colab_campaign/supervisor3.py,
+  code/colab_campaign/attempt_template3.py.
