@@ -77,16 +77,44 @@ def load_all(kind):
     return data
 
 
-def run(kind):
+OUT_PATH = Path("results_calib.json")
+
+
+def save_all(all_out):
+    tmp = OUT_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(all_out, indent=1, default=str))
+    tmp.replace(OUT_PATH)
+
+
+PARTIAL_DIR = Path("calib_partials")
+
+
+def partial_file(kind, arm, test, lag):
+    return PARTIAL_DIR / f"{kind}_{arm}_{test}_lag{lag}.npz"
+
+
+def run(kind, all_out):
     data = load_all(kind)
-    out = {}
+    out = all_out.setdefault(kind, {})
     for arm in next(iter(data.values())).keys():
-        out[arm] = {}
+        out.setdefault(arm, {})
         for test in TESTS:
+            if test in out[arm]:
+                print(kind, arm, test, "already done, skip", flush=True)
+                continue
             train = [p for p in PROTEINS if p != test]
-            oof = {lag: ([], []) for lag in LAGS}
+            oof = {}
             test_pred = {}
             for lag, li in LAGS.items():
+                pf = partial_file(kind, arm, test, lag)
+                if pf.exists():
+                    e = np.load(pf)
+                    oof[lag] = ([e["oof_p"]], [e["oof_y"]])
+                    test_pred[lag] = (e["test_p"], e["test_y"])
+                    print(kind, arm, test, "lag", lag,
+                          "loaded from partial cache", flush=True)
+                    continue
+                op, oy = [], []
                 for p in train:  # cross-fitted OOF on train proteins
                     Xo = np.concatenate([data[q][arm][0] for q in train if q != p])
                     Yo = np.concatenate([data[q][arm][1] for q in train if q != p])
@@ -96,8 +124,8 @@ def run(kind):
                     g = HistGradientBoostingClassifier(**GBM).fit(Xf, yf)
                     Xp, Yp, Vp = data[p][arm]
                     mp = Vp[:, li] > 0
-                    oof[lag][0].append(g.predict_proba(Xp[mp])[:, 1])
-                    oof[lag][1].append(~Yp[mp, li])
+                    op.append(g.predict_proba(Xp[mp])[:, 1])
+                    oy.append(~Yp[mp, li])
                 Xa = np.concatenate([data[q][arm][0] for q in train])
                 Ya = np.concatenate([data[q][arm][1] for q in train])
                 Va = np.concatenate([data[q][arm][2] for q in train])
@@ -106,7 +134,16 @@ def run(kind):
                 g = HistGradientBoostingClassifier(**GBM).fit(Xf, yf)
                 Xt, Yt, Vt = data[test][arm]
                 mte = Vt[:, li] > 0
-                test_pred[lag] = (g.predict_proba(Xt[mte])[:, 1], ~Yt[mte, li])
+                tp = g.predict_proba(Xt[mte])[:, 1]
+                ty = ~Yt[mte, li]
+                oof[lag] = (op, oy)
+                test_pred[lag] = (tp, ty)
+                PARTIAL_DIR.mkdir(exist_ok=True)
+                tmpf = PARTIAL_DIR / "tmp_partial.npz"
+                np.savez(tmpf, oof_p=np.concatenate(op),
+                         oof_y=np.concatenate(oy), test_p=tp, test_y=ty)
+                tmpf.replace(pf)
+                print(kind, arm, test, "lag", lag, "cached", flush=True)
             zl = np.concatenate([logit(np.concatenate(oof[l][0])) for l in LAGS])
             yl = np.concatenate([np.concatenate(oof[l][1]) for l in LAGS]).astype(float)
             Tg = fit_T(zl, yl)
@@ -143,6 +180,11 @@ def run(kind):
                                "T": To},
                 }
             out[arm][test] = res
+            save_all(all_out)
+            for lag in LAGS:
+                pf = partial_file(kind, arm, test, lag)
+                if pf.exists():
+                    pf.unlink()
             print(kind, arm, test, "Tg", round(Tg, 3),
                   "Tpl", {k: round(v, 2) for k, v in Tpl.items()},
                   "ab", [round(a_, 2), round(b_, 2)], flush=True)
@@ -150,6 +192,21 @@ def run(kind):
 
 
 if __name__ == "__main__":
-    out = {"hb": run("hb"), "salt": run("salt")}
-    Path("results_calib.json").write_text(json.dumps(out, indent=1, default=str))
+    # Resumable: blocks already present in results_calib.json are
+    # skipped and the file is rewritten after every block. Within
+    # a block, each lag's OOF and test predictions are cached in
+    # calib_partials/ as soon as the lag finishes, so a restart
+    # loses at most one lag of one block. Note: resuming shifts
+    # the shared RNG stream, so capped subsamples can differ in
+    # the last digits from an uninterrupted run; the protocol
+    # (data, caps, model, criteria) is unchanged.
+    all_out = {}
+    if OUT_PATH.exists():
+        all_out = json.loads(OUT_PATH.read_text())
+    # Salt first: its blocks carry the trial's decisive comparison
+    # (calculation order only; every block is independent and the
+    # per-block protocol is unchanged).
+    run("salt", all_out)
+    run("hb", all_out)
+    save_all(all_out)
     print("saved results_calib.json", flush=True)

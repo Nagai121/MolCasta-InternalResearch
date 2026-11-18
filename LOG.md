@@ -1047,3 +1047,167 @@ VM が約2時間おきに再起動するため、各試行スクリプトはテ�
 タンパク質ごと、さらにアーム・位相ごとにチェックポイントを
 保存して再開する形にした。t1 は実行中に一度 OOM で落とされ、
 生徒フェーズのメモリ削減（分割配列の早期解放）で対応した。
+
+## DESIGN11 trial F3: hidden two-state model of the salt state series (2026-11-18)
+
+Registered 2026-11-18 from literature-check Q5c (F15/F16).
+Population: the F2 qualifying pairs (326; >= 30 completed
+dwells, 12 non-test proteins x 3 replicas), full per-frame
+state series. M0: observed series is a two-state Markov chain
+with per-pair rates. M1: hidden two-state Markov chain
+(per-pair rates) observed through shared emission errors,
+fitted by Baum-Welch on the first half of each series; both
+models score the conditional held-out likelihood of the
+second half. M1 supported iff the total improves AND >= 60%
+of pairs improve (fixed in advance).
+
+Result: M1 supported decisively -- held-out log-likelihood
+-63646 (M0) -> -58770 (M1), improvement +4876, with 91.7% of
+pairs improving. All four emission-inits converged to the
+same solution: e0 (false bonded) 0.024, e1 (missed bonded
+frame) 0.057. Hidden bound-state dwells: median mean 9.0
+frames (~0.9 ns), median CV 0.943, inside the pre-fixed
+[0.85, 1.18] band. Simulating the fitted M1 reproduces most
+of the observed 1-frame dwell excess (median fraction 0.346
+vs the empirical 0.398).
+
+Verdict: LABEL FLICKER (per the pre-fixed readings). The
+F/F2 anomaly -- excess ultra-short dwells and within-pair
+CV 1.219 -- is largely the distance rule's frame-level label
+noise around a slower, near-memoryless true process, not
+fast sub-state dynamics of the true process itself. Caveats:
+the simulated 1-frame fraction undershoots the empirical
+one (0.346 vs 0.398), so flicker may not explain all of the
+excess; and the hidden process is defined relative to this
+model form (the out-of-sample likelihood is the independent
+evidence). Successor F4 checks the F2 statistics on the
+decoded series.
+
+Files: code/salt_twostate_f3.py, results/results_twostate_f3.json.
+
+## DESIGN11 trial F4: F2 statistics on the HMM-decoded series (2026-11-18)
+
+Method (fixed in DESIGN11): F3's M1 refitted on the full
+series of the 326 qualifying pairs (emissions e0 0.029,
+e1 0.059, same solution from all restarts), Viterbi decoding,
+F2's three statistics recomputed on the decoded dwells.
+Sanity: the observed-series statistics reproduce F2's
+medians exactly (CV 1.219, lag-1 0.047, 1-frame fraction
+0.398 vs geometric 0.198).
+
+Decoded series: only 113 of 326 pairs still reach >= 30
+completed dwells (decoding merges flicker-split dwells, and
+the surviving population is biased toward longer dwells).
+On those 113: CV median 1.064 (inside [0.85, 1.18]); lag-1
+median 0.045; 1-frame dwell fraction median 0.000 against a
+geometric prediction of 0.116 (gap 0.116 > 0.05).
+
+Verdict: MIXED (per the pre-fixed readings). The CV anomaly
+that drove F2's "dynamic disorder present" classification
+disappears under decoding (1.219 -> 1.064), which supports
+F3's label-flicker reading. But the 1-frame component is
+decoder-dominated: Viterbi removes essentially all short
+dwells, including the ~12% that a memoryless true process
+with these means would genuinely produce, so that component
+can neither confirm nor refute the artefact reading -- the
+circularity caveat recorded at registration. Net: F2's
+classification is revised to "not established"; the
+independent evidence for the flicker picture remains F3's
+held-out likelihood. Trial K's premise (per-pair constant
+rates) is therefore not cleanly revived either; whether to
+re-open it is Echizen's call.
+
+Files: code/salt_twostate_f4.py, results/results_twostate_f4.json.
+
+## DESIGN12 (outside programme): X2 ESM-primary neural model (2026-11-18)
+
+X2: ESM2-650M residue embeddings as the PRIMARY representation
+(shared learned projection 1280->128, pair vector [h_d, h_a,
+h_d*h_a, |h_d-h_a|] + RBF-16 of distance only, no base/rich
+features), PyTorch MLP, BCE, protein-level validation holdout
+(2b0a_A, 1j8r_A). Training moved from this VM to Colab CPU mid-run
+after repeated local OOM kills; resumed from the local checkpoint
+and finished on Colab CPU. Test 1mix_A, HB formation lag 10:
+
+AUC 0.8845 / Brier 0.0508 / Log Loss 0.1759 / ECE 0.0244
+(best validation AUC 0.8710, 17 epochs, early stop).
+
+Verdict: neither the hit condition (AUC >= 0.9343) nor the
+continue-signal (AUC >= 0.9000) was met. The ESM-primary reading
+sits at about the same level as the coordinate-input GNN (0.883-
+0.888) and clearly below the hand-built physical features
+(0.9201). The failure condition's fusion clause is PENDING: the
+fusion variant (embeddings + geometric features) is not run yet,
+because the continue-signal that triggers it was not met, and the
+fusion information was already covered on the GBM side (E1: adding
+embeddings to base+rich gave no gain). ESMDance and ESM2-3B remain
+separate candidates. The fusion variant is parked for now (it needs
+a new data upload, which is suspended under the current
+no-approval-card instruction).
+
+Files: code/outside_x2_esm_mlp.py, results/results_x2_1mix_A.json.
+Next in DESIGN12: X5 (multi-horizon survival/distributional model).
+
+## DESIGN12 (outside programme): X5 survival model -- LABEL CORRECTION
+(2026-11-18)
+
+X5 (joint multi-horizon survival model, one shared MLP trunk,
+per-interval hazards, p(1ns) = 1 - S_10) finished on 1mix_A:
+AUC 0.9428 / Brier 0.0612 / Log Loss 0.1993 / ECE 0.0189
+(best val AUC 0.9246, 30 epochs).
+
+CORRECTION: that number is on the CUMULATIVE label (formed at
+least once by 1 ns, pos rate 0.1333), NOT the campaign label
+(instantaneous state at t+1 ns, pos rate 0.0659). The AUC 0.9428
+is therefore NOT comparable to trial 38's 0.9293 and does NOT
+satisfy the pre-fixed hit condition as written. The 2qt4_A
+confirmation was NOT started on this basis. A same-label GBM
+baseline (X5-B, campaign-style HistGBM trained on the cumulative
+label) is running to judge the survival mechanism apples-to-
+apples. If X5 beats that baseline, the cumulative task is the
+right frame and the criterion needs re-anchoring (a spec-level
+decision); if not, this form is closed.
+
+Files: code/outside_x5_survival.py, results/results_x5_1mix_A.json.
+
+## DESIGN12: X5 closed (no gain) -- X5-B same-label baseline (2026-11-18)
+
+X5-B: campaign-style HistGBM trained on the CUMULATIVE label
+(formed at least once by 1 ns), same capped train, 1mix_A:
+AUC 0.9484 / Brier 0.0581 / Log Loss 0.1879 / ECE 0.0057.
+
+Against X5's survival model on the same label (AUC 0.9428 /
+Brier 0.0612 / Log Loss 0.1993), the GBM is better on every
+metric. The survival/distributional mechanism adds nothing over
+the same-label GBM; X5's apparent 0.9428 was a label artifact
+(the cumulative label is easier: GBM 0.9484 there vs 0.9293 on
+the instantaneous campaign label). This form is therefore closed.
+A variant that reads the instantaneous state from the survival
+curve would need a dissociation/occupancy model and a re-anchored
+criterion -- not pursued now.
+
+Files: code/outside_x5b_gbm_baseline.py,
+results/results_x5b_1mix_A.json. Next in DESIGN12: X3.
+
+## DESIGN12 (outside programme): X3 candidate-set joint scoring (2026-11-19)
+
+X3: candidates of one frame scored jointly -- per-candidate
+embedding (base+rich 118 -> 64), group-mean contexts over
+candidates sharing the donor residue and the acceptor residue,
+attention-pooled frame context, then a scoring head. BCE,
+protein-level validation. Test 1mix_A (campaign label, pos rate
+0.0659):
+
+AUC 0.9190 / Brier 0.0461 / Log Loss 0.1534 / ECE 0.0060
+(best val AUC 0.9106, 20 epochs).
+
+Verdict: hit condition (AUC >= 0.9343) not met; failure
+condition met (AUC < 0.9293 AND Log Loss improvement < 0.005 --
+Log Loss 0.1534 is worse than trial 38's 0.1454). This
+joint-scoring form is closed. Consistent with HC-001: neural
+models on these features stay below the GBM line, and the
+learned competition handling added nothing over rich's summary
+block.
+
+Files: code/outside_x3_set.py, results/results_x3_1mix_A.json.
+Next in DESIGN12: X4 (SE(3)-invariant/equivariant structure GNN).

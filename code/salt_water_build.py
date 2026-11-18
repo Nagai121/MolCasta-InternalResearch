@@ -13,9 +13,27 @@ candidate pair at the origin frame, from the total trajectory:
   nbridge  water O within 3.5 A of charged atoms of BOTH residues
   nw_any   water O within 4 A of either residue's charged atoms
   nions    ions within 6 A of either residue's charged atoms
-Frame correspondence is validated per replica: dmin recomputed
-from the total frames' protein atoms must match the analysis
-dmin (phen cache col 0) to < 0.05 A on candidate rows.
+Frame correspondence is validated per replica by Kabsch RMSD
+of CA atoms after unwrapping the total frame's CA chain (each
+next CA placed in the periodic image nearest the previous one;
+successive CA are ~3.8 A apart, so this is unambiguous). A
+matching frame gives ~0.001 A; a different run gives Angstroms.
+Three simpler checks fail spuriously and must not be used as
+gates: (1) charged-pair dmin -- the analysis-side features use
+a scalar cubic box (the loader takes box[0]) while the total
+system is rectangular, so the two minimum-image conventions
+disagree for pairs whose separation is dominated by one long
+axis (1mix_A R1 LYS127-GLU98: 7.1 vs 52.1 A on the same frame);
+(2) raw-coordinate Kabsch -- the total file wraps atoms
+individually into the cell, so a segment straddling the
+boundary (1mix_A R1 residues ~160+, during some episodes) sits
+a box vector away in stored coordinates; (3) CA-CA minimum-
+image distances -- the protein spans most of the box, so pairs
+whose true separation exceeds half a box length fold to a
+different value than the whole-protein distance.
+The water features themselves use short-range minimum-image
+distances (cutoffs 3.5-6 A), so they are unaffected by all
+three artefacts.
 Cache: salt_water_{tid}.npz with W aligned to phen_salt rows.
 """
 import sys
@@ -113,6 +131,7 @@ def build(tid):
         return np.array(out), np.array(owner)
     tpa, tp_owner = charged(pos_res, lambda rn: ["NZ"] if rn == "LYS" else ["NE", "NH1", "NH2"])
     tna, tn_owner = charged(neg_res, lambda rn: ["OD1", "OD2"] if rn == "ASP" else ["OE1", "OE2"])
+    tca = np.array([tmaps[k]["CA"] for k in range(n)])
     wat = u.select_atoms("name OW O OH2")
     wat_idx = np.array([a.index for a in wat if a.resname.strip() in WATER_RES])
     ion = u.select_atoms("not protein and not name O OH2 H H1 H2 H3 HW1 HW2")
@@ -120,7 +139,16 @@ def build(tid):
     print(tid, "waters", len(wat_idx), "ions", len(ion_idx), flush=True)
 
     Xs, Ws, Os = [], [], []
-    max_dev = 0.0
+    max_rmsd = 0.0
+    from scipy.spatial.transform import Rotation
+
+    def unwrap_ca(X, boxv):
+        out = X.astype(np.float64).copy()
+        for i in range(1, len(out)):
+            d = out[i] - out[i - 1]
+            d -= boxv * np.round(d / boxv)
+            out[i] = out[i - 1] + d
+        return out
     for t in origins:
         P = pos[t]
         dca = _pd(P[CAi], P[CAi], box)
@@ -153,12 +181,14 @@ def build(tid):
         ts = u.trajectory[10 * t]
         tbox = ts.dimensions
         TP = ts.positions
-        # validation: dmin from total protein atoms
-        Rp = distance_array(TP[tpa], TP[tna], box=tbox)
-        Mt = np.full((np_, nn_), np.inf)
-        np.minimum.at(Mt, (np.repeat(tp_owner, len(tna)), np.tile(tn_owner, len(tpa))), Rp.ravel())
-        dev = np.abs(Mt[ii, jj] - dmin[ii, jj])
-        max_dev = max(max_dev, float(dev.max()) if len(dev) else 0.0)
+        # validation: Kabsch RMSD of the unwrapped total CA chain
+        # vs the analysis CA (stored whole)
+        Xu = unwrap_ca(TP[tca], tbox[:3].astype(np.float64))
+        Xc = Xu - Xu.mean(axis=0)
+        Yc = P[CAi] - P[CAi].mean(axis=0)
+        rot, _ = Rotation.align_vectors(Yc, Xc)
+        rmsd = float(np.sqrt((((rot.apply(Xc) - Yc) ** 2).sum(axis=1)).mean()))
+        max_rmsd = max(max_rmsd, rmsd)
         # waters near each charged residue (sets of water positions idx)
         all_ch = np.concatenate([tpa, tna])
         D = distance_array(TP[all_ch], TP[wat_idx], box=tbox) if len(wat_idx) else np.zeros((len(all_ch), 0))
@@ -196,8 +226,16 @@ def build(tid):
     X = np.concatenate(Xs); W = np.concatenate(Ws)
     zp = np.load(f"phen_salt_{tid}.npz")
     assert X.shape == zp["X"].shape and np.allclose(X, zp["X"], atol=1e-4), f"base mismatch {tid}"
-    print(tid, "max dmin deviation total-vs-analysis:", round(max_dev, 4), flush=True)
-    assert max_dev < 0.05, f"frame correspondence failed {tid}: {max_dev}"
+    print(tid, "max CA Kabsch RMSD (unwrapped) total-vs-analysis:", round(max_rmsd, 4), flush=True)
+    if max_rmsd >= 0.25:
+        # The total package's trajectory for this replica is not the
+        # run the analysis set was derived from. Water features from
+        # a different run would be meaningless: skip and record.
+        Path("salt_water_failures.txt").open("a").write(f"{tid} max_ca_rmsd_unwrapped {max_rmsd:.3f}\n")
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+        print(tid, "SKIPPED: no frame correspondence", flush=True)
+        return None
     np.savez_compressed(cache, W=W, origin=np.concatenate(Os),
                         names_W=np.array(["nw_pos", "nw_neg", "nbridge", "nw_any", "nions"]))
     import shutil

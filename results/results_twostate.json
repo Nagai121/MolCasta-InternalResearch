@@ -1,0 +1,36 @@
+{
+ "n_pairs_ever_bonded": 719,
+ "dwell_completed": {
+  "n": 26939,
+  "mean": 0.7094287093062104,
+  "median": 0.2,
+  "q25": 0.1,
+  "q75": 0.5,
+  "frac_gt_1ns": 0.13831248375960503,
+  "frac_gt_10ns": 0.006904487917146145
+ },
+ "dwell_censored_n": 223,
+ "dwell_cv_completed": 3.25276959724391,
+ "exp_rate_per_ns": 1.2639999999999998,
+ "km_vs_exp_max_dev": 0.3121534785896841,
+ "reformation_gap": {
+  "n": 26443,
+  "mean": 1.1947396286351775,
+  "median": 0.2,
+  "q25": 0.1,
+  "q75": 0.7000000000000001,
+  "frac_gt_1ns": 0.1878758083424725,
+  "frac_gt_10ns": 0.02219869152516734
+ },
+ "first_break_completed": {
+  "n": 189,
+  "mean": 4.352910052910053,
+  "median": 0.7000000000000001,
+  "q25": 0.2,
+  "q75": 2.6,
+  "frac_gt_1ns": 0.41798941798941797,
+  "frac_gt_10ns": 0.09523809523809523
+ },
+ "first_break_censored_n": 9,
+ "gate_pass": false
+}

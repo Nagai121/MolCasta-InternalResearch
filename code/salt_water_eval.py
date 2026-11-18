@@ -32,6 +32,9 @@ def load(protein):
     Xs, Hs, Ws, Ss, Ys, Vs = [], [], [], [], [], []
     for r in (1, 2, 3):
         tid = f"atlas-{protein}-analysis-R{r}"
+        if not Path(f"salt_water_{tid}.npz").exists():
+            print("skip replica (no water cache):", tid, flush=True)
+            continue
         z = np.load(f"phen_salt_{tid}.npz")
         h = np.load(f"salt_hist_{tid}.npz")
         w = np.load(f"salt_water_{tid}.npz")

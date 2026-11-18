@@ -1,0 +1,21 @@
+{
+ "n_qualifying_pairs": 326,
+ "emission_e0_obs1_given_unbound": 0.028881783590077145,
+ "emission_e1_obs0_given_bound": 0.0589529237022122,
+ "observed_stats_sanity": {
+  "n_pairs": 326,
+  "cv_median": 1.219258870067021,
+  "lag1_median": 0.04707280002099788,
+  "frac_1frame_median": 0.3976819541375872,
+  "geom_pred_1frame_median": 0.19780907668231612
+ },
+ "decoded_stats": {
+  "n_pairs": 113,
+  "cv_median": 1.0638323754447894,
+  "lag1_median": 0.04547149375898866,
+  "frac_1frame_median": 0.0,
+  "geom_pred_1frame_median": 0.11567164179104478
+ },
+ "frac1_gap_decoded": 0.11567164179104478,
+ "verdict": "mixed"
+}

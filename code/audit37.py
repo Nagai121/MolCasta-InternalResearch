@@ -114,7 +114,11 @@ def audit3():
                     pos, idx, is_pro, box, n = load_replica(tid)
                     org = z["origin"][m]; da = z["d_atom"][m]; aa = z["a_atom"][m]
                     fut = np.minimum(org + lag, pos.shape[0] - 1)
-                    d = _pd(pos[fut, da], pos[fut, aa], float(box))
+                    # paired distances only: _pd would build the full
+                    # (m, m) matrix and OOM at m ~ 200k rows
+                    delta = pos[fut, da] - pos[fut, aa]
+                    delta = delta - float(box) * np.round(delta / float(box))
+                    d = np.linalg.norm(delta, axis=1)
                     errs.append(err); dists.append(np.abs(d - 3.5))
                 err = np.concatenate(errs); dist = np.concatenate(dists)
                 buckets = {}
