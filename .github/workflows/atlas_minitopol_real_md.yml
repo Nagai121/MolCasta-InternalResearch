@@ -32,6 +32,17 @@ jobs:
           mkdir -p output
           set -o pipefail
           python -u experiments/atlas_minitopol_models.py 2>&1 | tee output/execution.log
+      - name: Preserve converted MiniTopol A workspace and catalog
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: minitopol-A-18-real-atlas-trajectories
+          path: |
+            ${{ runner.temp }}/atlas-real/workspace/trajectories/
+            ${{ runner.temp }}/atlas-real/workspace/integrated.duckdb
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 1
       - name: Save reproducible model metrics and raw logs
         if: always()
         uses: actions/upload-artifact@v4
