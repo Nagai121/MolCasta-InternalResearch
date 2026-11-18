@@ -1,0 +1,49 @@
+name: GPT遊び場 - Re-evaluate ATLAS saved A
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_atlas_replay.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/evaluate_saved_A.py
+jobs:
+  reevaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: ${{ runner.temp }}/gpt-playground
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MiniTopol and learning dependencies
+        run: |
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4"
+      - name: Retrieve permanently archived converted A trajectories
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace"
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+          test -f "$ATLAS_EXPERIMENT_DIR/workspace/integrated.duckdb"
+      - name: Retrain and compare five models from saved data
+        run: |
+          mkdir -p output
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/evaluate_saved_A.py' 2>&1 | tee output/reevaluation.log
+          cp "$ATLAS_EXPERIMENT_DIR/evaluation_saved_A.json" output/evaluation_saved_A.json
+      - name: Retain this run's metrics and execution log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-playground-atlas-A-reevaluation
+          path: output/
+          retention-days: 14
+          if-no-files-found: warn
