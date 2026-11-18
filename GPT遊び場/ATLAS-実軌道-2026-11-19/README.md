@@ -10,6 +10,7 @@
 - `report_first_run.json` / `report.json`：第1回／第2回の実測結果と元ZIP SHA-256。モデル比較のサンプル差も保存
 - `execution.log`：第2回のモデル実行ログ
 - `evaluate_saved_A.py`：保存済みのA表現だけを読み出し、ATLASの再取得・MiniTopol再変換をせずに5モデルを再学習・再評価
+- `evaluation_saved_A_replay_20261119.json`：保存済みAのみを使った実際の再評価結果（GitHub Actions成功実行に基づく）
 - [GitHub Release: gpt-playground-atlas-20261119-v1](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-atlas-20261119-v1)：ATLAS原本ZIP集合とMiniTopol A変換済みデータZIP、検証用チェックサム（公開範囲はリポジトリに準じる）
 
 Releaseの変換済みZIPには `trajectories/` と `integrated.duckdb` が含まれます。通常のMiniTopol `Workspace` の直下へ展開して使う構成です。ATLAS生ZIP集合は、再取得やTPR対応問題の検証に利用できます。
@@ -44,7 +45,9 @@ MiniTopolのPython環境（numbaを含む）と `scikit-learn` が必要です�
 2. 環境変数 `ATLAS_EXPERIMENT_DIR` の下に `workspace` フォルダーを作り、その直下へZIPを展開します（`workspace/trajectories/`、`workspace/integrated.duckdb` となる配置）。
 3. `PYTHONHASHSEED=0` を設定して `python evaluate_saved_A.py` を実行します。成果物は `ATLAS_EXPERIMENT_DIR/evaluation_saved_A.json` です。
 
-保存されたデータを使ったモデル再学習のたびに、ATLASのHTTP取得や座標変換を繰り返す必要はありません。
+保存されたデータを使ったモデル再学習のたびに、ATLASのHTTP取得や座標変換を繰り返す必要はありません。GitHub Actionsの [再評価ワークフロー](https://github.com/Nagai121/MolCasta-InternalResearch/actions/workflows/gpt_playground_atlas_replay.yml) からも実行できます。
+
+**実際の再評価を確認済み：** [GitHub Actions #44383695588](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44383695588) が成功し、保存済み18軌道の再読込・学習・評価が完了しました。再評価（`PYTHONHASHSEED=0`）では、1mix_AのAUCが決定木0.919481／二段階0.919939、2qt4_Aが決定木0.917334／二段階0.916691でした。数値は別ファイルのJSONにも保存しています。
 
 初回成功実行：[GitHub Actions #44379071995](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44379071995)。変換済みAのアーカイブ保存実行：[GitHub Actions #44380158214](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44380158214)。
 
