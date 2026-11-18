@@ -7,8 +7,9 @@
 ## 保存内容
 
 - `atlas_minitopol_models.py`：取得→変換→サンプリング→5モデル学習→未知タンパク質評価の実験コード
-- `report.json`：元ZIPのSHA-256、各軌道の原子数・フレーム数、モデル別の実測値
-- `execution.log`：GitHub Actions内での実行ログ
+- `report_first_run.json` / `report.json`：第1回／第2回の実測結果と元ZIP SHA-256。モデル比較のサンプル差も保存
+- `execution.log`：第2回のモデル実行ログ
+- `evaluate_saved_A.py`：保存済みのA表現だけを読み出し、ATLASの再取得・MiniTopol再変換をせずに5モデルを再学習・再評価
 - [GitHub Release: gpt-playground-atlas-20261119-v1](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-atlas-20261119-v1)：ATLAS原本ZIP集合とMiniTopol A変換済みデータZIP、検証用チェックサム（公開範囲はリポジトリに準じる）
 
 Releaseの変換済みZIPには `trajectories/` と `integrated.duckdb` が含まれます。通常のMiniTopol `Workspace` の直下へ展開して使う構成です。ATLAS生ZIP集合は、再取得やTPR対応問題の検証に利用できます。
@@ -19,6 +20,8 @@ Releaseの変換済みZIPには `trajectories/` と `integrated.duckdb` が含�
 
 入力は現在の構造に基づく14種の特徴量のみ。実際の過去運動履歴は渡していません。学習は4タンパク質×最大9万候補＝36万件、未知テストは1mix_Aと2qt4_A各9万件。これはMuseの全13タンパク質学習条件とは異なるため、絶対値を直接比較しません。
 
+**第1回実行（report_first_run.json）**
+
 | 方式 | 1mix_A AUC | 2qt4_A AUC |
 |---|---:|---:|
 | 従来の二値決定木 | 0.918962 | **0.915394** |
@@ -27,11 +30,21 @@ Releaseの変換済みZIPには `trajectories/` と `integrated.duckdb` が含�
 | 二段階潜在距離モデル | **0.919191** | 0.914549 |
 | 距離の分位点分布モデル | 0.911189 | 0.909856 |
 
-二段階モデルは一方の未知タンパク質のみ僅かにAUC改善し、BrierとLog Lossでは両テストとも従来決定木を下回りました。従って実軌道での優位性は未確認です。
+**第2回実行（report.json）**では二値決定木が1mix_AでAUC 0.919937、2qt4_Aで0.916506、二段階モデルがそれぞれ0.919732、0.915246でした。第1回とは選択サンプルと正例数が異なります。元コードのドナー／アクセプター原子種を列挙するPythonのset反復順が実行ごとに変動することが、サンプル差の原因候補です。今後の再実行では `PYTHONHASHSEED=0` を設定してください。
+
+二段階モデルは第1回の一方の未知タンパク質のみ僅かにAUC改善し、両回とも総合的な優位性は確認できていません。
 
 ## 再実行
 
-MiniTopolのPython環境（numbaが必要）と `scikit-learn` を用意し、同梱スクリプトを実行します。取得処理のHTTP接続にはATLAS公開APIを使用。データを一度取得した後は、Release内の生ZIPまたはA表現ZIPを再利用できます。
+MiniTopolのPython環境（numbaを含む）と `scikit-learn` が必要です。元の実験を最初から再実行する場合は `atlas_minitopol_models.py` を使用します。
+
+**A表現からの反復評価（原本ダウンロード・再変換不要）**
+
+1. Releaseの `MiniTopol-A-converted-18-trajectories.zip` を取得します。
+2. 環境変数 `ATLAS_EXPERIMENT_DIR` の下に `workspace` フォルダーを作り、その直下へZIPを展開します（`workspace/trajectories/`、`workspace/integrated.duckdb` となる配置）。
+3. `PYTHONHASHSEED=0` を設定して `python evaluate_saved_A.py` を実行します。成果物は `ATLAS_EXPERIMENT_DIR/evaluation_saved_A.json` です。
+
+保存されたデータを使ったモデル再学習のたびに、ATLASのHTTP取得や座標変換を繰り返す必要はありません。
 
 初回成功実行：[GitHub Actions #44379071995](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44379071995)。変換済みAのアーカイブ保存実行：[GitHub Actions #44380158214](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44380158214)。
 
