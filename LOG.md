@@ -735,3 +735,315 @@ little at short lags where data is plentiful.
 Files: code/diss_eval.py, code/diss_trans_build.py,
 code/salt_hist_build.py, results/results_diss_hb.json,
 results/results_diss_salt.json.
+
+## Correction: the "ATLAS total-package anomaly" was a validation artefact (2026-11-17)
+
+Earlier entries (2026-11-16) recorded that the total-format
+trajectory for 1j8r_A replica 3 (and later 1mix_A replica 1)
+did not correspond to the analysis trajectory. That was wrong:
+the mismatch was produced by the validation method, not the
+data. Three stacked causes: (1) the analysis-side features use
+a scalar cubic box (the loader takes box[0]) while the total
+system is rectangular, so the two minimum-image conventions
+disagree for pairs whose separation is dominated by one long
+axis (1mix_A R1 LYS127-GLU98: cubic-MIC 7.1 A vs
+rectangular-MIC 52.1 A on the same physical frame);
+(2) the total file wraps atoms individually into the cell, so
+a segment straddling the boundary (1mix_A R1 residues ~160+,
+during some episodes) sits a box vector away in stored
+coordinates; (3) the protein spans most of the box, so CA-CA
+minimum-image distances fold pairs whose true separation
+exceeds half a box length. With the correct validation --
+unwrapping the CA chain of the total frame and Kabsch-fitting
+it onto the analysis frame -- all 42 replicas correspond,
+max RMSD 0.0018 A. The water features themselves use only
+short-range minimum-image distances (3.5-6 A cutoffs) and were
+never affected. There is no ATLAS data anomaly; the earlier
+record is superseded by this note.
+
+## DESIGN9 arm 3: water features for salt bridges (2026-11-17)
+
+Verdict: NEGATIVE by the pre-fixed rule (+0.01 AUC at lag 10,
+same direction on both tests). Water caches were built for all
+42 replicas (nw_pos, nw_neg, nbridge, nw_any within 4/3.5 A of
+the charged atoms, nions within 6 A, from the total-format
+trajectories; see the correction above for validation).
+AUC at lag 10, base -> base+water: formation 1mix_A 0.8467 ->
+0.8542 (+0.0075), 2qt4_A 0.9161 -> 0.9757 (+0.0596);
+dissociation 1mix_A 0.6717 -> 0.6724 (+0.0008), 2qt4_A 0.8245
+-> 0.8914 (+0.0669). 1mix_A fails the rule on both tasks. On
+top of the history features the increment is ~zero in all four
+cells (-0.002 to +0.0006). Reading: the instantaneous water
+configuration carries real signal only when the realised
+history is absent (notably on 2qt4_A); once the history is
+supplied it is fully subsumed. Consistent with arms 1-2: the
+pair's realised history is the substance.
+
+Files: code/salt_water_build.py, code/salt_water_eval.py,
+results/results_saltwater.json.
+
+## DESIGN11 trial F: salt-bridge two-state gate (2026-11-17)
+
+Verdict: GATE FAILS; no learned two-state model is built (as
+pre-registered). 12 non-test proteins x 3 replicas, 719 pairs
+ever bonded, 26,939 completed dwells (median 0.2 ns, mean
+0.71 ns, 13.8% longer than 1 ns). Kaplan-Meier dwell survival
+vs the censoring-aware exponential: max deviation 0.312 (gate
+< 0.10). Completed-dwell CV 3.25 (gate [0.85, 1.18]). A
+single-rate memoryless two-state picture is rejected by
+measurement; the dwell distribution is a heavy-tailed mixture
+-- most pairs flicker, a minority holds for long. This pair
+heterogeneity is also the natural explanation for why the
+history features (arm 1) work.
+Successor registered as trial F2 (static vs dynamic disorder,
+per-pair dwell CV; the interrogation thread's proposal K is
+the same measurement, unified under F2; attribute
+stratification of per-pair rates is reserved as trial K if F2
+finds static disorder dominant).
+
+Files: code/salt_twostate.py, results/results_twostate.json.
+
+## DESIGN11 audits 3 and 7 (2026-11-17)
+
+Audit 3 (HB label boundary): the base+win model's errors are
+concentrated at the 3.5 A label boundary. Share of errors with
+|dmin(t+lag) - 3.5 A| < 0.3 A: 0.60-0.70 in all eight cells
+(2 tests x 2 tasks x lags 10/50); median distance-to-boundary
+of errors 0.16-0.22 A vs 0.79-1.71 A for correct rows. The
+residual HB error is dominated by boundary / thermal
+fluctuation ambiguity, not by model failure far from the
+boundary.
+Audit 7: constant-prediction baselines tabulated for every
+phenomenon x task x lag x test cell in
+results/results_audit37.json. Spot check at lag 10, salt
+dissociation 1mix_A: constant Brier 0.1407 / Log Loss 0.4548,
+which the base-12 model (0.1561 / 0.4808) indeed fails to
+beat, and base+hist (0.1120 / 0.3628) clearly beats.
+
+Files: code/audit37.py, results/results_audit37.json.
+
+## DESIGN11 trial F2: static vs dynamic disorder (2026-11-17)
+
+Verdict: DYNAMIC disorder present (pre-fixed rule: median
+per-pair dwell CV > 1.18). 326 of 719 pairs qualify (>= 30
+completed dwells). Median per-pair CV 1.219 (IQR 0.99-1.53)
+vs the aggregate CV of 3.25 from trial F: most of the
+aggregate over-dispersion is between pairs, but the per-pair
+distributions are themselves non-exponential. Two supporting
+measurements: the median lag-1 correlation of successive
+dwells is 0.047 (no evidence of slowly fluctuating rates),
+and the observed fraction of 1-frame dwells (median 0.398) is
+about twice the geometric prediction at each pair's own mean
+(0.198) -- per pair, dwells mix ultra-short flickers with
+longer holds, and successive dwells do not remember each
+other. Reading: fast sub-state structure within pairs (contact
+geometries / water insertion), not a constant per-pair rate
+and not slow rate drift. Consequence: trial K (predicting a
+per-pair constant rate from pair attributes) is NOT triggered
+-- its premise (static-dominant) did not hold.
+
+Files: code/salt_twostate_f2.py, results/results_twostate_f2.json.
+
+## DESIGN12 (outside programme): X1 learned-field model (2026-11-18)
+
+New thread "outside the campaign range" (input representation and model
+mechanism both different from single-structure + base/rich + HistGBM).
+Candidates X1-X5 with pre-fixed success/failure criteria: DESIGN12.md.
+
+X1: analytic probability from a learned Gaussian field. p is forced
+through the noncentral-chi-square overlap formula (isotropic field,
+drift 0, following the DESIGN7 selection); the only learned quantity
+is the per-pair field spread, regressed from single-structure features
+(base+rich) against the window-measured spread (training-time target
+only; inference is single-structure). Scale/D fitted on train by
+Log Loss (scale 1.0, D 0.0). Test 1mix_A, HB formation lag 10:
+
+| arm | AUC | Brier | LogLoss |
+|---|---|---|---|
+| const field (distance only) | 0.8848 | 0.0490 | 0.1727 |
+| learned field (main) | 0.9007 | 0.0487 | 0.1655 |
+| oracle field (measured spread, diagnostic) | 0.8981 | 0.0492 | 0.1700 |
+| constant | - | 0.0616 | 0.2431 |
+| reference: campaign best (trial 38) | 0.9293 | 0.0441 | 0.1454 |
+
+Verdict: pre-fixed failure condition met (AUC < 0.9200 and LogLoss
+>= 0.1454) -- the isotropic-field form is closed. The diagnostic arm
+is decisive: the oracle with the TRUE measured spread scores the
+same as the learned spread (0.898 vs 0.901), so the bottleneck is
+the field form itself, not spread predictability (spread R2: 0.745
+on the fit subset, 0.351 on the unseen test protein). Contrast with
+DESIGN7's field-alone 0.9282, which used window-averaged positions
+and velocities: the gap (0.901 vs 0.928) prices the trajectory
+position/velocity information that a single structure does not
+contain, separate from spread.
+
+Files: code/outside_x1_field.py, results/results_x1_1mix_A.json.
+Next in DESIGN12: X2 (ESM2 embeddings as primary representation,
+neural pair model).
+
+## DESIGN11 trial G: calibration vs discrimination, dissociation (2026-11-18)
+
+Protocol (DESIGN11, fixed in advance): per-lag GBM dissociation models
+(HB base14 / base+win17; salt base12 / base+hist8), train 13 proteins,
+tests 1mix_A / 2qt4_A, lags 10/50/200/900. Temperature variants fitted
+on protein-level cross-fitted (out-of-fold) predictions over the
+training proteins -- global T, per-lag T, T(lag) = exp(a + b*log10 lag)
+-- applied unchanged to the tests (transfer test); an oracle T fitted
+on the test itself is a diagnostic upper bound only. AUC cannot move
+(T > 0 is monotone). Success = train-fitted variants improve test
+Brier/LogLoss (transfer); failure = no improvement, no transfer, or
+discrimination itself broken.
+
+HB dissociation: no calibration deficit exists. Fitted temperatures
+are ~1 everywhere (base: T_global 1.08/1.10, per-lag 1.04-1.21;
+base+win: 1.01-1.14); all variants move Brier/LogLoss only in the
+third decimal or slightly worsen them (2qt4_A base, per-lag, lag 10:
+Brier 0.1008 -> 0.1011), and the oracle gain is ~0. The HB
+dissociation probability scale is already right; its remaining
+Brier/LogLoss is discrimination and boundary noise (cf. audit 3).
+
+Salt dissociation: calibration and discrimination separate cleanly,
+and transfer is protein-dependent.
+- Global T is harmful almost everywhere (dominated by the long-lag
+  miscalibration; e.g. 2qt4_A base lag 10: Brier 0.0604 -> 0.0755,
+  while the test-side oracle T is 0.47, the opposite direction).
+- Per-lag T transfers to oracle level on 1mix_A at long lags: base
+  lag 900 Brier 0.3256 -> 0.2434, LogLoss 1.2036 -> 0.6802 (oracle
+  0.2433/0.6798; train T 8.14 vs oracle 9.62); base+hist lag 900
+  0.2590 -> 0.2093 / 1.1624 -> 0.6075 (oracle 0.2090/0.6064).
+- The same per-lag T does NOT transfer to 2qt4_A at lag 900: base
+  Brier 0.1022 -> 0.1954 (train T 12.9 vs oracle 1.25); base+hist
+  0.0556 -> 0.0625. On 2qt4_A the raw long-lag model is already
+  nearly calibrated, so importing the train pool's large
+  temperatures breaks it. Long-lag miscalibration is a property of
+  the train pool and the protein, not a universal constant.
+- Discrimination is untouched: salt base 1mix_A lag 900 AUC stays
+  0.5858 (lag 10: 0.6717) even after near-oracle calibration repair.
+
+Verdict: the separation succeeded as a diagnostic. As a repair,
+per-lag temperature scaling is conditional -- it fixes the
+1mix_A-type long-lag probability collapse but cannot be applied
+blindly across proteins, and it creates no discrimination. HB
+dissociation needs no calibration repair at all. (Bears on
+half-change candidate HC-006, calibration post-processing: a
+universal post-hoc temperature is not a free win.)
+
+Files: code/diss_calib.py, results/results_calib.json.
+
+## DESIGN11 trial H: solvent-competition configuration features (2026-11-18)
+
+Design fixed in DESIGN11 (2026-11-18) after arm 3, F, F2 and G:
+configuration and geometry, not counts (arm 3's lesson), tested
+on top of base+hist. Six features at the origin frame from the
+total trajectories (same authorised exception and validation
+gate as arm 3; all 42 replicas passed, max Kabsch RMSD
+0.0018 A): d_cat_neg / cat_on_neg (cation competition for the
+anion, Pylaeva 2018), d_an_pos / an_on_pos, bridge_dist (best
+bridging water's longer leg), d_w_mid.
+
+Dissociation, lag 10 AUC, base+hist -> base+hist+H:
+1mix_A 0.8101 -> 0.8112 (+0.0011); 2qt4_A 0.9326 -> 0.9306
+(-0.0020). SASA-exposed half at lag 10: 1mix_A 0.7700 ->
+0.7753 (+0.0053); 2qt4_A 0.8876 -> 0.8872 (-0.0004). Lag 50
+changes are likewise ~0. Formation (control) also gains
+nothing (+0.0020 / -0.0034 at lag 10). base+H alone is far
+below base+hist (0.6861 / 0.8138 at lag 10).
+
+Verdict: NO SIGNAL by the pre-fixed rule (lag-10 gain < +0.003
+on either test; exposed-half gain <= 0 on 2qt4_A). The origin
+frame's solvent-competition configuration -- counter-ion
+occupation of the charged groups and bridging-water geometry
+-- adds no discrimination on top of realised history, the
+same pattern as arm 3's counts. Whatever the origin solvent
+arrangement knows about the pair's future, the pair's own
+realised history already contains it. This weakens the
+origin-configuration reading of F2's fast sub-states: the
+flicker mixture is real in the dwell statistics, but its
+signature is not these origin-frame variables.
+
+Files: code/salt_h_build.py, code/salt_h_eval.py,
+results/results_salth.json.
+
+# DESIGN5 addendum draft — battery round 2 (batch 1), for LOG.md
+
+
+## 第2ラウンド（追加5試行）— 2026-11-16〜18
+
+プロトコルは第1ラウンドと同じ（水素結合形成 lag10、テスト
+1mix_A / 2qt4_A、HistGBM は window_eval.py の設定、回収率は
+base14 と base+win の間の利得に対する割合）。学習行は
+タンパク質あたり 30,000 行にキャップ（seed 0）。結果ファイルは
+results_battery2.json（試行ごとの部分ファイル
+results_battery2_t*.json を結合）。
+
+基準値（このラウンドの base アーム、両テスト共通のサンプル）:
+1mix_A base14 AUC 0.9206 / rich 0.9261 / base+win 0.9493。
+2qt4_A base14 AUC 0.9144 / rich 0.9210 / base+win 0.9587。
+
+### t1 教師確率の蒸留 — 回収率 22.4% / 17.8%
+
+教師は [X|R|W] の HistGBM 分類器（AUC 0.9495 / 0.9588、base+win
+と同値）。生徒は [X|R] の HistGBM 回帰器で、教師の予測確率を
+柔らかい正解として学習。教師確率はタンパク質単位の交差予測
+（cross-fitting、学習タンパク質を 6/7 の半分に分割）で生成し、
+生徒が自分の行のラベルに適合した教師を見ないようにした。
+対照の student_hard（同じ回帰器・同じ設定・同じサンプルで硬い
+ラベルを学習）は 0.9236 / 0.9156（回収率 10.5% / 2.8%）。
+固定点Eの成功条件（複数タンパク質でラベル学習に対し
+AUC・Brier・Log Loss が改善）は両テスト・3指標すべてで満たした
+が、効果は小さい。回収率は第1段の統計量ごとの蒸留
+（23% / 17%）と同じ帯域。教師の確率を丸ごと写しても、構造から
+吸収できる量は2割前後で頭打ち。
+
+### t2 類似ペアからの借用 — 回収率 2.7% / 1.8%（否定的）
+
+候補ペアごとに学習側タンパク質から局所環境（28次元）が似た
+k=5 ペアを探し、その実際の軌道統計 17 個を距離重み付き平均で
+借りる。テストタンパク質の軌道は未使用、学習側も
+leave-one-protein-out（リークなし）。base+borrowed は
+0.9214 / 0.9152、rich+borrowed は 0.9257 / 0.9196 で rich 単独を
+わずかに下回る。借用に転移可能な情報はほぼない。利得の本体は
+そのペア自身の実現した履歴、という読みと整合。
+
+### t3 短い本物の全原子MD — 未実行（Colab へ移管）
+
+GROMACS は未導入。OpenMM 8.6.1 を入れて全14タンパク質で系構築
+を確認したが、実測コストが 100 ステップ 27 秒（100 ps で約
+3.75 時間／起点、420 起点で約 1500 時間）で、この計算機では
+実行不能と判断。Echizen の決定で Google Colab の GPU（T4）で
+親側が実行する。推論時に MD を回す条件は正規の推論条件とは
+別区分として報告する。
+
+### t4 分位点蒸留 — 回収率 23.1% / 10.5%
+
+各軌道統計量を q10/q50/q90 の分位点回帰（51 個の回帰器）で予測
+し、平均だけでなくばらつきも特徴量にした。1mix_A は 0.9272 で
+平均のみの蒸留と横並び、2qt4_A は 0.9190 で第1段を下回る。
+予測の幅に使える追加情報はなかった。
+
+### t5 場の形での蒸留 — 回収率 16.0% / 14.9%
+
+3 つの広がり（w10/w50 の距離標準偏差、Cα 標準偏差）を [X|R]
+から学習で予測し、距離が閾値以下になる確率を正規分布の累積で
+解析的に計算して特徴量にした（7 特徴量）。field は
+0.9252 / 0.9210 で、1mix_A では rich 単独（0.9261）にも届かない。
+DESIGN12 の X1（学習した確率場の解析的モデル、AUC 0.9007 で
+失敗）の切り分け——情報不足ではなく解析的な場の形が情報を
+活かせていない——と整合する。ただし t5 は解析確率を GBM の
+特徴量として渡している点が X1 とは異なる。
+
+### まとめ
+
+構造だけの経路はすべて回収率 0〜23% の帯域に収まった。蒸留系
+は平均・確率・分位点・場のどの形でも 10〜23% で頭打ち。借用は
+ほぼ 0%。本物の短い軌道だけが約 0.95 の水準を出す。次は第2
+バッチ（時刻監査と窓長ラダー、接近方向の力、拘束付き最小化、
+競合特徴量、境界マージン学習）で、残りの約8割が時間の履歴なの
+か、単一構造から抽出できていない情報なのかを切り分ける。
+
+### 実行上の記録
+
+VM が約2時間おきに再起動するため、各試行スクリプトはテスト
+タンパク質ごと、さらにアーム・位相ごとにチェックポイントを
+保存して再開する形にした。t1 は実行中に一度 OOM で落とされ、
+生徒フェーズのメモリ削減（分割配列の早期解放）で対応した。
