@@ -1291,3 +1291,5 @@ Next in DESIGN12: X4 (SE(3)-invariant/equivariant structure GNN).
   acceptor (ratios up to ~3.1); salt errors concentrate at long
   horizons only. Confident errors (>= 0.9) are 14-18% of all
   errors; dissociation errors are overwhelmingly low-confidence.
+
+- 2026-11-19 (dissociation thread): set-iteration check (from the interrogation thread's GPT experiment report): phenomena.py and win_build.py iterate DONOR_N / DONOR_O / ACCEPTOR_O sets unsorted, so phen_hb / win_hb row order varies between processes; the row SETS are identical and all joins in this thread are by pair identity. Checked: hb_twostate_f3.py enumerates with sorted() and keys everything by (d_atom, a_atom) (only the simulation RNG stream is order-sensitive, and its medians over ~11k pairs are stable); diss_error_audit.py does no fresh enumeration and aligns slice variables to the same cache rows it predicts on; salt2 E is aligned to phen_salt rows by construction. No change needed for F3-HB / Audit 8. A general fix (sorting the set iterations in phenomena.py / win_build.py) would require rebuilding the caches and is not done.
