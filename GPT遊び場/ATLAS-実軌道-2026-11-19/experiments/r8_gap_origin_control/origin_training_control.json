@@ -1,0 +1,119 @@
+{
+  "experiment": "R8 gap: frozen gate and descriptors, training-origin ablation",
+  "same_training_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "2b0a_A"
+  ],
+  "same_R8_gate_and_features": true,
+  "same_CatBoost_hyperparameters": {
+    "iterations": 450,
+    "depth": 7,
+    "learning_rate": 0.045,
+    "l2_leaf_reg": 9,
+    "thread_count": 2,
+    "random_seed": 0,
+    "verbose": false
+  },
+  "original_four_origins": [
+    49,
+    79,
+    299,
+    449
+  ],
+  "broader_origins": "same four plus all origins every 20 frames from 49",
+  "same_evaluation_population": true,
+  "training_samples": {
+    "original_4": {
+      "training_rows": 115200,
+      "positives": 2142,
+      "graphs": 48,
+      "seconds": 8.94
+    },
+    "uniform_plus_original": {
+      "training_rows": 1440000,
+      "positives": 27117,
+      "graphs": 600,
+      "seconds": 95.49
+    }
+  },
+  "eval": {
+    "counts": {
+      "rows": 591546,
+      "positives": 38993,
+      "discarded_rows": 29414,
+      "discarded_positives": 8,
+      "origins": 567
+    },
+    "metrics": {
+      "R8_original_multitask_CatBoost": {
+        "full_rows_zero_discarded": {
+          "auc": 0.906121769087663,
+          "brier": 0.0467662036591092,
+          "logloss": 0.1601972136602581,
+          "n": 591546,
+          "positives": 38993
+        },
+        "retained_rows_only": {
+          "auc": 0.9010355175171012,
+          "brier": 0.049199050596179204,
+          "logloss": 0.16808811941094212,
+          "n": 562132,
+          "positives": 38985
+        }
+      },
+      "HB_only_original_4": {
+        "full_rows_zero_discarded": {
+          "auc": 0.9067030068987464,
+          "brier": 0.04750526560282768,
+          "logloss": 0.16094519022445264,
+          "n": 591546,
+          "positives": 38993
+        },
+        "retained_rows_only": {
+          "auc": 0.9016495525808852,
+          "brier": 0.04997678453866762,
+          "logloss": 0.16887523443844996,
+          "n": 562132,
+          "positives": 38985
+        }
+      },
+      "HB_only_uniform_plus_original": {
+        "full_rows_zero_discarded": {
+          "auc": 0.9105413495306032,
+          "brier": 0.04670179168086808,
+          "logloss": 0.15824052172142694,
+          "n": 591546,
+          "positives": 38993
+        },
+        "retained_rows_only": {
+          "auc": 0.9057044796999315,
+          "brier": 0.04913126821040394,
+          "logloss": 0.16602904202405114,
+          "n": 562132,
+          "positives": 38985
+        }
+      }
+    }
+  },
+  "effects": {
+    "HB_only_original4_minus_R8_multitask_CatBoost_auc": 0.0005812378110834349,
+    "HB_only_more_origins_minus_HB_only_original4_auc": 0.0038383426318567837,
+    "R8_T3_auc_reference": 0.9028791880935766,
+    "Muse_13protein_GBM_auc_reference": 0.9293
+  },
+  "references": {
+    "R8_original_T3": 0.9028791880935766,
+    "R8_original_CatBoost": 0.906121769087663,
+    "Muse_13protein_GBM": 0.9293
+  },
+  "limitations": [
+    "Specializing to HB-formation 1 ns instead of pooled multi-task learning is a separate factor; compare the two specialized arms to isolate temporal coverage.",
+    "Extra origins are from the same 4 proteins and 3 replicas; temporal autocorrelation is retained.",
+    "The gate remains the original R8 frozen four-protein model; no end-to-end gate retraining is done.",
+    "The new labels originate from correct 3D box; campaign evaluation on 1mix_A matches exactly.",
+    "The experiment cannot by itself isolate the effect of 13 vs 4 proteins."
+  ],
+  "wall_seconds": 185.24
+}
