@@ -1,0 +1,118 @@
+name: Muse iteration9 plus frozen original R8 - three measured ATLAS refinements
+on:
+  push:
+    branches:
+      - research/muse-iter9-r8-refinement-20261120
+    paths:
+      - .github/workflows/muse_iter9_r8_refinement.yml
+      - code/muse_iter9_r8_refinement.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: \${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scientific stack
+        run: |
+          set -euo pipefail
+          python -m py_compile code/muse_iter9_r8_refinement.py
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "catboost>=1.2,<2" joblib
+          mkdir -p incoming/atlas incoming/r8 incoming/prior output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies.txt
+      - name: Restore verified real ATLAS trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          python -u - <<'PY' 2>&1 | tee output/import_extra.log
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          for name in ("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A"):
+              print("IMPORT",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              if sum(x["A"]=="complete" for x in result["replicas"])!=3:raise RuntimeError(name)
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Restore frozen R8 and prior-run Muse iteration9 matched predictions
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool -R "$GITHUB_REPOSITORY" --pattern 'ROD_full_*.pt' --pattern 'SHA256SUMS.txt' --dir incoming/r8
+          (cd incoming/r8 && grep 'ROD_full_.*\.pt' SHA256SUMS.txt | sha256sum -c -)
+          echo '9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e  incoming/r8/ROD_full_stage1_gate.pt' | sha256sum -c -
+          echo 'f8a6a5b751638f2e4bd524c284e8c3f40de75843c2c35daade907f12a608c2c8  incoming/r8/ROD_full_T3.pt' | sha256sum -c -
+          gh release download gpt-playground-muse-iter9-original-r8-direct-44568425238 -R "$GITHUB_REPOSITORY" --pattern 'matched_predictions.npz' --pattern 'r8_matched_row_predictions.npz' --pattern 'SHA256SUMS.txt' --dir incoming/prior
+          (cd incoming/prior && grep -E '[[:space:]](matched_predictions|r8_matched_row_predictions)\.npz$' SHA256SUMS.txt | sha256sum -c -)
+      - name: Run three real refinement rounds
+        run: |
+          set -euo pipefail
+          python -u code/muse_iter9_r8_refinement.py --r8-checkpoints incoming/r8 --matched-predictions incoming/prior/matched_predictions.npz --r8-row-predictions incoming/prior/r8_matched_row_predictions.npz --out output 2>&1 | tee output/execution.log
+      - name: Assert experiment validity
+        run: |
+          python - <<'PY'
+          import json
+          j=json.load(open("output/iteration9_r8_refinement.json"))
+          assert j["status"]=="completed"
+          assert j["test_rows"]==591546 and j["test_positive"]==38993
+          assert all(j["exact_test_identity_match"].values())
+          assert len(j["rounds"])==3 and len(j["all_final_candidates"])==4
+          assert abs(j["rounds"][0]["test"]["auc"]-0.9285940356918274)<1e-7
+          assert abs(j["original_R8_test"]["auc"]-0.9028791880935766)<1e-7
+          print("EXPERIMENT_VALIDATED",j["chosen_by_validation"],j["chosen_test"])
+          PY
+      - name: Persist results and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: muse-iter9-r8-refinement-\${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish measured scores to research branch
+        if: success()
+        run: |
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/muse_iter9_r8_refinement"
+          for name in ("iteration9_r8_refinement.json","iteration9_r8_refinement.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],capture_output=True,text=True)
+              payload={"message":"Publish measured Muse iteration9 plus R8 refinement","branch":os.environ["GITHUB_REF_NAME"],"content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:payload["sha"]=json.loads(old.stdout)["sha"]
+              r=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],input=json.dumps(payload),text=True,capture_output=True)
+              if r.returncode:raise RuntimeError(r.stderr)
+              print("PUBLISHED",name,flush=True)
+          PY
+      - name: Archive complete predictions and measured results in release
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum iteration9_r8_refinement.* iteration9_r8_refinement_predictions.npz execution.log dependencies.txt > SHA256SUMS.txt)
+          TAG="muse-iteration9-r8-refinement-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Measured refinement: Muse iteration9 plus frozen original R8" --notes "2qt4_A validation and 1mix_A 591546 exact candidate evaluation; original R8 T3 and Muse iteration9 probabilities; three refinement stages including group-CV." 
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
