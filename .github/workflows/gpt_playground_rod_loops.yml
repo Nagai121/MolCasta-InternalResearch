@@ -1,0 +1,97 @@
+name: GPT playground ROD iterative improvement rounds
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_rod_loops.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_loop.py
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: r1-weighted-gate
+            pos_weight: 12
+            hybrid: 0
+            top_contact: 3500
+            top_hb: 1200
+          - tag: r2-hybrid-expanded
+            pos_weight: 12
+            hybrid: 0.30
+            top_contact: 6000
+            top_hb: 1800
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyTorch CPU and MiniTopol
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4" "catboost>=1.2"
+      - name: Restore audited ATLAS MiniTopol source
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace" output
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Train and score improvement variation
+        env:
+          TRIAL: ${{ matrix.tag }}
+          POS_WEIGHT: ${{ matrix.pos_weight }}
+          HYBRID: ${{ matrix.hybrid }}
+          CONTACT: ${{ matrix.top_contact }}
+          HB: ${{ matrix.top_hb }}
+        run: |
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_loop.py' \
+            --trial "$TRIAL" --gate-pos-weight "$POS_WEIGHT" \
+            --hybrid-fraction "$HYBRID" --top-contact "$CONTACT" \
+            --top-hb "$HB" --top-salt 512 --gate-epochs 8 \
+            --model-epochs 12 --out output 2>&1 | tee output/execution.log
+      - name: Store trial artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.tag }}-artifacts
+          path: output/
+          compression-level: 3
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Publish complete checkpoint and metrics
+        if: success()
+        env:
+          TRIAL: ${{ matrix.tag }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          j=json.load(open("output/ROD_full_experiment_report.json"))
+          assert j["training_postscreen_options"]>0
+          assert len(j["test_results"])==2
+          assert all(x["reload_verified"] for x in j["checkpoints"].values())
+          print("VERIFIED",j["trial"],j["training_postscreen_options"])
+          PY
+          (cd output && sha256sum ROD_full* execution.log > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-loops-20261119-$TRIAL"
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "ROD full-atom improvement $TRIAL" \
+              --notes "Experimental ROD full heavy-atom graph pipeline. Iteration $TRIAL. AUC on screened candidates, screen recall on all physically compatible formation events. See ROD_full_experiment_report.json. Not an approved production specification."
+          fi
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url,assets --jq '{url:.url,files:(.assets|length)}'
