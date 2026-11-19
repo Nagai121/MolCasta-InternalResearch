@@ -1,0 +1,151 @@
+name: GPT playground actual frozen R8 vs Muse exact-documented iteration 9
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_muse_r8_actual_headtohead.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gpt-rod-muse-r8-original-compare
+  cancel-in-progress: false
+
+jobs:
+  headtohead:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - name: Checkout original research code
+        uses: actions/checkout@v4
+      - name: Configure scientific Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned MiniTopol and learning dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2" joblib
+          mkdir -p incoming/r8 atlas_experiment/workspace atlas-ws output
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Restore verified original six-protein real ATLAS data
+        run: |
+          set -euo pipefail
+          mkdir -p incoming/base
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/base
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/base/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/base/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Restore original trained R8 (not retrained or substituted)
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool \
+            -R "$GITHUB_REPOSITORY" --pattern 'ROD_full_*.pt' \
+            --pattern 'SHA256SUMS.txt' --dir incoming/r8
+          (cd incoming/r8 && grep 'ROD_full_.*\.pt' SHA256SUMS.txt | sha256sum -c -)
+      - name: Preflight Python source files
+        run: |
+          python -m py_compile \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_headtohead_r8_prediction_export.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_headtohead_muse_retrain.py' \
+            code/win_build.py code/rich_build.py
+      - name: Actually run the original R8 trained gate and T3 on all 591546 candidate rows
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_headtohead_r8_prediction_export.py' \
+            --checkpoints incoming/r8 --out output 2>&1 | tee output/r8_run.log
+          test -s output/r8_matched_row_predictions.npz
+      - name: Fetch the other eight real ATLAS proteins and convert to MiniTopol A
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' 2>&1 | tee output/extra_atlas_import.log
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          extras=("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A")
+          for name in extras:
+              print("FETCH_ATLAS",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              complete=sum(x["A"]=="complete" for x in result["replicas"])
+              print("IMPORTED_ATLAS",name,complete,flush=True)
+              if complete!=3:raise RuntimeError((name,result))
+          print("ATLAS_14_PROTEINS_READY",flush=True)
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Recreate original Muse campaign feature caches and train precisely documented iteration 9 GBM
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_headtohead_muse_retrain.py' \
+            --r8 output/r8_matched_row_predictions.npz --out output 2>&1 | tee output/muse_run.log
+      - name: Assert exact per-row label and identity match and correct model provenance
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("output/headtohead.json").read_text())
+          assert r["true_muse_trial38_executed"] is False
+          assert all(r["same_591546_candidate_rows_verified"].values())
+          assert r["measured_scores"]["Original_R8_T3"]["rows"]==591546
+          assert abs(r["measured_scores"]["Original_R8_T3"]["auc"]-0.9028791880935766)<1e-6
+          print("HEAD_TO_HEAD_CHECKED")
+          PY
+      - name: Preserve all data, scores and errors regardless of outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-rod-muse-headtohead-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish complete, attribution-safe measurements into experimental branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import os,subprocess,json,base64
+          root="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/muse_vs_original_r8"
+          for filename in ("headtohead.json","headtohead.md"):
+              data=Path("output",filename).read_bytes()
+              body={
+                  "message":"Publish genuine 591546 candidate-row Muse iteration9 GBM vs frozen R8; flag trial38 unavailable",
+                  "branch":os.environ["GITHUB_REF_NAME"],
+                  "content":base64.b64encode(data).decode("ascii")}
+              proc=subprocess.run(["gh","api","-X","PUT",
+                  "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+root+"/"+filename,
+                  "--input","-"],input=json.dumps(body),capture_output=True,text=True)
+              if proc.returncode:raise RuntimeError(proc.stderr[-2000:])
+              print("PUBLISHED",filename)
+          PY
+      - name: Archive matched sample predictions and logs in a release
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum headtohead.* r8_matched_row_predictions.npz matched_predictions.npz *.log *.txt > SHA256SUMS.txt)
+          TAG="gpt-playground-muse-iter9-original-r8-direct-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "True paired comparison: Muse documented iteration 9 retrained vs frozen original R8" \
+            --notes "NOT the original Muse iteration 38: its trained model and full hyperparameters were unavailable. Both models executed on exact 591546 1mix_A HB 1ns candidate identities, with labels verified."
+          gh release upload "$TAG" output/headtohead.* output/*.npz output/*.log output/*.txt \
+            -R "$GITHUB_REPOSITORY"
