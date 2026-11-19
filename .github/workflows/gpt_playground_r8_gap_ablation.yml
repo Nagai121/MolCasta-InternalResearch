@@ -1,0 +1,123 @@
+name: GPT playground R8 accuracy gap feature and training-origin ablation
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_r8_gap_ablation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gpt-rod-gap-ablation
+  cancel-in-progress: false
+
+jobs:
+  controlled-ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Configure Python environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned MiniTopol and CPU analysis dependencies
+        run: |
+          set -euo pipefail
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2"
+          mkdir -p output atlas-ws atlas_experiment/workspace incoming
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Restore original real ATLAS 6-protein training corpus
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' \
+            --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          test "$(find atlas-ws/storage -name manifest.json | wc -l)" -eq 18
+      - name: Python source validation
+        run: |
+          python -m py_compile \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_gap_feature_origin_ablation.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/ablation_win_build.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/ablation_rich_build.py'
+      - name: Build original 14 and 104 feature sets; train six fixed-comparison GBMs
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_gap_feature_origin_ablation.py' \
+            --out output 2>&1 | tee output/experiment.log
+      - name: Verify original 591546 campaign evaluation rows were exactly reproduced
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("output/r8_gap_feature_origin_ablation.json")
+          j=json.loads(p.read_text())
+          assert j["eval_rows"]==591546,j["eval_rows"]
+          assert j["eval_positives"]==38993,j["eval_positives"]
+          assert len(j["results"])==6,len(j["results"])
+          assert j["results"][0]["feature"]=="base14"
+          print("SIX_ABLATIONS_VERIFIED")
+          PY
+      - name: Preserve measured results and logs on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rod-r8-gap-feature-ablation-${{ github.run_id }}
+          path: |
+            output/*.json
+            output/*.md
+            output/*.txt
+            output/*.log
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit verified metrics and analysis to GPT playground
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, subprocess,base64
+          from pathlib import Path
+          home=Path("output")
+          destination="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/r8_gap_feature_origin_ablation"
+          for name in ("r8_gap_feature_origin_ablation.json",
+                       "r8_gap_feature_origin_ablation.md"):
+              data=(home/name).read_bytes()
+              payload={"message":"Record real ATLAS four-protein controlled R8-vs-GBM gap ablation",
+                       "branch":os.environ["GITHUB_REF_NAME"],
+                       "content":base64.b64encode(data).decode("ascii")}
+              res=subprocess.run(
+                  ["gh","api","-X","PUT","repos/"+os.environ["GITHUB_REPOSITORY"]+
+                   "/contents/"+destination+"/"+name,"--input","-"],
+                  input=json.dumps(payload),text=True,capture_output=True)
+              if res.returncode:
+                  raise RuntimeError(res.stderr[-2500:])
+              print("PUBLISHED",name)
+          PY
+      - name: Release complete measurements and environment
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum *.json *.md *.txt *.log > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-r8-gap-feature-ablation-$GITHUB_RUN_ID"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "R8 gap audit: features and training origins with matched 1mix_A evaluation" \
+            --notes "Real MiniTopol ATLAS trajectories, four original R8 training proteins, six pre-defined ablations of base14/rich104 features and original vs expanded origins. Exactly original 591546 campaign evaluation rows. Not a 13-protein refit."
+          gh release upload "$TAG" output/*.json output/*.md output/*.txt output/*.log -R "$GITHUB_REPOSITORY"
