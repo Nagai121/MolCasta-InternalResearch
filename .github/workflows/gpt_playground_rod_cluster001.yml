@@ -1,0 +1,145 @@
+name: MolCasta GPT playground - autonomous three-loop ROD cluster 001
+
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_rod_cluster001.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/autonomous_cluster001.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gpt-rod-cluster001
+  cancel-in-progress: false
+
+jobs:
+  cluster001:
+    name: Three sequential measured ROD learning loops
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: "0"
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - name: Checkout dedicated research branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU PyTorch, pinned MiniTopol and trainers
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2"
+          mkdir -p out/cluster_001
+          python -m pip freeze > out/cluster_001/dependencies-frozen.txt
+          git -C MiniTopol rev-parse HEAD > out/cluster_001/minitopol_commit.txt
+      - name: Restore and hash-check actual ATLAS MiniTopol A trajectories
+        run: |
+          set -euo pipefail
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace"
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Preflight script compilation
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/autonomous_cluster001.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/explore_gate_objectives.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_relation_loops.py'
+      - name: Run full autonomous 3-loop cluster (no approval between loops)
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/autonomous_cluster001.py' \
+            --out out/cluster_001 2>&1 | tee out/cluster_001/cluster_execution.log
+      - name: Validate that all three scientific loops have completed
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=Path("out/cluster_001")
+          status=json.loads((r/"status.json").read_text())
+          assert status=={"cluster":1,"completed":3,"total":3,"status":"complete"}, status
+          assert (r/"cluster_report.md").is_file()
+          for i in (1,2,3):
+              p=r/("loop_"+str(i).zfill(2))
+              for f in ("intervention.json","measured.json","analysis.md",
+                        "execution.log","ROD_full_experiment_report.json",
+                        "ROD_full_stage1_gate.pt","ROD_full_T0.pt",
+                        "ROD_full_T3.pt","ROD_full_CatBoost.cbm"):
+                  assert (p/f).is_file(), (p,f)
+              j=json.loads((p/"measured.json").read_text())
+              assert len(j["conditions"])==30
+              assert set(j["task_metrics"])=={"contact","hb","salt"}
+          print("THREE_LOOPS_VERIFIED")
+          PY
+      - name: Preserve all raw logs, checkpoints and partial work on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rod-autonomous-cluster001-${{ github.run_id }}
+          path: out/cluster_001/
+          if-no-files-found: warn
+          retention-days: 60
+          compression-level: 2
+      - name: Publish verified results into GPT playground branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, json, os, subprocess
+          from pathlib import Path
+          root=Path("out/cluster_001")
+          repo=os.environ["GITHUB_REPOSITORY"]
+          branch=os.environ["GITHUB_REF_NAME"]
+          target="GPT遊び場/ATLAS-実軌道-2026-11-19/clusters/cluster_001"
+          chosen=[root/"status.json",root/"cluster_report.md"]
+          for i in (1,2,3):
+              p=root/("loop_"+str(i).zfill(2))
+              chosen += [p/"intervention.json",p/"measured.json",p/"analysis.md"]
+          for p in chosen:
+              relative=p.relative_to(root).as_posix()
+              remote=target+"/"+relative
+              payload={
+                "message":"Record completed ROD cluster 001: "+relative,
+                "branch":branch,
+                "content":base64.b64encode(p.read_bytes()).decode("ascii")
+              }
+              proc=subprocess.run(
+                  ["gh","api","-X","PUT","repos/"+repo+"/contents/"+remote,
+                   "--input","-"],
+                  input=json.dumps(payload),text=True,capture_output=True)
+              if proc.returncode:
+                  raise RuntimeError(remote+": "+proc.stderr[-2000:])
+              print("PUBLISHED", remote, flush=True)
+          PY
+      - name: Archive full verified cluster, log checksums and trained checkpoints
+        if: success()
+        run: |
+          set -euo pipefail
+          find out/cluster_001 -type f -print0 | sort -z | xargs -0 sha256sum > out/cluster_001/SHA256SUMS.txt
+          (cd out && zip -q -r cluster_001_complete.zip cluster_001/)
+          TAG="gpt-playground-rod-cluster001-$GITHUB_RUN_ID"
+          gh release create "$TAG" --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" \
+            --title "ROD cluster 001: three adaptive fully trained loops" \
+            --notes "Three sequential autonomous intervention-observation-measurement-analysis loops on actual ATLAS trajectories. Complete model states and logs. Development evaluation proteins reused; experimental not canonical."
+          gh release upload "$TAG" out/cluster_001_complete.zip --repo "$GITHUB_REPOSITORY"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url
