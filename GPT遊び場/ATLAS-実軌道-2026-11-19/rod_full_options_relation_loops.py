@@ -1,16 +1,11 @@
-"""Research variants R5-R8 of the real ATLAS all-option ROD experiment.
-
-R5: residual probability-logit corrections, same context/horizon/candidate selection as R4.
-R6: endpoint-symmetric alternatives aggregation and residual corrections.
-R7: five residual refinement iterations to test iteration depth.
-R8: more candidate capacity and lower proximity quota (different evaluated population).
-All are experimental proposals, not changes to MolCasta's accepted ROD specification.
-"""
 """Improvement experiment of full-space ROD: complete heavy-atom pair expansion -> physical
 chemistry mask -> learned screening -> three-step relational option updates.
 
 This is a complete executable *experimental pipeline* following the ROD
 concept, not a claim that the yet-undefined final ROD mathematics is settled.
+
+Experimental variants: R5 residual corrections; R6 endpoint-symmetric aggregation;
+R7 five refinement steps; R8 larger candidate budget and proximity quota changes.
 
 Per frame enumerates ALL n*(n-1)//2 unordered heavy-atom pairs. No distance
 radius truncation. Handles HB (donor/acceptor distance proxy), salt bridges,
