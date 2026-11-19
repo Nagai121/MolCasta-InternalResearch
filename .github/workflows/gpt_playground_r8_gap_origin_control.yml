@@ -1,0 +1,112 @@
+name: GPT playground R8 gap frozen gate origin training control
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_r8_gap_origin_control.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gpt-r8-origin-control
+  cancel-in-progress: false
+
+jobs:
+  origin-controlled-training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: "0"
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare pinned scientific environment
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2"
+          mkdir -p incoming/checkpoints atlas_experiment/workspace output
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Retrieve verified ATLAS real trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 \
+            -R "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' \
+            --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Retrieve original R8 screening and CatBoost models
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool \
+            -R "$GITHUB_REPOSITORY" --pattern 'ROD_full_stage1_gate.pt' \
+            --pattern 'ROD_full_CatBoost.cbm' --pattern SHA256SUMS.txt \
+            --dir incoming/checkpoints
+          (cd incoming/checkpoints && grep -E 'ROD_full_(stage1_gate.pt|CatBoost.cbm)' SHA256SUMS.txt | sha256sum -c -)
+          python -m py_compile 'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_gap_frozen_gate_origin_training.py'
+      - name: Measure pooled vs specialized model and expand training origins on same 4 proteins
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_gap_frozen_gate_origin_training.py' \
+            --checkpoints incoming/checkpoints --out output 2>&1 | tee output/execution.log
+      - name: Verify matching 591546 test population
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("output/origin_training_control.json").read_text())
+          assert r["eval"]["counts"]=={
+             "rows":591546,"positives":38993,
+             "discarded_rows":29414,"discarded_positives":8,"origins":567}
+          print("VERIFIED_MATCHED_CAMPAIGN_TEST")
+          PY
+      - name: Save all log and partial measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r8-origin-control-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Publish checked experimental measurements in playground
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,subprocess,base64,json
+          from pathlib import Path
+          prefix="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/r8_gap_origin_control"
+          for name in ("origin_training_control.json","origin_training_test_counts.json","origin_training_training_graphs.json"):
+              data=Path("output",name).read_bytes()
+              body={"message":"Archive controlled four-protein training-origin R8 gap evidence",
+                    "branch":os.environ["GITHUB_REF_NAME"],
+                    "content":base64.b64encode(data).decode("ascii")}
+              p=subprocess.run(["gh","api","-X","PUT",
+                  "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+prefix+"/"+name,
+                  "--input","-"],input=json.dumps(body),text=True,capture_output=True)
+              if p.returncode: raise RuntimeError(p.stderr[-1500:])
+              print("PUBLISHED",name)
+          PY
+      - name: Preserve trained models in long-lived release
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum *.cbm *.json *.log *.txt > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-r8-origin-control-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "R8 gap controlled experiment: time sampling and task specialization" \
+            --notes "Fixed four R8 proteins, original gate, same descriptors and CatBoost learner; original 4 vs 4 plus broadly sampled training origins; identical Muse 591546 evaluation rows."
+          gh release upload "$TAG" output/*.cbm output/*.json output/*.log output/*.txt -R "$GITHUB_REPOSITORY"
