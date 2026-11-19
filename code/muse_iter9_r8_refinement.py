@@ -85,8 +85,9 @@ def feature_matrix(base, rod, selected, geom, kind):
     raise ValueError(kind)
 
 def train_iteration9_validation():
-    xx,yy,counts=[],[],{}
+    xs,ys,counts=[],[],{}
     for protein in TRAIN:
+        parts=[]
         for replica in (1,2,3):
             tid=f"atlas-{protein}-analysis-R{replica}"
             wp=win_build.build_win(tid)
@@ -94,14 +95,9 @@ def train_iteration9_validation():
             with np.load(wp) as w, np.load(rp) as r:
                 li=int(np.flatnonzero(w["lags"]==10)[0])
                 take=np.flatnonzero((~w["state"])&w["valid"][:,li])
-                # Same per-protein 120000 cap as original run; first concatenate replicas.
                 x=np.concatenate((w["X"][take],r["R"][take]),axis=1).astype(np.float32)
                 y=w["Y"][take,li].astype(np.uint8)
-                xx.append((protein,x,y))
-        print("LOADED_SOURCE",protein,"rows",sum(len(x) for p,x,y in xx if p==protein),flush=True)
-    xs,ys=[],[]
-    for protein in TRAIN:
-        parts=[(x,y) for p,x,y in xx if p==protein]
+                parts.append((x,y))
         X=np.concatenate([x for x,y in parts])
         Y=np.concatenate([y for x,y in parts])
         n=len(Y)
@@ -109,7 +105,8 @@ def train_iteration9_validation():
              np.random.default_rng(ITER9["seed"]).choice(n,ITER9["cap"],replace=False))
         xs.append(X[ids]);ys.append(Y[ids])
         counts[protein]=int(len(ids))
-    del xx
+        print("LOADED_SOURCE",protein,"full_rows",len(Y),"sampled",len(ids),flush=True)
+        del X,Y,parts
     x=np.concatenate(xs)
     y=np.concatenate(ys)
     print("FIT_ITER9_12_PROTEINS",len(y),int(y.sum()),flush=True)
