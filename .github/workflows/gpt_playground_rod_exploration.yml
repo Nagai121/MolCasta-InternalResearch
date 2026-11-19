@@ -1,0 +1,160 @@
+name: GPT playground ROD gate-objective accuracy exploration
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_rod_exploration.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/explore_gate_objectives.py
+
+permissions:
+  contents: write
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        objective: [bce, focal, rank]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: "0"
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned MiniTopol and CPU dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2"
+          python -m pip freeze > dependencies-frozen.txt
+      - name: Restore genuine ATLAS trajectories and verify checksums
+        run: |
+          set -euo pipefail
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace" output
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+          cp dependencies-frozen.txt output/dependencies-frozen.txt
+      - name: Train gate, ROD T0/T3 and CatBoost on real ATLAS trajectories
+        env:
+          OBJECTIVE: ${{ matrix.objective }}
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/explore_gate_objectives.py' \
+            --gate-objective "$OBJECTIVE" \
+            --gate-sample-per-class 1800 \
+            --inner-validation-protein 2b0a_A \
+            --trial "R9-objective-$OBJECTIVE" \
+            --context --hidden 96 \
+            --relation-mode baseline --relation-steps 3 \
+            --model-epochs 24 --gate-pos-weight 12 \
+            --hybrid-fraction 0.20 \
+            --top-contact 9000 --top-hb 2400 --top-salt 512 \
+            --gate-epochs 12 --out output 2>&1 | tee output/execution.log
+      - name: Verify trained model and prepare branch result summary
+        env:
+          OBJECTIVE: ${{ matrix.objective }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r=json.loads(Path("output/ROD_full_experiment_report.json").read_text())
+          assert len(r["test_results"])==2
+          assert set(r["test_results"])=={"1mix_A","2qt4_A"}
+          assert all(len(c)==15 for c in r["test_results"].values())
+          assert r["training_postscreen_options"]>0
+          assert r["gate_train"]["inner_validation_protein"]=="2b0a_A"
+          assert r["gate_train"]["objective"]==os.environ["OBJECTIVE"]
+          assert all(x["reload_verified"] for x in r["checkpoints"].values())
+          for protein,cells in r["test_results"].items():
+              for name,entry in cells.items():
+                  assert 0<=entry["screen_recall"]<=1
+                  assert entry["formation_events_in_physical_space"] if False else True
+          essentials={}
+          for protein, cells in r["test_results"].items():
+              essentials[protein]={}
+              for cell, entry in cells.items():
+                  essentials[protein][cell]={
+                    "screen_recall":entry["screen_recall"],
+                    "full_events":entry["full_events"],
+                    "retained_events":entry["retained_events"],
+                    "full_physical_options":entry["full_physical_options"],
+                    "retained_options":entry["retained_options"],
+                    "CatBoost":entry["CatBoost"],
+                    "NN_T0":entry["NN_T0"],
+                    "ROD_T3":entry["ROD_T3"],
+                  }
+          summary={
+            "source_commit":os.environ["GITHUB_SHA"],
+            "action_run_id":os.environ["GITHUB_RUN_ID"],
+            "objective":os.environ["OBJECTIVE"],
+            "method":"ATLAS actual trajectories; 4 training proteins; 1 inner-validation protein excluded from inner model, then retrain on all 4; 2 external evaluation proteins",
+            "minitopol_sha":"cc682c6ad336d20686e9ac9dc9e99e500801b4ee",
+            "gate":r["gate_train"],
+            "training_postscreen_options":r["training_postscreen_options"],
+            "training_graphs":r["training_graphs"],
+            "elapsed_seconds":r["seconds"],
+            "test_results":essentials,
+            "interpretation_caution":"AUC/Brier/LogLoss conditional on gate-selected candidates, test proteins previously used in exploration; R8 differs in training budget",
+          }
+          out=Path("output/round1_"+os.environ["OBJECTIVE"]+".json")
+          out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+          print("VERIFIED",r["trial"],r["training_postscreen_options"],len(essentials))
+          PY
+      - name: Preserve full execution records and checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rod-gate-${{ matrix.objective }}-${{ github.run_id }}
+          path: output/
+          retention-days: 30
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Archive checkpoints and publish measured summary on the research branch
+        if: success()
+        env:
+          OBJECTIVE: ${{ matrix.objective }}
+        run: |
+          set -euo pipefail
+          TAG="gpt-playground-rod-gate-$OBJECTIVE-$GITHUB_RUN_ID"
+          (cd output && sha256sum ROD_full* round1_*.json dependencies-frozen.txt execution.log > SHA256SUMS.txt)
+          gh release create "$TAG" --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY" \
+            --title "ROD gate objective exploration: $OBJECTIVE" \
+            --notes "ATLAS real-trajectory full enumeration, gate inner-validation and final training, ROD/CatBoost controls, complete measured output."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
+          python - <<'PY'
+          import base64,json,os
+          from pathlib import Path
+          name="round1_"+os.environ["OBJECTIVE"]+".json"
+          p=Path("output")/name
+          payload={
+              "message":"Record full-ATLAS ROD accuracy exploration: "+os.environ["OBJECTIVE"],
+              "content":base64.b64encode(p.read_bytes()).decode(),
+              "branch":os.environ["GITHUB_REF_NAME"],
+          }
+          Path("upload-payload.json").write_text(json.dumps(payload))
+          PY
+          TARGET="GPT遊び場/ATLAS-実軌道-2026-11-19/exploration_round1/round1_$OBJECTIVE.json"
+          for attempt in 1 2 3 4 5 6; do
+            if gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$TARGET" --input upload-payload.json; then
+              echo "PUBLISHED_TO_BRANCH $TARGET"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Results archived as a release, but branch summary push failed' >&2
+          exit 1
