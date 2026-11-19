@@ -135,7 +135,7 @@ jobs:
         if: success()
         run: |
           set -euo pipefail
-          find out/cluster_001 -type f -print0 | sort -z | xargs -0 sha256sum > out/cluster_001/SHA256SUMS.txt
+          find out/cluster_001 -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > out/cluster_001/SHA256SUMS.txt
           (cd out && zip -q -r cluster_001_complete.zip cluster_001/)
           TAG="gpt-playground-rod-cluster001-$GITHUB_RUN_ID"
           gh release create "$TAG" --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" \
