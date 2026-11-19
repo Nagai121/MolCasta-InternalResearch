@@ -54,3 +54,15 @@ AUC、AUPRC、Brier、Log Loss、ECE、分類正解率等を報告。ROC AUCだ�
 6Åフィルタに関して、初期に未形成で1ns後に形成されたペアのうち、候補として残る比率：1bgf_A 95.60%、1ifg_A 90.91%、1j8r_A 93.89%、2b0a_A 94.21%、1mix_A 95.33%、2qt4_A 96.65%。**6Åを「物理的に絶対に不可能」と見なすことはできない**と、この実データからわかります。フィルタの広域監査は選択後の候補集合ではなく原本の全型適合ペアから計測しています。
 
 再実行可能性：実装、学習条件、各タンパク質の候補監査、数値結果を保存。学習済み重みを保存する改修版では、T=0/T=3のモデル状態と特徴量正規化係数、CatBoostの学習済みモデルもActions artifactに収録する設計です。
+
+
+## 学習済みモデル・成果物の保存
+
+[GitHub Release: gpt-playground-rod-options-20261119-v1](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-options-20261119-v1) に、PyTorch T=0/T=3モデルの重み（入力特徴量の正規化係数・特徴量数・層数・学習条件付き）、CatBoostの学習済みモデル、未知タンパク質2種類の予測確率と正解ラベル、全評価JSON、実行ログとSHA-256を保存しました。
+
+- T=0チェックポイント：32,457 bytes、**再読み込みによる予測一致を確認**
+- T=3チェックポイント：152,597 bytes、**再読み込みによる予測一致を確認**
+- CatBoostチェックポイント：2,742,648 bytes、**再読み込みによる予測一致を確認**
+- チェックポイント保存版の[成功実行](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44494100789)：AUCおよびBrierなどは初回の結果と一致
+
+新規学習や推論の際の安全性に注意し、PyTorchの読み出しは `torch.load(path, map_location="cpu", weights_only=True)` を使用します。モデルクラスは `rod_options_relational.py` の `RelationalOptionsDiffusion` です。これらは実験モデルの保存物であり、正式MolCastaのROD仕様・学習形式を確定するものではありません。
