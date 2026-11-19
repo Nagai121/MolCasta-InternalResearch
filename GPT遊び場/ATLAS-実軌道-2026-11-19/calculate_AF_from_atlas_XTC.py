@@ -66,14 +66,7 @@ def main():
             print("original bundle members",bundle.namelist(),flush=True)
             for ident in IDS:
                 print("INSPECTING",ident,flush=True)
-                mt=None
-                try:
-                    req=Request(f"{BASE}/metadata/{ident}",headers={"Accept":"application/json","User-Agent":"MiniTopol-AF-audit/0.2"})
-                    with urlopen(req,timeout=30) as resp:
-                        mt=json.load(resp)
-                    print("metadata keys",ident,list(mt) if isinstance(mt,dict) else type(mt).__name__,flush=True)
-                except Exception as e:
-                    mt={"error":repr(e)}
+                mt={"note":"no API metadata required; atom count read directly from XTC"}
                 archive=d/f"{ident}_analysis.zip"
                 if ident in IDS[:6]:
                     n=f"{ident}_analysis.zip"
