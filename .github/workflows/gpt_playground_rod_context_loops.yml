@@ -1,0 +1,91 @@
+name: GPT playground ROD local-context and capacity improvement loops
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_rod_context_loops.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_context.py
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: r3-physical-context
+            hidden: 48
+            model_epochs: 12
+          - tag: r4-context-wider-model
+            hidden: 96
+            model_epochs: 18
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU PyTorch and MiniTopol
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4" "catboost>=1.2"
+      - name: Restore audited real ATLAS MiniTopol data
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace" output
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Run local-context improvement round
+        env:
+          TRIAL: ${{ matrix.tag }}
+          HIDDEN: ${{ matrix.hidden }}
+          EPOCHS: ${{ matrix.model_epochs }}
+        run: |
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_context.py' \
+            --trial "$TRIAL" --context --hidden "$HIDDEN" \
+            --model-epochs "$EPOCHS" --gate-pos-weight 12 \
+            --hybrid-fraction 0.30 --top-contact 6000 --top-hb 1800 \
+            --top-salt 512 --gate-epochs 8 --out output 2>&1 | tee output/execution.log
+      - name: Persist metrics and model weights
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.tag }}-artifacts
+          path: output/
+          compression-level: 3
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Publish verified checkpoints
+        if: success()
+        env:
+          TRIAL: ${{ matrix.tag }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          j=json.load(open("output/ROD_full_experiment_report.json"))
+          assert j["training_postscreen_options"]>0
+          assert j["improvement_params"]["context"]
+          assert all(v["reload_verified"] for v in j["checkpoints"].values())
+          print("VERIFIED",j["trial"],j["training_postscreen_options"])
+          PY
+          (cd output && sha256sum ROD_full* execution.log > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-loops-20261119-$TRIAL"
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "ROD full-atom improvement $TRIAL" \
+              --notes "ROD full option experiment using periodic-boundary local structural context, candidate gate and relational diffusion. Report includes screening recall and conditional held-out AUC. Experimental design, not final MolCasta ROD specification."
+          fi
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url,assets --jq '{url:.url,files:(.assets|length)}'
