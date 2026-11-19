@@ -1,0 +1,228 @@
+{
+  "title": "ROD-inspired options relational diffusion vs per-option controls, original ATLAS real MD",
+  "run_id": 44493002480,
+  "run_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44493002480",
+  "artifact_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44493002480/artifacts/14513613292",
+  "original_source": "ATLAS analysis 6 proteins x 3 replicates, MiniTopol A, 1001 frames per trajectory",
+  "train_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "2b0a_A"
+  ],
+  "test_proteins": [
+    "1mix_A",
+    "2qt4_A"
+  ],
+  "features": 92,
+  "training_pairs": 358469,
+  "model_parameters": {
+    "T0_independent_NN": 6865,
+    "T3_relational_NN": 35524
+  },
+  "target": "1ns formation of heavy-atom D-A distance <=3.5A, initial distance >3.5A",
+  "physics_candidate_filter": "typed D/A, different residues, initial D-A distance <=6.0A; audit includes out-of-range formed pairs",
+  "caveats": [
+    "Filter geometric 6Å is a heuristic; audit shows finite false-negative rate and is conditional on selected atom types.",
+    "NN T3 was trained with an auxiliary initial-head loss, so it differs in both parameters and loss from T0.",
+    "The two final test proteins have been used in earlier model exploration; not a pristine final holdout.",
+    "Comparisons to prior runs must account for whole-origin-graph sampling vs earlier random pair-row sampling.",
+    "The proxy endpoint is not a chemically complete hydrogen-bond definition."
+  ],
+  "baseline": "CatBoost depth8 650 trees",
+  "neural_net": "PyTorch 48 hidden, AdamW lr=0.001, 12 epochs, T0 and T3 separately trained",
+  "selected_origin_frame_graphs": {
+    "1bgf_A": {
+      "pairs": 89992,
+      "origin_graphs": 148,
+      "positives": 8533,
+      "candidate_filter_recall": 0.955972
+    },
+    "1ifg_A": {
+      "pairs": 89601,
+      "origin_graphs": 136,
+      "positives": 4102,
+      "candidate_filter_recall": 0.909057
+    },
+    "1j8r_A": {
+      "pairs": 89395,
+      "origin_graphs": 86,
+      "positives": 3378,
+      "candidate_filter_recall": 0.938852
+    },
+    "2b0a_A": {
+      "pairs": 89481,
+      "origin_graphs": 104,
+      "positives": 4510,
+      "candidate_filter_recall": 0.942136
+    },
+    "1mix_A": {
+      "pairs": 89718,
+      "origin_graphs": 86,
+      "positives": 5833,
+      "candidate_filter_recall": 0.953304
+    },
+    "2qt4_A": {
+      "pairs": 89982,
+      "origin_graphs": 149,
+      "positives": 4509,
+      "candidate_filter_recall": 0.966537
+    }
+  },
+  "results": {
+    "1mix_A": {
+      "CatBoost_independent": {
+        "auc": 0.922944,
+        "average_precision": 0.442963,
+        "brier": 0.044827,
+        "logloss": 0.149099
+      },
+      "option_MLP_T0": {
+        "auc": 0.909609,
+        "average_precision": 0.386461,
+        "brier": 0.04766,
+        "logloss": 0.159164
+      },
+      "relation_diffusion_T3": {
+        "auc": 0.909782,
+        "average_precision": 0.386125,
+        "brier": 0.047591,
+        "logloss": 0.159403
+      },
+      "constant_train_frequency": {
+        "auc": 0.5,
+        "average_precision": 0.065015,
+        "brier": 0.060848,
+        "logloss": 0.241085
+      }
+    },
+    "2qt4_A": {
+      "CatBoost_independent": {
+        "auc": 0.923658,
+        "average_precision": 0.393777,
+        "brier": 0.036624,
+        "logloss": 0.12625
+      },
+      "option_MLP_T0": {
+        "auc": 0.904763,
+        "average_precision": 0.358275,
+        "brier": 0.037996,
+        "logloss": 0.135261
+      },
+      "relation_diffusion_T3": {
+        "auc": 0.910744,
+        "average_precision": 0.379168,
+        "brier": 0.037272,
+        "logloss": 0.132401
+      },
+      "constant_train_frequency": {
+        "auc": 0.5,
+        "average_precision": 0.05011,
+        "brier": 0.04765,
+        "logloss": 0.199331
+      }
+    }
+  },
+  "training_epoch_losses": {
+    "T0": [
+      {
+        "epoch": 1,
+        "training_loss": 0.617167
+      },
+      {
+        "epoch": 2,
+        "training_loss": 0.23373
+      },
+      {
+        "epoch": 3,
+        "training_loss": 0.158092
+      },
+      {
+        "epoch": 4,
+        "training_loss": 0.147508
+      },
+      {
+        "epoch": 5,
+        "training_loss": 0.142796
+      },
+      {
+        "epoch": 6,
+        "training_loss": 0.140023
+      },
+      {
+        "epoch": 7,
+        "training_loss": 0.138049
+      },
+      {
+        "epoch": 8,
+        "training_loss": 0.13649
+      },
+      {
+        "epoch": 9,
+        "training_loss": 0.135254
+      },
+      {
+        "epoch": 10,
+        "training_loss": 0.134228
+      },
+      {
+        "epoch": 11,
+        "training_loss": 0.133446
+      },
+      {
+        "epoch": 12,
+        "training_loss": 0.132637
+      }
+    ],
+    "T3": [
+      {
+        "epoch": 1,
+        "training_loss": 0.592509
+      },
+      {
+        "epoch": 2,
+        "training_loss": 0.283968
+      },
+      {
+        "epoch": 3,
+        "training_loss": 0.201082
+      },
+      {
+        "epoch": 4,
+        "training_loss": 0.181295
+      },
+      {
+        "epoch": 5,
+        "training_loss": 0.175507
+      },
+      {
+        "epoch": 6,
+        "training_loss": 0.172496
+      },
+      {
+        "epoch": 7,
+        "training_loss": 0.170307
+      },
+      {
+        "epoch": 8,
+        "training_loss": 0.168511
+      },
+      {
+        "epoch": 9,
+        "training_loss": 0.167057
+      },
+      {
+        "epoch": 10,
+        "training_loss": 0.165887
+      },
+      {
+        "epoch": 11,
+        "training_loss": 0.165044
+      },
+      {
+        "epoch": 12,
+        "training_loss": 0.164144
+      }
+    ]
+  }
+}
