@@ -1,0 +1,120 @@
+name: GPT playground R8 T0 vs T3 direct on Muse 591546 rows
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_r8_t0_t3_campaign.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  direct-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: "0"
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency stack and fixed MiniTopol revision
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2"
+          mkdir -p output
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Restore original ATLAS MiniTopol A data and check SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p incoming/atlas "$ATLAS_EXPERIMENT_DIR/workspace"
+          gh release download gpt-playground-atlas-20261119-v1 \
+            --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' \
+            --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Download exactly R8 original trained T0/T3/gate checkpoints
+        run: |
+          set -euo pipefail
+          mkdir -p incoming/r8
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'ROD_full_*.pt' --pattern SHA256SUMS.txt \
+            --dir incoming/r8
+          (cd incoming/r8 && grep 'ROD_full_.*\.pt' SHA256SUMS.txt | sha256sum -c -)
+          ls -lh incoming/r8
+      - name: Preflight exact source syntax
+        run: |
+          python -m py_compile \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_t0_t3_campaign_replay.py'
+      - name: Reconstruct 567 origin graphs and evaluate T0/T3 in matched rows
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_t0_t3_campaign_replay.py' \
+            --checkpoints incoming/r8 --out output \
+            2>&1 | tee output/replay.log
+      - name: Preserve all diagnostic results, even on mismatch or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rod-r8-muse-t0-t3-direct-${{ github.run_id }}
+          path: output/
+          compression-level: 3
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Publish verified scientific measurements into playground branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, json, os, subprocess
+          from pathlib import Path
+          r=json.loads(Path("output/r8_t0_t3_campaign_replay.json").read_text())
+          assert r["all_expected_counts_match"] is True
+          assert r["observed_counts"]["rows"] == 591546
+          assert r["observed_counts"]["positives"] == 38993
+          assert r["observed_counts"]["discarded_rows"] == 29414
+          assert r["observed_counts"]["discarded_positives"] == 8
+          root="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/r8_t0_t3_campaign"
+          for name in ("r8_t0_t3_campaign_replay.json",
+                       "r8_t0_t3_origin_diagnostics.json"):
+              f=Path("output")/name
+              target=root+"/"+name
+              payload={
+                  "message":"Publish verified R8 T0/T3 comparison on all original Muse campaign rows",
+                  "branch":os.environ["GITHUB_REF_NAME"],
+                  "content":base64.b64encode(f.read_bytes()).decode("ascii")
+              }
+              result=subprocess.run(
+                  ["gh","api","-X","PUT",
+                   "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+target,
+                   "--input","-"],
+                  input=json.dumps(payload),capture_output=True,text=True)
+              if result.returncode:
+                  raise RuntimeError(target+" "+result.stderr[-2000:])
+              print("PUBLISHED",target,flush=True)
+          PY
+      - name: Save model/data audit and complete output as a release
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum *.json *.txt *.log > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-r8-t0-t3-direct-$GITHUB_RUN_ID"
+          gh release create "$TAG" --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY" \
+            --title "R8 T0 vs T3 on original 591546 Muse evaluation rows" \
+            --notes "Original R8 frozen checkpoints and identical selected graph, full ATLAS 1mix_A R1-R3 567 origins, campaign row count/positives/gate drop checked, AUC/Brier/LogLoss. Experimental comparison."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
