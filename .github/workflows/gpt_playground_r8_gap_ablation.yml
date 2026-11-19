@@ -49,7 +49,7 @@ jobs:
           echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
           unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
           ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
-          test "$(find atlas-ws/storage -name manifest.json | wc -l)" -eq 18
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
       - name: Python source validation
         run: |
           python -m py_compile \
