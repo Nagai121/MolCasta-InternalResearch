@@ -48,6 +48,8 @@ jobs:
           unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
           test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
           cp dependencies-frozen.txt output/dependencies-frozen.txt
+      - name: Check experimental script syntax
+        run: python -m py_compile 'GPT遊び場/ATLAS-実軌道-2026-11-19/explore_gate_objectives.py'
       - name: Train gate, ROD T0/T3 and CatBoost on real ATLAS trajectories
         env:
           OBJECTIVE: ${{ matrix.objective }}
@@ -83,7 +85,8 @@ jobs:
           for protein,cells in r["test_results"].items():
               for name,entry in cells.items():
                   assert 0<=entry["screen_recall"]<=1
-                  assert entry["formation_events_in_physical_space"] if False else True
+                  assert entry["full_events"] >= entry["retained_events"] >= 0
+                  assert entry["retained_options"] >= 0
           essentials={}
           for protein, cells in r["test_results"].items():
               essentials[protein]={}
