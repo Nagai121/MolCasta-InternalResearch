@@ -60,6 +60,8 @@ def main():
             if test=="1mix_A" and record["auc"]>best:best=record["auc"]
         atomic(out/"metrics.json",dict(records=records,reference_auc=.9293,best_screen_auc=best,notes="Fixed fusion weights, not optimized on test labels. Relation arm is 14-feature GBM proxy, not a full R8 ROD implementation."))
         print(test,records[-7:],flush=True)
+        with (out/"rounds.jsonl").open("a") as fh:
+            fh.write(json.dumps(dict(round=iteration+1,test=test,results=records[-7:]))+"\\n")
       iteration+=1
       print("completed iteration",iteration,"arms",len(records),flush=True)
     print("completed",len(records),"arms",flush=True)
