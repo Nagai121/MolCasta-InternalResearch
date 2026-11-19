@@ -1,0 +1,117 @@
+name: GPT playground ROD R5-R8 relationship and screening experiments
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_rod_relation_loops.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_relation_loops.py
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: r5-residual-logits
+            mode: residual
+            steps: 3
+            hybrid: 0.30
+            hb: 1800
+            contact: 6000
+          - tag: r6-symmetric-endpoints
+            mode: endpoint
+            steps: 3
+            hybrid: 0.30
+            hb: 1800
+            contact: 6000
+          - tag: r7-deeper-five-updates
+            mode: residual
+            steps: 5
+            hybrid: 0.30
+            hb: 1800
+            contact: 6000
+          - tag: r8-larger-candidate-pool
+            mode: baseline
+            steps: 3
+            hybrid: 0.20
+            hb: 2400
+            contact: 9000
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU PyTorch and MiniTopol
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4" "catboost>=1.2"
+      - name: Restore original real ATLAS source data
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace" output
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Evaluate full all-atom ROD optimization experiment
+        env:
+          TRIAL: ${{ matrix.tag }}
+          MODE: ${{ matrix.mode }}
+          STEPS: ${{ matrix.steps }}
+          HYBRID: ${{ matrix.hybrid }}
+          HB: ${{ matrix.hb }}
+          CONTACT: ${{ matrix.contact }}
+        run: |
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/rod_full_options_relation_loops.py' \
+            --trial "$TRIAL" --context --hidden 96 \
+            --relation-mode "$MODE" --relation-steps "$STEPS" \
+            --model-epochs 18 --gate-pos-weight 12 \
+            --hybrid-fraction "$HYBRID" --top-contact "$CONTACT" \
+            --top-hb "$HB" --top-salt 512 --gate-epochs 8 \
+            --out output 2>&1 | tee output/execution.log
+      - name: Persist measurements and model weights
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.tag }}-artifacts
+          path: output/
+          compression-level: 3
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Publish verified checkpoints and metrics
+        if: success()
+        env:
+          TRIAL: ${{ matrix.tag }}
+          STEPS: ${{ matrix.steps }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          j=json.load(open("output/ROD_full_experiment_report.json"))
+          assert j["training_postscreen_options"]>0
+          assert j["improvement_params"]["relation_steps"]==int(os.environ["STEPS"])
+          assert len(j["test_results"])==2
+          assert all(c["reload_verified"] for c in j["checkpoints"].values())
+          assert all(len(v)==15 for v in j["test_results"].values())
+          print("VERIFIED",j["trial"],j["training_postscreen_options"])
+          PY
+          (cd output && sha256sum ROD_full* execution.log > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-loops-20261119-$TRIAL"
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Experimental ROD optimization $TRIAL" \
+              --notes "Real ATLAS protein-heavy-atom expansion, learned screening and time/phenomenon conditioned relational diffusion. Comparison CatBoost/T0 and candidate-event recall. Experimental variant, not normative MolCasta architecture."
+          fi
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url,assets --jq '{url:.url,files:(.assets|length)}'
