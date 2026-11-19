@@ -1,0 +1,258 @@
+{
+  "status": "completed",
+  "experiment": "Muse documented iteration9 + frozen original R8 T3 refinement",
+  "run_type": "real ATLAS trajectories, original frozen R8 predictions",
+  "validation_protein": "2qt4_A",
+  "test_protein": "1mix_A",
+  "iteration9_parameters": {
+    "kind": "base+rich",
+    "max_iter": 2146,
+    "lr": 0.040671407048945535,
+    "leaves": 31,
+    "min_leaf": 97,
+    "l2": 0.36318733227681754,
+    "cap": 120000,
+    "seed": 30327,
+    "ntrain": 13
+  },
+  "validation_training_counts": {
+    "1bgf_A": 120000,
+    "1ifg_A": 120000,
+    "1j8r_A": 120000,
+    "1msc_A": 120000,
+    "1qw2_A": 120000,
+    "2b0a_A": 120000,
+    "2cg7_A": 120000,
+    "2j6b_A": 120000,
+    "2qev_A": 120000,
+    "2w0g_A": 120000,
+    "3hvv_A": 120000,
+    "5ydn_A": 120000
+  },
+  "validation_rows": 95237,
+  "test_rows": 591546,
+  "test_positive": 38993,
+  "exact_test_identity_match": {
+    "replica": true,
+    "origin": true,
+    "pairkey": true,
+    "label": true
+  },
+  "original_R8_test": {
+    "auc": 0.9028791880935766,
+    "brier": 0.047944024205207825,
+    "logloss": 0.1632571816444397,
+    "auprc": 0.3795227767554048,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "validation_R8": {
+    "auc": 0.8479761784991932,
+    "brier": 0.03829292953014374,
+    "logloss": 0.18134881556034088,
+    "auprc": 0.3310247890900798,
+    "rows": 95237,
+    "positives": 4718
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "kind": "original_iteration9",
+      "validation": {
+        "auc": 0.9236668657119528,
+        "brier": 0.03626053035259247,
+        "logloss": 0.12505479156970978,
+        "auprc": 0.39041210438552804,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9285940356918274,
+        "brier": 0.04422035068273544,
+        "logloss": 0.1459278017282486,
+        "auprc": 0.46976299609609246,
+        "rows": 591546,
+        "positives": 38993
+      }
+    },
+    {
+      "round": 2,
+      "kind": "fixed_R8_blend",
+      "chosen": {
+        "variant": "logit_retained",
+        "weight": 0.2
+      },
+      "validation": {
+        "auc": 0.9261065613428953,
+        "brier": 0.0360102616250515,
+        "logloss": 0.12400343269109726,
+        "auprc": 0.40036080719592815,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9286669308664327,
+        "brier": 0.04420797526836395,
+        "logloss": 0.1460290402173996,
+        "auprc": 0.4684897234258588,
+        "rows": 591546,
+        "positives": 38993
+      }
+    },
+    {
+      "round": 3,
+      "kind": "replica_crossfit_R8_correction",
+      "baseline_calibrator": {
+        "kind": "calibration",
+        "C": 0.01,
+        "validation_cv": {
+          "auc": 0.9234666730693843,
+          "brier": 0.03626161441206932,
+          "logloss": 0.12534911930561066,
+          "auprc": 0.39010186313328943,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      "chosen_R8_calibrator": {
+        "kind": "R8_contextual",
+        "C": 1.0,
+        "validation_cv": {
+          "auc": 0.9268792802165043,
+          "brier": 0.0357707180082798,
+          "logloss": 0.12289581447839737,
+          "auprc": 0.39971305988422745,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      "test_without_R8": {
+        "auc": 0.928594035622208,
+        "brier": 0.04423500970005989,
+        "logloss": 0.14599604904651642,
+        "auprc": 0.4697629919992609,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "test_with_R8": {
+        "auc": 0.9271371847763817,
+        "brier": 0.0446961484849453,
+        "logloss": 0.14758719503879547,
+        "auprc": 0.4629383755837011,
+        "rows": 591546,
+        "positives": 38993
+      }
+    }
+  ],
+  "all_final_candidates": [
+    {
+      "name": "original_iteration9",
+      "validation": {
+        "auc": 0.9236668657119528,
+        "brier": 0.03626053035259247,
+        "logloss": 0.12505479156970978,
+        "auprc": 0.39041210438552804,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9285940356918274,
+        "brier": 0.04422035068273544,
+        "logloss": 0.1459278017282486,
+        "auprc": 0.46976299609609246,
+        "rows": 591546,
+        "positives": 38993
+      }
+    },
+    {
+      "name": "fixed_R8_blend",
+      "validation": {
+        "auc": 0.9261065613428953,
+        "brier": 0.0360102616250515,
+        "logloss": 0.12400343269109726,
+        "auprc": 0.40036080719592815,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9286669308664327,
+        "brier": 0.04420797526836395,
+        "logloss": 0.1460290402173996,
+        "auprc": 0.4684897234258588,
+        "rows": 591546,
+        "positives": 38993
+      }
+    },
+    {
+      "name": "calibration_control",
+      "validation": {
+        "auc": 0.9234666730693843,
+        "brier": 0.03626161441206932,
+        "logloss": 0.12534911930561066,
+        "auprc": 0.39010186313328943,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.928594035622208,
+        "brier": 0.04423500970005989,
+        "logloss": 0.14599604904651642,
+        "auprc": 0.4697629919992609,
+        "rows": 591546,
+        "positives": 38993
+      }
+    },
+    {
+      "name": "R8_crossfit_correction",
+      "validation": {
+        "auc": 0.9268792802165043,
+        "brier": 0.0357707180082798,
+        "logloss": 0.12289581447839737,
+        "auprc": 0.39971305988422745,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9271371847763817,
+        "brier": 0.0446961484849453,
+        "logloss": 0.14758719503879547,
+        "auprc": 0.4629383755837011,
+        "rows": 591546,
+        "positives": 38993
+      }
+    }
+  ],
+  "chosen_by_validation": "R8_crossfit_correction",
+  "chosen_test": {
+    "auc": 0.9271371847763817,
+    "brier": 0.0446961484849453,
+    "logloss": 0.14758719503879547,
+    "auprc": 0.4629383755837011,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "improvement_over_iteration9": {
+    "auc": -0.0014568509154456732,
+    "brier": 0.0004757978022098541,
+    "logloss": 0.001659393310546875,
+    "auprc": -0.006824620512391355
+  },
+  "controls": {
+    "original_iteration9_test_predictions_from": "GitHub run 44568425238 saved matched_predictions.npz",
+    "original_R8_test_predictions_from": "GitHub run 44568425238 saved matched_predictions.npz",
+    "R8_selected_mask_from": "GitHub run 44568425238 saved r8_matched_row_predictions.npz",
+    "validation_iteration9_fit": "12 proteins excluding validation 2qt4_A; same 118 input features, 120000 max per protein and documented iteration9 hyperparameters",
+    "validation_R8": "Original trained R8 gate and T3 reloaded, run on 2qt4_A; same validation rows as trial38 R8 hybrid study",
+    "test_is_development_protein": true,
+    "validation_2qt4_seen_in_original_test_iteration9_training": true,
+    "scalar_box_historical_semantics": true
+  },
+  "caveats": [
+    "Development protein 1mix_A was previously used during the campaign; not a pristine holdout.",
+    "Validation trial9 fit excludes 2qt4_A, but the saved 13-protein final iteration9 model includes 2qt4_A.",
+    "Validation uses every-20th-frame subset for 2qt4_A, while test 1mix_A uses all frame origins.",
+    "The R8 checkpoint itself is frozen; this experiment improves the iteration9+R8 combination, not the internal R8 training.",
+    "The original data pipeline retained the scalar x-box bug in some training proteins; 1mix_A labels are unaffected."
+  ],
+  "seconds": 2026.2
+}
