@@ -317,3 +317,166 @@ fitted to the same series it decodes and is biased toward
 the model's own smoothness, so F4 is a consistency check on
 F3's reading, not independent proof; the independent
 evidence remains F3's held-out likelihood.
+
+## Trial F3-HB: hidden two-state model of the hydrogen-bond state series (formation-side label noise)
+
+Registered 2026-11-19 (dissociation thread), as this thread's
+assignment in the diagnosis round ordered by Echizen. The
+method is F3's, applied unchanged to the formation side: F3
+showed that the salt-bridge dissociation anomaly (excess
+ultra-short dwells, overdispersed dwell times) is mostly
+label flicker -- a near-memoryless true process read through
+a noisy distance rule. The formation side has never been
+measured this way. Audit 3 already showed that hydrogen-bond
+prediction errors concentrate within 0.3 A of the 3.5 A label
+boundary (60-70% of errors on both tasks). Question: how
+much of the formation-side label is flicker, i.e. what share
+of the single-structure formation ceiling (AUC about 0.92)
+could be label-definition noise rather than information
+missing from the input? Same category as F3: a measurement
+trial; it changes no evaluation protocol and builds no
+predictor. Trial K remains withdrawn pending Echizen's
+decision; this registration does not touch it.
+
+Data (fixed): the 12 non-test proteins x 3 replicas (1mix_A
+and 2qt4_A excluded, as in F/F2/F3). Pair definition and
+label rule exactly as phenomena.build_phen "hb": donors are
+backbone N (non-PRO), DONOR_N side-chain nitrogens and
+DONOR_O side-chain oxygens; acceptors are backbone O (plus
+OXT) and ACCEPTOR_O side-chain oxygens; bonded = donor-
+acceptor distance <= 3.5 A between different residues,
+distances under the established scalar-box convention
+(box[0], cubic minimum image) used by the phen labels, 100
+ps frames, full 1001-frame series per replica. Population:
+pairs ever bonded within a replica; qualifying pairs have
+>= 30 completed bonded dwells in that replica's series,
+with F2/F3's completed-dwell counting. If fewer than 50
+pairs qualify, the trial is reported as underpowered and no
+classification is claimed (F2's rule).
+
+Models (fixed): exactly F3's. M0: the observed series is
+the true process, a two-state Markov chain with the pair's
+own transition rates. M1: a hidden two-state Markov chain
+(per-pair transition rates) observed through per-state
+emission error probabilities shared across pairs, fitted by
+maximum likelihood (Baum-Welch, direct numpy implementation,
+restarts at shared-emission inits 0.02 / 0.05 / 0.10 / 0.20,
+best fit likelihood kept).
+
+Comparison (fixed): held-out log-likelihood, as in F3. Each
+pair's series is split in half in time; parameters are
+fitted on the first half, and both models score the
+conditional likelihood of the second half given the first.
+M1 is supported only if the total held-out log-likelihood
+improves over M0 AND the improvement is positive for >= 60%
+of qualifying pairs.
+
+Readings (fixed in advance):
+- M1 supported and the median hidden dwell CV is within
+  [0.85, 1.18] for BOTH the bound and the unbound hidden
+  states: the formation-side labels are also flicker around
+  a near-memoryless true process (verdict: label flicker).
+- M1 supported but either hidden state's median dwell CV
+  exceeds 1.18: fast sub-state structure sits in the true
+  process on that side, not (only) in the label.
+- M1 not supported out-of-sample: the hidden two-state form
+  is not the right model shape for these series.
+
+Reported either way (descriptives fixed in advance):
+1. The fitted shared emission error rates e0 (observed
+   bonded given truly unbound) and e1 (observed unbound
+   given truly bound) -- they price the label noise of the
+   distance rule on the formation side.
+2. Observed fractions of 1-frame dwells for bound and for
+   unbound dwells, against the geometric prediction at each
+   pair's own mean, and the M1-implied observed 1-frame
+   fractions by simulation (F3's procedure, both states).
+3. Hidden dwell means and CVs for both hidden states.
+4. Lag-10 label audit (descriptive, model-dependent): refit
+   M1 on the FULL series (as F4), decode by Viterbi, and
+   over phen-style origins (stride 5, from frame 20,
+   qualifying pairs only, origins with observed state 0 and
+   t + 10 within the series) report (a) the share of
+   observed-positive formation labels (observed 1 at t+10)
+   whose decoded state at t+10 is 0 -- the flicker share of
+   positive labels; (b) the share of observed-negative
+   labels whose decoded state at t+10 is 1; (c) the share
+   of origins whose decoded state at the origin is 1
+   (origin contamination). These price how much of the
+   lag-10 formation label is label noise under the fitted
+   model; they are not a decomposition of the AUC ceiling
+   and will not be reported as one.
+
+Caveats (recorded in advance): (i) the qualifying population
+is the frequently switching subpopulation; pairs that form
+rarely sit outside this measurement (they also generate few
+flicker events). The lag-10 shares are for this population.
+(ii) The decoded-label audit carries F4's circularity
+caveat: the decoder is fitted to the series it decodes and
+is biased toward the model's own smoothness; the
+independent evidence is the held-out likelihood. (iii) The
+test proteins are excluded, as in F3; reading the fitted
+flicker rates as properties of the distance rule that also
+hold on the test proteins is an assumption, stated as such.
+
+## Audit 8: where dissociation errors concentrate
+
+Registered 2026-11-19 (dissociation thread), as the second
+assignment in the diagnosis round ordered by Echizen. Audit
+category: it builds no predictor and changes no evaluation
+protocol; it re-generates the dissociation predictions under
+trial G's exact protocol (G's per-sample prediction caches
+were deleted on completion, so the predictions are recomputed
+with diss_calib's loaders, cap and GBM settings, and the
+headline metrics are checked against results_calib.json raw
+values before any slicing is read) and cuts the per-sample
+errors along fixed dimensions.
+
+Cells: phenomena HB and salt; arms base and base+win (HB) /
+base+hist (salt), with the reading centred on the best arms;
+tests 1mix_A and 2qt4_A; lags 10 / 50 / 200 / 900 (1 / 5 /
+20 / 90 ns). The outcome is the dissociation event (bond
+absent at t+lag), as in G. Per-sample errors: log-loss
+contribution, Brier contribution, and the hard error at
+threshold 0.5.
+
+Slices (fixed in advance; slice variables are origin-time
+quantities):
+- Protein and lag: the 8 headline cells per phenomenon/arm.
+- Origin distance: HB donor-acceptor distance bins
+  <= 3.0 / 3.0-3.3 / 3.3-3.5 A; salt minimum charged distance
+  bins <= 3.2 / 3.2-3.7 / 3.7-4.0 A.
+- Bond age at origin (frames bonded through the past-50-frame
+  record; w50_runlen for HB, age50 for salt): bins <= 5 /
+  6-20 / 21-49 / >= 50 (50 = bonded through the whole 5 ns
+  record).
+- Past bonded fraction (w50_frac35 for HB, frac50 for salt):
+  bins <= 0.8 / 0.8-0.95 / 0.95-<1.0 / = 1.0.
+- Exposure: HB burial (burial_donor + burial_acceptor) and
+  salt SASA (sasa_q_p + sasa_q_n from the salt2 caches, rows
+  aligned to phen_salt as in load_salt), each in tertiles of
+  the pooled test rows of that phenomenon.
+- Predicted probability: per-cell deciles of p, log-loss
+  share only.
+- Concentration summaries per cell: the share of total log
+  loss held by the top 10% and top 25% of samples ranked by
+  log-loss contribution. For HB only, additionally per-pair:
+  samples grouped by (replica, donor atom, acceptor atom)
+  from the win caches, mean log loss per pair pooled over
+  lags, and the share of total log loss held by the top 10%
+  of pairs. (Salt rows carry no pair identity in the phen
+  caches, so the per-pair cut is HB-only; recorded as a data
+  limitation, not a finding.)
+
+Per slice bin, report: n, share of samples, dissociation
+rate, mean predicted probability, AUC within the bin (only
+when both classes are present and n >= 50), mean log loss,
+mean Brier, hard error rate, and share of the cell's total
+log loss.
+
+Reading (fixed in advance): a slice dimension is called
+concentrating for a phenomenon's best arm if in at least 3
+of its 8 cells either some bin holding <= 25% of samples
+holds >= 50% of the cell's total log loss, or some bin's
+mean log loss is >= 2x the cell mean with n >= 200. All
+tables are reported regardless of the reading.
