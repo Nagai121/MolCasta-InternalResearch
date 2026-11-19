@@ -83,10 +83,10 @@ def extract_replicate(protein: str, replica: int):
     raw_candidates = 0
     for t in range(49, len(p) - 10, 5):
         current_distance = exp.distance(
-            p[t, d_at, None, :] - p[t, None, a_at, :], boxes[t])
+            p[t][d_at][:, None, :] - p[t][a_at][None, :, :], boxes[t])
         initial_formed = (current_distance <= 3.5) & cross
         future = exp.distance(
-            p[t + 10, d_at, None, :] - p[t + 10, None, a_at, :],
+            p[t + 10][d_at][:, None, :] - p[t + 10][a_at][None, :, :],
             boxes[t + 10])
         future_new = (future <= 3.5) & (~initial_formed) & cross
         filter_possible += int(future_new.sum())
