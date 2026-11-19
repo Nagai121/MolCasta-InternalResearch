@@ -1,0 +1,88 @@
+name: GPT playground AUC 0.93 - add independent ATLAS proteins
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_sweep093_moreproteins.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/sweep_093_round4_moreproteins.py
+jobs:
+  extended:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MiniTopol and ensemble models
+        run: |
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4" "catboost>=1.2" "xgboost>=3.0" "lightgbm>=4.0"
+      - name: Retrieve and verify archived MiniTopol A base data
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace"
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Acquire and convert more ATLAS proteins, train competing algorithms
+        run: |
+          mkdir -p output
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/sweep_093_round4_moreproteins.py' 2>&1 | tee output/execution.log
+          cp atlas_experiment/extended_proteins_report.json output/
+          cp atlas_experiment/extended_preds_*.npz output/
+      - name: Package additional real-data sources and converted A only
+        run: |
+          set -eu
+          mkdir -p output/extra-workspace/trajectories output/extra-original
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          r=json.loads(Path("atlas_experiment/extended_proteins_report.json").read_text())
+          w=Path("atlas_experiment/workspace")
+          for p in r["new_proteins"]:
+              source=w/"sources"/"ATLAS"/f"{p}-analysis"/f"{p}_analysis.zip"
+              if source.is_file():
+                  shutil.copy2(source,Path("output/extra-original")/source.name)
+              for rep in (1,2,3):
+                  directory=w/"trajectories"/f"atlas-{p}-analysis-R{rep}"
+                  if (directory/"manifest.json").is_file():
+                      shutil.copytree(directory,Path("output/extra-workspace/trajectories")/directory.name)
+          shutil.copy2(w/"integrated.duckdb",Path("output/extra-workspace/integrated.duckdb"))
+          PY
+          cd output
+          zip -q -0 -r ATLAS-extra-original.zip extra-original/
+          zip -q -0 -r MiniTopol-extra-A-workspace.zip extra-workspace/
+          sha256sum ATLAS-extra-original.zip MiniTopol-extra-A-workspace.zip extended_proteins_report.json > SHA256SUMS.txt
+          ls -lh ATLAS-extra-original.zip MiniTopol-extra-A-workspace.zip
+      - name: Persist additional real input data and MiniTopol A in repository Release
+        run: |
+          set -eu
+          TAG=gpt-playground-atlas-extra-20261119-v1
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "GPT遊び場: additional ATLAS training proteins" --notes "Extra ATLAS analysis real-MD proteins, MiniTopol-converted A plus catalog and model results. Requires the base 18 trajectories from gpt-playground-atlas-20261119-v1. Source: ATLAS CC BY-NC 4.0."
+          fi
+          gh release upload "$TAG" output/ATLAS-extra-original.zip output/MiniTopol-extra-A-workspace.zip output/extended_proteins_report.json output/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '{url:.url,assets:[.assets[].name]}'
+      - name: Upload execution metrics and predictions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-playground-sweep093-extra-proteins-report
+          path: |
+            output/extended_proteins_report.json
+            output/extended_preds_*.npz
+            output/execution.log
+            output/SHA256SUMS.txt
+          retention-days: 14
+          if-no-files-found: warn
