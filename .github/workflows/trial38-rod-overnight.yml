@@ -1,0 +1,42 @@
+name: Trial38 ROD overnight
+on:
+  push:
+    branches: [research/trial38-rod-overnight-20261120]
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Maximum search hours"
+        default: "5"
+        required: true
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scikit-learn
+      - name: Obtain campaign data
+        env:
+          CAMPAIGN_PART_URLS: ${{ secrets.CAMPAIGN_PART_URLS }}
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,urllib.request
+          p=pathlib.Path("campaign_parts");p.mkdir(exist_ok=True)
+          urls=json.loads(os.getenv("CAMPAIGN_PART_URLS") or "{}")
+          proteins="1bgf_A 1ifg_A 1j8r_A 1mix_A 1msc_A 1qw2_A 2b0a_A 2cg7_A 2j6b_A 2qev_A 2qt4_A 2w0g_A 3hvv_A 5ydn_A".split()
+          for protein in proteins:
+              if protein not in urls:
+                  raise RuntimeError(f"Missing CAMPAIGN_PART_URLS entry for {protein}; no synthetic data substituted")
+              urllib.request.urlretrieve(urls[protein],p/(protein+".npz"))
+          PY
+      - name: Run bounded hybrid search
+        run: python code/trial38_rod_overnight.py --data campaign_parts --hours 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trial38-rod-results
+          path: overnight_results/
+          if-no-files-found: warn
