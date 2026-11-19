@@ -6,6 +6,7 @@ on:
       - research/gpt-playground-rod-exploration-20261119
     paths:
       - .github/workflows/gpt_playground_trial38_vs_r8_checkpoint.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_checkpoint_vs_frozen_r8.py
   workflow_dispatch:
 
 permissions:
@@ -103,9 +104,14 @@ jobs:
           from pathlib import Path
           folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/trial38_vs_original_r8"
           for name in ("trial38_vs_r8.json","trial38_vs_r8.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              existing=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],
+                                      capture_output=True,text=True)
               payload={"message":"Publish actually executed trial38 checkpoint vs frozen R8 on same 591546 rows",
                        "branch":os.environ["GITHUB_REF_NAME"],
                        "content":base64.b64encode(Path("output",name).read_bytes()).decode("ascii")}
+              if existing.returncode == 0:
+                  payload["sha"]=json.loads(existing.stdout)["sha"]
               p=subprocess.run(["gh","api","-X","PUT",
                      "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name,
                      "--input","-"],input=json.dumps(payload),text=True,capture_output=True)
