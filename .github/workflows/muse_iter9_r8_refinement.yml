@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
-      GH_TOKEN: \${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
       ATLAS_EXPERIMENT_DIR: atlas_experiment
       PYTHONHASHSEED: '0'
       OPENBLAS_NUM_THREADS: '2'
@@ -87,7 +87,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: muse-iter9-r8-refinement-\${{ github.run_id }}
+          name: muse-iter9-r8-refinement-${{ github.run_id }}
           path: output/
           retention-days: 90
           compression-level: 3
