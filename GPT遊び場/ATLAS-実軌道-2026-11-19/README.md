@@ -72,3 +72,8 @@ MiniTopolのPython環境（numbaを含む）と `scikit-learn` が必要です�
 - 未知テスト1mix_Aは4モデルの平均でAUC **0.925225**、2qt4_Aは単体CatBoost深さ8で **0.925507**。学習タンパク質3種、選択用1種、最終テスト2種を分離。
 - 内部検証の最高値はCatBoost深さ8でAUC 0.925116。92特徴量の生成および9モデル比較に成功。
 - 目標の0.93には届いていないため、別ラウンドで連続教師信号・重み付け・追加ATLASタンパク質などを検証する。後続の同じ2タンパク質への繰り返し評価は、独立した最終検証としては扱わない。
+
+## 変換前のAF監査（11タンパク質、33実軌道）
+
+[ATLAS原本XTCヘッダーの直接読み取りによるAF集計](./AF_exact_xtc_headers_analysis.json)：学習9タンパク質・27軌道の入力XTCを基準とした **165,552,387 AF**、評価2タンパク質を含めた11種類・33軌道の入力合計 **179,480,301 AF**。MiniTopol A表現に変換後のAFとは区別。6sup_Aだけで100,231,131 AFを占めます。元のATLAS `analysis` XTCに含まれる原子数の集計であり、完全な溶媒込み `total` 軌道のAFではありません。監査の[Actions実行](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44485210559)は成功済みです。
+
