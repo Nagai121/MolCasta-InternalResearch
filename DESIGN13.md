@@ -107,3 +107,54 @@ and tasks?
   0.60-0.70 band, boundary concentration is a generic property of
   distance-rule labels. If markedly lower, their errors are mostly
   discrimination failures away from the boundary.
+
+## D4. Where the errors concentrate (added 2026-11-19, before running)
+
+Question: splitting the errors of existing-protocol predictions by
+protein, horizon, input-time pair properties, and predicted-probability
+range — where does the error mass sit? (The boundary-distance axis is
+covered by D3 and is not repeated here.)
+
+Concentration measure (fixed): for every bin of every axis, report
+n, error count, error rate, share of all errors, share of all samples,
+and the ratio (error share / sample share). A bin with ratio >= 1.5
+counts as a concentration. Errors are threshold-0.5 classification
+errors, as in audit 3.
+
+- Axis 1, protein: leave-one-protein-out rotation over all 14
+  proteins, grid protocol (phen-cache base features, HistGBM
+  400 / 0.06 / 63, seed 0, cap 40,000 per training protein), cells =
+  {hb, salt, contact} x {formation, dissociation} x lag 10 frames.
+  Per protein: n, positive rate, error rate, AUC, Log Loss, error
+  share vs sample share.
+- Axis 2, horizon: from D2's saved test predictions (diag/d2_preds/,
+  test 1mix_A, all lags, incl. persistence rows): error rate and
+  error share per lag, per phenomenon x task.
+- Axis 3, pair properties at input time (HB only; win caches carry
+  the needed identity): tests {1mix_A, 2qt4_A}, tasks {formation,
+  dissociation}, lags {10, 50}, base+win GBM (window_eval config,
+  pooled cap 150,000, seed 0 — audit 3's setup). Bins:
+  - donor-acceptor distance at t (base feature d_DA):
+    [0, 3.5), [3.5, 4.5), [4.5, 5.5), [5.5, 6.0].
+  - donor class x acceptor class, from the phenomena enumeration
+    (donor: backbone N / sidechain N / sidechain O; acceptor:
+    backbone O / sidechain O).
+  - exposure: burial_donor + burial_acceptor (base features; the
+    CA-neighbour count within 8 A, used as the exposure proxy —
+    proper SASA is HC-007's separate work), split into tertiles of
+    the evaluated rows.
+  - secondary-structure context: phi/psi of both residues at the
+    origin frame, computed from coordinates; helix region
+    phi in [-100, -30] and psi in [-80, -10]; sheet region
+    phi in [-180, -80] and psi in [80, 180]; otherwise other.
+    Pair class = both helix / both sheet / mixed or other.
+- Axis 4, probability range: from the axis-1 rotation predictions
+  and D2's saved predictions: bins of the predicted probability of
+  the true label direction [0, 0.1), [0.1, 0.3), [0.3, 0.5),
+  [0.5, 0.7), [0.7, 0.9), [0.9, 1.0]; plus the confident-error mass:
+  errors whose predicted probability for the predicted class is
+  >= 0.9, as a share of all errors.
+- Reading (fixed): name the axes and bins where the ratio reaches
+  1.5, with the protein axis read first (a single-protein
+  concentration would qualify every other axis). If no axis reaches
+  1.5, the reading is that the errors are diffuse, not concentrated.
