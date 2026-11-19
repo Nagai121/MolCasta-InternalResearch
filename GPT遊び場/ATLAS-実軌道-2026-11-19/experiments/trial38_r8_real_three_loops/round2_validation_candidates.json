@@ -1,0 +1,194 @@
+[
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0,
+    "valid": {
+      "auc": 0.9205938093670665,
+      "brier": 0.0364228601114774,
+      "logloss": 0.1264922430773866,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0.05,
+    "valid": {
+      "auc": 0.9210176522396134,
+      "brier": 0.036360027912165395,
+      "logloss": 0.12628250720849313,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0.1,
+    "valid": {
+      "auc": 0.9212834619686265,
+      "brier": 0.03631097407127106,
+      "logloss": 0.1261332160428819,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0.2,
+    "valid": {
+      "auc": 0.9215334334942811,
+      "brier": 0.03625420146473535,
+      "logloss": 0.12599833162963722,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0.35,
+    "valid": {
+      "auc": 0.9212426816389857,
+      "brier": 0.03627238027579188,
+      "logloss": 0.12618041816796066,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0.5,
+    "valid": {
+      "auc": 0.9201237537828874,
+      "brier": 0.03641456427401988,
+      "logloss": 0.12683174675020922,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 0.75,
+    "valid": {
+      "auc": 0.9158127535854061,
+      "brier": 0.03692710479270968,
+      "logloss": 0.12918214722649718,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "retained",
+    "weight": 1.0,
+    "valid": {
+      "auc": 0.9045642292790956,
+      "brier": 0.03778410427773168,
+      "logloss": 0.13456013553893165,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0,
+    "valid": {
+      "auc": 0.9205938093670665,
+      "brier": 0.0364228601114774,
+      "logloss": 0.1264922430773866,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0.05,
+    "valid": {
+      "auc": 0.9208559639459551,
+      "brier": 0.03636942610688434,
+      "logloss": 0.1263588281720348,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0.1,
+    "valid": {
+      "auc": 0.920928582248846,
+      "brier": 0.03633145920804735,
+      "logloss": 0.1262970436462966,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0.2,
+    "valid": {
+      "auc": 0.9207199787803668,
+      "brier": 0.03630192672764158,
+      "logloss": 0.12637542460791903,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0.35,
+    "valid": {
+      "auc": 0.9194191176415148,
+      "brier": 0.036373631332931075,
+      "logloss": 0.1269975042746653,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0.5,
+    "valid": {
+      "auc": 0.9168118646369733,
+      "brier": 0.03658453985143772,
+      "logloss": 0.1282962871115101,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 0.75,
+    "valid": {
+      "auc": 0.9078427467404643,
+      "brier": 0.0372453961840268,
+      "logloss": 0.13267429761877123,
+      "rows": 95237,
+      "positives": 4718
+    }
+  },
+  {
+    "method": "fixed",
+    "mode": "all",
+    "weight": 1.0,
+    "valid": {
+      "auc": 0.8479761784991932,
+      "brier": 0.03829293016640831,
+      "logloss": 0.24910553270012775,
+      "rows": 95237,
+      "positives": 4718
+    }
+  }
+]
