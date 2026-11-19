@@ -1,0 +1,111 @@
+name: GPT playground ROD cluster 001 completion notification
+
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_rod_cluster001_completion_alert.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+concurrency:
+  group: gpt-rod-cluster001-completion-alert
+  cancel-in-progress: false
+
+jobs:
+  await-and-notify:
+    name: Await existing cluster and notify repository owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLUSTER_RUN_ID: "44545652466"
+      NOTIFICATION_ASSIGNEE: Nagai121
+    steps:
+      - name: Poll existing cluster run until completed
+        id: monitor
+        shell: bash
+        run: |
+          set -euo pipefail
+          while true; do
+            result="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CLUSTER_RUN_ID" \
+              --jq '[.status, (.conclusion // ""), .html_url, .head_branch] | @tsv')"
+            IFS=$'\t' read -r state conclusion link branch <<<"$result"
+            echo "CLUSTER_CHECK $(date -u +%FT%TZ) status=$state conclusion=$conclusion"
+            if [[ "$branch" != "research/gpt-playground-rod-exploration-20261119" ]]; then
+              echo "Unexpected target run branch: $branch" >&2
+              exit 1
+            fi
+            if [[ "$state" == "completed" ]]; then
+              echo "conclusion=$conclusion" >> "$GITHUB_OUTPUT"
+              echo "run_url=$link" >> "$GITHUB_OUTPUT"
+              break
+            fi
+            sleep 60
+          done
+      - name: Compose measured completion notice
+        shell: bash
+        env:
+          CONCLUSION: ${{ steps.monitor.outputs.conclusion }}
+          RUN_URL: ${{ steps.monitor.outputs.run_url }}
+        run: |
+          set -euo pipefail
+          case "$CONCLUSION" in
+            success) STATE="成功" ;;
+            failure) STATE="失敗" ;;
+            cancelled) STATE="キャンセル" ;;
+            timed_out) STATE="タイムアウト" ;;
+            *) STATE="終了（$CONCLUSION）" ;;
+          esac
+          echo "NOTIFICATION_TITLE=MolCasta ROD Cluster 001: $STATE" >> "$GITHUB_ENV"
+          {
+            echo "@Nagai121"
+            echo
+            echo "MolCasta GPT遊び場のROD自律探索クラスタ001が **$STATE** しました。"
+            echo
+            echo "- GitHub Actions: $RUN_URL"
+            echo "- 対象ブランチ: research/gpt-playground-rod-exploration-20261119"
+            echo "- 3ループの定義: 改変 → 観測 → 測定 → 論考"
+            echo
+            if [[ "$CONCLUSION" == "success" ]]; then
+              echo "全3ループの結果は、GPT遊び場の clusters/cluster_001/ にコミットされています。"
+              echo "実測の要約:"
+              echo
+              path='GPT遊び場/ATLAS-実軌道-2026-11-19/clusters/cluster_001/cluster_report.md'
+              if gh api -X GET "repos/$GITHUB_REPOSITORY/contents/$path?ref=research%2Fgpt-playground-rod-exploration-20261119" \
+                     --jq .content 2>/dev/null | base64 --decode | head -c 5000; then
+                echo
+              else
+                echo "結果要約の取得に失敗しました。ブランチ上の結果を確認してください。"
+              fi
+            else
+              echo "3ループ完了は確認できません。失敗箇所と途中成果物はActionsジョブ・Artifactsを参照。"
+            fi
+            echo
+            echo "ChatGPTの定期監視は継続しており、そちらで詳細分析を実施します。"
+            echo "AUCは選別候補内、イベント回収率は物理候補全体に対する指標です。"
+          } > completion_notice.md
+          cat completion_notice.md
+      - name: Create assigned GitHub notification issue
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The watcher has a single instance and targets a fixed workflow run.
+          # Avoid a duplicate notification issue if this job is manually rerun.
+          existing="$(gh issue list -R "$GITHUB_REPOSITORY" --state all \
+            --json title --limit 100 \
+            --jq '[.[] | select(.title == env.NOTIFICATION_TITLE)] | length')"
+          if [[ "$existing" != "0" ]]; then
+            echo "COMPLETION_NOTIFICATION_ISSUE_ALREADY_EXISTS"
+            exit 0
+          fi
+          gh issue create -R "$GITHUB_REPOSITORY" \
+            --title "$NOTIFICATION_TITLE" \
+            --assignee "$NOTIFICATION_ASSIGNEE" \
+            --body-file completion_notice.md
+          echo "COMPLETION_NOTIFICATION_ISSUE_CREATED"
