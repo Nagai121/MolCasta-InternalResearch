@@ -34,8 +34,8 @@ jobs:
           set -euo pipefail
           while true; do
             result="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CLUSTER_RUN_ID" \
-              --jq '[.status, (.conclusion // ""), .html_url, .head_branch] | @tsv')"
-            IFS=$'\t' read -r state conclusion link branch <<<"$result"
+              --jq '[.status, (.conclusion // "none"), .html_url, .head_branch] | join("|")')"
+            IFS='|' read -r state conclusion link branch <<<"$result"
             echo "CLUSTER_CHECK $(date -u +%FT%TZ) status=$state conclusion=$conclusion"
             if [[ "$branch" != "research/gpt-playground-rod-exploration-20261119" ]]; then
               echo "Unexpected target run branch: $branch" >&2
