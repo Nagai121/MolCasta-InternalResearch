@@ -66,7 +66,8 @@ def build_rich(tid):
     ar = np.arange(n)
     seq = np.abs(np.subtract.outer(ar, ar))
     CAi = idx["CA"]
-    origins = list(range(49, frames - 1, 20 if '1mix_A' not in tid else 5))  # uniform 4x training subsampling; full test
+    origins = (list(range(49, frames - 1, 5)) if '1mix_A' in tid else
+               sorted(set(range(49, frames - 1, 20)) | {49, 79, 299, 449}))  # 4 exact R8 origins + broad training samples
     res_atoms = [np.array(by_res[keep[k]]) for k in range(n)]
     res_ord = np.zeros(pos.shape[1], dtype=int)
     for k in range(n):
