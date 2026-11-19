@@ -1,0 +1,2636 @@
+{
+  "experiment": "All-atom ROD iterative improvements (4 variants + baseline), ATLAS real MD",
+  "date": "2026-11-19",
+  "source_run_ids": [
+    44500808290,
+    44504213823,
+    44504213823,
+    44504622996,
+    44504622996
+  ],
+  "rules": {
+    "train_proteins": [
+      "1bgf_A",
+      "1ifg_A",
+      "1j8r_A",
+      "2b0a_A"
+    ],
+    "test_proteins": [
+      "1mix_A",
+      "2qt4_A"
+    ],
+    "phenomena": [
+      "hb",
+      "salt",
+      "contact"
+    ],
+    "horizons_ns": [
+      0.1,
+      1,
+      10,
+      50,
+      90
+    ],
+    "data": "ATLAS MiniTopol analysis A protein heavy atoms only",
+    "evaluation": "AUC and Brier conditional on NN-selected candidate sets; formation recall relative to all physics-compatible source options"
+  },
+  "trials": [
+    {
+      "trial": "R0",
+      "description": "ベースライン：ゲート通常BCE、候補数HB1200／塩橋512／接触3500、48幅10エポック",
+      "run_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44500808290",
+      "artifacts_url": "https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-full-20261119-v1",
+      "status": "completed_successfully",
+      "run_seconds": 279.86,
+      "train_options": 1125792,
+      "rod_beats_independent_nn": 21,
+      "rod_beats_catboost": 7,
+      "averages": {
+        "contact": {
+          "screen_recall_mean": 0.6935503351891489,
+          "rod_auc_mean": 0.7386306095709924,
+          "cat_auc_mean": 0.7487879198863222,
+          "rod_brier_mean": 0.10857927499679274
+        },
+        "hb": {
+          "screen_recall_mean": 0.964449370617195,
+          "rod_auc_mean": 0.9009339271419922,
+          "cat_auc_mean": 0.9090641395539573,
+          "rod_brier_mean": 0.03374416481693086
+        },
+        "salt": {
+          "screen_recall_mean": 0.9925619834710744,
+          "rod_auc_mean": 0.9636946107550646,
+          "cat_auc_mean": 0.9572020716381948,
+          "rod_brier_mean": 0.008365463763291083
+        }
+      },
+      "contact_90_recall_1mix": 0.4515033947623666,
+      "contact_90_recall_2qt4": 0.7853085952290799,
+      "hb90_rod_1mix": 0.8516547253692159,
+      "hb90_rod_2qt4": 0.90181557697317
+    },
+    {
+      "trial": "R1",
+      "description": "ゲート正例重み12、ゲート8エポック、候補数は基準と同じ、48幅12エポック",
+      "run_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44504213823",
+      "artifacts_url": "https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r1-weighted-gate",
+      "status": "completed_successfully",
+      "run_seconds": 408.87,
+      "train_options": 1125792,
+      "rod_beats_independent_nn": 25,
+      "rod_beats_catboost": 9,
+      "averages": {
+        "contact": {
+          "screen_recall_mean": 0.7230824346536633,
+          "rod_auc_mean": 0.7296781764765917,
+          "cat_auc_mean": 0.7407899448228928,
+          "rod_brier_mean": 0.11247231234999255
+        },
+        "hb": {
+          "screen_recall_mean": 0.9668043041628064,
+          "rod_auc_mean": 0.9000499552505323,
+          "cat_auc_mean": 0.9080200102975308,
+          "rod_brier_mean": 0.03365047183306654
+        },
+        "salt": {
+          "screen_recall_mean": 0.991541575307809,
+          "rod_auc_mean": 0.9666445401071269,
+          "cat_auc_mean": 0.9619253069254949,
+          "rod_brier_mean": 0.008212601956903065
+        }
+      },
+      "contact_90_recall_1mix": 0.4729631425800194,
+      "contact_90_recall_2qt4": 0.8201438848920863,
+      "hb90_rod_1mix": 0.8524288324589849,
+      "hb90_rod_2qt4": 0.9034097421203439
+    },
+    {
+      "trial": "R2",
+      "description": "R1ゲート＋距離順位30%確保、候補数HB1800／塩橋512／接触6000、48幅12エポック",
+      "run_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44504213823",
+      "artifacts_url": "https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r2-hybrid-expanded",
+      "status": "completed_successfully",
+      "run_seconds": 329.75,
+      "train_options": 1795392,
+      "rod_beats_independent_nn": 29,
+      "rod_beats_catboost": 15,
+      "averages": {
+        "contact": {
+          "screen_recall_mean": 0.816490800410663,
+          "rod_auc_mean": 0.7887354839957077,
+          "cat_auc_mean": 0.7912527775029945,
+          "rod_brier_mean": 0.07938505972070661
+        },
+        "hb": {
+          "screen_recall_mean": 0.9792767820509498,
+          "rod_auc_mean": 0.9273697275352875,
+          "cat_auc_mean": 0.9305586458666388,
+          "rod_brier_mean": 0.023053630255472947
+        },
+        "salt": {
+          "screen_recall_mean": 0.991541575307809,
+          "rod_auc_mean": 0.9677899069544699,
+          "cat_auc_mean": 0.9611144687973979,
+          "rod_brier_mean": 0.008311352005035601
+        }
+      },
+      "contact_90_recall_1mix": 0.604752667313288,
+      "contact_90_recall_2qt4": 0.883756152972359,
+      "hb90_rod_1mix": 0.8840735590042584,
+      "hb90_rod_2qt4": 0.932474590302157
+    },
+    {
+      "trial": "R3",
+      "description": "R2条件＋原子が属する残基周辺の8Å／12Å密度等8特徴を追加、48幅12エポック",
+      "run_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44504622996",
+      "artifacts_url": "https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r3-physical-context",
+      "status": "completed_successfully",
+      "run_seconds": 575.73,
+      "train_options": 1795392,
+      "rod_beats_independent_nn": 24,
+      "rod_beats_catboost": 8,
+      "averages": {
+        "contact": {
+          "screen_recall_mean": 0.8232162385135589,
+          "rod_auc_mean": 0.7824184240078611,
+          "cat_auc_mean": 0.7863736496336875,
+          "rod_brier_mean": 0.08064975745032767
+        },
+        "hb": {
+          "screen_recall_mean": 0.9819366149356636,
+          "rod_auc_mean": 0.9282467611532175,
+          "cat_auc_mean": 0.92906887344434,
+          "rod_brier_mean": 0.02321028621544515
+        },
+        "salt": {
+          "screen_recall_mean": 0.9933884297520661,
+          "rod_auc_mean": 0.9658815013681566,
+          "cat_auc_mean": 0.9617404822056719,
+          "rod_brier_mean": 0.00819047795041441
+        }
+      },
+      "contact_90_recall_1mix": 0.6099660523763336,
+      "contact_90_recall_2qt4": 0.8917076864823931,
+      "hb90_rod_1mix": 0.882634252854339,
+      "hb90_rod_2qt4": 0.9302128189984953
+    },
+    {
+      "trial": "R4",
+      "description": "R3と同じ選別条件・特徴、幅96・18エポック",
+      "run_url": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44504622996",
+      "artifacts_url": "https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r4-context-wider-model",
+      "status": "completed_successfully",
+      "run_seconds": 940.92,
+      "train_options": 1795392,
+      "rod_beats_independent_nn": 26,
+      "rod_beats_catboost": 17,
+      "averages": {
+        "contact": {
+          "screen_recall_mean": 0.8232162385135589,
+          "rod_auc_mean": 0.7842872050276266,
+          "cat_auc_mean": 0.7867519344326285,
+          "rod_brier_mean": 0.08032368354406397
+        },
+        "hb": {
+          "screen_recall_mean": 0.9819366149356636,
+          "rod_auc_mean": 0.9324820548422952,
+          "cat_auc_mean": 0.92957775175258,
+          "rod_brier_mean": 0.022805795119753648
+        },
+        "salt": {
+          "screen_recall_mean": 0.9933884297520661,
+          "rod_auc_mean": 0.9681468739565521,
+          "cat_auc_mean": 0.9613285826638611,
+          "rod_brier_mean": 0.007829732445305621
+        }
+      },
+      "contact_90_recall_1mix": 0.6099660523763336,
+      "contact_90_recall_2qt4": 0.8917076864823931,
+      "hb90_rod_1mix": 0.890253550438976,
+      "hb90_rod_2qt4": 0.9346377684721608
+    }
+  ],
+  "measurements": {
+    "R0": [
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.7230740809163125,
+        "auc": {
+          "gate": 0.658757360641717,
+          "CatBoost": 0.7192504552998924,
+          "NN_T0": 0.7007839440813736,
+          "ROD_T3": 0.7049700417665278
+        },
+        "brier": {
+          "CatBoost": 0.137340508530522,
+          "ROD_T3": 0.14019493587797488
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.6340181932245922,
+        "auc": {
+          "gate": 0.6425838943460729,
+          "CatBoost": 0.701749329488004,
+          "NN_T0": 0.6857904939145856,
+          "ROD_T3": 0.6901384021368857
+        },
+        "brier": {
+          "CatBoost": 0.1430080533067883,
+          "ROD_T3": 0.14521640969836572
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.5456484348125215,
+        "auc": {
+          "gate": 0.6220908650237537,
+          "CatBoost": 0.6899791769644698,
+          "NN_T0": 0.674425369677894,
+          "ROD_T3": 0.6774330335324628
+        },
+        "brier": {
+          "CatBoost": 0.1420538376058388,
+          "ROD_T3": 0.14404777496057913
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.4742679127725857,
+        "auc": {
+          "gate": 0.6024046164382583,
+          "CatBoost": 0.6827485021324149,
+          "NN_T0": 0.6702537653213544,
+          "ROD_T3": 0.6700894802480011
+        },
+        "brier": {
+          "CatBoost": 0.1383745788731036,
+          "ROD_T3": 0.1404614666422508
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.4515033947623666,
+        "auc": {
+          "gate": 0.6002024470845356,
+          "CatBoost": 0.6829561551896809,
+          "NN_T0": 0.6665265606919094,
+          "ROD_T3": 0.6630923076387427
+        },
+        "brier": {
+          "CatBoost": 0.1364678654252312,
+          "ROD_T3": 0.13888230623572792
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.998639455782313,
+        "auc": {
+          "gate": 0.9264755787249807,
+          "CatBoost": 0.9340476733562999,
+          "NN_T0": 0.9267232149159133,
+          "ROD_T3": 0.9287988129413638
+        },
+        "brier": {
+          "CatBoost": 0.035496181221336985,
+          "ROD_T3": 0.03726650545373535
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9706959706959707,
+        "auc": {
+          "gate": 0.89909055817899,
+          "CatBoost": 0.9114617960932787,
+          "NN_T0": 0.9058647972096829,
+          "ROD_T3": 0.909713548709201
+        },
+        "brier": {
+          "CatBoost": 0.0393518266125668,
+          "ROD_T3": 0.04072657060814595
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9442786069651742,
+        "auc": {
+          "gate": 0.8497588993152291,
+          "CatBoost": 0.8725059437920835,
+          "NN_T0": 0.8560375915423104,
+          "ROD_T3": 0.8597743329239588
+        },
+        "brier": {
+          "CatBoost": 0.049288476284490415,
+          "ROD_T3": 0.05149192477351289
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9158878504672897,
+        "auc": {
+          "gate": 0.8482712369597616,
+          "CatBoost": 0.8700439110070257,
+          "NN_T0": 0.8510968247209466,
+          "ROD_T3": 0.8552157912345266
+        },
+        "brier": {
+          "CatBoost": 0.050624392449877244,
+          "ROD_T3": 0.052351156173470935
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9176882661996497,
+        "auc": {
+          "gate": 0.8453156515992115,
+          "CatBoost": 0.8690043862256962,
+          "NN_T0": 0.8482166951001422,
+          "ROD_T3": 0.8516547253692159
+        },
+        "brier": {
+          "CatBoost": 0.05378103161970132,
+          "ROD_T3": 0.05533194152322712
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9896131599095411,
+          "CatBoost": 0.9881394412260631,
+          "NN_T0": 0.9848645108183343,
+          "ROD_T3": 0.9847450201142686
+        },
+        "brier": {
+          "CatBoost": 0.004408700246198868,
+          "ROD_T3": 0.005410119171955319
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9516612322634042,
+          "CatBoost": 0.9395135959795387,
+          "NN_T0": 0.9512748412057395,
+          "ROD_T3": 0.9517933530766699
+        },
+        "brier": {
+          "CatBoost": 0.00857958646508908,
+          "ROD_T3": 0.009074963108433877
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9369915680463387,
+          "CatBoost": 0.9281359914127741,
+          "NN_T0": 0.9373139265630169,
+          "ROD_T3": 0.9387856366496318
+        },
+        "brier": {
+          "CatBoost": 0.013206034800493564,
+          "ROD_T3": 0.01287066616131103
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 0.9256198347107438,
+        "auc": {
+          "gate": 0.9157898943728685,
+          "CatBoost": 0.8989992362163699,
+          "NN_T0": 0.916880802387268,
+          "ROD_T3": 0.9179036211633195
+        },
+        "brier": {
+          "CatBoost": 0.015559580989411547,
+          "ROD_T3": 0.015438431376320704
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.8824399283312471,
+          "CatBoost": 0.874981591929902,
+          "NN_T0": 0.8846979849299266,
+          "ROD_T3": 0.8887968485383992
+        },
+        "brier": {
+          "CatBoost": 0.015737132609652694,
+          "ROD_T3": 0.015743802124802406
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.8988109682115991,
+        "auc": {
+          "gate": 0.7745574704608548,
+          "CatBoost": 0.8212030459226098,
+          "NN_T0": 0.8159887602244379,
+          "ROD_T3": 0.8178539665280924
+        },
+        "brier": {
+          "CatBoost": 0.0698197020334513,
+          "ROD_T3": 0.07029071988705717
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.8549131677291713,
+        "auc": {
+          "gate": 0.7639752873282364,
+          "CatBoost": 0.813032145973517,
+          "NN_T0": 0.80800766709259,
+          "ROD_T3": 0.8070494761822895
+        },
+        "brier": {
+          "CatBoost": 0.07339537548553544,
+          "ROD_T3": 0.07394685484139303
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.7979818780889621,
+        "auc": {
+          "gate": 0.746863521099947,
+          "CatBoost": 0.8005394783712322,
+          "NN_T0": 0.7951472228450556,
+          "ROD_T3": 0.79625034796404
+        },
+        "brier": {
+          "CatBoost": 0.07425658087999774,
+          "ROD_T3": 0.07476965251404649
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.7699767261442979,
+        "auc": {
+          "gate": 0.7259525788668763,
+          "CatBoost": 0.7852815422796929,
+          "NN_T0": 0.7774745146844829,
+          "ROD_T3": 0.7789923472851539
+        },
+        "brier": {
+          "CatBoost": 0.07685532532578421,
+          "ROD_T3": 0.07760626399351798
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.7853085952290799,
+        "auc": {
+          "gate": 0.7195565564140538,
+          "CatBoost": 0.7911393672417091,
+          "NN_T0": 0.7792220953740452,
+          "ROD_T3": 0.7804366924277277
+        },
+        "brier": {
+          "CatBoost": 0.07928672186692988,
+          "ROD_T3": 0.08037636531701411
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9557430387391712,
+          "CatBoost": 0.9597349020039287,
+          "NN_T0": 0.9552872484341455,
+          "ROD_T3": 0.9565399783800076
+        },
+        "brier": {
+          "CatBoost": 0.01601180095503832,
+          "ROD_T3": 0.01639666689925657
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9801324503311258,
+        "auc": {
+          "gate": 0.9387580291579157,
+          "CatBoost": 0.9435430671383238,
+          "NN_T0": 0.9357823063420767,
+          "ROD_T3": 0.9391621219205593
+        },
+        "brier": {
+          "CatBoost": 0.016062638880278843,
+          "ROD_T3": 0.016122930361937023
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9761904761904762,
+        "auc": {
+          "gate": 0.9084601370316775,
+          "CatBoost": 0.9115017695566521,
+          "NN_T0": 0.8988413326592165,
+          "ROD_T3": 0.9028715633117732
+        },
+        "brier": {
+          "CatBoost": 0.021946574000975543,
+          "ROD_T3": 0.02194168208742513
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9588377723970944,
+        "auc": {
+          "gate": 0.9005051586992462,
+          "CatBoost": 0.9101322782235379,
+          "NN_T0": 0.8980855758383609,
+          "ROD_T3": 0.9037928196561444
+        },
+        "brier": {
+          "CatBoost": 0.02156400740658615,
+          "ROD_T3": 0.021543689075196784
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9821428571428571,
+        "auc": {
+          "gate": 0.9031258140140661,
+          "CatBoost": 0.9086656681427455,
+          "NN_T0": 0.8973697577494137,
+          "ROD_T3": 0.90181557697317
+        },
+        "brier": {
+          "CatBoost": 0.023831111111368153,
+          "ROD_T3": 0.024268581213400843
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9985569985569986,
+          "CatBoost": 0.9960214388785817,
+          "NN_T0": 0.9960832817975674,
+          "ROD_T3": 0.9942279942279942
+        },
+        "brier": {
+          "CatBoost": 0.0026635697434411283,
+          "ROD_T3": 0.0035493843073654764
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9950259836674091,
+          "CatBoost": 0.9944320712694877,
+          "NN_T0": 0.9953971789161099,
+          "ROD_T3": 0.9942835931700075
+        },
+        "brier": {
+          "CatBoost": 0.0032846105424424784,
+          "ROD_T3": 0.0037183341726062516
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9851989587207141,
+          "CatBoost": 0.9889178133134995,
+          "NN_T0": 0.9936779471922647,
+          "ROD_T3": 0.9932068922771786
+        },
+        "brier": {
+          "CatBoost": 0.0050755264259021915,
+          "ROD_T3": 0.00514385053866211
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9784554357257965,
+          "CatBoost": 0.9796330730135119,
+          "NN_T0": 0.984430395438205,
+          "ROD_T3": 0.9840337176149745
+        },
+        "brier": {
+          "CatBoost": 0.00561564958112387,
+          "ROD_T3": 0.005719221678223018
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9832126176132132,
+          "CatBoost": 0.9832464631422189,
+          "NN_T0": 0.9898463412983145,
+          "ROD_T3": 0.9891694307182022
+        },
+        "brier": {
+          "CatBoost": 0.0071782384577491,
+          "ROD_T3": 0.006985864993230649
+        }
+      }
+    ],
+    "R1": [
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.7452429336781822,
+        "auc": {
+          "gate": 0.6647092925972683,
+          "CatBoost": 0.7123818362760108,
+          "NN_T0": 0.6936173029222141,
+          "ROD_T3": 0.6956998130385417
+        },
+        "brier": {
+          "CatBoost": 0.14126898206164723,
+          "ROD_T3": 0.14404374659539296
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.6561323713927227,
+        "auc": {
+          "gate": 0.6506928457164355,
+          "CatBoost": 0.6945605226297763,
+          "NN_T0": 0.6771372119752781,
+          "ROD_T3": 0.6800834502839196
+        },
+        "brier": {
+          "CatBoost": 0.1473326797741251,
+          "ROD_T3": 0.149491001690022
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.5643618851049191,
+        "auc": {
+          "gate": 0.6363692490582896,
+          "CatBoost": 0.6869560901821288,
+          "NN_T0": 0.6687073091247835,
+          "ROD_T3": 0.6711187964226581
+        },
+        "brier": {
+          "CatBoost": 0.14592420232142253,
+          "ROD_T3": 0.14819081263249106
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.4891588785046729,
+        "auc": {
+          "gate": 0.6218049804657935,
+          "CatBoost": 0.6815412358256064,
+          "NN_T0": 0.6638337918516403,
+          "ROD_T3": 0.6647416473199621
+        },
+        "brier": {
+          "CatBoost": 0.14173918525237236,
+          "ROD_T3": 0.14399408771371583
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.4729631425800194,
+        "auc": {
+          "gate": 0.6155700943218629,
+          "CatBoost": 0.6816629064522077,
+          "NN_T0": 0.659584587539797,
+          "ROD_T3": 0.6587051094805813
+        },
+        "brier": {
+          "CatBoost": 0.14144065205224407,
+          "ROD_T3": 0.14390226853935267
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.9972789115646259,
+        "auc": {
+          "gate": 0.9284342813586584,
+          "CatBoost": 0.9348596728399763,
+          "NN_T0": 0.9267240445637817,
+          "ROD_T3": 0.9303200038411202
+        },
+        "brier": {
+          "CatBoost": 0.03544915782301191,
+          "ROD_T3": 0.03678444282198269
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9755799755799756,
+        "auc": {
+          "gate": 0.8997294519038439,
+          "CatBoost": 0.9086654712037573,
+          "NN_T0": 0.9036894419619996,
+          "ROD_T3": 0.9083682004903011
+        },
+        "brier": {
+          "CatBoost": 0.03939747982830102,
+          "ROD_T3": 0.04067625489933304
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9472636815920398,
+        "auc": {
+          "gate": 0.8569265711936171,
+          "CatBoost": 0.8728199173036257,
+          "NN_T0": 0.8541543773964076,
+          "ROD_T3": 0.859980585035918
+        },
+        "brier": {
+          "CatBoost": 0.049249676712917925,
+          "ROD_T3": 0.051427506052688886
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9233644859813084,
+        "auc": {
+          "gate": 0.8478653323931316,
+          "CatBoost": 0.8655904480367451,
+          "NN_T0": 0.8483760464071693,
+          "ROD_T3": 0.8532900321302694
+        },
+        "brier": {
+          "CatBoost": 0.051087746132590615,
+          "ROD_T3": 0.05272028463818029
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9176882661996497,
+        "auc": {
+          "gate": 0.8462728515955525,
+          "CatBoost": 0.8671109968944242,
+          "NN_T0": 0.8486617780908254,
+          "ROD_T3": 0.8524288324589849
+        },
+        "brier": {
+          "CatBoost": 0.05385529537657129,
+          "ROD_T3": 0.05513095350481107
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9869224062772449,
+          "CatBoost": 0.9878429272567147,
+          "NN_T0": 0.9852229829305317,
+          "ROD_T3": 0.9849308945428152
+        },
+        "brier": {
+          "CatBoost": 0.004446811198060014,
+          "ROD_T3": 0.005133866242687729
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9517584532392034,
+          "CatBoost": 0.9401953892329016,
+          "NN_T0": 0.9500334041301465,
+          "ROD_T3": 0.9531544467378623
+        },
+        "brier": {
+          "CatBoost": 0.008657775512777148,
+          "ROD_T3": 0.008899467438658234
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 0.9897959183673469,
+        "auc": {
+          "gate": 0.9492958082648123,
+          "CatBoost": 0.9419956048752128,
+          "NN_T0": 0.9476949462884382,
+          "ROD_T3": 0.94965041879845
+        },
+        "brier": {
+          "CatBoost": 0.013071386504205793,
+          "ROD_T3": 0.012691024411402456
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 0.9256198347107438,
+        "auc": {
+          "gate": 0.9200203083554377,
+          "CatBoost": 0.9142549261083743,
+          "NN_T0": 0.919508158866995,
+          "ROD_T3": 0.9213717317165593
+        },
+        "brier": {
+          "CatBoost": 0.015813465250846915,
+          "ROD_T3": 0.015275746744795633
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.8933559138993201,
+          "CatBoost": 0.8921931374714676,
+          "NN_T0": 0.8908156002258056,
+          "ROD_T3": 0.8964668777458704
+        },
+        "brier": {
+          "CatBoost": 0.016168071412608495,
+          "ROD_T3": 0.015702825935842782
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.943217665615142,
+        "auc": {
+          "gate": 0.7884356837649401,
+          "CatBoost": 0.8098739945263577,
+          "NN_T0": 0.8041137078519928,
+          "ROD_T3": 0.8080092939340044
+        },
+        "brier": {
+          "CatBoost": 0.07333344620176796,
+          "ROD_T3": 0.07361872549521471
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.8988788744779073,
+        "auc": {
+          "gate": 0.779469003096084,
+          "CatBoost": 0.8018147257520847,
+          "NN_T0": 0.7961689229809125,
+          "ROD_T3": 0.7974248764881159
+        },
+        "brier": {
+          "CatBoost": 0.07723760236362753,
+          "ROD_T3": 0.07768106134269344
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.8352553542009885,
+        "auc": {
+          "gate": 0.764318204217489,
+          "CatBoost": 0.7907289818723824,
+          "NN_T0": 0.7820100931986971,
+          "ROD_T3": 0.7860487384918123
+        },
+        "brier": {
+          "CatBoost": 0.07782898794534641,
+          "ROD_T3": 0.07855074036684193
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.8054693560899923,
+        "auc": {
+          "gate": 0.744651235612616,
+          "CatBoost": 0.7716607123676278,
+          "NN_T0": 0.7622569284897075,
+          "ROD_T3": 0.7669659603959678
+        },
+        "brier": {
+          "CatBoost": 0.08058249849340005,
+          "ROD_T3": 0.08132175761806786
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.8201438848920863,
+        "auc": {
+          "gate": 0.744690808875836,
+          "CatBoost": 0.7767184423447466,
+          "NN_T0": 0.7634802915808829,
+          "ROD_T3": 0.7679840789103535
+        },
+        "brier": {
+          "CatBoost": 0.08324265387508026,
+          "ROD_T3": 0.08392892150613306
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9539471509754536,
+          "CatBoost": 0.9578530335132996,
+          "NN_T0": 0.9522321590569485,
+          "ROD_T3": 0.956065004203117
+        },
+        "brier": {
+          "CatBoost": 0.016080268193517308,
+          "ROD_T3": 0.016211126858651788
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9801324503311258,
+        "auc": {
+          "gate": 0.9395271707470375,
+          "CatBoost": 0.9427673383820576,
+          "NN_T0": 0.9317143114470113,
+          "ROD_T3": 0.9383896268645276
+        },
+        "brier": {
+          "CatBoost": 0.016112600624979653,
+          "ROD_T3": 0.01590517460067765
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9833333333333333,
+        "auc": {
+          "gate": 0.9050058762624791,
+          "CatBoost": 0.9121740682415063,
+          "NN_T0": 0.8893969512679624,
+          "ROD_T3": 0.8964934751761019
+        },
+        "brier": {
+          "CatBoost": 0.02210429384562777,
+          "ROD_T3": 0.02195776867206054
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9612590799031477,
+        "auc": {
+          "gate": 0.9026059727035822,
+          "CatBoost": 0.912221490501046,
+          "NN_T0": 0.8917405428235872,
+          "ROD_T3": 0.9017540501846402
+        },
+        "brier": {
+          "CatBoost": 0.021593899109897986,
+          "ROD_T3": 0.021518835174551255
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9821428571428571,
+        "auc": {
+          "gate": 0.9031004167752019,
+          "CatBoost": 0.9061376660588695,
+          "NN_T0": 0.8975436311539464,
+          "ROD_T3": 0.9034097421203439
+        },
+        "brier": {
+          "CatBoost": 0.02371167095927228,
+          "ROD_T3": 0.024172371107728182
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9967841682127396,
+          "CatBoost": 0.9965161822304678,
+          "NN_T0": 0.9959595959595959,
+          "ROD_T3": 0.9965780251494537
+        },
+        "brier": {
+          "CatBoost": 0.0025440884667630704,
+          "ROD_T3": 0.0030869507944881404
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.994506310319228,
+          "CatBoost": 0.9938381588715665,
+          "NN_T0": 0.9953229398663697,
+          "ROD_T3": 0.9959168522642909
+        },
+        "brier": {
+          "CatBoost": 0.003072056516441988,
+          "ROD_T3": 0.003421170731797159
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9891905293169704,
+          "CatBoost": 0.9895624147762487,
+          "NN_T0": 0.9939506631957357,
+          "ROD_T3": 0.9936779471922648
+        },
+        "brier": {
+          "CatBoost": 0.00502718158864347,
+          "ROD_T3": 0.005073596208669907
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9787033593653154,
+          "CatBoost": 0.9799801661088385,
+          "NN_T0": 0.9848766579893393,
+          "ROD_T3": 0.9848518656253874
+        },
+        "brier": {
+          "CatBoost": 0.005749976509924836,
+          "ROD_T3": 0.005809509331809171
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9807757395248088,
+          "CatBoost": 0.9828741623231572,
+          "NN_T0": 0.9899140323563258,
+          "ROD_T3": 0.9898463412983145
+        },
+        "brier": {
+          "CatBoost": 0.007299996306979057,
+          "ROD_T3": 0.00703186172887945
+        }
+      }
+    ],
+    "R2": [
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.8722519859597266,
+        "auc": {
+          "gate": 0.7385757735487647,
+          "CatBoost": 0.769041238224267,
+          "NN_T0": 0.7564521264623184,
+          "ROD_T3": 0.7641824869422359
+        },
+        "brier": {
+          "CatBoost": 0.10042811360842198,
+          "ROD_T3": 0.10142769817332183
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.7897584692597239,
+        "auc": {
+          "gate": 0.7176497993763568,
+          "CatBoost": 0.7473982015711829,
+          "NN_T0": 0.7344623707291593,
+          "ROD_T3": 0.7440498310948328
+        },
+        "brier": {
+          "CatBoost": 0.10803934184280709,
+          "ROD_T3": 0.10888796945294434
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.7006535947712418,
+        "auc": {
+          "gate": 0.6949790415180404,
+          "CatBoost": 0.7300103225219187,
+          "NN_T0": 0.7148676736428136,
+          "ROD_T3": 0.7252053273857056
+        },
+        "brier": {
+          "CatBoost": 0.11058078720172711,
+          "ROD_T3": 0.11176631877181958
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.6223676012461059,
+        "auc": {
+          "gate": 0.6745870482526345,
+          "CatBoost": 0.7144982531533748,
+          "NN_T0": 0.7000722274562007,
+          "ROD_T3": 0.7105774060582767
+        },
+        "brier": {
+          "CatBoost": 0.11006131553159164,
+          "ROD_T3": 0.11093063523299881
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.604752667313288,
+        "auc": {
+          "gate": 0.6694187680770493,
+          "CatBoost": 0.7115022881951379,
+          "NN_T0": 0.6947831088951159,
+          "ROD_T3": 0.7023539132897414
+        },
+        "brier": {
+          "CatBoost": 0.1103694751140956,
+          "ROD_T3": 0.11144408980099088
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.998639455782313,
+        "auc": {
+          "gate": 0.9521995287955243,
+          "CatBoost": 0.9555966435365042,
+          "NN_T0": 0.9514528086445467,
+          "ROD_T3": 0.9545690667659813
+        },
+        "brier": {
+          "CatBoost": 0.023697908463762338,
+          "ROD_T3": 0.0248931137182114
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9841269841269841,
+        "auc": {
+          "gate": 0.9285730566008377,
+          "CatBoost": 0.9304608589851386,
+          "NN_T0": 0.9284050968128571,
+          "ROD_T3": 0.9315526572730108
+        },
+        "brier": {
+          "CatBoost": 0.02659494297940976,
+          "ROD_T3": 0.027899815782959327
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9701492537313433,
+        "auc": {
+          "gate": 0.8902345299145299,
+          "CatBoost": 0.9013016814296815,
+          "NN_T0": 0.8855001212121212,
+          "ROD_T3": 0.892133494949495
+        },
+        "brier": {
+          "CatBoost": 0.03396616405119377,
+          "ROD_T3": 0.0357185561683093
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9495327102803738,
+        "auc": {
+          "gate": 0.8824902177289294,
+          "CatBoost": 0.8944322103629148,
+          "NN_T0": 0.8791771177292355,
+          "ROD_T3": 0.885243125154925
+        },
+        "brier": {
+          "CatBoost": 0.03537639803266586,
+          "ROD_T3": 0.03650399131896632
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9492119089316988,
+        "auc": {
+          "gate": 0.8767361123601488,
+          "CatBoost": 0.8907261832902985,
+          "NN_T0": 0.8766776573985277,
+          "ROD_T3": 0.8840735590042584
+        },
+        "brier": {
+          "CatBoost": 0.03745295341496041,
+          "ROD_T3": 0.03844456722951113
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.986922406277245,
+          "CatBoost": 0.9862762713589633,
+          "NN_T0": 0.9852805154917484,
+          "ROD_T3": 0.985581455042729
+        },
+        "brier": {
+          "CatBoost": 0.004492897892179133,
+          "ROD_T3": 0.005314385805402587
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9517584532392036,
+          "CatBoost": 0.939823955248437,
+          "NN_T0": 0.9501106823416794,
+          "ROD_T3": 0.9511402275469403
+        },
+        "brier": {
+          "CatBoost": 0.008665620938161927,
+          "ROD_T3": 0.008915581971714125
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 0.9897959183673469,
+        "auc": {
+          "gate": 0.9492958082648122,
+          "CatBoost": 0.9419879330127063,
+          "NN_T0": 0.9455417102115901,
+          "ROD_T3": 0.9492276139314204
+        },
+        "brier": {
+          "CatBoost": 0.013035734574760665,
+          "ROD_T3": 0.012772787462354778
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 0.9256198347107438,
+        "auc": {
+          "gate": 0.9200203083554377,
+          "CatBoost": 0.9144096070954908,
+          "NN_T0": 0.9182736713717317,
+          "ROD_T3": 0.9243350937855249
+        },
+        "brier": {
+          "CatBoost": 0.01573004038234816,
+          "ROD_T3": 0.015253480591276977
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.8933559138993201,
+          "CatBoost": 0.889118989765113,
+          "NN_T0": 0.8900792774218884,
+          "ROD_T3": 0.9000932675551628
+        },
+        "brier": {
+          "CatBoost": 0.016190698026883256,
+          "ROD_T3": 0.01597196402009485
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.9788886192671682,
+        "auc": {
+          "gate": 0.8591007021782056,
+          "CatBoost": 0.8732051817999757,
+          "NN_T0": 0.8669757536180087,
+          "ROD_T3": 0.874442572856903
+        },
+        "brier": {
+          "CatBoost": 0.04472050833943774,
+          "ROD_T3": 0.04513655386221732
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.9472411519015168,
+        "auc": {
+          "gate": 0.8446980461523385,
+          "CatBoost": 0.8607925817630625,
+          "NN_T0": 0.8536992523659078,
+          "ROD_T3": 0.8596745862893915
+        },
+        "brier": {
+          "CatBoost": 0.0479866406547605,
+          "ROD_T3": 0.048627897113297305
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.8918863261943987,
+        "auc": {
+          "gate": 0.8288092927135144,
+          "CatBoost": 0.8450379870896896,
+          "NN_T0": 0.8385536071946554,
+          "ROD_T3": 0.8478815922940315
+        },
+        "brier": {
+          "CatBoost": 0.0491830820614667,
+          "ROD_T3": 0.04987639236769182
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.8733514352211016,
+        "auc": {
+          "gate": 0.8093206869927393,
+          "CatBoost": 0.8265918504677802,
+          "NN_T0": 0.8176500411557923,
+          "ROD_T3": 0.8289097153053324
+        },
+        "brier": {
+          "CatBoost": 0.051819905544551424,
+          "ROD_T3": 0.05226505318275508
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.883756152972359,
+        "auc": {
+          "gate": 0.8138610281218632,
+          "CatBoost": 0.8344498702435554,
+          "NN_T0": 0.822041596842942,
+          "ROD_T3": 0.8300774084406263
+        },
+        "brier": {
+          "CatBoost": 0.05314435406659308,
+          "ROD_T3": 0.053487989249029075
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9695194288591118,
+          "CatBoost": 0.9713744221120825,
+          "NN_T0": 0.9685292118603919,
+          "ROD_T3": 0.9729953612930554
+        },
+        "brier": {
+          "CatBoost": 0.010710822463808745,
+          "ROD_T3": 0.010764275512111185
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9933774834437086,
+        "auc": {
+          "gate": 0.9492103286384975,
+          "CatBoost": 0.9519939749608762,
+          "NN_T0": 0.9429361502347418,
+          "ROD_T3": 0.9527579029733958
+        },
+        "brier": {
+          "CatBoost": 0.010937306607809878,
+          "ROD_T3": 0.010865175569127288
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9857142857142858,
+        "auc": {
+          "gate": 0.9358014202250964,
+          "CatBoost": 0.9415957397807595,
+          "NN_T0": 0.9193194986571664,
+          "ROD_T3": 0.9358844209853285
+        },
+        "brier": {
+          "CatBoost": 0.014774469192235703,
+          "ROD_T3": 0.0146600914457273
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9709443099273608,
+        "auc": {
+          "gate": 0.9272850116794902,
+          "CatBoost": 0.9355986419629496,
+          "NN_T0": 0.9195268585929393,
+          "ROD_T3": 0.9320130966512677
+        },
+        "brier": {
+          "CatBoost": 0.014631867966627868,
+          "ROD_T3": 0.014565537150936586
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9910714285714286,
+        "auc": {
+          "gate": 0.9300673333571802,
+          "CatBoost": 0.9325061022451834,
+          "NN_T0": 0.9241030593838309,
+          "ROD_T3": 0.932474590302157
+        },
+        "brier": {
+          "CatBoost": 0.01600083038647094,
+          "ROD_T3": 0.01622117865886967
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9967841682127396,
+          "CatBoost": 0.9956091527520099,
+          "NN_T0": 0.9972789115646258,
+          "ROD_T3": 0.99868068439497
+        },
+        "brier": {
+          "CatBoost": 0.002786423201229431,
+          "ROD_T3": 0.0029784659241543746
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.994506310319228,
+          "CatBoost": 0.9938010393466964,
+          "NN_T0": 0.9961395694135116,
+          "ROD_T3": 0.9965850037119525
+        },
+        "brier": {
+          "CatBoost": 0.0033432034792357105,
+          "ROD_T3": 0.0035893343613553775
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9891905293169704,
+          "CatBoost": 0.9880376843932069,
+          "NN_T0": 0.9934300235527457,
+          "ROD_T3": 0.9930085533655635
+        },
+        "brier": {
+          "CatBoost": 0.005079516145537574,
+          "ROD_T3": 0.005104887457108814
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9787033593653154,
+          "CatBoost": 0.9792735837362094,
+          "NN_T0": 0.9847279038056279,
+          "ROD_T3": 0.9867608776496839
+        },
+        "brier": {
+          "CatBoost": 0.005690594764254054,
+          "ROD_T3": 0.005926074645568767
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9807757395248088,
+          "CatBoost": 0.9828064712651459,
+          "NN_T0": 0.9896432681242808,
+          "ROD_T3": 0.9924862925607527
+        },
+        "brier": {
+          "CatBoost": 0.007405525484529279,
+          "ROD_T3": 0.0072865578113253705
+        }
+      }
+    ],
+    "R3": [
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.8793644928874931,
+        "auc": {
+          "gate": 0.724272304952711,
+          "CatBoost": 0.763849025805905,
+          "NN_T0": 0.7531678708615329,
+          "ROD_T3": 0.7598177979978803
+        },
+        "brier": {
+          "CatBoost": 0.10165444387137823,
+          "ROD_T3": 0.10275014103675252
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.798306148055207,
+        "auc": {
+          "gate": 0.7063118906591734,
+          "CatBoost": 0.7422529005560855,
+          "NN_T0": 0.7311039472923164,
+          "ROD_T3": 0.7383354805986581
+        },
+        "brier": {
+          "CatBoost": 0.10949669652826696,
+          "ROD_T3": 0.11048212094663516
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.706983144134847,
+        "auc": {
+          "gate": 0.6877837014957708,
+          "CatBoost": 0.7245017626590162,
+          "NN_T0": 0.7126362631157135,
+          "ROD_T3": 0.7208953789479449
+        },
+        "brier": {
+          "CatBoost": 0.1117925334650122,
+          "ROD_T3": 0.11284972687573817
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.6296573208722741,
+        "auc": {
+          "gate": 0.6717509229133412,
+          "CatBoost": 0.7084827965134188,
+          "NN_T0": 0.6986134216776112,
+          "ROD_T3": 0.7069763171384391
+        },
+        "brier": {
+          "CatBoost": 0.11148517886140356,
+          "ROD_T3": 0.11223876107197431
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.6099660523763336,
+        "auc": {
+          "gate": 0.6695549333292102,
+          "CatBoost": 0.7068433743019056,
+          "NN_T0": 0.6947958242865303,
+          "ROD_T3": 0.7007588310414018
+        },
+        "brier": {
+          "CatBoost": 0.11135947327522412,
+          "ROD_T3": 0.11244985021508928
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.998639455782313,
+        "auc": {
+          "gate": 0.9529708316542221,
+          "CatBoost": 0.9556990551621597,
+          "NN_T0": 0.9542224930273907,
+          "ROD_T3": 0.9545160490802739
+        },
+        "brier": {
+          "CatBoost": 0.023840500615976777,
+          "ROD_T3": 0.024940406505654728
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9902319902319903,
+        "auc": {
+          "gate": 0.9282097457520305,
+          "CatBoost": 0.9261061422801434,
+          "NN_T0": 0.9280029827023076,
+          "ROD_T3": 0.930556974934399
+        },
+        "brier": {
+          "CatBoost": 0.027125983260043635,
+          "ROD_T3": 0.02795875614921639
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9701492537313433,
+        "auc": {
+          "gate": 0.8964442455322456,
+          "CatBoost": 0.8967714063714064,
+          "NN_T0": 0.8939637109557111,
+          "ROD_T3": 0.8963349681429682
+        },
+        "brier": {
+          "CatBoost": 0.03412320117909027,
+          "ROD_T3": 0.03572455642744177
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9514018691588785,
+        "auc": {
+          "gate": 0.8901829549882315,
+          "CatBoost": 0.8928470792664314,
+          "NN_T0": 0.8893495689960461,
+          "ROD_T3": 0.8929336561464143
+        },
+        "brier": {
+          "CatBoost": 0.03585097034929219,
+          "ROD_T3": 0.036544567110297146
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.957968476357268,
+        "auc": {
+          "gate": 0.8821021929462479,
+          "CatBoost": 0.8842197343230883,
+          "NN_T0": 0.8816015145876955,
+          "ROD_T3": 0.882634252854339
+        },
+        "brier": {
+          "CatBoost": 0.03809190214523418,
+          "ROD_T3": 0.039304329651573974
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9872808783894422,
+          "CatBoost": 0.9879889714505729,
+          "NN_T0": 0.98577618063454,
+          "ROD_T3": 0.9862718457773313
+        },
+        "brier": {
+          "CatBoost": 0.004633472188579615,
+          "ROD_T3": 0.0050437627588539626
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9600895430115568,
+          "CatBoost": 0.9310254569385863,
+          "NN_T0": 0.9507663007169423,
+          "ROD_T3": 0.9537701795845922
+        },
+        "brier": {
+          "CatBoost": 0.008565767157086466,
+          "ROD_T3": 0.008862101222302523
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9460783651866304,
+          "CatBoost": 0.9368919913317626,
+          "NN_T0": 0.9367957900990366,
+          "ROD_T3": 0.9386303644845301
+        },
+        "brier": {
+          "CatBoost": 0.012951664284327183,
+          "ROD_T3": 0.012955363031310873
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 0.9338842975206612,
+        "auc": {
+          "gate": 0.9179167223034967,
+          "CatBoost": 0.9083422963655332,
+          "NN_T0": 0.9142659680148143,
+          "ROD_T3": 0.9199666032284524
+        },
+        "brier": {
+          "CatBoost": 0.015329672838208347,
+          "ROD_T3": 0.015241399015601042
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.8940799646565054,
+          "CatBoost": 0.8811728395061729,
+          "NN_T0": 0.8931288810347789,
+          "ROD_T3": 0.8989458311857252
+        },
+        "brier": {
+          "CatBoost": 0.015910684317259602,
+          "ROD_T3": 0.015570800713836647
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.9820431933996603,
+        "auc": {
+          "gate": 0.8505662213491351,
+          "CatBoost": 0.8686941850617247,
+          "NN_T0": 0.867937048278376,
+          "ROD_T3": 0.8681038593110935
+        },
+        "brier": {
+          "CatBoost": 0.04494308843368515,
+          "ROD_T3": 0.046606201119385446
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.955374807650033,
+        "auc": {
+          "gate": 0.8352321096035726,
+          "CatBoost": 0.8546321143324338,
+          "NN_T0": 0.8515949893444855,
+          "ROD_T3": 0.8512733509453932
+        },
+        "brier": {
+          "CatBoost": 0.048601267228792606,
+          "ROD_T3": 0.050115769043015845
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.9009472817133443,
+        "auc": {
+          "gate": 0.82020916693953,
+          "CatBoost": 0.8398137780829152,
+          "NN_T0": 0.8362643401109058,
+          "ROD_T3": 0.8373823087404278
+        },
+        "brier": {
+          "CatBoost": 0.04977107800621958,
+          "ROD_T3": 0.05122911609137527
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.877812257564003,
+        "auc": {
+          "gate": 0.8076110012346158,
+          "CatBoost": 0.8243560577517618,
+          "NN_T0": 0.8197501625836965,
+          "ROD_T3": 0.820875801970091
+        },
+        "brier": {
+          "CatBoost": 0.05219810480728354,
+          "ROD_T3": 0.05322461457137341
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.8917076864823931,
+        "auc": {
+          "gate": 0.8083632936502302,
+          "CatBoost": 0.8303105012717084,
+          "NN_T0": 0.8208734573773435,
+          "ROD_T3": 0.8197651133872811
+        },
+        "brier": {
+          "CatBoost": 0.05361309808323744,
+          "ROD_T3": 0.054551273531937346
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9725847723196945,
+          "CatBoost": 0.9715038402460108,
+          "NN_T0": 0.9731518562706069,
+          "ROD_T3": 0.9723159925781912
+        },
+        "brier": {
+          "CatBoost": 0.010708674550243193,
+          "ROD_T3": 0.010723663416128194
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9867549668874173,
+        "auc": {
+          "gate": 0.9628183445610237,
+          "CatBoost": 0.9587116942102673,
+          "NN_T0": 0.9600878765519071,
+          "ROD_T3": 0.9613767872569546
+        },
+        "brier": {
+          "CatBoost": 0.010814394562940779,
+          "ROD_T3": 0.010755142988218514
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9904761904761905,
+        "auc": {
+          "gate": 0.9342189951051593,
+          "CatBoost": 0.9398938603881013,
+          "NN_T0": 0.9270037687187718,
+          "ROD_T3": 0.9321867783014758
+        },
+        "brier": {
+          "CatBoost": 0.01483343675535447,
+          "ROD_T3": 0.014869392095689535
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9782082324455206,
+        "auc": {
+          "gate": 0.9312894596215613,
+          "CatBoost": 0.9343782055833437,
+          "NN_T0": 0.9258525800683485,
+          "ROD_T3": 0.9293993332386645
+        },
+        "brier": {
+          "CatBoost": 0.014617858990866631,
+          "ROD_T3": 0.014809876200073032
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9955357142857143,
+        "auc": {
+          "gate": 0.9298274324821054,
+          "CatBoost": 0.9305577166124483,
+          "NN_T0": 0.9275108737081178,
+          "ROD_T3": 0.9302128189984953
+        },
+        "brier": {
+          "CatBoost": 0.016208738262485832,
+          "ROD_T3": 0.016472171610158244
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9956709956709957,
+          "CatBoost": 0.9971139971139971,
+          "NN_T0": 0.9971139971139971,
+          "ROD_T3": 0.9944341372912802
+        },
+        "brier": {
+          "CatBoost": 0.0026706419024125757,
+          "ROD_T3": 0.0032285573765975938
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9947290274684484,
+          "CatBoost": 0.9966406829992576,
+          "NN_T0": 0.9959910913140312,
+          "ROD_T3": 0.9958426132145509
+        },
+        "brier": {
+          "CatBoost": 0.0031004578558926454,
+          "ROD_T3": 0.0034882568989873072
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.98775257220776,
+          "CatBoost": 0.9935167968265775,
+          "NN_T0": 0.9926862526341887,
+          "ROD_T3": 0.9924631213586216
+        },
+        "brier": {
+          "CatBoost": 0.0046579892312419635,
+          "ROD_T3": 0.005098441380891673
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9830668154208504,
+          "CatBoost": 0.991074748977315,
+          "NN_T0": 0.9861410685508863,
+          "ROD_T3": 0.9876286103880005
+        },
+        "brier": {
+          "CatBoost": 0.004983583082674058,
+          "ROD_T3": 0.005634892606085004
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9841602924253706,
+          "CatBoost": 0.9936370405469438,
+          "NN_T0": 0.9875448453259323,
+          "ROD_T3": 0.990861707168483
+        },
+        "brier": {
+          "CatBoost": 0.006209533190206388,
+          "ROD_T3": 0.006781204499677479
+        }
+      }
+    ],
+    "R4": [
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.8793644928874931,
+        "auc": {
+          "gate": 0.7242723293302596,
+          "CatBoost": 0.7637828685011135,
+          "NN_T0": 0.7551666861126654,
+          "ROD_T3": 0.7630445994819182
+        },
+        "brier": {
+          "CatBoost": 0.10166835539774277,
+          "ROD_T3": 0.10301203794019792
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.798306148055207,
+        "auc": {
+          "gate": 0.7063119152886351,
+          "CatBoost": 0.7423366629717177,
+          "NN_T0": 0.7333447738506941,
+          "ROD_T3": 0.7412525416015442
+        },
+        "brier": {
+          "CatBoost": 0.10947959391792882,
+          "ROD_T3": 0.11058448456690456
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.706983144134847,
+        "auc": {
+          "gate": 0.6877836873063603,
+          "CatBoost": 0.7247533345997434,
+          "NN_T0": 0.7159891167474168,
+          "ROD_T3": 0.7226265500858818
+        },
+        "brier": {
+          "CatBoost": 0.11180549903111524,
+          "ROD_T3": 0.11249739025484082
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.6296573208722741,
+        "auc": {
+          "gate": 0.6717509580851607,
+          "CatBoost": 0.708818903217199,
+          "NN_T0": 0.7023182668726525,
+          "ROD_T3": 0.7110507270299673
+        },
+        "brier": {
+          "CatBoost": 0.11147885999328815,
+          "ROD_T3": 0.1116631106671962
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.6099660523763336,
+        "auc": {
+          "gate": 0.6695548434733232,
+          "CatBoost": 0.7061674366000447,
+          "NN_T0": 0.6993381356555483,
+          "ROD_T3": 0.7077852405017531
+        },
+        "brier": {
+          "CatBoost": 0.1113915562129556,
+          "ROD_T3": 0.1115344213087881
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.998639455782313,
+        "auc": {
+          "gate": 0.9529708316542223,
+          "CatBoost": 0.9563953693360854,
+          "NN_T0": 0.9543378652572493,
+          "ROD_T3": 0.9549835449296157
+        },
+        "brier": {
+          "CatBoost": 0.02382291389836579,
+          "ROD_T3": 0.024465291120574467
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9902319902319903,
+        "auc": {
+          "gate": 0.9282097457520307,
+          "CatBoost": 0.9267059093365971,
+          "NN_T0": 0.9291700729287559,
+          "ROD_T3": 0.930622337206572
+        },
+        "brier": {
+          "CatBoost": 0.02709680955097683,
+          "ROD_T3": 0.027431667252661246
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9701492537313433,
+        "auc": {
+          "gate": 0.8964443449883449,
+          "CatBoost": 0.8986926744366744,
+          "NN_T0": 0.8987723387723388,
+          "ROD_T3": 0.9011354902874904
+        },
+        "brier": {
+          "CatBoost": 0.03412346815749036,
+          "ROD_T3": 0.034899207592668034
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9514018691588785,
+        "auc": {
+          "gate": 0.8901829788517595,
+          "CatBoost": 0.8949708616776366,
+          "NN_T0": 0.8912693659689672,
+          "ROD_T3": 0.8961057156204355
+        },
+        "brier": {
+          "CatBoost": 0.03585731019848564,
+          "ROD_T3": 0.03598701447940685
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.957968476357268,
+        "auc": {
+          "gate": 0.8821021929462479,
+          "CatBoost": 0.8857177575529238,
+          "NN_T0": 0.8825303014714916,
+          "ROD_T3": 0.890253550438976
+        },
+        "brier": {
+          "CatBoost": 0.03818210904087738,
+          "ROD_T3": 0.03857285395489927
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9872808783894423,
+          "CatBoost": 0.9877013086444886,
+          "NN_T0": 0.9867852132466509,
+          "ROD_T3": 0.9877145853893848
+        },
+        "brier": {
+          "CatBoost": 0.0046352207512733975,
+          "ROD_T3": 0.004917528003422079
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9600895430115568,
+          "CatBoost": 0.929934837017759,
+          "NN_T0": 0.9543634768215222,
+          "ROD_T3": 0.9592494540668283
+        },
+        "brier": {
+          "CatBoost": 0.008563658516097169,
+          "ROD_T3": 0.008499223558768094
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9460783651866304,
+          "CatBoost": 0.9370000067509636,
+          "NN_T0": 0.9385696058112295,
+          "ROD_T3": 0.9437729110830572
+        },
+        "brier": {
+          "CatBoost": 0.012849758136731575,
+          "ROD_T3": 0.01290561126836201
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 0.9338842975206612,
+        "auc": {
+          "gate": 0.9179167223034967,
+          "CatBoost": 0.9108133052972621,
+          "NN_T0": 0.9181705729835379,
+          "ROD_T3": 0.927388434093467
+        },
+        "brier": {
+          "CatBoost": 0.015395137293837208,
+          "ROD_T3": 0.015267733985470773
+        }
+      },
+      {
+        "protein": "1mix_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.8940799646565054,
+          "CatBoost": 0.8820441548241416,
+          "NN_T0": 0.8987310703679159,
+          "ROD_T3": 0.9036767052008934
+        },
+        "brier": {
+          "CatBoost": 0.015894764029565554,
+          "ROD_T3": 0.015892929931113315
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 0.1,
+        "screen_recall": 0.9820431933996603,
+        "auc": {
+          "gate": 0.8505662377124269,
+          "CatBoost": 0.870506192358691,
+          "NN_T0": 0.8674982320645022,
+          "ROD_T3": 0.8682780138255342
+        },
+        "brier": {
+          "CatBoost": 0.04489000573718815,
+          "ROD_T3": 0.045851955569101356
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 1,
+        "screen_recall": 0.955374807650033,
+        "auc": {
+          "gate": 0.8352320466835996,
+          "CatBoost": 0.8566164521295119,
+          "NN_T0": 0.8514102239936073,
+          "ROD_T3": 0.8490959457620854
+        },
+        "brier": {
+          "CatBoost": 0.048511707826484424,
+          "ROD_T3": 0.049627261603301276
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 10,
+        "screen_recall": 0.9009472817133443,
+        "auc": {
+          "gate": 0.8202091567995775,
+          "CatBoost": 0.8402216035912331,
+          "NN_T0": 0.8379097316081331,
+          "ROD_T3": 0.8397705278056509
+        },
+        "brier": {
+          "CatBoost": 0.049765479563909455,
+          "ROD_T3": 0.050506340758615646
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 50,
+        "screen_recall": 0.877812257564003,
+        "auc": {
+          "gate": 0.8076109930482903,
+          "CatBoost": 0.8244095717607454,
+          "NN_T0": 0.8223216511108364,
+          "ROD_T3": 0.8222683630444333
+        },
+        "brier": {
+          "CatBoost": 0.05218591968708207,
+          "ROD_T3": 0.05308401034010673
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "contact",
+        "horizon_ns": 90,
+        "screen_recall": 0.8917076864823931,
+        "auc": {
+          "gate": 0.8083633441336244,
+          "CatBoost": 0.8299063185962839,
+          "NN_T0": 0.8245160551392254,
+          "ROD_T3": 0.8176995411374981
+        },
+        "brier": {
+          "CatBoost": 0.053675078280308756,
+          "ROD_T3": 0.05487582243158728
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9725847723196945,
+          "CatBoost": 0.9714905312889756,
+          "NN_T0": 0.9741382488563858,
+          "ROD_T3": 0.9742968855051842
+        },
+        "brier": {
+          "CatBoost": 0.010681401617316068,
+          "ROD_T3": 0.010716145011662884
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 1,
+        "screen_recall": 0.9867549668874173,
+        "auc": {
+          "gate": 0.9628184233260386,
+          "CatBoost": 0.9580943340228947,
+          "NN_T0": 0.9626965738478727,
+          "ROD_T3": 0.9648641870599793
+        },
+        "brier": {
+          "CatBoost": 0.010847260178429066,
+          "ROD_T3": 0.0104421341422696
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 10,
+        "screen_recall": 0.9904761904761905,
+        "auc": {
+          "gate": 0.9342191085797699,
+          "CatBoost": 0.9400156186454218,
+          "NN_T0": 0.9338390821084128,
+          "ROD_T3": 0.9415116679133744
+        },
+        "brier": {
+          "CatBoost": 0.014837791650859626,
+          "ROD_T3": 0.014778075436644958
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 50,
+        "screen_recall": 0.9782082324455206,
+        "auc": {
+          "gate": 0.9312894596215614,
+          "CatBoost": 0.9332556675180634,
+          "NN_T0": 0.932141303982257,
+          "ROD_T3": 0.9364094009891646
+        },
+        "brier": {
+          "CatBoost": 0.014641550400705628,
+          "ROD_T3": 0.014509418310099225
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "hb",
+        "horizon_ns": 90,
+        "screen_recall": 0.9955357142857143,
+        "auc": {
+          "gate": 0.9298274324821054,
+          "CatBoost": 0.9304387937105258,
+          "NN_T0": 0.9339857063575209,
+          "ROD_T3": 0.9346377684721608
+        },
+        "brier": {
+          "CatBoost": 0.016229980671658425,
+          "ROD_T3": 0.01625614389664992
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 0.1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9956709956709957,
+          "CatBoost": 0.9967841682127396,
+          "NN_T0": 0.9965367965367965,
+          "ROD_T3": 0.9995052566481137
+        },
+        "brier": {
+          "CatBoost": 0.0027949521722250544,
+          "ROD_T3": 0.0023454173789156344
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 1,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9947290274684484,
+          "CatBoost": 0.9962323682256867,
+          "NN_T0": 0.9948403860430587,
+          "ROD_T3": 0.9955085374907201
+        },
+        "brier": {
+          "CatBoost": 0.003212639285197782,
+          "ROD_T3": 0.0028873314662098935
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 10,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.98775257220776,
+          "CatBoost": 0.9927482335440685,
+          "NN_T0": 0.9919920664435354,
+          "ROD_T3": 0.9904053551506136
+        },
+        "brier": {
+          "CatBoost": 0.004774898577404634,
+          "ROD_T3": 0.0044119881680752164
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 50,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9830668154208504,
+          "CatBoost": 0.9891657369530185,
+          "NN_T0": 0.9847526961695798,
+          "ROD_T3": 0.9863641998264534
+        },
+        "brier": {
+          "CatBoost": 0.005170728293356081,
+          "ROD_T3": 0.004814491749799977
+        }
+      },
+      {
+        "protein": "2qt4_A",
+        "phenomenon": "salt",
+        "horizon_ns": 90,
+        "screen_recall": 1,
+        "auc": {
+          "gate": 0.9841602924253706,
+          "CatBoost": 0.9908617071684831,
+          "NN_T0": 0.9841602924253707,
+          "ROD_T3": 0.9878833006159887
+        },
+        "brier": {
+          "CatBoost": 0.006424752634621639,
+          "ROD_T3": 0.006355068942919208
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Changes to gate/candidate counts change the evaluated candidate distribution; raw AUC across variants cannot be read as paired improvement.",
+    "R3 vs R4 keep the same gate and candidate selection; downstream model width and epoch change, so their model scores are directly comparable.",
+    "R1 changes both class weighting and epochs; R2 changes both nearest-distance quota and candidate limits.",
+    "2 test proteins have been repeatedly examined in earlier research.",
+    "Only proteins' heavy atoms in ATLAS analysis data, not solvent-containing full systems.",
+    "Classification target is a distance-defined proxy; results do not establish full ROD mathematical specification.",
+    "Each variant has one training seed; no uncertainty estimate or repeated independent holdout.",
+    "Long-horizon origin count is smaller than short-horizon, and formation recall is more important than conditional AUC alone."
+  ]
+}
