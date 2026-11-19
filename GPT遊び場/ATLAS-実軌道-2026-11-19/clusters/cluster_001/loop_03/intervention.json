@@ -1,0 +1,16 @@
+{
+  "configuration": {
+    "objective": "focal",
+    "per_class": 1800,
+    "gate_epochs": 12,
+    "model_epochs": 24,
+    "top_contact": 9000,
+    "top_hb": 2400,
+    "top_salt": 512,
+    "fraction": 0.2,
+    "relation_mode": "baseline",
+    "relation_steps": 3,
+    "hidden": 96
+  },
+  "reason": "L2 did not earn expansion; test alternative learned ranking objective at matched capacity."
+}
