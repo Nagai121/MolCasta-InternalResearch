@@ -1,0 +1,108 @@
+name: Actual Muse trial38 x R8 ROD three refinement rounds
+on:
+  push:
+    branches:
+      - research/trial38-r8-real-hybrid-3loops-20261120
+    paths:
+      - .github/workflows/trial38_r8_real_hybrid_3loops.yml
+      - code/trial38_r8_real_hybrid_3loops.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  real-hybrid-3loops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: '0'
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install R8 PyTorch and verified MiniTopol computational stack
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2" "catboost>=1.2,<2"
+          mkdir -p incoming/atlas incoming/r8 output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Restore SHA256-verified ATLAS experimental trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Restore additional 8 three-replica ATLAS proteins
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          for name in ("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A"):
+              print("ATLAS_IMPORT",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              complete=sum(1 for x in result["replicas"] if x["A"]=="complete")
+              if complete!=3:raise RuntimeError((name,result))
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Restore exact original trained R8 gate and T3 checkpoint
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool -R "$GITHUB_REPOSITORY" --pattern 'ROD_full_*.pt' --pattern SHA256SUMS.txt --dir incoming/r8
+          (cd incoming/r8 && grep 'ROD_full_.*\.pt' SHA256SUMS.txt | sha256sum -c -)
+          echo '9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e  incoming/r8/ROD_full_stage1_gate.pt' | sha256sum -c -
+          echo 'f8a6a5b751638f2e4bd524c284e8c3f40de75843c2c35daade907f12a608c2c8  incoming/r8/ROD_full_T3.pt' | sha256sum -c -
+      - name: Run and measure three real improvement rounds
+        run: |
+          set -euo pipefail
+          python -m py_compile code/trial38_r8_real_hybrid_3loops.py
+          python -u code/trial38_r8_real_hybrid_3loops.py --checkpoints incoming/r8 --out output 2>&1 | tee output/experiment.log
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("output/trial38_r8_hybrid_three_loops.json")
+          j=json.loads(p.read_text())
+          assert len(j["rounds"])==3
+          assert all(r["test"]["rows"]==591546 for r in j["rounds"])
+          assert all(r["test"]["positives"]==38993 for r in j["rounds"])
+          print("VALIDATED_ACTUAL_THREE_LOOPS",[(r["round"],r["test"]["auc"]) for r in j["rounds"]])
+          PY
+      - name: Always preserve experiment logs and partial measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial38-r8-actual-three-loops-${{ github.run_id }}
+          path: output/
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Publish measured experiment JSON into dedicated research branch
+        if: success()
+        run: |
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          branch=os.environ["GITHUB_REF_NAME"]
+          for filename in ("trial38_r8_hybrid_three_loops.json","r8_matching.json",
+                           "round2_validation_candidates.json","round3_validation_candidates.json"):
+              data=Path("output",filename).read_bytes()
+              target="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/trial38_r8_real_three_loops/"+filename
+              args=["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{target}",
+                    "-f",f"message=Publish measured trial38 x original R8 three-round results: {filename}",
+                    "-f",f"branch={branch}","-f",f"content={base64.b64encode(data).decode()}"]
+              subprocess.run(args,check=True,stdout=subprocess.DEVNULL)
+              print("PUBLISHED",target)
+          PY
