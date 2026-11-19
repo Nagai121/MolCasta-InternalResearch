@@ -54,3 +54,13 @@ MiniTopolのPython環境（numbaを含む）と `scikit-learn` が必要です�
 帰属：ATLAS — *Atlas of proTein moLecular dynAmicS* (https://www.dsimb.inserm.fr/ATLAS/)、CC BY-NC 4.0。MiniTopol: Nagai121/MiniTopol。
 
 **再現性上の注意：** 初回成功実行ではMiniTopolの `main` をその時点でcloneしており、コミットSHAを結果JSONに固定していません。実行コード、入力SHA、特徴量定義は保存していますが、完全な実行環境固定ではありません。
+
+
+## AUC 0.93探索（追加試験、2026-11-19）
+
+- [第1ラウンドの実験コード](./sweep_093_round1.py)・[実測スコアJSON](./sweep_093_round1_metrics.json)・[Actions実行記録](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44440553855)
+- 同じ18本のMiniTopol A実軌道から、学習3タンパク質、内部検証1タンパク質、完全別のテスト2タンパク質でモデル選択・評価。
+- 11モデル設定を比較。検証最良はCatBoost（深さ8、700反復）AUC 0.920908。最良3モデルの平均を用いた最終テストでは、1mix_A AUC **0.922527**、2qt4_A **0.923844**。両系統とも0.93未達。
+- [第2ラウンドの化学・構造特徴量追加実装](./sweep_093_round2_rich.py) は、候補原子の種類・残基、周囲の競合する結合候補、荷電環境、方向・密度などを追加して比較する別実験。
+
+この探索は水素結合の距離代理ラベルを用いています。テストタンパク質はモデル選択に用いず、最終比較時のみ評価しています。今後同じテストで改良を続ける場合は、テスト対象への適応が進むことに注意が必要です。
