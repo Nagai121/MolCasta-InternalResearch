@@ -1,0 +1,219 @@
+{
+  "study": "Fixed 14/118 campaign descriptor GBM on 4 vs 13 proteins",
+  "test": "1mix_A HB formation 1ns",
+  "rows": 591546,
+  "positive": 38993,
+  "source_4": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "2b0a_A"
+  ],
+  "source_13": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "1msc_A",
+    "1qw2_A",
+    "2b0a_A",
+    "2cg7_A",
+    "2j6b_A",
+    "2qev_A",
+    "2qt4_A",
+    "2w0g_A",
+    "3hvv_A",
+    "5ydn_A"
+  ],
+  "configuration": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 20,
+    "l2_regularization": 0.0,
+    "random_state": 0,
+    "early_stopping": false
+  },
+  "data": "ATLAS analysis original; MiniTopol converted A; scalar-box campaign label recreation",
+  "training_origin_selection": "R8 4 original plus every 20th frame; 1mix_A all 189 origins/replica",
+  "results": [
+    {
+      "source_proteins": [
+        "1bgf_A",
+        "1ifg_A",
+        "1j8r_A",
+        "2b0a_A"
+      ],
+      "feature": "base_plus_rich",
+      "max_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "2b0a_A": 40000
+      },
+      "train_total": 160000,
+      "train_positive": 9267,
+      "test": {
+        "auc": 0.9209244625203732,
+        "brier": 0.04622129315796045,
+        "logloss": 0.1536526754331873,
+        "n": 591546,
+        "positive": 38993
+      },
+      "train_eval_seconds": 49.95,
+      "arm": "4_proteins_40k"
+    },
+    {
+      "source_proteins": [
+        "1bgf_A",
+        "1ifg_A",
+        "1j8r_A",
+        "1msc_A",
+        "1qw2_A",
+        "2b0a_A",
+        "2cg7_A",
+        "2j6b_A",
+        "2qev_A",
+        "2qt4_A",
+        "2w0g_A",
+        "3hvv_A",
+        "5ydn_A"
+      ],
+      "feature": "base_plus_rich",
+      "max_per_protein": 12307,
+      "train_counts": {
+        "1bgf_A": 12307,
+        "1ifg_A": 12307,
+        "1j8r_A": 12307,
+        "1msc_A": 12307,
+        "1qw2_A": 12307,
+        "2b0a_A": 12307,
+        "2cg7_A": 12307,
+        "2j6b_A": 12307,
+        "2qev_A": 12307,
+        "2qt4_A": 12307,
+        "2w0g_A": 12307,
+        "3hvv_A": 12307,
+        "5ydn_A": 12307
+      },
+      "train_total": 159991,
+      "train_positive": 10064,
+      "test": {
+        "auc": 0.9238163095951399,
+        "brier": 0.04515286357495821,
+        "logloss": 0.150164971667998,
+        "n": 591546,
+        "positive": 38993
+      },
+      "train_eval_seconds": 47.77,
+      "arm": "13_proteins_equal_volume"
+    },
+    {
+      "source_proteins": [
+        "1bgf_A",
+        "1ifg_A",
+        "1j8r_A",
+        "1msc_A",
+        "1qw2_A",
+        "2b0a_A",
+        "2cg7_A",
+        "2j6b_A",
+        "2qev_A",
+        "2qt4_A",
+        "2w0g_A",
+        "3hvv_A",
+        "5ydn_A"
+      ],
+      "feature": "base_plus_rich",
+      "max_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "1msc_A": 40000,
+        "1qw2_A": 40000,
+        "2b0a_A": 40000,
+        "2cg7_A": 40000,
+        "2j6b_A": 40000,
+        "2qev_A": 40000,
+        "2qt4_A": 40000,
+        "2w0g_A": 40000,
+        "3hvv_A": 40000,
+        "5ydn_A": 40000
+      },
+      "train_total": 520000,
+      "train_positive": 32506,
+      "test": {
+        "auc": 0.927167247435111,
+        "brier": 0.0445165898879915,
+        "logloss": 0.14714323399780369,
+        "n": 591546,
+        "positive": 38993
+      },
+      "train_eval_seconds": 105.9,
+      "arm": "13_proteins_40k"
+    },
+    {
+      "source_proteins": [
+        "1bgf_A",
+        "1ifg_A",
+        "1j8r_A",
+        "1msc_A",
+        "1qw2_A",
+        "2b0a_A",
+        "2cg7_A",
+        "2j6b_A",
+        "2qev_A",
+        "2qt4_A",
+        "2w0g_A",
+        "3hvv_A",
+        "5ydn_A"
+      ],
+      "feature": "base14",
+      "max_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "1msc_A": 40000,
+        "1qw2_A": 40000,
+        "2b0a_A": 40000,
+        "2cg7_A": 40000,
+        "2j6b_A": 40000,
+        "2qev_A": 40000,
+        "2qt4_A": 40000,
+        "2w0g_A": 40000,
+        "3hvv_A": 40000,
+        "5ydn_A": 40000
+      },
+      "train_total": 520000,
+      "train_positive": 32506,
+      "test": {
+        "auc": 0.9213272729814328,
+        "brier": 0.04550832337157371,
+        "logloss": 0.151299129422448,
+        "n": 591546,
+        "positive": 38993
+      },
+      "train_eval_seconds": 16.88,
+      "arm": "13_proteins_base14"
+    }
+  ],
+  "effects": {
+    "data_diversity_13_equal_volume_minus_4_proteins": 0.0028918470747667513,
+    "sample_count_13_40k_minus_13_equal_volume": 0.003350937839971091,
+    "rich_features_13_proteins_minus_base14": 0.005839974453678232,
+    "old_R8_T3": 0.9028791880935766,
+    "old_R8_CatBoost": 0.906121769087663,
+    "old_Muse_GBM_iter38": 0.9293
+  },
+  "warnings": [
+    "The R8 T3 is a neural relational model; a separate R8 CatBoost baseline controls much, but not all, model differences.",
+    "The original Muse trial 38 used independently tuned HGB hyperparameters; compare our four new arms internally.",
+    "The campaign's scalar x-box distance label bug may affect some of the 13 training proteins; the test 1mix_A remains unchanged.",
+    "Equal total row cap distributes data evenly across all 13 proteins but is not identical to four-protein sampling geometry.",
+    "Training-origin subsampling is uniform along each full ATLAS trajectory and documented; the original campaign had more origin frames.",
+    "No independent pristine test protein is introduced."
+  ],
+  "seconds": 513.35
+}
