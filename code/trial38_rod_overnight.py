@@ -41,12 +41,12 @@ def predict(model,x,kind):
 def atomic(path,obj):
     tmp=str(path)+".tmp";pathlib.Path(tmp).write_text(json.dumps(obj,indent=2));os.replace(tmp,path)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--data",default="campaign_parts");ap.add_argument("--hours",type=float,default=8);ap.add_argument("--out",default="overnight_results");a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--data",default="campaign_parts");ap.add_argument("--hours",type=float,default=8);ap.add_argument("--iterations",type=int,default=3);ap.add_argument("--out",default="overnight_results");a=ap.parse_args()
     out=pathlib.Path(a.out);out.mkdir(parents=True,exist_ok=True)
     data=load(a.data);deadline=time.monotonic()+a.hours*3600
     records=[];best=-1
     iteration=0
-    while time.monotonic()<deadline:
+    while iteration<a.iterations and time.monotonic()<deadline:
       for test in ("1mix_A","2qt4_A"):
         if time.monotonic()>deadline:break
         x,y=data[test]
