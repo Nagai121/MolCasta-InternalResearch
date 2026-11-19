@@ -44,6 +44,7 @@ class Snapshot:
     pos: np.ndarray
     box: np.ndarray
     future: dict
+    future_boxes: dict
     atom_res: np.ndarray
     atom_ca: np.ndarray
     donor: np.ndarray
@@ -130,9 +131,10 @@ def make_snapshots(name,replica):
         if t>=len(positions):continue
         future={lag:positions[t+lag].astype(np.float32)
                 for lag in LAGS if t+lag<len(positions)}
+        future_boxes={lag:np.asarray(boxes[t+lag]) for lag in future}
         snaps.append(Snapshot(name,replica,t,
             positions[t].astype(np.float32),np.asarray(boxes[t]),
-            future,atom_res,atom_ca,donor,acceptor,positive,negative,
+            future,future_boxes,atom_res,atom_ca,donor,acceptor,positive,negative,
             elements,ii,jj,physics,count,n))
     print("EXPANDED",tid,"atoms",n,"all_pairs",len(ii),
           "chemistry_counts",count,"origins",len(snaps),flush=True)
@@ -173,7 +175,9 @@ def sample_gate(s, task_id, lag, rng, per_class=1200):
     # Neighbour sampling only defines training examples. It is NOT an inference
     # filter: the learned gate scores all physical candidates at evaluation.
     n=s.n
-    raw_near=cKDTree(s.pos).query_pairs(14.,output_type="ndarray")
+    if not hasattr(s,"near_training_pairs"):
+        s.near_training_pairs=cKDTree(s.pos).query_pairs(14.,output_type="ndarray")
+    raw_near=s.near_training_pairs
     near=np.empty(0,dtype=np.int64)
     if len(raw_near):
         a=raw_near[:,0].astype(np.int64);b=raw_near[:,1].astype(np.int64)
@@ -189,7 +193,7 @@ def sample_gate(s, task_id, lag, rng, per_class=1200):
     now=p[:,0]
     eligible=now>THRESHOLDS[task_id]
     chosen=chosen[eligible];p=p[eligible]
-    y=(mic_dist(s.future[lag],s.box,s.i[chosen],s.j[chosen])<=THRESHOLDS[task_id]).astype(np.float32)
+    y=(mic_dist(s.future[lag],s.future_boxes[lag],s.i[chosen],s.j[chosen])<=THRESHOLDS[task_id]).astype(np.float32)
     return p,y
 
 
@@ -261,7 +265,7 @@ def gate_all(s,task_id,lag,model,mean,std,topk,chunk=20000):
             if not np.any(mask):continue
             piece=piece[mask];feat=feat[mask]
             phys_unformed+=len(piece)
-            true_d=mic_dist(s.future[lag],s.box,s.i[piece],s.j[piece])
+            true_d=mic_dist(s.future[lag],s.future_boxes[lag],s.i[piece],s.j[piece])
             phys_events+=int(np.count_nonzero(true_d<=threshold))
             x=torch.from_numpy(np.clip((feat-mean)/std,-12,12))
             scores=torch.sigmoid(model(x)).numpy()
@@ -279,7 +283,7 @@ def gate_all(s,task_id,lag,model,mean,std,topk,chunk=20000):
     chosen=keep_idx[order]
     feat=features(s,chosen,task_id,lag)
     score=keep_score[order]
-    y=(mic_dist(s.future[lag],s.box,s.i[chosen],s.j[chosen])<=threshold).astype(np.float32)
+    y=(mic_dist(s.future[lag],s.future_boxes[lag],s.i[chosen],s.j[chosen])<=threshold).astype(np.float32)
     x=np.column_stack([feat,score]).astype(np.float32)
     graph=Options(x,y,s.i[chosen],s.j[chosen],s.n,s.name,s.t,lag,task)
     metrics={
@@ -425,7 +429,7 @@ def main():
             systems[p].extend(make_snapshots(p,r))
     training=[s for p in TRAIN for s in systems[p]]
     gate,gm,gs,gate_audit=train_gate(training,args.gate_epochs,SEED)
-    torch.save({"state":gate.state_dict(),"feature_mean":gm,"feature_std":gs,
+    torch.save({"state":gate.state_dict(),"feature_mean":torch.from_numpy(gm.copy()),"feature_std":torch.from_numpy(gs.copy()),
                 "tasks":TASKS,"lags":LAGS,"training_proteins":TRAIN},
                output/"ROD_full_stage1_gate.pt")
     all_options={p:[] for p in (*TRAIN,*TEST)}
@@ -455,8 +459,8 @@ def main():
     checkpoints={}
     for name,model in (("T0",model0),("T3",model3)):
         file=output/f"ROD_full_{name}.pt"
-        torch.save({"state":model.state_dict(),"feature_mean":om,
-                    "feature_std":os_,"steps":model.steps,"hidden":48,
+        torch.save({"state":model.state_dict(),"feature_mean":torch.from_numpy(om.copy()),
+                    "feature_std":torch.from_numpy(os_.copy()),"steps":model.steps,"hidden":48,
                     "training_proteins":TRAIN},file)
         reload=torch.load(file,map_location="cpu",weights_only=True)
         fresh=OptionsNetwork(len(om),model.steps)
