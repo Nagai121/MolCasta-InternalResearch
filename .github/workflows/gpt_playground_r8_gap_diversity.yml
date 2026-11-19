@@ -1,0 +1,135 @@
+name: GPT playground R8 gap 4-vs-13 protein diversity and row count
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_r8_gap_diversity.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gpt-rod-4-vs-13-diversity
+  cancel-in-progress: false
+
+jobs:
+  diversity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare MiniTopol pinned analysis and learning libraries
+        run: |
+          set -euo pipefail
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2"
+          mkdir -p atlas_experiment/workspace atlas-ws incoming output
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Restore the six original ATLAS converted proteins
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 \
+            -R "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' \
+            --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Download and convert the eight missing public ATLAS protein systems
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' 2>&1 | tee output/extra_atlas_import.log
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          missing=("1msc_A","1qw2_A","2cg7_A","2j6b_A",
+                   "2qev_A","2w0g_A","3hvv_A","5ydn_A")
+          for name in missing:
+              print("FETCH_ATLAS",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              complete=sum(1 for x in result["replicas"] if x["A"]=="complete")
+              print("IMPORTED_ATLAS",name,complete,flush=True)
+              if complete!=3:raise RuntimeError((name,result))
+          print("ATLAS_13PROTEIN_READY",flush=True)
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Validate source files
+        run: |
+          python -m py_compile \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_gap_protein_diversity_ablation.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/ablation_win_build.py' \
+            'GPT遊び場/ATLAS-実軌道-2026-11-19/ablation_rich_build.py'
+      - name: Train matched-protocol 4-vs-13 protein models and compare fixed 1mix_A 1ns test
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/r8_gap_protein_diversity_ablation.py' \
+            --out output 2>&1 | tee output/execution.log
+      - name: Validate same 591546 test rows and all comparison arms completed
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path("output/protein_diversity_ablation.json").read_text())
+          assert j["rows"]==591546 and j["positive"]==38993
+          assert len(j["results"])==4
+          assert len(j["source_13"])==13
+          print("CONTROLLED_DIVERSITY_COMPARISON_VERIFIED")
+          PY
+      - name: Upload logs, partial data and results even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r8-gap-diversity-${{ github.run_id }}
+          path: |
+            output/*.json
+            output/*.md
+            output/*.txt
+            output/*.log
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Publish successful controlled metrics into GPT playground
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess,os,json,base64
+          target="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/r8_gap_protein_diversity"
+          for file in ("protein_diversity_ablation.json","protein_diversity_ablation.md"):
+              data=Path("output",file).read_bytes()
+              obj={"message":"Publish measured R8 gap data-diversity ablation",
+                   "branch":os.environ["GITHUB_REF_NAME"],
+                   "content":base64.b64encode(data).decode("ascii")}
+              q=subprocess.run(["gh","api","-X","PUT",
+                  "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+target+"/"+file,
+                  "--input","-"],input=json.dumps(obj),capture_output=True,text=True)
+              if q.returncode:raise RuntimeError(q.stderr[-2000:])
+              print("PUBLISHED",file)
+          PY
+      - name: Archive reproducible experiment manifest and metrics
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum *.json *.md *.txt *.log > SHA256SUMS.txt)
+          TAG="gpt-playground-rod-r8-gap-diversity-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "ROD accuracy gap: fixed 4 vs 13 protein diversity and row-count controls" \
+            --notes "Four source versus thirteen source proteins, same GBM and descriptors, equal total samples control, same 591546 1mix_A evaluation labels, public ATLAS analysis trajectories. Original campaign box label reconstructed, limitations documented."
+          gh release upload "$TAG" output/*.json output/*.md output/*.txt output/*.log -R "$GITHUB_REPOSITORY"
