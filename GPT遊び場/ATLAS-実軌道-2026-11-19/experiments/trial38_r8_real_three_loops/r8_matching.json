@@ -1,0 +1,79 @@
+{
+  "val": [
+    {
+      "protein": "2qt4_A",
+      "replica": 1,
+      "origins": 50,
+      "rows": 31739,
+      "discarded": 1723,
+      "positives": 1649,
+      "discarded_positives": 157
+    },
+    {
+      "protein": "2qt4_A",
+      "replica": 2,
+      "origins": 50,
+      "rows": 31666,
+      "discarded": 1386,
+      "positives": 1533,
+      "discarded_positives": 76
+    },
+    {
+      "protein": "2qt4_A",
+      "replica": 3,
+      "origins": 50,
+      "rows": 31832,
+      "discarded": 1462,
+      "positives": 1536,
+      "discarded_positives": 114
+    }
+  ],
+  "test": [
+    {
+      "protein": "1mix_A",
+      "replica": 1,
+      "origins": 189,
+      "rows": 197593,
+      "discarded": 9774,
+      "positives": 12973,
+      "discarded_positives": 2
+    },
+    {
+      "protein": "1mix_A",
+      "replica": 2,
+      "origins": 189,
+      "rows": 197884,
+      "discarded": 10044,
+      "positives": 13122,
+      "discarded_positives": 4
+    },
+    {
+      "protein": "1mix_A",
+      "replica": 3,
+      "origins": 189,
+      "rows": 196069,
+      "discarded": 9596,
+      "positives": 12898,
+      "discarded_positives": 2
+    }
+  ],
+  "r8_checkpoint_sha256": {
+    "ROD_full_stage1_gate.pt": "9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e",
+    "ROD_full_T3.pt": "f8a6a5b751638f2e4bd524c284e8c3f40de75843c2c35daade907f12a608c2c8",
+    "ROD_full_T0.pt": "6591317df751d12a0cac519af87c51f43472c5f3ee7dff4653318aaf5da420e7"
+  },
+  "pure_r8_val": {
+    "auc": 0.8479761784991932,
+    "brier": 0.03829293016640831,
+    "logloss": 0.24910553270012775,
+    "rows": 95237,
+    "positives": 4718
+  },
+  "pure_r8_test": {
+    "auc": 0.9028791880935766,
+    "brier": 0.04794402514156073,
+    "logloss": 0.16350866650837395,
+    "rows": 591546,
+    "positives": 38993
+  }
+}
