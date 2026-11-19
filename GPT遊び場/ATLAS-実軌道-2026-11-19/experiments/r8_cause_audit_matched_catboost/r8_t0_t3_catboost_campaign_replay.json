@@ -1,0 +1,144 @@
+{
+  "task": "R8 checkpoint-frozen direct T0-vs-T3 on original Muse HB formation 1ns campaign evaluation population",
+  "protocol": {
+    "protein": "1mix_A",
+    "lag_frames": 10,
+    "lag_ns": 1,
+    "phenomenon": "hb_formation",
+    "threshold_angstrom": 3.5,
+    "candidate_reach_angstrom": 6.0,
+    "replicas": [
+      1,
+      2,
+      3
+    ],
+    "first_origin": 49,
+    "stride_frames": 5,
+    "R8_gate_topk": 2400,
+    "R8_hybrid_fraction": 0.2,
+    "selection_rule": "per-origin complete chemistry-compatible space",
+    "inference": "T0/T3 on identical R8 chosen graph; scores joined by atom indices",
+    "discarded_rows": "exact probability zero for primary evaluation"
+  },
+  "expected_counts": {
+    "rows": 591546,
+    "positives": 38993,
+    "discarded_rows": 29414,
+    "discarded_positives": 8,
+    "origins": 567
+  },
+  "observed_counts": {
+    "rows": 591546,
+    "positives": 38993,
+    "discarded_rows": 29414,
+    "discarded_positives": 8,
+    "retained_rows": 562132,
+    "origins": 567
+  },
+  "count_checks": {
+    "rows": true,
+    "positives": true,
+    "discarded_rows": true,
+    "discarded_positives": true,
+    "origins": true
+  },
+  "all_expected_counts_match": true,
+  "note": "If count checks fail, same-population equivalence has NOT been established.",
+  "scores": {
+    "full_rows_zero_for_unselected": {
+      "T0": {
+        "auc": 0.9012424729984263,
+        "brier": 0.049134137617825376,
+        "logloss": 0.16613585573119816,
+        "n": 591546,
+        "positives": 38993
+      },
+      "T3": {
+        "auc": 0.9028791880935766,
+        "brier": 0.04794402514156073,
+        "logloss": 0.16350866650837395,
+        "n": 591546,
+        "positives": 38993
+      },
+      "R8_CatBoost": {
+        "auc": 0.906121769087663,
+        "brier": 0.0467662036591092,
+        "logloss": 0.1601972136602581,
+        "n": 591546,
+        "positives": 38993
+      }
+    },
+    "retained_rows_only": {
+      "T0": {
+        "auc": 0.8958808995135146,
+        "brier": 0.05169088856580684,
+        "logloss": 0.17433750560937294,
+        "n": 562132,
+        "positives": 38985
+      },
+      "T3": {
+        "auc": 0.8976099688181656,
+        "brier": 0.050438502516116646,
+        "logloss": 0.17157284663958508,
+        "n": 562132,
+        "positives": 38985
+      },
+      "R8_CatBoost": {
+        "auc": 0.9010355175171012,
+        "brier": 0.049199050596179204,
+        "logloss": 0.16808811941094212,
+        "n": 562132,
+        "positives": 38985
+      }
+    }
+  },
+  "T3_minus_T0": {
+    "full_rows_zero_for_unselected": {
+      "auc": 0.0016367150951502873,
+      "brier": -0.0011901124762646459,
+      "logloss": -0.0026271892228242055,
+      "CatBoost_minus_T3": {
+        "auc": 0.0032425809940863637,
+        "brier": -0.0011778214824515326,
+        "logloss": -0.003311452848115848
+      },
+      "passes_proposed_auc_threshold": false,
+      "passes_proposed_all_metrics": false
+    },
+    "retained_rows_only": {
+      "auc": 0.0017290693046509986,
+      "brier": -0.0012523860496901976,
+      "logloss": -0.0027646589697878643,
+      "CatBoost_minus_T3": {
+        "auc": 0.003425548698935632,
+        "brier": -0.0012394519199374412,
+        "logloss": -0.0034847272286429587
+      },
+      "passes_proposed_auc_threshold": false,
+      "passes_proposed_all_metrics": false
+    }
+  },
+  "campaign_previously_reported_R8_T3": {
+    "auc": 0.9029,
+    "brier": 0.0479,
+    "logloss": 0.1635
+  },
+  "campaign_previously_reported_GBM_iter38": {
+    "auc": 0.9293,
+    "brier": 0.0441,
+    "logloss": 0.1454
+  },
+  "R8_model_sha256": {
+    "ROD_full_stage1_gate.pt": "9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e",
+    "ROD_full_T3.pt": "f8a6a5b751638f2e4bd524c284e8c3f40de75843c2c35daade907f12a608c2c8",
+    "ROD_full_T0.pt": "6591317df751d12a0cac519af87c51f43472c5f3ee7dff4653318aaf5da420e7"
+  },
+  "source": "ATLAS MiniTopol-A real trajectories, 1mix_A R1-R3, campaign win_build reconstruction",
+  "runtime_seconds": 45.56,
+  "limitations": [
+    "T0 and T3 have different parameter count; this controls the candidate set, not model capacity.",
+    "Predictions are correlated by protein, replica and origin; row-wise independence is not assumed.",
+    "Campaign labels use a fixed first-frame scalar x box by its historical protocol; compare 3D box labels separately if necessary.",
+    "Evaluation proteins are reused development examples, not pristine holdouts."
+  ]
+}
