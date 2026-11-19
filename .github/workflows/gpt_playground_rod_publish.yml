@@ -1,0 +1,48 @@
+name: GPT playground publish reusable ROD options experiment checkpoints
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_rod_publish.yml
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download fully verified prior ROD experiment artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          gh run download 44494100789 -R "$GITHUB_REPOSITORY" -n gpt-playground-experimental-ROD-options -D output
+          for file in ROD_options_T0_checkpoint.pt ROD_options_T3_checkpoint.pt ROD_options_CatBoost_reference.cbm ROD_options_relational_report.json ROD_options_execution.log; do
+            test -s "output/$file"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path("output/ROD_options_relational_report.json").read_text())
+          assert j["checkpoints"]["T3"]["reload_verified"]
+          assert j["checkpoints"]["T0"]["reload_verified"]
+          assert j["checkpoints"]["CatBoost"]["reload_verified"]
+          assert j["training_pairs"]==358469, j["training_pairs"]
+          print("checked:",j["training_pairs"],"pairs and three reloadable checkpoints")
+          PY
+          (cd output && sha256sum ROD_options_* rod_options_predictions_*.npz > SHA256SUMS.txt)
+          ls -lh output
+      - name: Publish durable experiment release
+        run: |
+          set -euo pipefail
+          TAG=gpt-playground-rod-options-20261119-v1
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "GPT遊び場 ROD-like option graph experiment 2026-11-19" \
+              --notes "Experimental ROD-inspired physical candidate filter and learned T=3 relational message passing. Includes checkpoint reload-verified T0, T3, CatBoost models, two held-out-protein predictions, full report and provenance. Results: T3 AUC 0.909782/0.910744 vs T0 0.909609/0.904763 and CatBoost 0.922944/0.923658. Code under GPT遊び場/ATLAS-実軌道-2026-11-19/rod_options_relational.py. This experiment is not the normative ROD algorithm."
+          fi
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url,assets --jq '{url:.url,assets:[.assets[].name]}'
