@@ -1,0 +1,58 @@
+name: GPT遊び場 ATLAS real MD ABC latent-model comparison
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_multistage_abc.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/multistage_ablation.py
+jobs:
+  abc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      NUMBA_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MiniTopol native dependencies and scikit-learn
+        run: |
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol rev-parse HEAD
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4"
+      - name: Retrieve durable converted ATLAS A trajectory release
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace"
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo "Verifying release digest"
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+          test -f "$ATLAS_EXPERIMENT_DIR/workspace/integrated.duckdb"
+      - name: Run held-out-protein A/B/C comparison
+        run: |
+          mkdir -p output
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/multistage_ablation.py' 2>&1 | tee output/execution.log
+          cp "$ATLAS_EXPERIMENT_DIR/ABC_multistage_report.json" output/
+          cp "$ATLAS_EXPERIMENT_DIR/ABC_multistage_metrics.csv" output/
+          cp "$ATLAS_EXPERIMENT_DIR"/predictions_*.npz output/
+          ls -lh output
+      - name: Upload all model results and predictions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-playground-abc-real-atlas-models
+          path: output/
+          retention-days: 14
+          compression-level: 2
+          if-no-files-found: warn
