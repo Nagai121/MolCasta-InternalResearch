@@ -35,7 +35,7 @@ def min2_excluding(masked,ii,jj):
     best_a,second_a=col[0],col[1]
     v=masked[ii,jj]
     donor_other=np.where(v<=best_d[ii]+1e-8,second_d[ii],best_d[ii])
-    acceptor_other=np.where(v<=best_a[jj]+1e-8,second_a[jj])
+    acceptor_other=np.where(v<=best_a[jj]+1e-8,second_a[jj],best_a[jj])
     return np.minimum(donor_other,12), np.minimum(acceptor_other,12)
 
 def rich_build(tid):
