@@ -557,7 +557,7 @@ def main():
     model3=train_options(train_graphs,args.relation_steps,args.model_epochs,om,os_,
                          hidden=args.hidden,mode=args.relation_mode)
     checkpoints={}
-    for name,model in (("T0",model0),("T3",model3)):
+    for name,model in (("T0",model0),(f"T{args.relation_steps}",model3)):
         file=output/f"ROD_full_{name}.pt"
         torch.save({"state":model.state_dict(),"feature_mean":torch.from_numpy(om.copy()),
                     "feature_std":torch.from_numpy(os_.copy()),"steps":model.steps,"hidden":args.hidden,"mode":model.mode,
@@ -586,7 +586,7 @@ def main():
             entry={"gate":evaluate(yt,gatep),
                    "CatBoost":evaluate(yt,pb),
                    "NN_T0":evaluate(yt,p0),
-                   "ROD_T3":evaluate(yt,p3)}
+                   f"ROD_T{args.relation_steps}":evaluate(yt,p3)}
             sub={key:d for key,d in audit.items()
                  if key.startswith(p+"_") and key.endswith("_"+task+"_lag"+str(lag))}
             all_event=sum(d["formation_events_in_physical_space"] for d in sub.values())
@@ -598,8 +598,8 @@ def main():
             entry["retained_options"]=sum(d["nn_retained_options"] for d in sub.values())
             evaluations[p][f"{task}_{lag/10:g}ns"]=entry
             print("RESULT",p,task,"lag_ns",lag/10,"screen_recall",entry["screen_recall"],
-                  "AUC", {k:entry[k]["auc"] for k in ("gate","CatBoost","NN_T0","ROD_T3")},
-                  "Brier", {k:entry[k]["brier"] for k in ("CatBoost","ROD_T3")},
+                  "AUC", {k:entry[k]["auc"] for k in ("gate","CatBoost","NN_T0",f"ROD_T{args.relation_steps}")},
+                  "Brier", {k:entry[k]["brier"] for k in ("CatBoost",f"ROD_T{args.relation_steps}")},
                   flush=True)
     result={
       "experiment":"full atom-pair ROD loop improvement test "+args.trial,
