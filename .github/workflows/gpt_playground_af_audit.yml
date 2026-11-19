@@ -1,0 +1,33 @@
+name: GPT遊び場 AF source audit from ATLAS XTC headers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_af_audit.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/calculate_AF_from_atlas_XTC.py
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original six-archive ATLAS data bundle
+        run: |
+          mkdir -p incoming output
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern ATLAS-analysis-original-six-proteins-18-replicas.zip --dir incoming
+      - name: Read original source XTC headers and calculate exact AF
+        run: |
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/calculate_AF_from_atlas_XTC.py' 2>&1 | tee output/af_execution.log
+      - name: Save count/metadata audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-playground-af-source-audit
+          path: output
+          retention-days: 14
+          if-no-files-found: warn
