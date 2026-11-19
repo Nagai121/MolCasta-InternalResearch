@@ -1,11 +1,11 @@
-name: Trial38 ROD overnight
+name: Trial38 ROD three rounds
 on:
   push:
     branches: [research/trial38-rod-overnight-20261120]
   workflow_dispatch:
     inputs:
       hours:
-        description: "Maximum search hours"
+        description: "Maximum execution hours"
         default: "5"
         required: true
 jobs:
@@ -33,7 +33,7 @@ jobs:
               urllib.request.urlretrieve(urls[protein],p/(protein+".npz"))
           PY
       - name: Run bounded hybrid search
-        run: python code/trial38_rod_overnight.py --data campaign_parts --hours 5
+        run: python code/trial38_rod_overnight.py --data campaign_parts --iterations 3 --hours 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
