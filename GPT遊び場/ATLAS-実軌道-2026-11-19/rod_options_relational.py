@@ -351,6 +351,57 @@ def main():
                       seed=RNG_SEED,batch_edges=args.batch_edges)
     model3,h3=train_nn(train,mean,std,steps=3,epochs=args.epochs,
                       seed=RNG_SEED,batch_edges=args.batch_edges)
+    # Reusable, self-describing checkpoints. The same script can reconstruct
+    # the model from the saved feature count/width/step metadata.
+    import hashlib
+    import shutil
+    ckpts={}
+    for stage,model in ((0,model0),(3,model3)):
+        filename=f"ROD_options_T{stage}_checkpoint.pt"
+        path=root/filename
+        torch.save({
+            "model_state_dict":model.state_dict(),
+            "feature_mean":torch.as_tensor(mean),
+            "feature_std":torch.as_tensor(std),
+            "n_features":int(len(mean)),
+            "hidden":48,"steps":stage,
+            "train_proteins":list(TRAIN),
+            "task":"1ns HB proxy formation (3.5A distance)",
+            "seed":RNG_SEED,"epochs":args.epochs,
+        },path)
+        restored=torch.load(path,map_location="cpu",weights_only=True)
+        reloaded=RelationalOptionsDiffusion(
+            restored["n_features"],hidden=restored["hidden"],
+            steps=restored["steps"])
+        reloaded.load_state_dict(restored["model_state_dict"])
+        reloaded.eval(); model.eval()
+        px,py,pd,pa,pnd,pna=next(batch_iterator(
+            all_graphs[TEST[0]][:1],mean,std))
+        with torch.no_grad():
+            original_logits=model(px,pd,pa,pnd,pna)[1]
+            reloaded_logits=reloaded(px,pd,pa,pnd,pna)[1]
+        if not torch.equal(original_logits,reloaded_logits):
+            raise AssertionError(f"T{stage}: checkpoint reload mismatch")
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest()
+        ckpts[f"T{stage}"]={"file":filename,"sha256":sha256,
+                           "bytes":path.stat().st_size,
+                           "reload_verified":True}
+        if Path("output").is_dir():
+            shutil.copy2(path,Path("output")/filename)
+    catboost_name="ROD_options_CatBoost_reference.cbm"
+    cbpath=root/catboost_name
+    baseline.save_model(str(cbpath))
+    reference=CatBoostClassifier()
+    reference.load_model(str(cbpath))
+    if not np.array_equal(reference.predict_proba(Xtr[:100]),
+                          baseline.predict_proba(Xtr[:100])):
+        raise AssertionError("CatBoost checkpoint reload mismatch")
+    ckpts["CatBoost"]={"file":catboost_name,"bytes":cbpath.stat().st_size,
+                        "sha256":hashlib.sha256(cbpath.read_bytes()).hexdigest(),
+                        "reload_verified":True}
+    if Path("output").is_dir():
+        shutil.copy2(cbpath,Path("output")/catboost_name)
+    print("CHECKPOINTS",json.dumps(ckpts),flush=True)
     result={
         "title":"ROD-like options + iterative relational diffusion",
         "scope":"experimental model, not MolCasta production ROD",
@@ -370,6 +421,7 @@ def main():
         "training_pairs":len(Ytr),
         "physical_filter_audit":audit,
         "baseline_catboost_fit_seconds":baseline_fit_seconds,
+        "checkpoints":ckpts,
         "training_losses":{"T0":h0,"T3":h3},
         "results":{},
         "limitations":[
