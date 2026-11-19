@@ -1,0 +1,128 @@
+{
+  "experiment": "trial38 base14+rich104 x original R8 T3",
+  "training_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "1msc_A",
+    "1qw2_A",
+    "2b0a_A",
+    "2cg7_A",
+    "2j6b_A",
+    "2qev_A",
+    "2qt4_A",
+    "2w0g_A",
+    "3hvv_A",
+    "5ydn_A"
+  ],
+  "valid_protein": "2qt4_A",
+  "test_protein": "1mix_A",
+  "trial38_configuration": {
+    "max_iter": 1500,
+    "learning_rate": 0.02,
+    "max_leaf_nodes": 127,
+    "min_samples_leaf": 60,
+    "l2_regularization": 0.0,
+    "random_state": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "method": "Muse trial38 GBM",
+      "valid": {
+        "auc": 0.9205938093670665,
+        "brier": 0.0364228601114774,
+        "logloss": 0.1264922430773866,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9279097179580782,
+        "brier": 0.04439479638529791,
+        "logloss": 0.1466569122402795,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "sample_counts_valid": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "1msc_A": 40000,
+        "1qw2_A": 40000,
+        "2b0a_A": 40000,
+        "2cg7_A": 40000,
+        "2j6b_A": 40000,
+        "2qev_A": 40000,
+        "2w0g_A": 40000,
+        "3hvv_A": 40000,
+        "5ydn_A": 40000
+      },
+      "sample_counts_test": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "1msc_A": 40000,
+        "1qw2_A": 40000,
+        "2b0a_A": 40000,
+        "2cg7_A": 40000,
+        "2j6b_A": 40000,
+        "2qev_A": 40000,
+        "2qt4_A": 40000,
+        "2w0g_A": 40000,
+        "3hvv_A": 40000,
+        "5ydn_A": 40000
+      }
+    },
+    {
+      "round": 2,
+      "method": "fixed",
+      "mode": "retained",
+      "weight": 0.2,
+      "valid": {
+        "auc": 0.9215334334942811,
+        "brier": 0.03625420146473535,
+        "logloss": 0.12599833162963722,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9273906299984331,
+        "brier": 0.044416824539247994,
+        "logloss": 0.1471179142200758,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "candidate_count": 16
+    },
+    {
+      "round": 3,
+      "method": "conditional",
+      "mode": "retained",
+      "upper": 0.7,
+      "weight": 0.2,
+      "valid": {
+        "auc": 0.9215334756420726,
+        "brier": 0.03625475843929367,
+        "logloss": 0.12599977061882442,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9273926537433919,
+        "brier": 0.044409792254535944,
+        "logloss": 0.1471012106422878,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "candidate_count": 114
+    }
+  ],
+  "notes": [
+    "Validation GBM excludes 2qt4_A; test GBM trains on all 13 sources.",
+    "R8 is original frozen stage1 gate and T3 checkpoint, not a stand-in.",
+    "Training origins on source proteins are subsampled in the verified ATLAS cache reconstruction.",
+    "Only the validation protein selects combination parameters; test protein is evaluated once per round.",
+    "AUC values are on all original-style candidate rows, not only R8 retained rows."
+  ],
+  "elapsed_seconds": 784.02
+}
