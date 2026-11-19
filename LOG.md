@@ -1255,3 +1255,5 @@ Next in DESIGN12: X4 (SE(3)-invariant/equivariant structure GNN).
   1mix_A, so the ESM2-650M-as-primary-representation direction is
   closed per its pre-fixed rule. Remaining DESIGN12 candidate is
   X4 only.
+
+- 2026-11-19 (dissociation thread): Trial K closed by Echizen's decision -- left withdrawn; no re-opening and no input-definition change.

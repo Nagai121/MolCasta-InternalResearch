@@ -480,3 +480,14 @@ of its 8 cells either some bin holding <= 25% of samples
 holds >= 50% of the cell's total log loss, or some bin's
 mean log loss is >= 2x the cell mean with n >= 200. All
 tables are reported regardless of the reading.
+
+## Trial K: closed by Echizen's decision (2026-11-19)
+
+Trial K (predicting per-pair constant dissociation rates
+from structural attributes; reserved in the F2 addendum,
+withdrawn on 2026-11-17 after F2 classified the disorder
+as dynamic, and left pending after F3/F4 revised that
+classification to "not established") is closed. On
+2026-11-19 Echizen decided to leave K withdrawn: it will
+not be re-opened, and the accompanying input-definition
+change will not be made. No further work on K.
