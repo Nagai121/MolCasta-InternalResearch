@@ -1,0 +1,80 @@
+{
+  "source": "GitHub Actions run 44443808327 job 135290905944 log; model experiments completed, later job cancelled at packaging",
+  "note": "AUC final logs are valid but Release upload and separate artifact packaging were interrupted",
+  "training_added_proteins": [
+    "1k5n_A",
+    "2au7_A",
+    "3hvv_A",
+    "5ydn_A",
+    "6sup_A"
+  ],
+  "models_test": {
+    "1mix_A": {
+      "CatBoost8_original4": {
+        "auc": 0.9237257622493276,
+        "brier": 0.04495398917018845,
+        "logloss": 0.1490870575539857
+      },
+      "CatBoost8_expanded": {
+        "auc": 0.9260482402783022,
+        "brier": 0.04442897491587925,
+        "logloss": 0.1472607487379916
+      },
+      "CatBoost8_weight2_expanded": {
+        "auc": 0.9264403606531895,
+        "brier": 0.04856962543034685,
+        "logloss": 0.1583742153996235
+      },
+      "LGBM63_expanded": {
+        "auc": 0.9256033043422826,
+        "brier": 0.04460095123889688,
+        "logloss": 0.1476029141855576
+      },
+      "top3_mean_expanded": {
+        "auc": 0.9268367212503634,
+        "brier": 0.044860879026220706,
+        "logloss": 0.14819429897268124
+      }
+    },
+    "2qt4_A": {
+      "CatBoost8_original4": {
+        "auc": 0.9249294668066012,
+        "brier": 0.0349518572709388,
+        "logloss": 0.12098850104926716
+      },
+      "CatBoost8_expanded": {
+        "auc": 0.9265988856169244,
+        "brier": 0.034765740219961094,
+        "logloss": 0.12014561326245947
+      },
+      "CatBoost8_weight2_expanded": {
+        "auc": 0.9274676434102673,
+        "brier": 0.03628792805132565,
+        "logloss": 0.12594600517184315
+      },
+      "LGBM63_expanded": {
+        "auc": 0.9257352019040805,
+        "brier": 0.03480317399316018,
+        "logloss": 0.12036350190291636
+      },
+      "top3_mean_expanded": {
+        "auc": 0.927561331319801,
+        "brier": 0.03462096654064324,
+        "logloss": 0.12005040991531182
+      }
+    }
+  },
+  "heldout": [
+    "1mix_A",
+    "2qt4_A"
+  ],
+  "training_original": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "2b0a_A"
+  ],
+  "training_expanded_nproteins": 9,
+  "additional_trajectories_converted": 15,
+  "features": 92
+}
