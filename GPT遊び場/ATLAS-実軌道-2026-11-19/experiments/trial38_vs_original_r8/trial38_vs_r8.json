@@ -1,0 +1,73 @@
+{
+  "completed": true,
+  "checkpoint_kind": "trial38 recorded-config retrained artifact; NOT original unsaved campaign model",
+  "checkpoint_sha256": "bff480dc45fc376067fc9ff8a377542780f3bd891b5bc671febf55700accc1db",
+  "checkpoint_config": {
+    "kind": "base+rich",
+    "max_iter": 1500,
+    "lr": 0.02,
+    "leaves": 127,
+    "min_leaf": 60,
+    "l2": 0.0,
+    "cap": 120000,
+    "ntrain": 13,
+    "seed": 0
+  },
+  "historical_trial38_auc_reference": 0.9293429187938976,
+  "prior_retrained_trial38_metrics_reference": {
+    "auc": 0.9292065886621895,
+    "brier": 0.044087189477492315,
+    "logloss": 0.14548359834408178,
+    "ece": 0.003018860745186336
+  },
+  "test_protein": "1mix_A",
+  "prediction_horizon_ns": 1,
+  "candidate_rows": 591546,
+  "positive_rows": 38993,
+  "same_candidate_rows_verified": {
+    "replica": true,
+    "origin": true,
+    "pairkey": true,
+    "label": true
+  },
+  "comparison": {
+    "Trial38_recorded_config_RETRAINED_checkpoint": {
+      "auc": 0.9292065891959389,
+      "auprc": 0.47256987476456236,
+      "brier": 0.04408718947021408,
+      "logloss": 0.14548359832891053,
+      "rows": 591546,
+      "positives": 38993
+    },
+    "Original_R8_T3_frozen_prior_run": {
+      "auc": 0.9028791880935766,
+      "auprc": 0.3795227767554048,
+      "brier": 0.04794402514156073,
+      "logloss": 0.16350866650837392,
+      "rows": 591546,
+      "positives": 38993
+    },
+    "Muse_iteration9_RETRAINED_prior_run": {
+      "auc": 0.9285940356918274,
+      "auprc": 0.46976299609609246,
+      "brier": 0.04422034886281196,
+      "logloss": 0.14592779738433864,
+      "rows": 591546,
+      "positives": 38993
+    }
+  },
+  "delta_trial38_minus_r8": {
+    "auc": 0.026327401102362313,
+    "brier": -0.003856835671346648,
+    "logloss": -0.018025068179463394,
+    "auprc": 0.09304709800915756
+  },
+  "r8_source": "gpt-playground-muse-iter9-original-r8-direct-44568425238 release matched_predictions.npz; frozen R8 checkpoint was run in Actions 44568425238",
+  "caveats": [
+    "This evaluates the trial38 recorded-settings retrained model, not the unsaved original estimator.",
+    "The saved R8 T3 and Muse iteration9 scores originate from the prior verified execution, not a new retraining.",
+    "1mix_A is a development protein used in earlier model selection, not an independent blind holdout.",
+    "The recorded training pipeline contained a scalar-box bug affecting 2cg7_A; this reproduction intentionally retains its historical semantics."
+  ],
+  "elapsed_seconds": 211.95
+}
