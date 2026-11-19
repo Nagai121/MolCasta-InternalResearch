@@ -1,0 +1,45 @@
+{
+  "name": "campaign095 trial 38 - best GBM (HB formation, lag 10 = 1 ns)",
+  "model_class": "sklearn.ensemble.HistGradientBoostingClassifier",
+  "sklearn_version": "1.9.1",
+  "config": {
+    "kind": "base+rich",
+    "max_iter": 1500,
+    "lr": 0.02,
+    "leaves": 127,
+    "min_leaf": 60,
+    "l2": 0.0,
+    "cap": 120000,
+    "ntrain": 13,
+    "seed": 0
+  },
+  "recorded_metrics_1mix_A": {
+    "auc": 0.9293429187938976
+  },
+  "reproduced_metrics_1mix_A": {
+    "auc": 0.9292065886621895,
+    "brier": 0.044087189477492315,
+    "logloss": 0.14548359834408178,
+    "ece": 0.003018860745186336
+  },
+  "test_protein": "1mix_A",
+  "training_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "1msc_A",
+    "1qw2_A",
+    "2b0a_A",
+    "2cg7_A",
+    "2j6b_A",
+    "2qev_A",
+    "2qt4_A",
+    "2w0g_A",
+    "3hvv_A",
+    "5ydn_A"
+  ],
+  "features": "base14 (win X) concatenated with rich104 (rich R) = 118 columns, single structure at origin only; rows = unformed at origin & valid at lag 10",
+  "how_to_use": "import pickle; clf = pickle.load(open('model.pkl','rb')); p = clf.predict_proba(np.concatenate([X, R], axis=1))[:, 1]",
+  "provenance": "The original campaign run did not save the trained model; this artifact was retrained 2026-11-20 from the recorded config in campaign095_best.json, using the campaign095.run_attempt procedure.",
+  "data_caveat": "Training data was built by the pipeline containing the scalar-box minimum-image bug: 2cg7_A rows are affected (22.0% origin-distance mismatch, 2.10% label flips in audit sample). 1mix_A evaluation data is unaffected (0.0%). This artifact reproduces trial 38 as recorded, bug included; a fixed-data retrain is a separate artifact."
+}

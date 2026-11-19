@@ -1,0 +1,15 @@
+{
+ "auc": 0.9293429187938976,
+ "iter": 38,
+ "cfg": {
+  "kind": "base+rich",
+  "max_iter": 1500,
+  "lr": 0.02,
+  "leaves": 127,
+  "min_leaf": 60,
+  "l2": 0.0,
+  "cap": 120000,
+  "ntrain": 13,
+  "seed": 0
+ }
+}
