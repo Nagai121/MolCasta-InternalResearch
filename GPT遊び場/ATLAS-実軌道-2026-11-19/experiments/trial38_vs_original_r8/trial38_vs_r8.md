@@ -7,7 +7,7 @@ Trial38 is the archived **retrained** checkpoint (original campaign model was no
 | Model | AUC | Brier | Log Loss | AUPRC |
 |---|---:|---:|---:|---:|
 | Trial38_recorded_config_RETRAINED_checkpoint | 0.92920659 | 0.04408719 | 0.14548360 | 0.47256987 |
-| Original_R8_T3_frozen_prior_run | 0.90287919 | 0.04794403 | 0.16350867 | 0.37952278 |
+| Original_R8_T3_frozen_prior_run | 0.90287919 | 0.04794402 | 0.16325718 | 0.37952278 |
 | Muse_iteration9_RETRAINED_prior_run | 0.92859404 | 0.04422035 | 0.14592780 | 0.46976300 |
 
 Trial38 historical AUC: 0.9293429188 (reference only).
