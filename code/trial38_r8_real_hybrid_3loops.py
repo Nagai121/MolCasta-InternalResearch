@@ -133,7 +133,7 @@ def main():
                        "R8 is original frozen stage1 gate and T3 checkpoint, not a stand-in.",
                        "Training origins on source proteins are subsampled in the verified ATLAS cache reconstruction.",
                        "Only the validation protein selects combination parameters; test protein is evaluated once per round.",
-                       "AUC values are on all original-style candidate rows, not only R8 retained rows."]),
+                       "AUC values are on all original-style candidate rows, not only R8 retained rows."],
                 elapsed_seconds=round(time.monotonic()-start,2)),indent=2,ensure_ascii=False)+"\n")
     print("LOAD_ATLAS_CACHE",flush=True)
     data={protein:data_source.load(protein) for protein in data_source.PROTEINS}
