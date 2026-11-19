@@ -158,3 +158,178 @@ errors, as in audit 3.
   1.5, with the protein axis read first (a single-protein
   concentration would qualify every other axis). If no axis reaches
   1.5, the reading is that the errors are diffuse, not concentrated.
+
+## Results (2026-11-19, all four diagnostics complete)
+
+Code and full numeric results: code/diag/ (diag1_leak.py,
+diag2_logloss.py, diag3_boundary.py, diag4_concentration.py;
+results_diag1-4.json). All runs were interrupted repeatedly by VM
+restarts and memory pressure from sibling jobs; every number below
+comes from a completed run under the unmodified pre-registered
+protocol, and the resumable reruns reproduced identical metrics
+where they overlapped.
+
+### D1. Leakage ceiling (HB formation, lag 10)
+
+Checks: the delta=0 recomputation of base-14 from coordinates
+matched the win cache X bit-exactly (max abs diff 0.0 over 290,716
+rows, 1mix_A R1). The F10 sanity gate passed (AUC 0.99999 on both
+tests), so the pipeline is valid. Row counts matched
+campaign095.load for all 14 proteins (total 5,648,587).
+
+AUC (Brier / Log Loss in parentheses):
+
+| arm | 1mix_A | 2qt4_A |
+|---|---|---|
+| F0 = base14(t)+rich104(t) | 0.9278 (0.0444 / 0.1467) | 0.9231 (0.0365 / 0.1259) |
+| F1 = F0 + base14(t+1) | 0.9371 (0.0423 / 0.1391) | 0.9387 (0.0336 / 0.1154) |
+| F5 = F0 + base14(t+5) | 0.9438 (0.0408 / 0.1334) | 0.9466 (0.0324 / 0.1098) |
+| F10 = F0 + base14(t+10) | 1.0000 (0.0003 / 0.0014) | 1.0000 (0.0003 / 0.0011) |
+
+Reading (per the pre-fixed bands): both tests land in the third
+band — AUC(F5) < 0.95 (0.9438 / 0.9466) and AUC(F1) < 0.96, so
+neither the "information absent at t" reading (F5 >= 0.98) nor its
+stronger form applies. The information-arrival profile is heavily
+back-loaded: the first half of the horizon (t to t+0.5 ns) buys
+only +0.016 (1mix_A) / +0.024 (2qt4_A) AUC in total, while the
+final 0.5 ns carries +0.056 / +0.053. This implicates the
+last-0.5 ns fluctuation (and/or the expressiveness of base-14 at
+the shifted times) rather than information that exists at
+prediction time but cannot be expressed by the features.
+
+Caveat: F0 sits uniformly ~0.0015 below the campaign's iter-38
+reference on both tests (0.9278 vs 0.9293; 0.9231 vs 0.9245) — a
+small run-to-run offset (cap realisation / machine numerics). All
+arms share one pipeline and machine, so the internal deltas are
+unaffected.
+
+### D2. Log Loss decomposition (grid range, test 1mix_A)
+
+Sanity: all 90 cells recomputed within the +/-0.002 requirement
+against results/grid_results.csv (largest absolute difference
+0.00005). No void cells, no skipped cells. Per-cell predictions
+were saved (diag/d2_preds/ in the experiment workspace).
+
+Headline cell, hb formation lag 10: n 610,289, positive rate
+0.0661, AUC 0.9197, LL_raw 0.1527, LL_const 0.2434,
+LL_oracle_temp 0.1527, calibration_loss 0.0000,
+discrimination_gain 0.0907, fitted T 0.991, ECE 0.0023. A
+temperature fitted on the test set itself recovers nothing here:
+the whole gap between LL_raw (0.1527) and the 0.07 target sits on
+the discrimination side.
+
+Mean calibration_loss over the 10 lags: hb formation 0.0001, hb
+dissociation 0.0001, salt formation 0.0007, contact formation
+0.0001, contact dissociation 0.0002 — all far below the 0.01
+"small" line. The single exception is salt dissociation (mean
+0.0373), driven almost entirely by lag 900 (90 ns):
+calibration_loss 0.3287, T 6.09, LL_raw 0.9989 vs LL_const 0.6740
+— at 90 ns the model is grossly overconfident (AUC 0.5968) and
+worse than the constant predictor. The other nine salt-dissociation
+lags are 0.0000-0.0108. Salt dissociation's discrimination_gain is
+negative on average (-0.0097) and negative at lags 0.5-10 ns:
+after oracle temperature fitting the model is worse than the
+constant predictor there.
+
+Reading (per the pre-fixed interpretation): with that one
+exception — where discrimination is near zero anyway — the grid's
+Log Loss shortfall against target is a discrimination /
+information problem, not a calibration problem. The oracle
+temperature is a lower bound on calibration shortfall, so this is
+the strongest form of the statement the method allows. Consistent
+with trial G's HB-dissociation result, now over the full grid
+protocol.
+
+### D3. Boundary-distance error distribution (salt, contact)
+
+Verification: all 12 rebuilt replicas (salt/contact x
+1mix_A/2qt4_A x R1-R3) reproduced the phen caches exactly (X,
+state, Y, valid all array_equal; 2,131,551 rows). The boundary
+distance recomputed from coordinates at origin+lag reproduced the
+cached Y for every evaluated row in all 16 cells
+(state_mismatches = 0; no cell void).
+
+Salt bridges: share of errors within 0.3 A of the 4.0 A boundary
+is 0.002-0.061 across the 8 cells; median distance of errors from
+the boundary ~1.2-1.3 A. Far below HB's published 0.595-0.704
+band. Per the pre-fixed reading, salt-bridge errors are mostly
+discrimination failures away from the boundary, not label-boundary
+flicker — the known salt-bridge weakness is a genuine prediction
+failure. Error rates: formation 0.023-0.072, dissociation
+0.048-0.332 (worst 1mix_A lag 50).
+
+Contacts: share within 0.3 A of the 4.5 A boundary is 0.394-0.554;
+median error distance 0.26-0.41 A versus 1.0-2.9 A for correct
+predictions. Contact sits between salt and HB: a large share of
+its (few) errors lie near the boundary, but the concentration
+does not reach HB's band in any cell. Error rates: formation
+0.023-0.029, dissociation 0.068-0.078.
+
+### D4. Error concentration
+
+Internal check: axis 3's 1mix_A formation lag-10 cell reproduces
+audit 3 exactly (n 591,546, error rate 0.0548). D2 finished all 90
+prediction files, so axes 2 and 4 are fully computed; nothing is
+blocked.
+
+Axis 1, protein (read first): no single-protein concentration. No
+protein holds more than 9.2% of any cell's errors. Only 3 of 84
+protein bins reach ratio >= 1.5, all mild: 2cg7_A in contact
+formation (1.73) and contact dissociation (1.69), 2j6b_A in salt
+formation (1.56). HB formation (max 1.45), HB dissociation (1.25)
+and salt dissociation (1.42) have no hits. Salt dissociation's
+error rates span 0.048-0.341 and its AUCs 0.547-0.850 across
+proteins, but the high-error proteins hold few bonded pairs, so
+no error-share concentration results. The protein axis therefore
+does not qualify the other axes.
+
+Axis 2, horizon (from D2's predictions): no concentration for HB
+or contact (max ratio 1.49). Salt is the exception: dissociation
+reaches 1.60 at lag 100 and 1.85 at lag 900 (error rate 0.083 at
+lag 1 rising to 0.456 at lag 900), formation 1.59 at lag 200 —
+matching the known long-horizon salt collapse, though those lags
+hold little absolute error mass (lag 900 = 1.9% of
+salt-dissociation errors).
+
+Axis 3, pair properties (HB, base+win model) — the strongest
+concentrations in D4:
+
+- Distance at t (formation): pairs with donor-acceptor distance
+  3.5-4.5 A at time t, just outside the 3.5 A label boundary,
+  carry 83.7% (1mix_A lag 10, ratio 3.10) / 83.2% (2qt4_A lag 10,
+  ratio 3.31) of all formation errors, and 79.3% / 78.4% at lag 50
+  (ratios 2.94 / 3.12). Error rate in that bin 0.170 vs 0.055
+  overall. This is the t-side counterpart of the boundary
+  concentration D3 / audit 3 found at the label frame. (For
+  dissociation the sub-axis is degenerate: bonded pairs all sit
+  below 3.5 A.)
+- Donor x acceptor class: formation errors mildly concentrate in
+  sidechain_N x sidechain_O (ratios 1.52-1.61 in all four
+  formation cells) and sidechain_O x sidechain_O on 2qt4_A
+  (2.17-2.47). Dissociation errors concentrate in every class
+  involving a sidechain partner (ratios 1.54-3.08 across both
+  tests and both lags; error rates 0.18-0.34 vs ~0.11 overall).
+  The only class that never concentrates in dissociation is
+  backbone_N x backbone_O.
+- Exposure tertiles: diffuse (max ratio 1.33). Secondary-structure
+  context: diffuse (max 1.00 in 7 of 8 cells; the one apparent hit
+  is a degenerate bin with n = 2 and error share 0.000).
+
+Axis 4, probability range: errors with predicted-class
+probability >= 0.9 (confident errors) are 18.0% of all errors
+from the axis-1 predictions and 14.0% from D2's. Formation tasks
+carry a substantial confidently-wrong minority (axis-1 / D2:
+salt formation 31.1% / 28.2%, contact formation 23.8% / 24.5%,
+contact dissociation 23.8% / 19.6%, HB formation 21.6% / 18.2%),
+while dissociation errors are overwhelmingly low-confidence (HB
+5.0% / 4.3%, salt 6.4% / 3.8%). 82-86% of all errors are made
+without confidence.
+
+Overall (per the pre-fixed reading): mostly diffuse, with three
+specific concentrations — (1) HB formation errors sit
+overwhelmingly on pairs just outside the label boundary at time
+t; (2) HB dissociation errors sit on pairs involving a sidechain
+donor or acceptor; (3) salt-bridge errors concentrate at long
+horizons only. Errors are not a single-protein problem, and they
+are not, in the main, a calibration problem (D2) or a
+boundary-at-label-frame problem for salt (D3).

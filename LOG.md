@@ -1257,3 +1257,37 @@ Next in DESIGN12: X4 (SE(3)-invariant/equivariant structure GNN).
   X4 only.
 
 - 2026-11-19 (dissociation thread): Trial K closed by Echizen's decision -- left withdrawn; no re-opening and no input-definition change.
+
+## 2026-11-19 DESIGN13 diagnostic round complete (D1-D4)
+
+- Campaign remains paused (state preserved at next_iter 301, log
+  225 records, best 0.9293). All four diagnostics ran under the
+  pre-registered DESIGN13 protocols; full results in DESIGN13.md,
+  code and result JSONs in code/diag/.
+- D1 leakage ceiling (HB formation lag 10): F0 0.9278 -> F1
+  0.9371 -> F5 0.9438 -> F10 1.0000 on 1mix_A (2qt4_A: 0.9231 /
+  0.9387 / 0.9466 / 1.0000). Delta=0 recomputation bit-exact, F10
+  gate passed. Information arrival is back-loaded: the final
+  0.5 ns carries +0.053-0.056 AUC, the first half only
+  +0.016-0.024. Third pre-fixed band: the ceiling implicates
+  last-0.5 ns fluctuation, not information present at t.
+- D2 Log Loss decomposition (90 cells, sanity max diff 0.00005 vs
+  grid_results.csv): calibration_loss ~0.0001-0.0007 everywhere
+  except salt dissociation at 90 ns (0.3287, T 6.09). HB formation
+  lag 10: LL_raw 0.1527, calibration_loss 0.0000 — the whole gap
+  to the 0.07 target is discrimination-side. The grid's Log Loss
+  shortfall is a discrimination / information problem, not a
+  calibration problem.
+- D3 boundary errors (identity rebuild exact, 0 state mismatches
+  in 16 cells): salt share of errors within 0.3 A is 0.002-0.061
+  — salt errors are discrimination failures away from the
+  boundary, unlike HB (0.595-0.704). Contact is in between
+  (0.394-0.554), below HB's band in every cell.
+- D4 error concentration (ratio >= 1.5 = concentration): no
+  single-protein concentration (max error share 9.2%). Three
+  specific concentrations: HB formation errors sit on pairs at
+  3.5-4.5 A at time t (~80% of errors, ratio ~3.1); HB
+  dissociation errors sit on pairs involving a sidechain donor or
+  acceptor (ratios up to ~3.1); salt errors concentrate at long
+  horizons only. Confident errors (>= 0.9) are 14-18% of all
+  errors; dissociation errors are overwhelmingly low-confidence.
