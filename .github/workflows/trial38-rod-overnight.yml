@@ -1,42 +1,65 @@
-name: Trial38 ROD three rounds
+name: Three real ATLAS improvement rounds
 on:
   push:
-    branches: [research/trial38-rod-overnight-20261120]
+    branches:
+      - research/trial38-rod-overnight-20261120
   workflow_dispatch:
-    inputs:
-      hours:
-        description: "Maximum execution hours"
-        default: "5"
-        required: true
+permissions:
+  contents: read
 jobs:
-  experiment:
+  three-rounds:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install numpy scikit-learn
-      - name: Obtain campaign data
-        env:
-          CAMPAIGN_PART_URLS: ${{ secrets.CAMPAIGN_PART_URLS }}
+          python-version: '3.12'
+      - name: Install exact prior experiment environment
+        run: |
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4,<2"
+          mkdir -p atlas_experiment/workspace atlas-ws incoming output
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+      - name: Retrieve verified ATLAS archive
+        run: |
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Import additional ATLAS proteins
         run: |
           python - <<'PY'
-          import json,os,pathlib,urllib.request
-          p=pathlib.Path("campaign_parts");p.mkdir(exist_ok=True)
-          urls=json.loads(os.getenv("CAMPAIGN_PART_URLS") or "{}")
-          proteins="1bgf_A 1ifg_A 1j8r_A 1mix_A 1msc_A 1qw2_A 2b0a_A 2cg7_A 2j6b_A 2qev_A 2qt4_A 2w0g_A 3hvv_A 5ydn_A".split()
-          for protein in proteins:
-              if protein not in urls:
-                  raise RuntimeError(f"Missing CAMPAIGN_PART_URLS entry for {protein}; no synthetic data substituted")
-              urllib.request.urlretrieve(urls[protein],p/(protein+".npz"))
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          missing=("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A")
+          for name in missing:
+              print("FETCH_ATLAS",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              complete=sum(1 for x in result["replicas"] if x["A"]=="complete")
+              if complete!=3:raise RuntimeError((name,result))
           PY
-      - name: Run bounded hybrid search
-        run: python code/trial38_rod_overnight.py --data campaign_parts --iterations 3 --hours 5
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Run three real experimental rounds
+        run: |
+          python -m py_compile code/three_rounds_atlas.py
+          python -u code/three_rounds_atlas.py 2>&1 | tee output/execution.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: trial38-rod-results
-          path: overnight_results/
+          name: three-rounds-atlas-results
+          path: output/
           if-no-files-found: warn
