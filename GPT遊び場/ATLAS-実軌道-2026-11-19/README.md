@@ -77,3 +77,26 @@ MiniTopolのPython環境（numbaを含む）と `scikit-learn` が必要です�
 
 [ATLAS原本XTCヘッダーの直接読み取りによるAF集計](./AF_exact_xtc_headers_analysis.json)：学習9タンパク質・27軌道の入力XTCを基準とした **165,552,387 AF**、評価2タンパク質を含めた11種類・33軌道の入力合計 **179,480,301 AF**。MiniTopol A表現に変換後のAFとは区別。6sup_Aだけで100,231,131 AFを占めます。元のATLAS `analysis` XTCに含まれる原子数の集計であり、完全な溶媒込み `total` 軌道のAFではありません。監査の[Actions実行](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44485210559)は成功済みです。
 
+## 全原子ROD試作と改善4周（2026-11-19）
+
+初期ROD試作から、全重原子ペア列挙 → 物理化学的な候補選別 → 学習型の候補スコアリング → 関係更新（3回）へ拡張し、ATLAS実軌道で **R0（基準）＋R1〜R4（4周の改善）** を実行しました。対象は水素結合・塩橋・原子接触の形成、予測時間は0.1／1／10／50／90nsです。
+
+**まず読む資料**
+- [改善4周の比較レポート](./ROD_improvement_loops_20261119.md)
+- [150件の実測値と実験条件（JSON）](./ROD_improvement_loops_20261119.json)
+- [全原子候補展開の初回実験結果](./ROD_full_experiment_results_20261119.md)・[設計上の留意点](./ROD_full_options_experiment_README.md)
+
+**実装**
+- [R0のコード](./rod_full_options.py)
+- [R1・R2のコード（正例重み付け、混合候補選別）](./rod_full_options_loop.py)
+- [R3・R4のコード（局所構造特徴、NN大型化）](./rod_full_options_context.py)
+- [R1／R2実行ログ](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44504213823)・[R3／R4実行ログ](https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44504622996)
+
+**実測の概要**
+- 原子接触の平均候補回収率は **R0 69.4% → R3・R4 82.3%**、条件付き平均AUCは **R0 0.7386 → R2 0.7887**。
+- 水素結合の条件付き平均AUCは **R0 0.9009 → R4 0.9325**。
+- ROD型が同一周回のCatBoostをAUCで上回る条件は **R0で7/30 → R4で17/30**、独立NNを上回る条件は **R2で29/30**。
+
+**各周回の再利用可能な成果物：** [R0](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-full-20261119-v1) / [R1](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r1-weighted-gate) / [R2](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r2-hybrid-expanded) / [R3](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r3-physical-context) / [R4](https://github.com/Nagai121/MolCasta-InternalResearch/releases/tag/gpt-playground-rod-loops-20261119-r4-context-wider-model)。各Releaseに学習済みモデル、実行ログ、評価JSON、SHA-256検証情報を保存済みです。
+
+評価AUCは**学習型選別後の候補集合についての値**です。周回によって保持候補数と選別方法が異なるため、AUCを同一母集団上の直接比較として解釈しません。候補回収率を併記し、使用済みのテストタンパク質2種類に対する反復評価であることも留意してください。実験はタンパク質重原子の距離代理ラベルを用いており、正式なROD数理仕様・MolCasta本体の設計を確定するものではありません。
