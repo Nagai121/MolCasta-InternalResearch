@@ -1,0 +1,180 @@
+{
+  "experiment": "R8 accuracy gap: four-protein controlled feature x temporal origin ablation",
+  "train_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "2b0a_A"
+  ],
+  "eval_protein": "1mix_A",
+  "eval_rows": 591546,
+  "eval_positives": 38993,
+  "protocol": {
+    "source": "same six-protein ATLAS MiniTopol A saved release; four-protein subset used",
+    "training_origin_original_4": [
+      49,
+      79,
+      299,
+      449
+    ],
+    "training_origin_broad": "original four plus every 20 frames from frame 49",
+    "eval_origins_per_replica": 189,
+    "box_distance": "original campaign fixed x box scalar, to match 1mix_A campaign exactly",
+    "sample_seed": 0,
+    "model": "scikit-learn HistGradientBoostingClassifier",
+    "model_config": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "random_state": 0,
+      "early_stopping": false
+    },
+    "feature_builder": "the campaign original win_build and rich_build with only training origin list adapted",
+    "predictor_at_inference": "single structure, no realised trajectory history",
+    "test_not_reselected": true
+  },
+  "results": [
+    {
+      "feature": "base14",
+      "origins": "original_4",
+      "cap_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 7310,
+        "1ifg_A": 7921,
+        "1j8r_A": 12642,
+        "2b0a_A": 10388
+      },
+      "n_train": 38261,
+      "metrics": {
+        "auc": 0.9097580757830697,
+        "brier": 0.048843109544050314,
+        "logloss": 0.17112016767069635,
+        "n": 591546,
+        "positives": 38993
+      },
+      "seconds": 10.74
+    },
+    {
+      "feature": "base_plus_rich",
+      "origins": "original_4",
+      "cap_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 7310,
+        "1ifg_A": 7921,
+        "1j8r_A": 12642,
+        "2b0a_A": 10388
+      },
+      "n_train": 38261,
+      "metrics": {
+        "auc": 0.9149651422759362,
+        "brier": 0.04925347343831237,
+        "logloss": 0.17560856717202095,
+        "n": 591546,
+        "positives": 38993
+      },
+      "seconds": 40.1
+    },
+    {
+      "feature": "base14",
+      "origins": "uniform_plus_original",
+      "cap_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "2b0a_A": 40000
+      },
+      "n_train": 160000,
+      "metrics": {
+        "auc": 0.9161466964157012,
+        "brier": 0.0464770963228563,
+        "logloss": 0.15562235468521984,
+        "n": 591546,
+        "positives": 38993
+      },
+      "seconds": 12.89
+    },
+    {
+      "feature": "base_plus_rich",
+      "origins": "uniform_plus_original",
+      "cap_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "2b0a_A": 40000
+      },
+      "n_train": 160000,
+      "metrics": {
+        "auc": 0.9209244625203732,
+        "brier": 0.04622129315796045,
+        "logloss": 0.1536526754331873,
+        "n": 591546,
+        "positives": 38993
+      },
+      "seconds": 59.45
+    },
+    {
+      "feature": "rich104",
+      "origins": "uniform_plus_original",
+      "cap_per_protein": 40000,
+      "train_counts": {
+        "1bgf_A": 40000,
+        "1ifg_A": 40000,
+        "1j8r_A": 40000,
+        "2b0a_A": 40000
+      },
+      "n_train": 160000,
+      "metrics": {
+        "auc": 0.9204347497040556,
+        "brier": 0.046274277399394326,
+        "logloss": 0.1537980362519848,
+        "n": 591546,
+        "positives": 38993
+      },
+      "seconds": 51.86
+    },
+    {
+      "feature": "base_plus_rich",
+      "origins": "uniform_plus_original",
+      "cap_per_protein": 80000,
+      "train_counts": {
+        "1bgf_A": 80000,
+        "1ifg_A": 80000,
+        "1j8r_A": 80000,
+        "2b0a_A": 80000
+      },
+      "n_train": 320000,
+      "metrics": {
+        "auc": 0.9234831631765891,
+        "brier": 0.04554108315792848,
+        "logloss": 0.1506884166186853,
+        "n": 591546,
+        "positives": 38993
+      },
+      "seconds": 88.23
+    }
+  ],
+  "effects_AUC": {
+    "features_at_original_4_origins_rich_minus_base": 0.005207066492866508,
+    "features_at_broader_origins_rich_minus_base": 0.004777766104671954,
+    "more_origins_with_base14": 0.00638862063263157,
+    "more_origins_with_rich118": 0.005959320244437016,
+    "cap_80k_minus_40k_with_rich118": 0.0025587006562158843,
+    "old_R8_T3_auc": 0.9028791880935766,
+    "old_R8_CatBoost_auc": 0.906121769087663,
+    "reported_campaign_GBM_13protein_auc": 0.9293,
+    "remaining_gap_from_4_protein_rich118_40k_to_13_protein_reported": 0.008375537479626827
+  },
+  "wall_seconds": 498.26,
+  "cautions": [
+    "The old R8 CatBoost and ROD checkpoints used shared training over three phenomena and five horizons; the new GBMs are HB-formation 1ns specialists, so comparisons to R8 involve more than features alone.",
+    "The new training-origin ablation uses selected time origins for the same four proteins; it is not the 13-protein test.",
+    "The old campaign iteration 38 used a separately tuned classifier; the new fixed HGB configuration is not necessarily its exact hyperparameters.",
+    "Some original campaign train labels had scalar-box distortions, but the evaluation 1mix_A is unaffected under the earlier audit; a separate corrected-data training test is still needed.",
+    "All evaluation rows are correlated by protein, replica and time.",
+    "This is an ablation study and does not choose MolCasta's design."
+  ]
+}
