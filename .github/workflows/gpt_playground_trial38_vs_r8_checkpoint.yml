@@ -1,0 +1,125 @@
+name: Direct trial38 retrained checkpoint vs original frozen R8 on matched ATLAS rows
+
+on:
+  push:
+    branches:
+      - research/gpt-playground-rod-exploration-20261119
+    paths:
+      - .github/workflows/gpt_playground_trial38_vs_r8_checkpoint.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  trial38-versus-r8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up scientific Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preflight script and provision dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p incoming/base incoming/replay incoming/trial38 atlas_experiment/workspace atlas-ws output
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m py_compile 'GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_checkpoint_vs_frozen_r8.py'
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" joblib
+          python -m pip freeze > output/dependencies-frozen.txt
+      - name: Read the exact uploaded trial38 checkpoint from main and validate SHA256
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          git show FETCH_HEAD:checkpoints/trial38/model.pkl > incoming/trial38/model.pkl
+          git show FETCH_HEAD:checkpoints/trial38/meta.json > incoming/trial38/meta.json
+          echo 'bff480dc45fc376067fc9ff8a377542780f3bd891b5bc671febf55700accc1db  incoming/trial38/model.pkl' | sha256sum -c -
+      - name: Restore original real ATLAS trajectories and frozen R8 candidate-row predictions
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/base
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/base/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/base/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+          gh release download gpt-playground-muse-iter9-original-r8-direct-44568425238 \
+            -R "$GITHUB_REPOSITORY" --pattern 'matched_predictions.npz' --pattern 'SHA256SUMS.txt' --dir incoming/replay
+          (cd incoming/replay && grep -E '[[:space:]]matched_predictions\.npz$' SHA256SUMS.txt | sha256sum -c -)
+      - name: Execute trial38 model and verify exact 591546 candidate identities against R8
+        run: |
+          set -euo pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/trial38_checkpoint_vs_frozen_r8.py' \
+            --checkpoint incoming/trial38/model.pkl \
+            --meta incoming/trial38/meta.json \
+            --matched incoming/replay/matched_predictions.npz \
+            --out output 2>&1 | tee output/execution.log
+      - name: Assert actual execution, identities, and complete statistics
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("output/trial38_vs_r8.json").read_text())
+          assert x["completed"]
+          assert x["candidate_rows"] == 591546 and x["positive_rows"] == 38993
+          assert all(x["same_candidate_rows_verified"].values())
+          for model in ("Trial38_recorded_config_RETRAINED_checkpoint",
+                        "Original_R8_T3_frozen_prior_run",
+                        "Muse_iteration9_RETRAINED_prior_run"):
+              s=x["comparison"][model]
+              assert s["rows"] == 591546 and s["positives"] == 38993
+              for metric in ("auc", "brier", "logloss", "auprc"):
+                  assert 0 <= s[metric] <= 2, (model,metric,s[metric])
+          print("VALIDATED_SAME_SAMPLE_CHECKPOINT_EXECUTION")
+          PY
+      - name: Upload metrics and prediction artifact, including on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial38-vs-original-r8-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish new results to research branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,base64,json,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/trial38_vs_original_r8"
+          for name in ("trial38_vs_r8.json","trial38_vs_r8.md"):
+              payload={"message":"Publish actually executed trial38 checkpoint vs frozen R8 on same 591546 rows",
+                       "branch":os.environ["GITHUB_REF_NAME"],
+                       "content":base64.b64encode(Path("output",name).read_bytes()).decode("ascii")}
+              p=subprocess.run(["gh","api","-X","PUT",
+                     "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name,
+                     "--input","-"],input=json.dumps(payload),text=True,capture_output=True)
+              if p.returncode: raise RuntimeError(p.stderr)
+              print("PUBLISHED",name,flush=True)
+          PY
+      - name: Durable release of verified scores and same-row predictions
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum trial38_vs_r8.* trial38_matched_predictions.npz execution.log dependencies-frozen.txt > SHA256SUMS.txt)
+          TAG="gpt-playground-trial38-r8-direct-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Real execution: retrained trial38 checkpoint vs frozen original R8 T3" \
+            --notes "Trial38 artifact is retrained from recorded settings, not the original unsaved campaign estimator. Real 1mix_A 1ns 591546-row evaluation with atom ID / origin / replica / label identity checks; frozen R8 T3 and Muse iteration9 predictions from run 44568425238."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url --jq '.url'
