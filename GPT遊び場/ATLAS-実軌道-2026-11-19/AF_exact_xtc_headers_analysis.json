@@ -1,0 +1,86 @@
+{
+  "source": "ATLAS analysis original archived ZIPs, read first 8 bytes of each XTC coordinate file, magic 1995, atom count in big endian; 3 replicas per protein. Frame counts verified from MiniTopol A manifests.",
+  "verified_workflow": "https://github.com/Nagai121/MolCasta-InternalResearch/actions/runs/44485210559",
+  "all_11": {
+    "1bgf_A": {
+      "input_XTC_atoms": 2051,
+      "source_analysis_AF_3_replicas": 6159153,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "1ifg_A": {
+      "input_XTC_atoms": 2235,
+      "source_analysis_AF_3_replicas": 6711705,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "1j8r_A": {
+      "input_XTC_atoms": 3140,
+      "source_analysis_AF_3_replicas": 9429420,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "2b0a_A": {
+      "input_XTC_atoms": 3009,
+      "source_analysis_AF_3_replicas": 9036027,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "1mix_A": {
+      "input_XTC_atoms": 3369,
+      "source_analysis_AF_3_replicas": 10117107,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "2qt4_A": {
+      "input_XTC_atoms": 1269,
+      "source_analysis_AF_3_replicas": 3810807,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "1k5n_A": {
+      "input_XTC_atoms": 4366,
+      "source_analysis_AF_3_replicas": 13111098,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "2au7_A": {
+      "input_XTC_atoms": 2738,
+      "source_analysis_AF_3_replicas": 8222214,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "3hvv_A": {
+      "input_XTC_atoms": 2502,
+      "source_analysis_AF_3_replicas": 7513506,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "5ydn_A": {
+      "input_XTC_atoms": 1711,
+      "source_analysis_AF_3_replicas": 5138133,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    },
+    "6sup_A": {
+      "input_XTC_atoms": 33377,
+      "source_analysis_AF_3_replicas": 100231131,
+      "frames_per_replica": 1001,
+      "replicas": 3
+    }
+  },
+  "totals": {
+    "9_training_input_analysis_xtc_AF": 165552387,
+    "11_all_including_two_tests_input_analysis_xtc_AF": 179480301,
+    "9_training_stored_frames": 27027,
+    "11_all_stored_frames": 33033,
+    "4_original_training_input_analysis_xtc_AF": 31336305,
+    "6_original_input_analysis_xtc_AF": 45264219,
+    "6_original_A_AF": 22753731
+  },
+  "notes": [
+    "Source-XTC AF is before MiniTopol conversion, not MiniTopol heavy-atom A AF.",
+    "This counts atoms in the input ATLAS analysis XTC; does not assert it equals fully solvated ATLAS total trajectory AF.",
+    "6sup_A dominates input AF but model training caps pair-time rows to 90000 per protein."
+  ]
+}
