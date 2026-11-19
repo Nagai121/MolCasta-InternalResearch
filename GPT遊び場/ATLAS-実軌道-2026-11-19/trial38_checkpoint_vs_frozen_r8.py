@@ -36,7 +36,7 @@ def digest(path):
     return h.hexdigest()
 
 def score(y, prob):
-    p = np.clip(np.asarray(prob, dtype=np.float64), 1e-15, 1 - 1e-15)
+    p = np.clip(np.asarray(prob, dtype=np.float32), 1e-15, 1 - 1e-15)
     return {
         "auc": float(roc_auc_score(y, p)),
         "auprc": float(average_precision_score(y, p)),
@@ -123,6 +123,7 @@ def main():
         "Muse_iteration9_RETRAINED_prior_run": score(y, p_iter9),
     }
     assert abs(results["Original_R8_T3_frozen_prior_run"]["auc"] - EXPECTED_R8_AUC) < 1e-6, "R8 original score changed"
+    assert abs(results["Original_R8_T3_frozen_prior_run"]["logloss"] - 0.1632571816444397) < 1e-6, "R8 prior-run logloss clipping convention differs"
 
     (args.out / "trial38_matched_predictions.npz").unlink(missing_ok=True)
     np.savez_compressed(args.out / "trial38_matched_predictions.npz",
