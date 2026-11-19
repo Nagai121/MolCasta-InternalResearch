@@ -45,18 +45,22 @@ def main():
     out=pathlib.Path(a.out);out.mkdir(parents=True,exist_ok=True)
     data=load(a.data);deadline=time.monotonic()+a.hours*3600
     records=[];best=-1
-    for test in ("1mix_A","2qt4_A"):
+    iteration=0
+    while time.monotonic()<deadline:
+      for test in ("1mix_A","2qt4_A"):
         if time.monotonic()>deadline:break
         x,y=data[test]
-        base=train(data,test,0,"base");pb=predict(base,x,"base")
-        rel=train(data,test,0,"relation");pr=predict(rel,x,"relation")
+        base=train(data,test,iteration,"base");pb=predict(base,x,"base")
+        rel=train(data,test,iteration,"relation");pr=predict(rel,x,"relation")
         # Fusion weights are fixed a priori, avoiding test-label tuning.
         for w in (0.,.1,.2,.35,.5,.75,1.):
             pp=(1-w)*pb+w*pr
-            record=dict(test=test,method="trial38+relation_probability_fusion",relation_weight=w,**metrics(y,pp))
+            record=dict(test=test,iteration=iteration,method="trial38+relation_probability_fusion",relation_weight=w,**metrics(y,pp))
             records.append(record)
             if test=="1mix_A" and record["auc"]>best:best=record["auc"]
         atomic(out/"metrics.json",dict(records=records,reference_auc=.9293,best_screen_auc=best,notes="Fixed fusion weights, not optimized on test labels. Relation arm is 14-feature GBM proxy, not a full R8 ROD implementation."))
         print(test,records[-7:],flush=True)
+      iteration+=1
+      print("completed iteration",iteration,"arms",len(records),flush=True)
     print("completed",len(records),"arms",flush=True)
 if __name__=="__main__":main()
