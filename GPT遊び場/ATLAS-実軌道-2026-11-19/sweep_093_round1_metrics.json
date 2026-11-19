@@ -1,0 +1,173 @@
+{
+  "source": "GitHub Actions run 44440553855 success, exact data from original Python FINAL report",
+  "study": "Eleven model variants on 14 static features, training on three proteins, internal validation on 2b0a_A, retrain selected on four, independent heldouts 1mix_A and 2qt4_A",
+  "target": "1ns donor-acceptor distance <=3.5A with initial range 3.5-6.0A",
+  "seed": 20261119,
+  "validation": [
+    {
+      "model": "CatBoost_700_depth8",
+      "internal_validation": {
+        "auc": 0.9209076292928838,
+        "brier": 0.037288394013493126,
+        "logloss": 0.12826881064268703
+      },
+      "seconds": 23.76
+    },
+    {
+      "model": "CatBoost_550_depth6",
+      "internal_validation": {
+        "auc": 0.9208789717012069,
+        "brier": 0.037328639761324424,
+        "logloss": 0.12839771044852988
+      },
+      "seconds": 15.55
+    },
+    {
+      "model": "XGBoost_480_depth5",
+      "internal_validation": {
+        "auc": 0.9202183295931686,
+        "brier": 0.037403278052806854,
+        "logloss": 0.1286853849887848
+      },
+      "seconds": 4.9
+    },
+    {
+      "model": "XGBoost_580_depth7",
+      "internal_validation": {
+        "auc": 0.9199641960146349,
+        "brier": 0.03751807287335396,
+        "logloss": 0.12886807322502136
+      },
+      "seconds": 7.29
+    },
+    {
+      "model": "LightGBM_400_leaf31",
+      "internal_validation": {
+        "auc": 0.9198775995216018,
+        "brier": 0.03743170824472708,
+        "logloss": 0.12886052909766532
+      },
+      "seconds": 5.07
+    },
+    {
+      "model": "HGB_15x500",
+      "internal_validation": {
+        "auc": 0.9193626656550004,
+        "brier": 0.037530013540993855,
+        "logloss": 0.12937177915192039
+      },
+      "seconds": 7.11
+    },
+    {
+      "model": "LightGBM_550_leaf63",
+      "internal_validation": {
+        "auc": 0.918974971546885,
+        "brier": 0.037609226041043886,
+        "logloss": 0.12938893682084582
+      },
+      "seconds": 8.13
+    },
+    {
+      "model": "HGB_31x220",
+      "internal_validation": {
+        "auc": 0.917836609031694,
+        "brier": 0.03770154365023953,
+        "logloss": 0.12994229581662953
+      },
+      "seconds": 3.71
+    },
+    {
+      "model": "HGB_63x380",
+      "internal_validation": {
+        "auc": 0.9170203692153371,
+        "brier": 0.03792219560842742,
+        "logloss": 0.1305357279247123
+      },
+      "seconds": 7.25
+    },
+    {
+      "model": "ExtraTrees_350_leaf10",
+      "internal_validation": {
+        "auc": 0.9166836913817604,
+        "brier": 0.03764838004450123,
+        "logloss": 0.1304748616569441
+      },
+      "seconds": 67.61
+    },
+    {
+      "model": "ExtraTrees_350_leaf25",
+      "internal_validation": {
+        "auc": 0.9034038413312844,
+        "brier": 0.041550114746774225,
+        "logloss": 0.1566435899435216
+      },
+      "seconds": 11.73
+    }
+  ],
+  "test": {
+    "1mix_A": {
+      "HGB_31x220": {
+        "auc": 0.9204174144321173,
+        "brier": 0.04525194172021965,
+        "logloss": 0.15079730402730854
+      },
+      "CatBoost_700_depth8": {
+        "auc": 0.9220722347267807,
+        "brier": 0.04519140558855922,
+        "logloss": 0.14986156153324215
+      },
+      "CatBoost_550_depth6": {
+        "auc": 0.9220173792541191,
+        "brier": 0.04520925667750338,
+        "logloss": 0.1500481884402629
+      },
+      "XGBoost_480_depth5": {
+        "auc": 0.9212997272590445,
+        "brier": 0.04524656757712364,
+        "logloss": 0.15042844414710999
+      },
+      "XGBoost_580_depth7": {
+        "auc": 0.9213824114731766,
+        "brier": 0.04528083652257919,
+        "logloss": 0.15034082531929016
+      },
+      "ensemble_top3": {
+        "auc": 0.9225273116021968,
+        "brier": 0.04511080682143656,
+        "logloss": 0.1496591575003813
+      }
+    },
+    "2qt4_A": {
+      "HGB_31x220": {
+        "auc": 0.9183255175769512,
+        "brier": 0.0365766292812811,
+        "logloss": 0.1265487455321392
+      },
+      "CatBoost_700_depth8": {
+        "auc": 0.9227761570717021,
+        "brier": 0.03595619207095562,
+        "logloss": 0.12401877580435881
+      },
+      "CatBoost_550_depth6": {
+        "auc": 0.9236420502777123,
+        "brier": 0.03604320650484131,
+        "logloss": 0.12389723318153653
+      },
+      "XGBoost_480_depth5": {
+        "auc": 0.9217744034345995,
+        "brier": 0.03612973541021347,
+        "logloss": 0.1246902346611023
+      },
+      "XGBoost_580_depth7": {
+        "auc": 0.9224241838555305,
+        "brier": 0.03605762869119644,
+        "logloss": 0.12428973615169525
+      },
+      "ensemble_top3": {
+        "auc": 0.9238437810207238,
+        "brier": 0.03592419465682135,
+        "logloss": 0.12363865600730234
+      }
+    }
+  }
+}
