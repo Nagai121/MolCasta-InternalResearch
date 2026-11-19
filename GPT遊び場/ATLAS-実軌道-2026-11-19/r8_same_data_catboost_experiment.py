@@ -81,9 +81,10 @@ def predict_on_graph(s, graph, models):
     ends=torch.from_numpy(np.column_stack([graph.i,graph.j]).astype(np.int64))
     answer={"R8_CatBoost":models["R8_CatBoost"].predict_proba(x0)[:,1].astype(np.float32)}
     with torch.no_grad():
-        for name,(model,mu,sigma) in models.items():
+        for name,obj in models.items():
             if name == 'R8_CatBoost':
                 continue
+            model,mu,sigma=obj
             x=torch.from_numpy(np.clip((x0-mu)/sigma,-12,12))
             answer[name]=torch.sigmoid(model(x,ends,s.n)).numpy()
     return answer
