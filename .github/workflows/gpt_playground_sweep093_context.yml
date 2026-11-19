@@ -1,0 +1,51 @@
+name: GPT playground ATLAS AUC 0.93 - backbone dihedrals and atom neighbors
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/gpt_playground_sweep093_context.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/sweep_093_round3_context.py
+jobs:
+  rich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MiniTopol, boosters, geometry dependencies
+        run: |
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4" "catboost>=1.2" "xgboost>=3.0" "lightgbm>=4.0"
+      - name: Retrieve verified MiniTopol A data
+        run: |
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace"
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Compute backbone torsions/atom packing descriptors and compare 5 models
+        run: |
+          mkdir -p output
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/sweep_093_round3_context.py' 2>&1 | tee output/execution.log
+          cp atlas_experiment/sweep_round3_context_report.json output/
+          cp atlas_experiment/round3_context_preds_*.npz output/
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-playground-sweep093-round3-context
+          path: output/
+          retention-days: 14
+          if-no-files-found: warn
