@@ -1,0 +1,1299 @@
+{
+  "completed": true,
+  "horizons_frames": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200,
+    500,
+    900
+  ],
+  "horizons_ns": [
+    0.1,
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    90.0
+  ],
+  "train_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "1msc_A",
+    "1qw2_A",
+    "2b0a_A",
+    "2cg7_A",
+    "2j6b_A",
+    "2qev_A",
+    "2qt4_A",
+    "2w0g_A",
+    "3hvv_A",
+    "5ydn_A"
+  ],
+  "validation_protein": "2qt4_A",
+  "test_protein": "1mix_A",
+  "max_rows_per_source_protein": 120000,
+  "random_sample_seed": 30327,
+  "feature_count": 118,
+  "task": "Hydrogen-bond formation (>3.5 and <=6A origin, <=3.5A at future lag)",
+  "steps": [
+    {
+      "horizon_frames": 1,
+      "horizon_ns": 0.1,
+      "test_rows": 597868,
+      "test_positives": 35539,
+      "test_positive_rate": 0.05944288705868185,
+      "validation_rows": 95237,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 349761,
+          "sampled": 120000,
+          "positives": 10770
+        },
+        "1ifg_A": {
+          "available": 377110,
+          "sampled": 120000,
+          "positives": 4555
+        },
+        "1j8r_A": {
+          "available": 604115,
+          "sampled": 120000,
+          "positives": 3839
+        },
+        "1msc_A": {
+          "available": 367632,
+          "sampled": 120000,
+          "positives": 5866
+        },
+        "1qw2_A": {
+          "available": 270094,
+          "sampled": 120000,
+          "positives": 5747
+        },
+        "2b0a_A": {
+          "available": 493713,
+          "sampled": 120000,
+          "positives": 5490
+        },
+        "2cg7_A": {
+          "available": 357767,
+          "sampled": 120000,
+          "positives": 6082
+        },
+        "2j6b_A": {
+          "available": 276302,
+          "sampled": 120000,
+          "positives": 6069
+        },
+        "2qev_A": {
+          "available": 434359,
+          "sampled": 120000,
+          "positives": 9313
+        },
+        "2qt4_A": {
+          "available": 363601,
+          "sampled": 120000,
+          "positives": 5401
+        },
+        "2w0g_A": {
+          "available": 363413,
+          "sampled": 120000,
+          "positives": 10401
+        },
+        "3hvv_A": {
+          "available": 526447,
+          "sampled": 120000,
+          "positives": 5833
+        },
+        "5ydn_A": {
+          "available": 326253,
+          "sampled": 120000,
+          "positives": 8626
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9402408953845809,
+          "brier": 0.03202743083238602,
+          "logloss": 0.10823386162519455,
+          "auprc": 0.4068326216462055,
+          "rows": 95237,
+          "positives": 4280
+        },
+        "test": {
+          "auc": 0.9423830997738356,
+          "brier": 0.03882439434528351,
+          "logloss": 0.12676575779914856,
+          "auprc": 0.48800370554870676,
+          "rows": 597868,
+          "positives": 35539
+        },
+        "best_iterations_on_2qt4": 972,
+        "artifact": {
+          "path": "L127_h1.joblib",
+          "bytes": 6257225,
+          "sha256": "adb1da2a5a401fba0fd5ec13e0463c4369db357d9504746556f3c213630aff70",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9419320483722471,
+          "brier": 0.03886793553829193,
+          "logloss": 0.12709638476371765,
+          "auprc": 0.48677539605005243,
+          "rows": 597868,
+          "positives": 35539
+        },
+        "artifact": {
+          "path": "Trial38_config_h1.joblib",
+          "bytes": 10142396,
+          "sha256": "f7fcd0b3b5a04a6fe0f48cd4227a3bf784491b108509147d2142fae90c3d1794",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.0004510514015885203,
+        "brier": -4.354119300842285e-05,
+        "logloss": -0.0003306269645690918,
+        "auprc": 0.001228309498654323
+      },
+      "seconds": 3007.36
+    },
+    {
+      "horizon_frames": 2,
+      "horizon_ns": 0.2,
+      "test_rows": 594692,
+      "test_positives": 36554,
+      "test_positive_rate": 0.06146711238758887,
+      "validation_rows": 95237,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 347897,
+          "sampled": 120000,
+          "positives": 10875
+        },
+        "1ifg_A": {
+          "available": 375135,
+          "sampled": 120000,
+          "positives": 4744
+        },
+        "1j8r_A": {
+          "available": 600994,
+          "sampled": 120000,
+          "positives": 4116
+        },
+        "1msc_A": {
+          "available": 365666,
+          "sampled": 120000,
+          "positives": 6063
+        },
+        "1qw2_A": {
+          "available": 268671,
+          "sampled": 120000,
+          "positives": 5972
+        },
+        "2b0a_A": {
+          "available": 491149,
+          "sampled": 120000,
+          "positives": 5683
+        },
+        "2cg7_A": {
+          "available": 355952,
+          "sampled": 120000,
+          "positives": 6319
+        },
+        "2j6b_A": {
+          "available": 274876,
+          "sampled": 120000,
+          "positives": 6260
+        },
+        "2qev_A": {
+          "available": 432091,
+          "sampled": 120000,
+          "positives": 9614
+        },
+        "2qt4_A": {
+          "available": 361627,
+          "sampled": 120000,
+          "positives": 5761
+        },
+        "2w0g_A": {
+          "available": 361484,
+          "sampled": 120000,
+          "positives": 10747
+        },
+        "3hvv_A": {
+          "available": 523727,
+          "sampled": 120000,
+          "positives": 6072
+        },
+        "5ydn_A": {
+          "available": 324563,
+          "sampled": 120000,
+          "positives": 8932
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9375512448768702,
+          "brier": 0.03293797746300697,
+          "logloss": 0.11262050271034241,
+          "auprc": 0.42617652867580746,
+          "rows": 95237,
+          "positives": 4462
+        },
+        "test": {
+          "auc": 0.9384224001073744,
+          "brier": 0.04042355343699455,
+          "logloss": 0.13274520635604858,
+          "auprc": 0.4832533360863512,
+          "rows": 594692,
+          "positives": 36554
+        },
+        "best_iterations_on_2qt4": 315,
+        "artifact": {
+          "path": "L127_h2.joblib",
+          "bytes": 2029223,
+          "sha256": "b45e77aae7c68c4b8ca07b7295b10402fad300b0e71e828f84527fc4fb5e20ee",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9381528253140706,
+          "brier": 0.04046807065606117,
+          "logloss": 0.13280799984931946,
+          "auprc": 0.4812961625951315,
+          "rows": 594692,
+          "positives": 36554
+        },
+        "artifact": {
+          "path": "Trial38_config_h2.joblib",
+          "bytes": 10156649,
+          "sha256": "01442a56859bccbd46f5549bf01dac42452d76bd12e2f51e6e3039a9f5463a24",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.0002695747933038062,
+        "brier": -4.451721906661987e-05,
+        "logloss": -6.279349327087402e-05,
+        "auprc": 0.0019571734912196548
+      },
+      "seconds": 1544.78
+    },
+    {
+      "horizon_frames": 5,
+      "horizon_ns": 0.5,
+      "test_rows": 594692,
+      "test_positives": 38011,
+      "test_positive_rate": 0.06391712012268536,
+      "validation_rows": 95237,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 347897,
+          "sampled": 120000,
+          "positives": 11140
+        },
+        "1ifg_A": {
+          "available": 375135,
+          "sampled": 120000,
+          "positives": 5250
+        },
+        "1j8r_A": {
+          "available": 600994,
+          "sampled": 120000,
+          "positives": 4399
+        },
+        "1msc_A": {
+          "available": 365666,
+          "sampled": 120000,
+          "positives": 6319
+        },
+        "1qw2_A": {
+          "available": 268671,
+          "sampled": 120000,
+          "positives": 6258
+        },
+        "2b0a_A": {
+          "available": 491149,
+          "sampled": 120000,
+          "positives": 5933
+        },
+        "2cg7_A": {
+          "available": 355952,
+          "sampled": 120000,
+          "positives": 6638
+        },
+        "2j6b_A": {
+          "available": 274876,
+          "sampled": 120000,
+          "positives": 6494
+        },
+        "2qev_A": {
+          "available": 432091,
+          "sampled": 120000,
+          "positives": 9985
+        },
+        "2qt4_A": {
+          "available": 361627,
+          "sampled": 120000,
+          "positives": 5890
+        },
+        "2w0g_A": {
+          "available": 361484,
+          "sampled": 120000,
+          "positives": 10892
+        },
+        "3hvv_A": {
+          "available": 523727,
+          "sampled": 120000,
+          "positives": 6280
+        },
+        "5ydn_A": {
+          "available": 324563,
+          "sampled": 120000,
+          "positives": 9213
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9299167441095791,
+          "brier": 0.03449678421020508,
+          "logloss": 0.11905679851770401,
+          "auprc": 0.4111087829127248,
+          "rows": 95237,
+          "positives": 4577
+        },
+        "test": {
+          "auc": 0.9320815945541752,
+          "brier": 0.042649585753679276,
+          "logloss": 0.14077672362327576,
+          "auprc": 0.47530243868043365,
+          "rows": 594692,
+          "positives": 38011
+        },
+        "best_iterations_on_2qt4": 248,
+        "artifact": {
+          "path": "L127_h5.joblib",
+          "bytes": 1596654,
+          "sha256": "c2036f28216f2d5139efba2d1dd118f99ee6d760d1c297755c7c4cf36539c36c",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9315828090978274,
+          "brier": 0.042794086039066315,
+          "logloss": 0.14106956124305725,
+          "auprc": 0.47302444474280636,
+          "rows": 594692,
+          "positives": 38011
+        },
+        "artifact": {
+          "path": "Trial38_config_h5.joblib",
+          "bytes": 10163906,
+          "sha256": "1580d04ebc2ae2b03cb26d43b8e63d7bd9023e0e8745d672305fb2335aafe108",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.000498785456347739,
+        "brier": -0.00014450028538703918,
+        "logloss": -0.00029283761978149414,
+        "auprc": 0.0022779939376272873
+      },
+      "seconds": 1508.18
+    },
+    {
+      "horizon_frames": 10,
+      "horizon_ns": 1.0,
+      "test_rows": 591546,
+      "test_positives": 38993,
+      "test_positive_rate": 0.06591710534768218,
+      "validation_rows": 95237,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 346042,
+          "sampled": 120000,
+          "positives": 11484
+        },
+        "1ifg_A": {
+          "available": 373182,
+          "sampled": 120000,
+          "positives": 5500
+        },
+        "1j8r_A": {
+          "available": 597836,
+          "sampled": 120000,
+          "positives": 4647
+        },
+        "1msc_A": {
+          "available": 363718,
+          "sampled": 120000,
+          "positives": 6885
+        },
+        "1qw2_A": {
+          "available": 267212,
+          "sampled": 120000,
+          "positives": 6508
+        },
+        "2b0a_A": {
+          "available": 488616,
+          "sampled": 120000,
+          "positives": 6255
+        },
+        "2cg7_A": {
+          "available": 354045,
+          "sampled": 120000,
+          "positives": 6882
+        },
+        "2j6b_A": {
+          "available": 273465,
+          "sampled": 120000,
+          "positives": 6683
+        },
+        "2qev_A": {
+          "available": 429810,
+          "sampled": 120000,
+          "positives": 9986
+        },
+        "2qt4_A": {
+          "available": 359711,
+          "sampled": 120000,
+          "positives": 5885
+        },
+        "2w0g_A": {
+          "available": 359552,
+          "sampled": 120000,
+          "positives": 11179
+        },
+        "3hvv_A": {
+          "available": 520977,
+          "sampled": 120000,
+          "positives": 6594
+        },
+        "5ydn_A": {
+          "available": 322875,
+          "sampled": 120000,
+          "positives": 9348
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9250287521695401,
+          "brier": 0.03612074255943298,
+          "logloss": 0.12435895949602127,
+          "auprc": 0.3954666938036944,
+          "rows": 95237,
+          "positives": 4718
+        },
+        "test": {
+          "auc": 0.9296977332955867,
+          "brier": 0.04397888481616974,
+          "logloss": 0.14510472118854523,
+          "auprc": 0.474832187731383,
+          "rows": 591546,
+          "positives": 38993
+        },
+        "best_iterations_on_2qt4": 586,
+        "artifact": {
+          "path": "L127_h10.joblib",
+          "bytes": 3769364,
+          "sha256": "16204f52faa9e7ac1dadf2bacc707aed80c4be5a378fcfda9abadbaecb1fef1a",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9291776061030134,
+          "brier": 0.04408581554889679,
+          "logloss": 0.14548654854297638,
+          "auprc": 0.47213649568730737,
+          "rows": 591546,
+          "positives": 38993
+        },
+        "artifact": {
+          "path": "Trial38_config_h10.joblib",
+          "bytes": 10158130,
+          "sha256": "0fe46078e943bf9ab55ecce44c4a27ad2af94494e82fe37a244257d699cee4e5",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.0005201271925733275,
+        "brier": -0.00010693073272705078,
+        "logloss": -0.00038182735443115234,
+        "auprc": 0.0026956920440756593
+      },
+      "seconds": 1715.41
+    },
+    {
+      "horizon_frames": 20,
+      "horizon_ns": 2.0,
+      "test_rows": 585302,
+      "test_positives": 39990,
+      "test_positive_rate": 0.06832370297726643,
+      "validation_rows": 93345,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 342353,
+          "sampled": 120000,
+          "positives": 11609
+        },
+        "1ifg_A": {
+          "available": 369265,
+          "sampled": 120000,
+          "positives": 5657
+        },
+        "1j8r_A": {
+          "available": 591547,
+          "sampled": 120000,
+          "positives": 4807
+        },
+        "1msc_A": {
+          "available": 359842,
+          "sampled": 120000,
+          "positives": 6924
+        },
+        "1qw2_A": {
+          "available": 264363,
+          "sampled": 120000,
+          "positives": 6711
+        },
+        "2b0a_A": {
+          "available": 483480,
+          "sampled": 120000,
+          "positives": 6341
+        },
+        "2cg7_A": {
+          "available": 350295,
+          "sampled": 120000,
+          "positives": 7232
+        },
+        "2j6b_A": {
+          "available": 270615,
+          "sampled": 120000,
+          "positives": 6908
+        },
+        "2qev_A": {
+          "available": 425269,
+          "sampled": 120000,
+          "positives": 10480
+        },
+        "2qt4_A": {
+          "available": 355870,
+          "sampled": 120000,
+          "positives": 6255
+        },
+        "2w0g_A": {
+          "available": 355702,
+          "sampled": 120000,
+          "positives": 11159
+        },
+        "3hvv_A": {
+          "available": 515495,
+          "sampled": 120000,
+          "positives": 6676
+        },
+        "5ydn_A": {
+          "available": 319529,
+          "sampled": 120000,
+          "positives": 9602
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9214403226691025,
+          "brier": 0.037266284227371216,
+          "logloss": 0.12855680286884308,
+          "auprc": 0.39194094735923446,
+          "rows": 93345,
+          "positives": 4754
+        },
+        "test": {
+          "auc": 0.9249160187901782,
+          "brier": 0.04603635147213936,
+          "logloss": 0.15192370116710663,
+          "auprc": 0.46920636891343565,
+          "rows": 585302,
+          "positives": 39990
+        },
+        "best_iterations_on_2qt4": 565,
+        "artifact": {
+          "path": "L127_h20.joblib",
+          "bytes": 3635627,
+          "sha256": "3498a684bbee700bd77acadfb2ec9ae6420c447ca7bb897279541b5f2dd80cc1",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9249258011186529,
+          "brier": 0.046065375208854675,
+          "logloss": 0.151920348405838,
+          "auprc": 0.4680827209101768,
+          "rows": 585302,
+          "positives": 39990
+        },
+        "artifact": {
+          "path": "Trial38_config_h20.joblib",
+          "bytes": 10173147,
+          "sha256": "2bb033102005bb0552eac25a2ce0f45973ccc055cffd6f30e76357d710406f73",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": -9.782328474705615e-06,
+        "brier": -2.9023736715316772e-05,
+        "logloss": 3.3527612686157227e-06,
+        "auprc": 0.0011236480032588703
+      },
+      "seconds": 1715.72
+    },
+    {
+      "horizon_frames": 50,
+      "horizon_ns": 5.0,
+      "test_rows": 566615,
+      "test_positives": 40430,
+      "test_positive_rate": 0.07135356458971259,
+      "validation_rows": 91403,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 331221,
+          "sampled": 120000,
+          "positives": 11787
+        },
+        "1ifg_A": {
+          "available": 357426,
+          "sampled": 120000,
+          "positives": 6074
+        },
+        "1j8r_A": {
+          "available": 572658,
+          "sampled": 120000,
+          "positives": 5163
+        },
+        "1msc_A": {
+          "available": 348180,
+          "sampled": 120000,
+          "positives": 7326
+        },
+        "1qw2_A": {
+          "available": 255924,
+          "sampled": 120000,
+          "positives": 6882
+        },
+        "2b0a_A": {
+          "available": 467885,
+          "sampled": 120000,
+          "positives": 6460
+        },
+        "2cg7_A": {
+          "available": 338657,
+          "sampled": 120000,
+          "positives": 7447
+        },
+        "2j6b_A": {
+          "available": 262034,
+          "sampled": 120000,
+          "positives": 7293
+        },
+        "2qev_A": {
+          "available": 411575,
+          "sampled": 120000,
+          "positives": 10772
+        },
+        "2qt4_A": {
+          "available": 344456,
+          "sampled": 120000,
+          "positives": 6400
+        },
+        "2w0g_A": {
+          "available": 344341,
+          "sampled": 120000,
+          "positives": 11288
+        },
+        "3hvv_A": {
+          "available": 498923,
+          "sampled": 120000,
+          "positives": 7128
+        },
+        "5ydn_A": {
+          "available": 309336,
+          "sampled": 120000,
+          "positives": 9805
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9172338021740567,
+          "brier": 0.03915998712182045,
+          "logloss": 0.1346464455127716,
+          "auprc": 0.38811982613965673,
+          "rows": 91403,
+          "positives": 4837
+        },
+        "test": {
+          "auc": 0.921507501444433,
+          "brier": 0.04808606952428818,
+          "logloss": 0.15849843621253967,
+          "auprc": 0.46808521431692895,
+          "rows": 566615,
+          "positives": 40430
+        },
+        "best_iterations_on_2qt4": 685,
+        "artifact": {
+          "path": "L127_h50.joblib",
+          "bytes": 4398272,
+          "sha256": "a627aa9139ccfd37d4fcadb13f6202088ebde9ad58bda4a5be8eb629b6c9781f",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9209986660710664,
+          "brier": 0.04815763235092163,
+          "logloss": 0.1589363068342209,
+          "auprc": 0.4663344265285571,
+          "rows": 566615,
+          "positives": 40430
+        },
+        "artifact": {
+          "path": "Trial38_config_h50.joblib",
+          "bytes": 10178867,
+          "sha256": "5cbf2ea9e08c026651b64f20a021141e6fee51d72f5de3df3e293c250c1899ce",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.0005088353733666562,
+        "brier": -7.156282663345337e-05,
+        "logloss": -0.0004378706216812134,
+        "auprc": 0.0017507877883718437
+      },
+      "seconds": 1813.31
+    },
+    {
+      "horizon_frames": 100,
+      "horizon_ns": 10.0,
+      "test_rows": 535795,
+      "test_positives": 39006,
+      "test_positive_rate": 0.0728002314317976,
+      "validation_rows": 85580,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 312649,
+          "sampled": 120000,
+          "positives": 11912
+        },
+        "1ifg_A": {
+          "available": 337795,
+          "sampled": 120000,
+          "positives": 6006
+        },
+        "1j8r_A": {
+          "available": 541265,
+          "sampled": 120000,
+          "positives": 5148
+        },
+        "1msc_A": {
+          "available": 328694,
+          "sampled": 120000,
+          "positives": 7584
+        },
+        "1qw2_A": {
+          "available": 241791,
+          "sampled": 120000,
+          "positives": 7011
+        },
+        "2b0a_A": {
+          "available": 442114,
+          "sampled": 120000,
+          "positives": 6640
+        },
+        "2cg7_A": {
+          "available": 319625,
+          "sampled": 120000,
+          "positives": 7607
+        },
+        "2j6b_A": {
+          "available": 247753,
+          "sampled": 120000,
+          "positives": 7292
+        },
+        "2qev_A": {
+          "available": 388691,
+          "sampled": 120000,
+          "positives": 11111
+        },
+        "2qt4_A": {
+          "available": 325197,
+          "sampled": 120000,
+          "positives": 6725
+        },
+        "2w0g_A": {
+          "available": 325454,
+          "sampled": 120000,
+          "positives": 11360
+        },
+        "3hvv_A": {
+          "available": 471183,
+          "sampled": 120000,
+          "positives": 7483
+        },
+        "5ydn_A": {
+          "available": 292188,
+          "sampled": 120000,
+          "positives": 10164
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9148128157865419,
+          "brier": 0.04033317416906357,
+          "logloss": 0.13954780995845795,
+          "auprc": 0.3849587121837072,
+          "rows": 85580,
+          "positives": 4672
+        },
+        "test": {
+          "auc": 0.9177625915082849,
+          "brier": 0.049186524003744125,
+          "logloss": 0.1634160429239273,
+          "auprc": 0.46362361445107464,
+          "rows": 535795,
+          "positives": 39006
+        },
+        "best_iterations_on_2qt4": 164,
+        "artifact": {
+          "path": "L127_h100.joblib",
+          "bytes": 1051760,
+          "sha256": "def4d940fa06a92024cce99474ff844973617e9f321f49aa0d265df69cf3087d",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9181930892829757,
+          "brier": 0.049181777983903885,
+          "logloss": 0.16278837621212006,
+          "auprc": 0.4653052020020288,
+          "rows": 535795,
+          "positives": 39006
+        },
+        "artifact": {
+          "path": "Trial38_config_h100.joblib",
+          "bytes": 10174790,
+          "sha256": "44fbbdd01dc148614d95f4d27f0881a9df14a2d8ca9ac0f598570016ae54e3e5",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": -0.00043049777469084116,
+        "brier": 4.7460198402404785e-06,
+        "logloss": 0.000627666711807251,
+        "auprc": -0.0016815875509541556
+      },
+      "seconds": 1490.13
+    },
+    {
+      "horizon_frames": 200,
+      "horizon_ns": 20.0,
+      "test_rows": 473461,
+      "test_positives": 34795,
+      "test_positive_rate": 0.07349074158167199,
+      "validation_rows": 76043,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 275603,
+          "sampled": 120000,
+          "positives": 12207
+        },
+        "1ifg_A": {
+          "available": 298420,
+          "sampled": 120000,
+          "positives": 6231
+        },
+        "1j8r_A": {
+          "available": 478451,
+          "sampled": 120000,
+          "positives": 5333
+        },
+        "1msc_A": {
+          "available": 289754,
+          "sampled": 120000,
+          "positives": 7746
+        },
+        "1qw2_A": {
+          "available": 213220,
+          "sampled": 120000,
+          "positives": 7264
+        },
+        "2b0a_A": {
+          "available": 390882,
+          "sampled": 120000,
+          "positives": 6829
+        },
+        "2cg7_A": {
+          "available": 281439,
+          "sampled": 120000,
+          "positives": 8037
+        },
+        "2j6b_A": {
+          "available": 219132,
+          "sampled": 120000,
+          "positives": 7442
+        },
+        "2qev_A": {
+          "available": 343302,
+          "sampled": 120000,
+          "positives": 11308
+        },
+        "2qt4_A": {
+          "available": 287096,
+          "sampled": 120000,
+          "positives": 6705
+        },
+        "2w0g_A": {
+          "available": 287438,
+          "sampled": 120000,
+          "positives": 11721
+        },
+        "3hvv_A": {
+          "available": 416212,
+          "sampled": 120000,
+          "positives": 7844
+        },
+        "5ydn_A": {
+          "available": 257866,
+          "sampled": 120000,
+          "positives": 10422
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.913494612680954,
+          "brier": 0.04127323254942894,
+          "logloss": 0.14248840510845184,
+          "auprc": 0.3861609471976079,
+          "rows": 76043,
+          "positives": 4257
+        },
+        "test": {
+          "auc": 0.9167009253551828,
+          "brier": 0.04975247383117676,
+          "logloss": 0.16497953236103058,
+          "auprc": 0.46323838426289765,
+          "rows": 473461,
+          "positives": 34795
+        },
+        "best_iterations_on_2qt4": 285,
+        "artifact": {
+          "path": "L127_h200.joblib",
+          "bytes": 1827958,
+          "sha256": "72987c5eac370f777f67be5abb03efa37e1a1e27fa2517c90629a3295d140751",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9159611655553851,
+          "brier": 0.04998384788632393,
+          "logloss": 0.16541025042533875,
+          "auprc": 0.4596908407769623,
+          "rows": 473461,
+          "positives": 34795
+        },
+        "artifact": {
+          "path": "Trial38_config_h200.joblib",
+          "bytes": 10211362,
+          "sha256": "b11c907c7544a76c557184a1e736b01e4e4b7542778cf18c9a744bf72a0e94bb",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.000739759799797679,
+        "brier": -0.00023137405514717102,
+        "logloss": -0.0004307180643081665,
+        "auprc": 0.003547543485935334
+      },
+      "seconds": 1589.56
+    },
+    {
+      "horizon_frames": 500,
+      "horizon_ns": 50.0,
+      "test_rows": 285088,
+      "test_positives": 21338,
+      "test_positive_rate": 0.074847064765967,
+      "validation_rows": 47597,
+      "train13_rows": 1560000,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 165959,
+          "sampled": 120000,
+          "positives": 12604
+        },
+        "1ifg_A": {
+          "available": 179405,
+          "sampled": 120000,
+          "positives": 6496
+        },
+        "1j8r_A": {
+          "available": 289189,
+          "sampled": 120000,
+          "positives": 5525
+        },
+        "1msc_A": {
+          "available": 173759,
+          "sampled": 120000,
+          "positives": 7674
+        },
+        "1qw2_A": {
+          "available": 127800,
+          "sampled": 120000,
+          "positives": 7623
+        },
+        "2b0a_A": {
+          "available": 235665,
+          "sampled": 120000,
+          "positives": 6845
+        },
+        "2cg7_A": {
+          "available": 168491,
+          "sampled": 120000,
+          "positives": 7927
+        },
+        "2j6b_A": {
+          "available": 132285,
+          "sampled": 120000,
+          "positives": 7367
+        },
+        "2qev_A": {
+          "available": 206328,
+          "sampled": 120000,
+          "positives": 11446
+        },
+        "2qt4_A": {
+          "available": 173506,
+          "sampled": 120000,
+          "positives": 6863
+        },
+        "2w0g_A": {
+          "available": 173266,
+          "sampled": 120000,
+          "positives": 11686
+        },
+        "3hvv_A": {
+          "available": 250720,
+          "sampled": 120000,
+          "positives": 7921
+        },
+        "5ydn_A": {
+          "available": 155829,
+          "sampled": 120000,
+          "positives": 10802
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9111377935835026,
+          "brier": 0.0417514443397522,
+          "logloss": 0.1461515575647354,
+          "auprc": 0.3971036228365956,
+          "rows": 47597,
+          "positives": 2700
+        },
+        "test": {
+          "auc": 0.9076430207728553,
+          "brier": 0.05150075629353523,
+          "logloss": 0.17344050109386444,
+          "auprc": 0.45019774278024666,
+          "rows": 285088,
+          "positives": 21338
+        },
+        "best_iterations_on_2qt4": 109,
+        "artifact": {
+          "path": "L127_h500.joblib",
+          "bytes": 693324,
+          "sha256": "11b90a2cf554cfcc2ee39765f81d51005488c683a85d9fbb1339050d6db594c6",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.9092994326922265,
+          "brier": 0.05154174193739891,
+          "logloss": 0.17192567884922028,
+          "auprc": 0.44892981315436775,
+          "rows": 285088,
+          "positives": 21338
+        },
+        "artifact": {
+          "path": "Trial38_config_h500.joblib",
+          "bytes": 10226432,
+          "sha256": "b9ea0b1a6800c49220d9ed7abbc906db9dbffd04400ce92868e01532b3198178",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": -0.001656411919371159,
+        "brier": -4.098564386367798e-05,
+        "logloss": 0.001514822244644165,
+        "auprc": 0.0012679296258789052
+      },
+      "seconds": 1450.09
+    },
+    {
+      "horizon_frames": 900,
+      "horizon_ns": 90.0,
+      "test_rows": 34254,
+      "test_positives": 2724,
+      "test_positive_rate": 0.07952355929234542,
+      "validation_rows": 7721,
+      "train13_rows": 294184,
+      "train_per_protein": {
+        "1bgf_A": {
+          "available": 19873,
+          "sampled": 19873,
+          "positives": 2214
+        },
+        "1ifg_A": {
+          "available": 21896,
+          "sampled": 21896,
+          "positives": 1143
+        },
+        "1j8r_A": {
+          "available": 34837,
+          "sampled": 34837,
+          "positives": 1610
+        },
+        "1msc_A": {
+          "available": 20380,
+          "sampled": 20380,
+          "positives": 1329
+        },
+        "1qw2_A": {
+          "available": 15411,
+          "sampled": 15411,
+          "positives": 1022
+        },
+        "2b0a_A": {
+          "available": 28342,
+          "sampled": 28342,
+          "positives": 1684
+        },
+        "2cg7_A": {
+          "available": 20307,
+          "sampled": 20307,
+          "positives": 1302
+        },
+        "2j6b_A": {
+          "available": 16130,
+          "sampled": 16130,
+          "positives": 993
+        },
+        "2qev_A": {
+          "available": 25125,
+          "sampled": 25125,
+          "positives": 2243
+        },
+        "2qt4_A": {
+          "available": 21215,
+          "sampled": 21215,
+          "positives": 1234
+        },
+        "2w0g_A": {
+          "available": 20773,
+          "sampled": 20773,
+          "positives": 2146
+        },
+        "3hvv_A": {
+          "available": 30723,
+          "sampled": 30723,
+          "positives": 2103
+        },
+        "5ydn_A": {
+          "available": 19172,
+          "sampled": 19172,
+          "positives": 1820
+        }
+      },
+      "L127": {
+        "validation": {
+          "auc": 0.9009694298779685,
+          "brier": 0.04344549402594566,
+          "logloss": 0.15443776547908783,
+          "auprc": 0.349685181230472,
+          "rows": 7721,
+          "positives": 437
+        },
+        "test": {
+          "auc": 0.8929684942154711,
+          "brier": 0.05627138540148735,
+          "logloss": 0.19148987531661987,
+          "auprc": 0.41962643628730223,
+          "rows": 34254,
+          "positives": 2724
+        },
+        "best_iterations_on_2qt4": 68,
+        "artifact": {
+          "path": "L127_h900.joblib",
+          "bytes": 430845,
+          "sha256": "b62502e8ef0a94b8c8dc9121c571386648336cf3660879ee3f4dcfdc7ef8daee",
+          "reload_verified": true
+        }
+      },
+      "trial38_config": {
+        "test": {
+          "auc": 0.8909638188090219,
+          "brier": 0.05660665035247803,
+          "logloss": 0.19285640120506287,
+          "auprc": 0.4217641083765653,
+          "rows": 34254,
+          "positives": 2724
+        },
+        "artifact": {
+          "path": "Trial38_config_h900.joblib",
+          "bytes": 6717037,
+          "sha256": "b6d74e8b9ea3e4c3802c08cf2a9b2857d6a27461a0ffc6363e2429173a94247b",
+          "reload_verified": true
+        }
+      },
+      "difference_L127_minus_Trial38": {
+        "auc": 0.002004675406449219,
+        "brier": -0.0003352649509906769,
+        "logloss": -0.0013665258884429932,
+        "auprc": -0.0021376720892630763
+      },
+      "seconds": 223.6
+    }
+  ],
+  "caveats": [
+    "Each horizon is an independent model; not a single time-conditioned model.",
+    "All models use only structural features from the origin, without future coordinates.",
+    "Longer horizons exclude source rows lacking a future frame; test row counts differ.",
+    "1mix_A has already been used for model development, so this is not a blind holdout.",
+    "Historical scalar-box PBC reconstruction used to keep campaign semantics.",
+    "Hyperparameters fixed from 1ns; LightGBM stopping iteration determined on held-out 2qt4_A."
+  ],
+  "elapsed_seconds": 16058.94
+}
