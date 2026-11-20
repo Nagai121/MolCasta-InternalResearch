@@ -1,0 +1,138 @@
+name: T1_01 A B C versus Muse trial38 on all 591546 identical 6A candidates
+on:
+  push:
+    branches:
+      - research/t1-all-6a-candidates-vs-trial38-20261120
+    paths:
+      - .github/workflows/t1_01_all_6a_trial38.yml
+      - code/t1_01_all_6a_vs_trial38.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  exact-pair-population-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - name: Checkout T1 research branch
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install all research dependencies and compile
+        run: |
+          set -euo pipefail
+          python -m py_compile code/t1_01_all_6a_vs_trial38.py code/t1_01_full_rod.py
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "catboost>=1.2,<2" joblib
+          mkdir -p incoming/t1 incoming/trial38 incoming/r8 incoming/atlas output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies.txt
+      - name: Download and verify exact frozen Muse trial38 checkpoint and archived matched-row probabilities
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          git show FETCH_HEAD:checkpoints/trial38/model.pkl > incoming/trial38/model.pkl
+          echo 'bff480dc45fc376067fc9ff8a377542780f3bd891b5bc671febf55700accc1db  incoming/trial38/model.pkl' | sha256sum -c -
+          gh release download gpt-playground-trial38-r8-direct-44591618945 \
+            -R "$GITHUB_REPOSITORY" --pattern 'trial38_matched_predictions.npz' \
+            --pattern 'SHA256SUMS.txt' --dir incoming/trial38
+          (cd incoming/trial38 && grep -E '[[:space:]]trial38_matched_predictions\.npz$' SHA256SUMS.txt | sha256sum -c -)
+      - name: Download and SHA256-verify original frozen T1_01 A B C models and R8 gate
+        run: |
+          set -euo pipefail
+          gh release download t1-nn-full-rod-44667657658 -R "$GITHUB_REPOSITORY" \
+            --pattern 'T1_*.pt' --pattern 'SHA256SUMS.txt' --dir incoming/t1
+          (cd incoming/t1 && grep -E '[[:space:]]T1_[ABC]_.*\.pt$' SHA256SUMS.txt | sha256sum -c -)
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool -R "$GITHUB_REPOSITORY" \
+            --pattern 'ROD_full_stage1_gate.pt' --pattern 'SHA256SUMS.txt' --dir incoming/r8
+          (cd incoming/r8 && grep -E '[[:space:]]ROD_full_stage1_gate\.pt$' SHA256SUMS.txt | sha256sum -c -)
+          echo '9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e  incoming/r8/ROD_full_stage1_gate.pt' | sha256sum -c -
+      - name: Restore historical real ATLAS MiniTopol A input from exact SHA256 package
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Infer frozen T1_01 A B C on every trial38 6A candidate
+        run: |
+          set -euo pipefail
+          python -u code/t1_01_all_6a_vs_trial38.py \
+            --models incoming/t1 \
+            --trial38-checkpoint incoming/trial38/model.pkl \
+            --trial38-predictions incoming/trial38/trial38_matched_predictions.npz \
+            --r8-gate incoming/r8/ROD_full_stage1_gate.pt \
+            --out output 2>&1 | tee output/execution.log
+      - name: Verify same candidate population and all model predictions
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, numpy as np
+          from pathlib import Path
+          obj=json.loads(Path("output/t1_vs_trial38_all6a.json").read_text())
+          assert obj["status"]=="completed"
+          assert obj["number_of_predicted_candidate_rows_per_model"]==591546
+          assert all(obj["identity_checks"].values())
+          assert len(obj["comparison"])==3
+          assert len(obj["audit"])==3
+          assert obj["reference_metrics"]["rows"]==591546
+          assert obj["reference_metrics"]["positives"]==38993
+          assert abs(obj["reference_metrics"]["auc"]-.9292065891959389)<2e-7
+          with np.load("output/t1_vs_trial38_all6a_predictions.npz") as data:
+              for key in ("T1_A_shared","T1_B_symmetric","T1_C_deep"):
+                  assert len(data[key])==591546
+                  assert np.isfinite(data[key]).all()
+          print("VERIFIED_COMPLETE_6A_CANDIDATE_POPULATION",obj["identity_checks"])
+          PY
+      - name: Always retain complete and partial measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: T1_01-all-6A-vs-trial38-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish measured comparison into T1 research branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          base="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/T1_01_all6a_vs_trial38"
+          for name in ("t1_vs_trial38_all6a.json","t1_vs_trial38_all6a.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+base+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],capture_output=True,text=True)
+              payload={"message":"Publish strict matched-candidate T1_01 versus Muse trial38 comparison",
+                       "branch":os.environ["GITHUB_REF_NAME"],
+                       "content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:payload["sha"]=json.loads(old.stdout)["sha"]
+              r=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],
+                               input=json.dumps(payload),capture_output=True,text=True)
+              if r.returncode:raise RuntimeError(r.stderr)
+              print("PUBLISHED",name,flush=True)
+          PY
+      - name: Release measured metrics and complete row-level predictions
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum t1_vs_trial38_all6a.* t1_vs_trial38_all6a_predictions.npz execution.log dependencies.txt > SHA256SUMS.txt)
+          TAG="t1-01-vs-trial38-all6a-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "T1_01 A/B/C vs Muse trial38: 591546 exactly matched complete 6A candidates" \
+            --notes "All unformed 3.5–6A HB formation candidates, 1mix_A 1 ns 3 replicas. Exactly match trial38 atom-pair identities, origins, replicas, labels; T1_01 A/B/C frozen weights, original R8 gate score as feature; no gate filtering or zero-filling."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
