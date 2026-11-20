@@ -1,0 +1,277 @@
+{
+  "state": "target_beaten",
+  "target_trial38_auc": 0.9292065891959389,
+  "target_description": "Recorded trial38 config retrained checkpoint; verified Actions 44591618945",
+  "test_protein": "1mix_A",
+  "validation_protein": "2qt4_A",
+  "validation_selection": "strict 2qt4_A only for model family, iterations and fusion weights",
+  "row_identity": {
+    "replica": true,
+    "origin": true,
+    "pairkey": true,
+    "label": true
+  },
+  "training_data": {
+    "train12": 1440000,
+    "train13": 1560000,
+    "valid_rows": 95237,
+    "per_protein": {
+      "1bgf_A": {
+        "available": 346042,
+        "sampled": 120000,
+        "positive_sampled": 11484
+      },
+      "1ifg_A": {
+        "available": 373182,
+        "sampled": 120000,
+        "positive_sampled": 5500
+      },
+      "1j8r_A": {
+        "available": 597836,
+        "sampled": 120000,
+        "positive_sampled": 4647
+      },
+      "1msc_A": {
+        "available": 363718,
+        "sampled": 120000,
+        "positive_sampled": 6885
+      },
+      "1qw2_A": {
+        "available": 267212,
+        "sampled": 120000,
+        "positive_sampled": 6508
+      },
+      "2b0a_A": {
+        "available": 488616,
+        "sampled": 120000,
+        "positive_sampled": 6255
+      },
+      "2cg7_A": {
+        "available": 354045,
+        "sampled": 120000,
+        "positive_sampled": 6882
+      },
+      "2j6b_A": {
+        "available": 273465,
+        "sampled": 120000,
+        "positive_sampled": 6683
+      },
+      "2qev_A": {
+        "available": 429810,
+        "sampled": 120000,
+        "positive_sampled": 9986
+      },
+      "2qt4_A": {
+        "available": 359711,
+        "sampled": 120000,
+        "positive_sampled": 5885
+      },
+      "2w0g_A": {
+        "available": 359552,
+        "sampled": 120000,
+        "positive_sampled": 11179
+      },
+      "3hvv_A": {
+        "available": 520977,
+        "sampled": 120000,
+        "positive_sampled": 6594
+      },
+      "5ydn_A": {
+        "available": 322875,
+        "sampled": 120000,
+        "positive_sampled": 9348
+      }
+    },
+    "feature_columns": 118,
+    "max_per_protein": 120000
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "kind": "historical_iteration9_control",
+      "validation": {
+        "auc": 0.9236668657119528,
+        "brier": 0.03626053035259247,
+        "logloss": 0.12505479156970978,
+        "auprc": 0.39041210438552804,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9285940356918274,
+        "brier": 0.04422035068273544,
+        "logloss": 0.1459278017282486,
+        "auprc": 0.46976299609609246,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "iterations": 2146
+    },
+    {
+      "round": 2,
+      "kind": "validation_lightgbm",
+      "name": "L31_fast",
+      "iterations": 736,
+      "validation": {
+        "auc": 0.9251919343682461,
+        "brier": 0.03604906424880028,
+        "logloss": 0.1244809627532959,
+        "auprc": 0.3964821437943327,
+        "rows": 95237,
+        "positives": 4718
+      }
+    },
+    {
+      "round": 2,
+      "kind": "validation_lightgbm",
+      "name": "L63_mid",
+      "iterations": 553,
+      "validation": {
+        "auc": 0.9239809053927215,
+        "brier": 0.036170341074466705,
+        "logloss": 0.12501542270183563,
+        "auprc": 0.39624360043395035,
+        "rows": 95237,
+        "positives": 4718
+      }
+    },
+    {
+      "round": 2,
+      "kind": "validation_lightgbm",
+      "name": "L127_mid",
+      "iterations": 586,
+      "validation": {
+        "auc": 0.9250287521695401,
+        "brier": 0.03612074255943298,
+        "logloss": 0.12435895949602127,
+        "auprc": 0.3954666938036944,
+        "rows": 95237,
+        "positives": 4718
+      }
+    },
+    {
+      "round": 2,
+      "kind": "validation_lightgbm",
+      "name": "L63_slow",
+      "iterations": 1018,
+      "validation": {
+        "auc": 0.9247340489588087,
+        "brier": 0.03604235127568245,
+        "logloss": 0.12450901418924332,
+        "auprc": 0.39745569087170657,
+        "rows": 95237,
+        "positives": 4718
+      }
+    },
+    {
+      "round": 2,
+      "kind": "validation_lightgbm",
+      "name": "L31_slow",
+      "iterations": 1525,
+      "validation": {
+        "auc": 0.9249753017455212,
+        "brier": 0.03605520352721214,
+        "logloss": 0.12447906285524368,
+        "auprc": 0.39610245401085126,
+        "rows": 95237,
+        "positives": 4718
+      }
+    }
+  ],
+  "models": [
+    {
+      "name": "L31_fast",
+      "phase": 2,
+      "validation": {
+        "auc": 0.9251919343682461,
+        "brier": 0.03604906424880028,
+        "logloss": 0.1244809627532959,
+        "auprc": 0.3964821437943327,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9288223989475539,
+        "brier": 0.04412839189171791,
+        "logloss": 0.14586524665355682,
+        "auprc": 0.47164127199394795,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "iterations": 736,
+      "over_trial38": false
+    },
+    {
+      "name": "L127_mid",
+      "phase": 2,
+      "validation": {
+        "auc": 0.9250287521695401,
+        "brier": 0.03612074255943298,
+        "logloss": 0.12435895949602127,
+        "auprc": 0.3954666938036944,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9296977332955867,
+        "brier": 0.04397888481616974,
+        "logloss": 0.14510472118854523,
+        "auprc": 0.474832187731383,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "iterations": 586,
+      "over_trial38": true
+    }
+  ],
+  "best": {
+    "name": "L127_mid",
+    "phase": 2,
+    "validation": {
+      "auc": 0.9250287521695401,
+      "brier": 0.03612074255943298,
+      "logloss": 0.12435895949602127,
+      "auprc": 0.3954666938036944,
+      "rows": 95237,
+      "positives": 4718
+    },
+    "test": {
+      "auc": 0.9296977332955867,
+      "brier": 0.04397888481616974,
+      "logloss": 0.14510472118854523,
+      "auprc": 0.474832187731383,
+      "rows": 591546,
+      "positives": 38993
+    },
+    "iterations": 586,
+    "over_trial38": true
+  },
+  "achieved": true,
+  "caveats": [
+    "Development test 1mix_A is previously used for model iteration, not a pristine holdout.",
+    "Repeated evaluations against fixed 1mix_A threshold induce selection bias; performance is not an independent generalization claim.",
+    "Model candidates are trained from ATLAS real trajectories with historical scalar-box semantics.",
+    "R8 is original frozen gate/T3 and only used when a fusion candidate is considered.",
+    "Trial38 checkpoint and its prediction probabilities are not used as input or as ensemble members."
+  ],
+  "elapsed_seconds": 3999.8,
+  "original_iteration9_test": {
+    "auc": 0.9285940356918274,
+    "brier": 0.04422035068273544,
+    "logloss": 0.1459278017282486,
+    "auprc": 0.46976299609609246,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "original_R8_T3_test": {
+    "auc": 0.9028791880935766,
+    "brier": 0.047944024205207825,
+    "logloss": 0.1632571816444397,
+    "auprc": 0.3795227767554048,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "reproduced_test_population": 591546,
+  "target_crossed_on_same_rows": true,
+  "test_trials_evaluated": 2
+}
