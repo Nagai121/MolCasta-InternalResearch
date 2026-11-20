@@ -1,0 +1,289 @@
+{
+  "completed": true,
+  "task": "horizon transfer of two exactly preserved 1ns checkpoints",
+  "trajectory": "ATLAS 1mix_A analysis, R1-R3",
+  "candidate_population": "initial unformed HB candidate distance 3.5-6.0 A; valid future frames only",
+  "horizons_ns": [
+    0.1,
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    90.0
+  ],
+  "label_definition": "pair donor-acceptor distance <=3.5A at t+lag, no future coordinates as model inputs",
+  "single_frame_features": 118,
+  "original_1ns_sample_verified": {
+    "matched_591546_candidate_identities": true,
+    "matched_591546_labels": true,
+    "matched_archived_L127_probabilities": true,
+    "matched_archived_1ns_AUCs": true
+  },
+  "artifact_sha256": {
+    "l127": "c7944c96d73f46043ca68a0a2456c2a41a42cdf54ff138d4e78cde2f1c3697bd",
+    "trial38": "bff480dc45fc376067fc9ff8a377542780f3bd891b5bc671febf55700accc1db"
+  },
+  "no_retraining": true,
+  "points": [
+    {
+      "horizon_frames": 1,
+      "horizon_ns": 0.1,
+      "candidates": 597868,
+      "positives": 35539,
+      "positive_fraction": 0.05944288705868185,
+      "L127_1ns_frozen": {
+        "auc": 0.9401551040680134,
+        "auprc": 0.4847793391290561,
+        "brier": 0.03929542377591133,
+        "logloss": 0.12978407740592957
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.940021016689995,
+        "auprc": 0.48106213650413454,
+        "brier": 0.039340365678071976,
+        "logloss": 0.12972775101661682
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.05944288705868185,
+        "brier": 0.05590943992137909,
+        "logloss": 0.2254318743944168
+      }
+    },
+    {
+      "horizon_frames": 2,
+      "horizon_ns": 0.2,
+      "candidates": 594692,
+      "positives": 36554,
+      "positive_fraction": 0.06146711238758887,
+      "L127_1ns_frozen": {
+        "auc": 0.9372767267496821,
+        "auprc": 0.4819891599568006,
+        "brier": 0.04066997766494751,
+        "logloss": 0.1341521441936493
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.937107528845325,
+        "auprc": 0.47982914898123136,
+        "brier": 0.04071136936545372,
+        "logloss": 0.13416114449501038
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.06146711238758887,
+        "brier": 0.05768891051411629,
+        "logloss": 0.23098540306091309
+      }
+    },
+    {
+      "horizon_frames": 5,
+      "horizon_ns": 0.5,
+      "candidates": 594692,
+      "positives": 38011,
+      "positive_fraction": 0.06391712012268536,
+      "L127_1ns_frozen": {
+        "auc": 0.932456177018329,
+        "auprc": 0.47644903017809775,
+        "brier": 0.04262446239590645,
+        "logloss": 0.140529066324234
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.9321853775336296,
+        "auprc": 0.4745502582878128,
+        "brier": 0.04269830137491226,
+        "logloss": 0.14070527255535126
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.06391712012268536,
+        "brier": 0.05983172729611397,
+        "logloss": 0.2376122623682022
+      }
+    },
+    {
+      "horizon_frames": 10,
+      "horizon_ns": 1.0,
+      "candidates": 591546,
+      "positives": 38993,
+      "positive_fraction": 0.06591710534768218,
+      "L127_1ns_frozen": {
+        "auc": 0.9296977332955867,
+        "auprc": 0.474832187731383,
+        "brier": 0.04397888481616974,
+        "logloss": 0.14510472118854523
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.9292065891959389,
+        "auprc": 0.47256987476456236,
+        "brier": 0.04408719018101692,
+        "logloss": 0.14548359811306
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.06591710534768218,
+        "brier": 0.06157204136252403,
+        "logloss": 0.24294736981391907
+      }
+    },
+    {
+      "horizon_frames": 20,
+      "horizon_ns": 2.0,
+      "candidates": 585302,
+      "positives": 39990,
+      "positive_fraction": 0.06832370297726643,
+      "L127_1ns_frozen": {
+        "auc": 0.9251362675213064,
+        "auprc": 0.46928821810853677,
+        "brier": 0.04596756771206856,
+        "logloss": 0.1517535150051117
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.924667266861277,
+        "auprc": 0.4660202883604859,
+        "brier": 0.04612509533762932,
+        "logloss": 0.1522756665945053
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.06832370297726643,
+        "brier": 0.06365557014942169,
+        "logloss": 0.2492811381816864
+      }
+    },
+    {
+      "horizon_frames": 50,
+      "horizon_ns": 5.0,
+      "candidates": 566615,
+      "positives": 40430,
+      "positive_fraction": 0.07135356458971259,
+      "L127_1ns_frozen": {
+        "auc": 0.9202796555987942,
+        "auprc": 0.4666118529957462,
+        "brier": 0.04825761169195175,
+        "logloss": 0.1597108244895935
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.9199013245701773,
+        "auprc": 0.46372331189126775,
+        "brier": 0.04840630292892456,
+        "logloss": 0.1602780520915985
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.07135356458971259,
+        "brier": 0.06626223027706146,
+        "logloss": 0.25712621212005615
+      }
+    },
+    {
+      "horizon_frames": 100,
+      "horizon_ns": 10.0,
+      "candidates": 535795,
+      "positives": 39006,
+      "positive_fraction": 0.0728002314317976,
+      "L127_1ns_frozen": {
+        "auc": 0.9158163696236361,
+        "auprc": 0.45890527502184264,
+        "brier": 0.04971100762486458,
+        "logloss": 0.16532070934772491
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.9153543011585784,
+        "auprc": 0.45622941423822144,
+        "brier": 0.0498739592730999,
+        "logloss": 0.16603901982307434
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.0728002314317976,
+        "brier": 0.06750036776065826,
+        "logloss": 0.2608228027820587
+      }
+    },
+    {
+      "horizon_frames": 200,
+      "horizon_ns": 20.0,
+      "candidates": 473461,
+      "positives": 34795,
+      "positive_fraction": 0.07349074158167199,
+      "L127_1ns_frozen": {
+        "auc": 0.9134823591312156,
+        "auprc": 0.4557512660917853,
+        "brier": 0.05034957081079483,
+        "logloss": 0.16812355816364288
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.9130145268505138,
+        "auprc": 0.4526293682844716,
+        "brier": 0.05049873888492584,
+        "logloss": 0.16888940334320068
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.07349074158167199,
+        "brier": 0.06808985769748688,
+        "logloss": 0.2625761926174164
+      }
+    },
+    {
+      "horizon_frames": 500,
+      "horizon_ns": 50.0,
+      "candidates": 285088,
+      "positives": 21338,
+      "positive_fraction": 0.074847064765967,
+      "L127_1ns_frozen": {
+        "auc": 0.9066492489424335,
+        "auprc": 0.44721741003925114,
+        "brier": 0.05185287818312645,
+        "logloss": 0.17528919875621796
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.9066663484009793,
+        "auprc": 0.4455476834806442,
+        "brier": 0.051977962255477905,
+        "logloss": 0.17578941583633423
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.074847064765967,
+        "brier": 0.06924498081207275,
+        "logloss": 0.26600006222724915
+      }
+    },
+    {
+      "horizon_frames": 900,
+      "horizon_ns": 90.0,
+      "candidates": 34254,
+      "positives": 2724,
+      "positive_fraction": 0.07952355929234542,
+      "L127_1ns_frozen": {
+        "auc": 0.8955167397620987,
+        "auprc": 0.42927327793263365,
+        "brier": 0.05613985285162926,
+        "logloss": 0.19146586954593658
+      },
+      "Trial38_1ns_frozen": {
+        "auc": 0.8944044154391338,
+        "auprc": 0.42295605569982125,
+        "brier": 0.056424323469400406,
+        "logloss": 0.1930888146162033
+      },
+      "constant_prevalence": {
+        "auc": 0.5,
+        "auprc": 0.07952355929234542,
+        "brier": 0.0731995552778244,
+        "logloss": 0.27760419249534607
+      }
+    }
+  ],
+  "caveats": [
+    "These two models were trained for 1 ns; transfer to other horizons is not horizon-specific retraining.",
+    "Horizon-dependent valid row counts and label prevalence make absolute AUC comparison across horizons non-identical populations.",
+    "1mix_A has been used during development, not an untouched test protein.",
+    "Historic scalar-box distance/label semantics retained."
+  ]
+}
