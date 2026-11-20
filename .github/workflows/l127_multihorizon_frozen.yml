@@ -1,0 +1,103 @@
+name: L127 and trial38 exact 1ns checkpoints across 10 ATLAS horizons
+on:
+  push:
+    branches:
+      - research/muse-l127-multihorizon-20261120
+    paths:
+      - .github/workflows/l127_multihorizon_frozen.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  frozen-multihorizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare environment and exact models
+        run: |
+          set -euo pipefail
+          python -m py_compile code/l127_multihorizon_frozen_eval.py
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "lightgbm>=4,<5" joblib
+          mkdir -p incoming/atlas incoming/models output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          git fetch --no-tags --depth=1 origin main
+          git show FETCH_HEAD:checkpoints/trial38/model.pkl > incoming/models/trial38_model.pkl
+          echo 'bff480dc45fc376067fc9ff8a377542780f3bd891b5bc671febf55700accc1db  incoming/models/trial38_model.pkl' | sha256sum -c -
+          gh release download iter9-beyond-trial38-44651029317 -R "$GITHUB_REPOSITORY" \
+            --pattern 'best_successor_model.joblib' --pattern 'candidate_predictions.npz' \
+            --dir incoming/models
+      - name: Restore real ATLAS 1mix_A three-replica trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Run frozen-model inference on ten independent future labels
+        run: |
+          set -euo pipefail
+          python -u code/l127_multihorizon_frozen_eval.py \
+            --l127 incoming/models/best_successor_model.joblib \
+            --trial38 incoming/models/trial38_model.pkl \
+            --archived incoming/models/candidate_predictions.npz \
+            --out output 2>&1 | tee output/execution.log
+      - name: Validate all ten horizon outputs
+        run: |
+          python - <<'PY'
+          import json
+          j=json.load(open("output/multihorizon_frozen.json"))
+          assert j["completed"]
+          assert len(j["points"])==10
+          assert j["horizons_ns"]==[0.1,0.2,0.5,1.0,2.0,5.0,10.0,20.0,50.0,90.0]
+          assert all(j["original_1ns_sample_verified"].values())
+          p=j["points"][3]
+          assert p["candidates"]==591546 and p["positives"]==38993
+          assert abs(p["L127_1ns_frozen"]["auc"]-0.9296977332955867)<2e-7
+          assert abs(p["Trial38_1ns_frozen"]["auc"]-0.9292065891959389)<2e-7
+          print("ALL_TEN_HORIZONS_VERIFIED")
+          PY
+      - name: Retain results even on errors
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l127-trial38-frozen-multihorizon-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+      - name: Publish results in experimental branch
+        if: success()
+        run: |
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/l127_multihorizon"
+          for name in ("multihorizon_frozen.json","multihorizon_frozen.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],capture_output=True,text=True)
+              payload={"message":"Publish actual frozen L127 and trial38 scores for all ten horizons","branch":os.environ["GITHUB_REF_NAME"],"content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:payload["sha"]=json.loads(old.stdout)["sha"]
+              r=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],input=json.dumps(payload),text=True,capture_output=True)
+              if r.returncode:raise RuntimeError(r.stderr)
+          PY
+      - name: Archive report and execution logs
+        if: success()
+        run: |
+          TAG="l127-trial38-frozen-multihorizon-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "L127 vs trial38 fixed 1ns checkpoints: 0.1-90ns ATLAS transfer" \
+            --notes "Ten horizons, same initial unformed HB candidate definition, horizon-valid 1mix_A rows, R1-R3, same two frozen 1ns checkpoints; no retraining."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
