@@ -170,7 +170,7 @@ def mix_components(p_map,weights):
     return result.astype(np.float32)
 
 
-def choose(ys,valid_predictions,baseline_name="base"):
+def choose(ys,valid_predictions,baseline_name="base",required_new=()):
     """Constrained <=3-component validation-only ensemble selection.
 
     No 1mix_A targets or probabilities enter this function. Final selection
@@ -189,6 +189,8 @@ def choose(ys,valid_predictions,baseline_name="base"):
     selected=None
     outcomes=[]
     for (weights,) in proposals:
+        if required_new and not any(weights.get(n,0)>0 for n in required_new):
+            continue
         p=mix_components(valid_predictions,weights)
         m=metrics(ys,p)
         o={"weights":weights,"validation":m}
@@ -332,9 +334,16 @@ def main():
             if not transformed:
                 print("SECOND_ORDER_GRAPH_FEATURES_START",flush=True)
                 transformed["x12"]=enriched_features(x12)
+                del x12
+                gc.collect()
                 transformed["x13"]=enriched_features(x13)
+                del x13
+                gc.collect()
                 transformed["val"]=enriched_features(valX)
+                del valX
                 transformed["test"]=enriched_features(test["X"])
+                del test["X"]
+                gc.collect()
                 assert transformed["x12"].shape[1]==D
                 print("SECOND_ORDER_GRAPH_FEATURES_READY",flush=True)
             feature_set="enriched_graph_166"
@@ -368,12 +377,9 @@ def main():
 
         # Compare new learner AND blends with previous validation winners.
         available={**valid_preds,**val_by_candidate}
-        selection,top,evaluated=choose(valY,available)
-        # Require an actual trained candidate from THIS round, to ensure each
-        # loop measures a new model rather than simply reporting old output.
-        if not any(name in selection["weights"] for name in candidates):
-            allowed={k:v for k,v in available.items() if k=="base" or k in candidates}
-            selection,top,evaluated=choose(valY,allowed)
+        # Require a nonzero new learner component, even if it is weaker than
+        # the historical baseline. Three REAL refinement attempts are measured.
+        selection,top,evaluated=choose(valY,available,required_new=candidates)
         phase["validation_selection"]={
             "best":selection,"top_eight":top,
             "number_of_validation_blends":evaluated}
