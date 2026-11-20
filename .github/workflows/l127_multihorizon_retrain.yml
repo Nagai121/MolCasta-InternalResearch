@@ -1,0 +1,125 @@
+name: Real ATLAS multihorizon retraining L127 vs trial38 config
+on:
+  push:
+    branches:
+      - research/muse-l127-multihorizon-20261120
+    paths:
+      - .github/workflows/l127_multihorizon_retrain.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  retrain-all-ten-horizons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision repeatable scientific environment
+        run: |
+          set -euo pipefail
+          python -m py_compile code/l127_horizon_retrain.py
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "lightgbm>=4,<5" joblib
+          mkdir -p incoming/atlas incoming/prior output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies.txt
+      - name: Restore exact real ATLAS converted trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+          python -u - <<'PY' 2>&1 | tee output/import_extra_atlas.log
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          for name in ("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A"):
+              print("FETCH",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              if sum(x["A"]=="complete" for x in result["replicas"])!=3:
+                  raise RuntimeError((name,result))
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Restore exact 1ns archived atom-pair evaluation identities
+        run: |
+          set -euo pipefail
+          gh release download iter9-beyond-trial38-44651029317 -R "$GITHUB_REPOSITORY" \
+            --pattern 'candidate_predictions.npz' --dir incoming/prior
+          test -s incoming/prior/candidate_predictions.npz
+      - name: Train L127 and trial38 configuration independently at every horizon
+        run: |
+          set -euo pipefail
+          python -u code/l127_horizon_retrain.py --out output \
+            --archived incoming/prior/candidate_predictions.npz \
+            2>&1 | tee output/execution.log
+      - name: Assert ten independent horizons and complete measurements
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.load(open("output/multihorizon_retrained.json"))
+          assert j["completed"]
+          assert len(j["steps"])==10
+          assert [s["horizon_frames"] for s in j["steps"]]==[1,2,5,10,20,50,100,200,500,900]
+          for s in j["steps"]:
+              assert s["test_rows"]>0
+              assert s["L127"]["artifact"]["reload_verified"]
+              assert s["trial38_config"]["artifact"]["reload_verified"]
+              assert s["L127"]["test"]["rows"]==s["trial38_config"]["test"]["rows"]==s["test_rows"]
+          print("ALL_10_HORIZONS_RETRAINED_VALIDATED")
+          PY
+      - name: Save checkpoints, metrics, predictions, and partial failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-specific-l127-trial38-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish 10 horizon model comparison into research branch
+        if: success()
+        run: |
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/l127_multihorizon"
+          for name in ("multihorizon_retrained.json","multihorizon_retrained.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],capture_output=True,text=True)
+              payload={"message":"Publish real horizon-specific L127 vs trial38-config models across ten horizons",
+                       "branch":os.environ["GITHUB_REF_NAME"],
+                       "content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:payload["sha"]=json.loads(old.stdout)["sha"]
+              r=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],input=json.dumps(payload),text=True,capture_output=True)
+              if r.returncode:raise RuntimeError(r.stderr)
+          PY
+      - name: Publish complete horizon-specific checkpoints and predictions
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum *.joblib *.npz multihorizon_retrained.* dependencies.txt execution.log > SHA256SUMS.txt)
+          TAG="l127-trial38-retrained-all-horizons-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "ATLAS 0.1-90ns: separate retrained L127 and trial38-config per horizon" \
+            --notes "Ten horizons 1,2,5,10,20,50,100,200,500,900 frames; 13 source proteins, 118 current-time features; original trial38 hyperparameters vs fixed L127 LightGBM family with 2qt4_A early stopping; 1mix_A test. Actual model archives, row-level predictions and SHA256 included."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY" --clobber
