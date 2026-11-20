@@ -35,7 +35,23 @@ ROOT=Path(__file__).resolve().parents[1]
 PKG=ROOT/"GPT遊び場"/"ATLAS-実軌道-2026-11-19"
 sys.path.insert(0,str(PKG))
 import rod_full_options_relation_loops as r8
-import r8_t0_t3_campaign_replay as replay
+# Original R8 checkpoint loader is embedded to avoid branch-only dependencies.
+def load_r8(path,kind):
+    state=torch.load(path,map_location="cpu",weights_only=True)
+    mu=state["feature_mean"].numpy()
+    sigma=state["feature_std"].numpy()
+    if kind=="gate":
+        model=r8.Gate(len(mu))
+    elif kind=="T3":
+        assert state["steps"]==3 and state["hidden"]==96
+        assert state["mode"]=="baseline"
+        model=r8.OptionsNetwork(len(mu),3,hidden=96,mode="baseline")
+    else:
+        raise ValueError(kind)
+    model.load_state_dict(state["state"],strict=True)
+    model.eval()
+    return model,mu,sigma
+
 
 TRAIN=r8.TRAIN
 VALID=("2qt4_A",)
@@ -389,8 +405,8 @@ def main():
     output=args.out;output.mkdir(exist_ok=True,parents=True)
     start=time.monotonic()
     r8.USE_CONTEXT=True
-    gate,gm,gs=replay.load_model(args.r8_gate,"gate")
-    original,mu,sd=replay.load_model(args.r8_t3,"T3")
+    gate,gm,gs=load_r8(args.r8_gate,"gate")
+    original,mu,sd=load_r8(args.r8_t3,"T3")
     old_cat=CatBoostClassifier()
     old_cat.load_model(str(args.r8_cat))
     gate.eval();original.eval()
