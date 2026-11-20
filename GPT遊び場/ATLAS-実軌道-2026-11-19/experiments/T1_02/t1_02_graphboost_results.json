@@ -1,0 +1,616 @@
+{
+  "status": "completed",
+  "model_family": "T1_02 ROD relational GraphBoost",
+  "evaluation": "1mix_A 1ns hydrogen bond formation, all 3.5-6A unformed donor-acceptor pairs",
+  "target": "Muse trial38 recorded-config retrained checkpoint",
+  "trial38": {
+    "auc": 0.9292065891959389,
+    "auprc": 0.47256987476456236,
+    "brier": 0.04408719018101692,
+    "logloss": 0.14548359811306,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "l127_reference": {
+    "auc": 0.9296977332955867,
+    "auprc": 0.474832187731383,
+    "brier": 0.04397888481616974,
+    "logloss": 0.14510472118854523,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "source_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "1msc_A",
+    "1qw2_A",
+    "2b0a_A",
+    "2cg7_A",
+    "2j6b_A",
+    "2qev_A",
+    "2qt4_A",
+    "2w0g_A",
+    "3hvv_A",
+    "5ydn_A"
+  ],
+  "holdout_validation_protein": "2qt4_A",
+  "evaluation_protein": "1mix_A",
+  "features": {
+    "original_origin_structure": 118,
+    "new_relation_features": [
+      "d_count",
+      "a_count",
+      "count_total",
+      "count_abs_diff",
+      "d_competitor_mass",
+      "a_competitor_mass",
+      "mass_total",
+      "mass_abs_diff",
+      "d_best_distance",
+      "a_best_distance",
+      "best_distance_abs_diff",
+      "d_competitor_mean_distance",
+      "a_competitor_mean_distance",
+      "d_best_score",
+      "a_best_score",
+      "best_score_abs_diff",
+      "relative_nearest_d",
+      "relative_nearest_a",
+      "compete_ratio_d",
+      "compete_ratio_a",
+      "compete_ratio_geom",
+      "diffuse_mass_1",
+      "diffuse_mass_2",
+      "diffuse_rank_1"
+    ],
+    "total": 142,
+    "relational_transport_iterations": 2
+  },
+  "training_cap_per_protein": 120000,
+  "training_sample_seed": 30327,
+  "validation_candidates": [
+    {
+      "name": "L127_relation",
+      "iterations": 287,
+      "metrics": {
+        "auc": 0.9236703897356155,
+        "auprc": 0.39802147706079394,
+        "brier": 0.036087073385715485,
+        "logloss": 0.12500162422657013,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "seconds": 242.1
+    },
+    {
+      "name": "L63_relation",
+      "iterations": 387,
+      "metrics": {
+        "auc": 0.9242793983923551,
+        "auprc": 0.39994428139449995,
+        "brier": 0.03600473329424858,
+        "logloss": 0.12478046119213104,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "seconds": 223.8
+    },
+    {
+      "name": "L31_relation",
+      "iterations": 1096,
+      "metrics": {
+        "auc": 0.9239978242186182,
+        "auprc": 0.3930118254697042,
+        "brier": 0.036156196147203445,
+        "logloss": 0.12496664375066757,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "seconds": 354.1
+    }
+  ],
+  "model_candidates": [
+    {
+      "name": "L31_relation",
+      "validation": {
+        "auc": 0.9239978242186182,
+        "auprc": 0.3930118254697042,
+        "brier": 0.036156196147203445,
+        "logloss": 0.12496664375066757,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9289059913614838,
+        "auprc": 0.4715739023931162,
+        "brier": 0.044104963541030884,
+        "logloss": 0.14571107923984528,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "iterations": 1096,
+      "checkpoint": "T1_02_L31_relation.joblib",
+      "sha256": "2a6f7012165688ed07653b6f0dc5d8cfebcb40cbfd08bdea84a34b3d5059f845",
+      "reload_verified": true,
+      "fit_seconds": 370.1
+    },
+    {
+      "name": "L63_relation",
+      "validation": {
+        "auc": 0.9242793983923551,
+        "auprc": 0.39994428139449995,
+        "brier": 0.03600473329424858,
+        "logloss": 0.12478046119213104,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9289131288648471,
+        "auprc": 0.4728566696128857,
+        "brier": 0.04405251517891884,
+        "logloss": 0.14579413831233978,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "iterations": 387,
+      "checkpoint": "T1_02_L63_relation.joblib",
+      "sha256": "38572521436f321c830fa8e53dc8fda173853bb3af3cc988b3515540a92752b3",
+      "reload_verified": true,
+      "fit_seconds": 203.8
+    }
+  ],
+  "selection": {
+    "criterion": "validation protein 2qt4_A AUC (then Brier, Log Loss)",
+    "best": {
+      "name": "L31_relation",
+      "weight": 0.3,
+      "iterations": 1096,
+      "validation": {
+        "auc": 0.9254311453286237,
+        "auprc": 0.39721602052999333,
+        "brier": 0.03605668246746063,
+        "logloss": 0.12420648336410522,
+        "rows": 95237,
+        "positives": 4718
+      }
+    },
+    "top_10": [
+      {
+        "name": "L31_relation",
+        "weight": 0.3,
+        "iterations": 1096,
+        "validation": {
+          "auc": 0.9254311453286237,
+          "auprc": 0.39721602052999333,
+          "brier": 0.03605668246746063,
+          "logloss": 0.12420648336410522,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L31_relation",
+        "weight": 0.5,
+        "iterations": 1096,
+        "validation": {
+          "auc": 0.9253594894003011,
+          "auprc": 0.39717606947299144,
+          "brier": 0.03604954481124878,
+          "logloss": 0.12426908314228058,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L63_relation",
+        "weight": 0.3,
+        "iterations": 387,
+        "validation": {
+          "auc": 0.9253207134322917,
+          "auprc": 0.39891759838579255,
+          "brier": 0.03602359816431999,
+          "logloss": 0.12422482669353485,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L31_relation",
+        "weight": 0.15,
+        "iterations": 1096,
+        "validation": {
+          "auc": 0.9253100582364931,
+          "auprc": 0.3965450669126104,
+          "brier": 0.03608071058988571,
+          "logloss": 0.12424362450838089,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L63_relation",
+        "weight": 0.5,
+        "iterations": 387,
+        "validation": {
+          "auc": 0.9252729951078917,
+          "auprc": 0.4002075015114251,
+          "brier": 0.035988520830869675,
+          "logloss": 0.1242620199918747,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L63_relation",
+        "weight": 0.15,
+        "iterations": 387,
+        "validation": {
+          "auc": 0.9252319431591514,
+          "auprc": 0.3973789662106464,
+          "brier": 0.036065492779016495,
+          "logloss": 0.1242622435092926,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L127_relation",
+        "weight": 0.15,
+        "iterations": 287,
+        "validation": {
+          "auc": 0.9250751966940247,
+          "auprc": 0.39678064134400975,
+          "brier": 0.03608714044094086,
+          "logloss": 0.12433341890573502,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L127_relation",
+        "weight": 0.3,
+        "iterations": 287,
+        "validation": {
+          "auc": 0.9250300353356309,
+          "auprc": 0.3979064155127817,
+          "brier": 0.03606361150741577,
+          "logloss": 0.12435273826122284,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L63_relation",
+        "weight": 0.7,
+        "iterations": 387,
+        "validation": {
+          "auc": 0.9250287954881034,
+          "auprc": 0.40075249307173927,
+          "brier": 0.03597719222307205,
+          "logloss": 0.12439581006765366,
+          "rows": 95237,
+          "positives": 4718
+        }
+      },
+      {
+        "name": "L31_relation",
+        "weight": 0.7,
+        "iterations": 1096,
+        "validation": {
+          "auc": 0.9250237529731814,
+          "auprc": 0.3960470175840317,
+          "brier": 0.03607086464762688,
+          "logloss": 0.12445461750030518,
+          "rows": 95237,
+          "positives": 4718
+        }
+      }
+    ],
+    "evaluated": 15
+  },
+  "test_results": [
+    {
+      "name": "T1_02_L31_relation_blend_0.3",
+      "component_graph_model": "L31_relation",
+      "relation_weight": 0.3,
+      "validation": {
+        "auc": 0.9254311453286237,
+        "auprc": 0.39721602052999333,
+        "brier": 0.03605668246746063,
+        "logloss": 0.12420648336410522,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9298987738361636,
+        "auprc": 0.4755717910437207,
+        "brier": 0.04393254593014717,
+        "logloss": 0.14496690034866333,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.0006921846402246912,
+      "delta_auc_L127": 0.00020104054057690224
+    },
+    {
+      "name": "T1_02_L31_relation_blend_0.5",
+      "component_graph_model": "L31_relation",
+      "relation_weight": 0.5,
+      "validation": {
+        "auc": 0.9253594894003011,
+        "auprc": 0.39717606947299144,
+        "brier": 0.03604954481124878,
+        "logloss": 0.12426908314228058,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9298292585240342,
+        "auprc": 0.47523222673636517,
+        "brier": 0.04394172877073288,
+        "logloss": 0.14502516388893127,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.0006226693280952933,
+      "delta_auc_L127": 0.00013152522844750436
+    },
+    {
+      "name": "T1_02_L63_relation_blend_0.3",
+      "component_graph_model": "L63_relation",
+      "relation_weight": 0.3,
+      "validation": {
+        "auc": 0.9253207134322917,
+        "auprc": 0.39891759838579255,
+        "brier": 0.03602359816431999,
+        "logloss": 0.12422482669353485,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9298378043827179,
+        "auprc": 0.475735946372481,
+        "brier": 0.04392813891172409,
+        "logloss": 0.14503690600395203,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.0006312151867789995,
+      "delta_auc_L127": 0.00014007108713121053
+    },
+    {
+      "name": "T1_02_L31_relation_blend_0.15",
+      "component_graph_model": "L31_relation",
+      "relation_weight": 0.15,
+      "validation": {
+        "auc": 0.9253100582364931,
+        "auprc": 0.3965450669126104,
+        "brier": 0.03608071058988571,
+        "logloss": 0.12424362450838089,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9298450628615013,
+        "auprc": 0.4753727693753366,
+        "brier": 0.04394669458270073,
+        "logloss": 0.14500118792057037,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.0006384736655623557,
+      "delta_auc_L127": 0.0001473295659145668
+    },
+    {
+      "name": "T1_02_L63_relation_blend_0.5",
+      "component_graph_model": "L63_relation",
+      "relation_weight": 0.5,
+      "validation": {
+        "auc": 0.9252729951078917,
+        "auprc": 0.4002075015114251,
+        "brier": 0.035988520830869675,
+        "logloss": 0.1242620199918747,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9297640887427432,
+        "auprc": 0.47565892766782364,
+        "brier": 0.04392899200320244,
+        "logloss": 0.1451197862625122,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.0005574995468042854,
+      "delta_auc_L127": 6.635544715649644e-05
+    },
+    {
+      "name": "T1_02_L63_relation_blend_0.15",
+      "component_graph_model": "L63_relation",
+      "relation_weight": 0.15,
+      "validation": {
+        "auc": 0.9252319431591514,
+        "auprc": 0.3973789662106464,
+        "brier": 0.036065492779016495,
+        "logloss": 0.1242622435092926,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9298050595413566,
+        "auprc": 0.4754442112890349,
+        "brier": 0.043945711106061935,
+        "logloss": 0.14504149556159973,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.000598470345417712,
+      "delta_auc_L127": 0.00010732624576992311
+    },
+    {
+      "name": "T1_02_L63_relation_blend_0.7",
+      "component_graph_model": "L63_relation",
+      "relation_weight": 0.7,
+      "validation": {
+        "auc": 0.9250287954881034,
+        "auprc": 0.40075249307173927,
+        "brier": 0.03597719222307205,
+        "logloss": 0.12439581006765366,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9295478199889607,
+        "auprc": 0.47499920675151613,
+        "brier": 0.04395759105682373,
+        "logloss": 0.14530551433563232,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.00034123079302184056,
+      "delta_auc_L127": -0.00014991330662594837
+    },
+    {
+      "name": "T1_02_L31_relation_blend_0.7",
+      "component_graph_model": "L31_relation",
+      "relation_weight": 0.7,
+      "validation": {
+        "auc": 0.9250237529731814,
+        "auprc": 0.3960470175840317,
+        "brier": 0.03607086464762688,
+        "logloss": 0.12445461750030518,
+        "rows": 95237,
+        "positives": 4718
+      },
+      "test": {
+        "auc": 0.9295953879742863,
+        "auprc": 0.4742472212447174,
+        "brier": 0.04398297518491745,
+        "logloss": 0.14520283043384552,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_auc_trial38": 0.00038879877834741006,
+      "delta_auc_L127": -0.00010234532130037888
+    }
+  ],
+  "audit": {
+    "1bgf_A": {
+      "available": 346042,
+      "sampled": 120000,
+      "positives": 11484
+    },
+    "1ifg_A": {
+      "available": 373182,
+      "sampled": 120000,
+      "positives": 5500
+    },
+    "1j8r_A": {
+      "available": 597836,
+      "sampled": 120000,
+      "positives": 4647
+    },
+    "1msc_A": {
+      "available": 363718,
+      "sampled": 120000,
+      "positives": 6885
+    },
+    "1qw2_A": {
+      "available": 267212,
+      "sampled": 120000,
+      "positives": 6508
+    },
+    "2b0a_A": {
+      "available": 488616,
+      "sampled": 120000,
+      "positives": 6255
+    },
+    "2cg7_A": {
+      "available": 354045,
+      "sampled": 120000,
+      "positives": 6882
+    },
+    "2j6b_A": {
+      "available": 273465,
+      "sampled": 120000,
+      "positives": 6683
+    },
+    "2qev_A": {
+      "available": 429810,
+      "sampled": 120000,
+      "positives": 9986
+    },
+    "2qt4_A": {
+      "available": 359711,
+      "sampled": 120000,
+      "positives": 5885
+    },
+    "2w0g_A": {
+      "available": 359552,
+      "sampled": 120000,
+      "positives": 11179
+    },
+    "3hvv_A": {
+      "available": 520977,
+      "sampled": 120000,
+      "positives": 6594
+    },
+    "5ydn_A": {
+      "available": 322875,
+      "sampled": 120000,
+      "positives": 9348
+    }
+  },
+  "caveats": [
+    "T1_02 graph-relational LightGBM head is an experimental ROD branch; not definitive diffusion mathematics.",
+    "T1_02 uses full 6A compatible options as graph context and candidate rows; no R8 top-K screening.",
+    "Graph descriptors read ONLY current-frame features and same-origin atom pair connections; no future coordinates or labels.",
+    "The 118 input features match L127's single origin frame; no molecular history is used.",
+    "2qt4_A is held out from candidate selection model fitting; full 13-source model is refit after selection.",
+    "1mix_A is a developmental test protein reused in earlier experiments, not an independent blind holdout.",
+    "Historical scalar x-box semantics are preserved in all features/targets; chemistry is distance-proxy."
+  ],
+  "elapsed_seconds": 2687.9,
+  "identity_checks": {
+    "label": true,
+    "replica": true,
+    "origin": true,
+    "pairkey": true
+  },
+  "training_rows_12": 1440000,
+  "training_rows_13": 1560000,
+  "validation_reference_L127_12_protein": {
+    "auc": 0.9250287521695401,
+    "auprc": 0.3954666938036944,
+    "brier": 0.03612074255943298,
+    "logloss": 0.12435895949602127,
+    "rows": 95237,
+    "positives": 4718
+  },
+  "selected_model": {
+    "name": "T1_02_L31_relation_blend_0.3",
+    "relation_model": "L31_relation",
+    "weight": 0.3,
+    "validation": {
+      "auc": 0.9254311453286237,
+      "auprc": 0.39721602052999333,
+      "brier": 0.03605668246746063,
+      "logloss": 0.12420648336410522,
+      "rows": 95237,
+      "positives": 4718
+    },
+    "test": {
+      "auc": 0.9298987738361636,
+      "auprc": 0.4755717910437207,
+      "brier": 0.04393254593014717,
+      "logloss": 0.14496690034866333,
+      "rows": 591546,
+      "positives": 38993
+    },
+    "above_trial38": true,
+    "above_L127": true,
+    "model_artifact": "T1_02_L31_relation.joblib",
+    "baseline_artifact_SHA256": "c7944c96d73f46043ca68a0a2456c2a41a42cdf54ff138d4e78cde2f1c3697bd"
+  }
+}
