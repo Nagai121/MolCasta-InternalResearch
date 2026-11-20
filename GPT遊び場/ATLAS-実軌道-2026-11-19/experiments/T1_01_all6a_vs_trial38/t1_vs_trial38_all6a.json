@@ -1,0 +1,152 @@
+{
+  "status": "completed",
+  "protocol": "same 591546 complete trial38 6A unformed HB candidate rows, no gate omission",
+  "task": "ATLAS 1mix_A 1 ns hydrogen-bond-formation heavy-atom distance proxy",
+  "protein": "1mix_A",
+  "replicas": [
+    1,
+    2,
+    3
+  ],
+  "horizon_ns": 1.0,
+  "candidate_rule": "3.5A < origin scalar-box distance <= 6.0A, donor/acceptor inter-residue pairs; match trial38 dataset exactly",
+  "reference_model": "Muse trial38 recorded-config retrained checkpoint, NOT original lost campaign model",
+  "reference_checkpoint_sha256": "bff480dc45fc376067fc9ff8a377542780f3bd891b5bc671febf55700accc1db",
+  "reference_metrics": {
+    "auc": 0.9292065891959389,
+    "auprc": 0.47256987476456236,
+    "brier": 0.04408719018101692,
+    "logloss": 0.14548359811306,
+    "rows": 591546,
+    "positives": 38993
+  },
+  "t1_models": {
+    "T1_A_shared": {
+      "sha256": "12e338ff75b1f79896617bb4b91215cd8206ed34055b74d09576be8fffdfaf85",
+      "input_features": 54,
+      "steps": 3,
+      "relation": "shared",
+      "parameters": 155719,
+      "training_source": "4 source proteins, R8 original top-K selected candidates",
+      "checkpoint_name_from_original_release": "T1_A_shared.pt"
+    },
+    "T1_B_symmetric": {
+      "sha256": "b7def105fa28b5af92fb421bf92785bfec719bd8dbdcc9a06e2f3976d3a37a00",
+      "input_features": 54,
+      "steps": 3,
+      "relation": "symmetric",
+      "parameters": 212167,
+      "training_source": "4 source proteins, R8 original top-K selected candidates",
+      "checkpoint_name_from_original_release": "T1_B_symmetric.pt"
+    },
+    "T1_C_deep": {
+      "sha256": "edf83988efee4ec13812e89b020620752a2e80a257a45a6a93ebf63b4390cc14",
+      "input_features": 54,
+      "steps": 5,
+      "relation": "symmetric",
+      "parameters": 343691,
+      "training_source": "4 source proteins, R8 original top-K selected candidates",
+      "checkpoint_name_from_original_release": "T1_C_deep.pt"
+    }
+  },
+  "audit": {
+    "R1": {
+      "rows": 197593,
+      "positives": 12973,
+      "origin_frames": 189,
+      "PBC_6A_mismatch_current_distance_over_6A": 0,
+      "PBC_current_distance_below_or_equal_3p5A": 0,
+      "chemistry_mask_all_passed": true,
+      "every_candidate_received_T1_probabilities": true
+    },
+    "R2": {
+      "rows": 197884,
+      "positives": 13122,
+      "origin_frames": 189,
+      "PBC_6A_mismatch_current_distance_over_6A": 0,
+      "PBC_current_distance_below_or_equal_3p5A": 0,
+      "chemistry_mask_all_passed": true,
+      "every_candidate_received_T1_probabilities": true
+    },
+    "R3": {
+      "rows": 196069,
+      "positives": 12898,
+      "origin_frames": 189,
+      "PBC_6A_mismatch_current_distance_over_6A": 0,
+      "PBC_current_distance_below_or_equal_3p5A": 0,
+      "chemistry_mask_all_passed": true,
+      "every_candidate_received_T1_probabilities": true
+    }
+  },
+  "caveats": [
+    "T1_01 A/B/C trained on R8 gate-selected examples; evaluating ALL 6A candidate rows changes neighborhood competition graph.",
+    "6A full set uses the historical trial38 fixed scalar x-box at all origins. T1 model features use the actual 3x3 frame-specific PBC box.",
+    "The training and test input feature sets are different across trial38 (118) vs T1_01 (54). Candidate ids and labels are identical.",
+    "Dataset is development 1mix_A, not an untouched holdout.",
+    "All formation events are 3.5A heavy-atom distance proxies without angle checks.",
+    "This comparison evaluates 1ns frozen T1 models; it does not retrain T1 on unselected 6A rows.",
+    "T1 model checkpoints were published under earlier T1_NN naming and correspond to numbered T1_01 experiment variants."
+  ],
+  "elapsed_seconds": 31.45,
+  "identity_checks": {
+    "replica": true,
+    "origin": true,
+    "pairkey": true,
+    "label": true
+  },
+  "comparison": {
+    "T1_A_shared": {
+      "model": {
+        "auc": 0.9069842612903407,
+        "auprc": 0.40170837641749785,
+        "brier": 0.04733508825302124,
+        "logloss": 0.16059042513370514,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_t1_minus_trial38": {
+        "auc": -0.022222327905598194,
+        "auprc": -0.07086149834706451,
+        "brier": 0.0032478980720043182,
+        "logloss": 0.015106827020645142
+      },
+      "strictly_better_auc": false
+    },
+    "T1_B_symmetric": {
+      "model": {
+        "auc": 0.9066563373293821,
+        "auprc": 0.38758977808640904,
+        "brier": 0.0479327030479908,
+        "logloss": 0.16146235167980194,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_t1_minus_trial38": {
+        "auc": -0.022550251866556792,
+        "auprc": -0.08498009667815332,
+        "brier": 0.003845512866973877,
+        "logloss": 0.015978753566741943
+      },
+      "strictly_better_auc": false
+    },
+    "T1_C_deep": {
+      "model": {
+        "auc": 0.906485001951593,
+        "auprc": 0.3896983140433644,
+        "brier": 0.04734436050057411,
+        "logloss": 0.1607837826013565,
+        "rows": 591546,
+        "positives": 38993
+      },
+      "delta_t1_minus_trial38": {
+        "auc": -0.02272158724434592,
+        "auprc": -0.08287156072119795,
+        "brier": 0.00325717031955719,
+        "logloss": 0.015300184488296509
+      },
+      "strictly_better_auc": false
+    }
+  },
+  "number_of_predicted_candidate_rows_per_model": 591546,
+  "all_origin_frames_per_replica": 189
+}
