@@ -395,6 +395,13 @@ def main():
         # Frozen R8 is genuinely executed on validation. Previously frozen test
         # predictions are reused, with an exact identity match on both sides.
         print("ROUND6_ORIGINAL_FROZEN_R8",flush=True)
+        # Full-origin and sparse-origin builders share win_hb cache names.
+        # Rename the full-origin caches before scoring sparse validation R8.
+        for replica in (1,2,3):
+            tid=f"atlas-{VALID}-analysis-R{replica}"
+            full_cache=Path(f"win_hb_{tid}.npz")
+            if full_cache.exists():
+                full_cache.rename(Path(f"full_origin_backup_{tid}.npz"))
         r8val,maskval,yr8,diag=original_r8.infer_r8(VALID,args.r8_checkpoints)
         if not np.array_equal(valY,yr8):
             raise RuntimeError("R8 validation row labels differ")
