@@ -1,0 +1,136 @@
+name: Iteration9 successor adaptive ATLAS search beyond trial38
+on:
+  push:
+    branches:
+      - research/muse-iter9-beyond-trial38-20261120
+    paths:
+      - .github/workflows/iter9_beyond_trial38_search.yml
+      - code/iter9_beyond_trial38_search.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  adaptive-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: '0'
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      NUMEXPR_NUM_THREADS: '2'
+    steps:
+      - name: Checkout GitHub research repository
+        uses: actions/checkout@v4
+      - name: Set up scientific Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install science stack and compile source
+        run: |
+          set -euo pipefail
+          python -m py_compile code/iter9_beyond_trial38_search.py
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "catboost>=1.2,<2" "lightgbm>=4,<5" "xgboost>=2,<4" joblib
+          mkdir -p incoming/atlas incoming/r8 incoming/prior output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies.txt
+      - name: Restore original SHA256 verified ATLAS trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+          python -u - <<'PY' 2>&1 | tee output/import_atlas.log
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          for name in ("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A"):
+              print("IMPORT",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              if sum(x["A"]=="complete" for x in result["replicas"])!=3:
+                  raise RuntimeError((name,result))
+          print("EXTRA_ATLAS_LOADED",flush=True)
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Restore frozen original R8 gate T3 and matched iteration9 probabilities
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool -R "$GITHUB_REPOSITORY" --pattern 'ROD_full_*.pt' --pattern 'SHA256SUMS.txt' --dir incoming/r8
+          (cd incoming/r8 && grep 'ROD_full_.*\.pt' SHA256SUMS.txt | sha256sum -c -)
+          echo '9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e  incoming/r8/ROD_full_stage1_gate.pt' | sha256sum -c -
+          echo 'f8a6a5b751638f2e4bd524c284e8c3f40de75843c2c35daade907f12a608c2c8  incoming/r8/ROD_full_T3.pt' | sha256sum -c -
+          gh release download gpt-playground-muse-iter9-original-r8-direct-44568425238 -R "$GITHUB_REPOSITORY" \
+            --pattern 'matched_predictions.npz' --pattern 'r8_matched_row_predictions.npz' --pattern 'SHA256SUMS.txt' --dir incoming/prior
+          (cd incoming/prior && grep -E '[[:space:]](matched_predictions|r8_matched_row_predictions)\.npz$' SHA256SUMS.txt | sha256sum -c -)
+      - name: Run adaptive real-data search and train successor models
+        run: |
+          set -euo pipefail
+          python -u code/iter9_beyond_trial38_search.py \
+            --out output \
+            --r8-checkpoints incoming/r8 \
+            --prior-matched incoming/prior/matched_predictions.npz \
+            --prior-r8 incoming/prior/r8_matched_row_predictions.npz \
+            2>&1 | tee output/execution.log
+      - name: Verify actual metrics and honest outcome
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path("output/beyond_trial38.json").read_text())
+          assert j["state"] in {"target_beaten","search_exhausted_without_target"}
+          assert j["test_trials_evaluated"]>0
+          assert j["reproduced_test_population"]==591546
+          assert all(j["row_identity"].values())
+          assert j["achieved"]==(j["best"]["test"]["auc"]>j["target_trial38_auc"])
+          print("VERIFIED_OUTCOME",j["state"],j["best"]["name"],j["best"]["test"])
+          PY
+      - name: Preserve results and diagnostics regardless of outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iteration9-beyond-trial38-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish measured and provenance-checked report to research branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/iter9_beyond_trial38"
+          for name in ("beyond_trial38.json","beyond_trial38.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],capture_output=True,text=True)
+              payload={"message":"Publish measured iteration9 successor vs trial38 experiment",
+                       "branch":os.environ["GITHUB_REF_NAME"],
+                       "content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:payload["sha"]=json.loads(old.stdout)["sha"]
+              p=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],input=json.dumps(payload),text=True,capture_output=True)
+              if p.returncode:raise RuntimeError(p.stderr)
+              print("PUBLISHED",name,flush=True)
+          PY
+      - name: Publish durable model, predictions, metrics, logs
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum beyond_trial38.* candidate_predictions.npz dependencies.txt execution.log > SHA256SUMS.txt)
+          TAG="iter9-beyond-trial38-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Adaptive iteration9 successor: measured trial38 AUC challenge" \
+            --notes "Uses ATLAS 13-source proteins, fixed 1mix_A 591546 verified candidates, heldout 2qt4_A selection and frozen original R8. Check report for target_beaten or search_exhausted_without_target. This is a developmental rather than blind holdout comparison."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
