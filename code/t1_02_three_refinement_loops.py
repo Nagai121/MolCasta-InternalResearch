@@ -160,7 +160,7 @@ def model_config(label):
 
 
 def mix_components(p_map,weights):
-    assert len(weights)==len(p_map)
+    assert weights and set(weights).issubset(p_map)
     assert sum(weights)>0
     result=np.zeros(len(next(iter(p_map.values()))),dtype=np.float64)
     for name,w in weights.items():
@@ -349,6 +349,12 @@ def main():
             feature_set="enriched_graph_166"
             train12=transformed["x12"];train13=transformed["x13"]
             valid=transformed["val"];testing=transformed["test"]
+            if i==2:
+                # Free original 142-column copies after converting all source,
+                # validation and test rows; retain immutable labels and keys.
+                x12=x13=valX=None
+                test["X"]=None
+                gc.collect()
             candidates=(("R2_sparse","R2_wide") if i==2
                         else ("R3_small","R3_deep"))
         phase["feature_set"]=feature_set
