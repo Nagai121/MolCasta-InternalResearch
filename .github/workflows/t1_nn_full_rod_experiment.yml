@@ -1,0 +1,126 @@
+name: T1_NN next-generation full-space ROD experimental training and three refinements
+on:
+  push:
+    branches:
+      - research/rod-t1-nn-nextgen-20261120
+    paths:
+      - .github/workflows/t1_nn_full_rod_experiment.yml
+      - code/t1_nn_full_rod.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  train-t1-nn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      PYTHONHASHSEED: "0"
+    steps:
+      - name: Checkout research
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile T1_NN and install MiniTopol PyTorch CatBoost
+        run: |
+          set -euo pipefail
+          python -m py_compile code/t1_nn_full_rod.py
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "catboost>=1.2,<2"
+          mkdir -p atlas_experiment/workspace incoming/atlas incoming/r8 output
+          python -m pip freeze > output/dependencies.txt
+      - name: Load authenticated SHA256-verified real ATLAS trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+      - name: Restore exact original frozen R8 models for fair candidate comparison
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-rod-loops-20261119-r8-larger-candidate-pool \
+            -R "$GITHUB_REPOSITORY" --pattern 'ROD_full_*.pt' --pattern 'ROD_full_CatBoost.cbm' \
+            --pattern 'SHA256SUMS.txt' --dir incoming/r8
+          (cd incoming/r8 && grep -E 'ROD_full_.*(\.pt|\.cbm)$' SHA256SUMS.txt | sha256sum -c -)
+          echo '9080383377945a84ac4b579969c33aa48394737520f6424ec649dfd762a5e24e  incoming/r8/ROD_full_stage1_gate.pt' | sha256sum -c -
+          echo 'f8a6a5b751638f2e4bd524c284e8c3f40de75843c2c35daade907f12a608c2c8  incoming/r8/ROD_full_T3.pt' | sha256sum -c -
+      - name: Train and evaluate complete full ROD T1_NN with three refinement variants
+        run: |
+          set -euo pipefail
+          python -u code/t1_nn_full_rod.py \
+            --r8-gate incoming/r8/ROD_full_stage1_gate.pt \
+            --r8-t3 incoming/r8/ROD_full_T3.pt \
+            --r8-cat incoming/r8/ROD_full_CatBoost.cbm \
+            --epochs 12 --hidden 96 --out output \
+            2>&1 | tee output/T1_NN_execution.log
+      - name: Verify complete three-variant experiment and checkpoint reloads
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          j=json.load(open("output/T1_NN_report.json"))
+          assert j["status"]=="completed"
+          assert j["model_name"]=="T1_NN"
+          assert len(j["variants"])==3
+          assert j["feature_dimension"]>=50
+          assert len(j["full_screen_audit"])==6
+          assert j["train_postscreen_options"]>100000
+          assert all(v["reload_verified"] and len(v["test"])==15 and len(v["validation"])==15
+                     for v in j["variants"])
+          assert j["best"] in [v["name"] for v in j["variants"]]
+          for v in j["variants"]:
+              for k,x in v["test"].items():
+                  assert abs(x["T1_NN"]["n"]-x["R8_T3_same_selected_candidates"]["n"])==0
+          print("T1_NN_EXPERIMENT_VALIDATED",j["best"],j["train_postscreen_options"])
+          PY
+      - name: Save models and partial reports even when failure occurs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: T1_NN-full-rod-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish measured results to research branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/T1_NN"
+          for name in ("T1_NN_report.json","T1_NN_report.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],
+                                 capture_output=True,text=True)
+              body={"message":"Publish executed T1_NN full ROD three-variant experiment",
+                    "branch":os.environ["GITHUB_REF_NAME"],
+                    "content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:body["sha"]=json.loads(old.stdout)["sha"]
+              r=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],
+                               input=json.dumps(body),capture_output=True,text=True)
+              if r.returncode:raise RuntimeError(r.stderr)
+              print("PUBLISHED",name,flush=True)
+          PY
+      - name: Publish durable checkpoint release
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum T1_*.pt T1_NN_report.* T1_NN_execution.log dependencies.txt > SHA256SUMS.txt)
+          TAG="t1-nn-full-rod-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "T1_NN full-space ROD: 3 measured next-generation neural refinements" \
+            --notes "T1_NN experimental full candidate enumeration, chemical gate, learned screening and relational residual updates; original frozen R8 gate, R8 T3 and CatBoost on identical retained graph candidates; 3 tasks x 5 horizons x 2 validation/test proteins; model selection on 2qt4_A. See report for observed improvements and gate recall. Formal ROD design not yet finalized."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
