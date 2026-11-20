@@ -161,7 +161,7 @@ def model_config(label):
 
 def mix_components(p_map,weights):
     assert weights and set(weights).issubset(p_map)
-    assert sum(weights)>0
+    assert sum(weights.values())>0
     result=np.zeros(len(next(iter(p_map.values()))),dtype=np.float64)
     for name,w in weights.items():
         assert name in p_map
