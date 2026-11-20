@@ -31,7 +31,21 @@ from minitopol.registry import Registry
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"code"))
 import win_build,rich_build
-from l127_horizon_retrain import PROTEINS,VALID,TEST,MAX_PER_PROTEIN,SAMPLE_SEED,l127 as baseline_l127
+PROTEINS=("1bgf_A","1ifg_A","1j8r_A","1msc_A","1qw2_A","2b0a_A",
+          "2cg7_A","2j6b_A","2qev_A","2qt4_A","2w0g_A","3hvv_A","5ydn_A")
+VALID="2qt4_A"
+TEST="1mix_A"
+MAX_PER_PROTEIN=120000
+SAMPLE_SEED=30327
+
+def baseline_l127(iterations=586):
+    return lgb.LGBMClassifier(
+        objective="binary",metric="auc",verbosity=-1,n_jobs=2,
+        random_state=27182,subsample_for_bin=250000,
+        n_estimators=int(iterations),num_leaves=127,
+        min_child_samples=110,learning_rate=.035,
+        reg_lambda=5.0,feature_fraction=.95
+    )
 
 LAG=10
 TARGET=.9292065891959389
