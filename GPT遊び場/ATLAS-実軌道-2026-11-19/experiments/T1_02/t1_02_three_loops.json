@@ -1,0 +1,747 @@
+{
+  "status": "completed",
+  "name": "T1_02 three sequential measured refinement loops",
+  "test_protein": "1mix_A",
+  "validation_protein": "2qt4_A",
+  "training_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "1msc_A",
+    "1qw2_A",
+    "2b0a_A",
+    "2cg7_A",
+    "2j6b_A",
+    "2qev_A",
+    "2qt4_A",
+    "2w0g_A",
+    "3hvv_A",
+    "5ydn_A"
+  ],
+  "target": "1ns hydrogen-bond formation, 3.5A<current distance<=6A, complete eligible population",
+  "test_rows": 591546,
+  "test_positive": 38993,
+  "comparison": {
+    "trial38": {
+      "auc": 0.9292065891959389,
+      "auprc": 0.47256987476456236,
+      "brier": 0.04408719018101692,
+      "logloss": 0.14548359811306,
+      "n": 591546,
+      "positive": 38993
+    },
+    "L127": {
+      "auc": 0.9296977332955867,
+      "auprc": 0.474832187731383,
+      "brier": 0.04397888481616974,
+      "logloss": 0.14510472118854523,
+      "n": 591546,
+      "positive": 38993
+    },
+    "T1_02_original": {
+      "auc": 0.9298987738361636,
+      "auprc": 0.4755717910437207,
+      "brier": 0.04393254593014717,
+      "logloss": 0.14496690034866333,
+      "n": 591546,
+      "positive": 38993
+    }
+  },
+  "old_T1_02_checkpoint_sha256": "2a6f7012165688ed07653b6f0dc5d8cfebcb40cbfd08bdea84a34b3d5059f845",
+  "feat_orig": 142,
+  "feat_second_order": 166,
+  "extra_relation_descriptors": [
+    "pair_advantage_distance_D",
+    "pair_advantage_distance_A",
+    "competitor_geomean_count",
+    "competitor_count_multiplicative",
+    "competitor_density_mean",
+    "competitor_density_difference",
+    "relative_score_to_best_D",
+    "relative_score_to_best_A",
+    "score_mass_ratio_D",
+    "score_mass_ratio_A",
+    "two_hop_mass_difference",
+    "two_hop_mass_ratio",
+    "log_d_count_x_score",
+    "log_a_count_x_score",
+    "geometric_rivalry",
+    "endpoint_mean_proximity",
+    "prox_times_rivalry",
+    "dist_times_rivalry",
+    "packing_x_density",
+    "packing_y_density",
+    "nonlinear_angular_dist",
+    "nonlinear_donor_acc_geometry",
+    "competitor_information",
+    "competition_risk"
+  ],
+  "training_cap_each_protein": 120000,
+  "phases": [
+    {
+      "loop": 1,
+      "hypothesis": "change boosted tree capacity and regularization while retaining original all-6A graph features",
+      "status": "completed",
+      "start_elapsed_seconds": 1250.6,
+      "feature_set": "original_graph_142",
+      "candidates": [
+        {
+          "name": "R1_tiny",
+          "best_iteration": 770,
+          "validation": {
+            "auc": 0.9239087905217822,
+            "auprc": 0.39159836242609947,
+            "brier": 0.03617684543132782,
+            "logloss": 0.1251533031463623,
+            "n": 95237,
+            "positive": 4718
+          },
+          "fit_seconds": 234.4
+        },
+        {
+          "name": "R1_dense",
+          "best_iteration": 1067,
+          "validation": {
+            "auc": 0.9243130463790877,
+            "auprc": 0.3940004090535589,
+            "brier": 0.03610360249876976,
+            "logloss": 0.12478510290384293,
+            "n": 95237,
+            "positive": 4718
+          },
+          "fit_seconds": 379.9
+        }
+      ],
+      "validation_selection": {
+        "best": {
+          "weights": {
+            "base": 0.5499999999999999,
+            "R1_tiny": 0.3,
+            "R1_dense": 0.15
+          },
+          "validation": {
+            "auc": 0.9254793834757833,
+            "auprc": 0.39737054722351955,
+            "brier": 0.036034874618053436,
+            "logloss": 0.1242312639951706,
+            "n": 95237,
+            "positive": 4718
+          }
+        },
+        "top_eight": [
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_tiny": 0.3,
+              "R1_dense": 0.15
+            },
+            "validation": {
+              "auc": 0.9254793834757833,
+              "auprc": 0.39737054722351955,
+              "brier": 0.036034874618053436,
+              "logloss": 0.1242312639951706,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.7,
+              "R1_tiny": 0.3
+            },
+            "validation": {
+              "auc": 0.9254624564544824,
+              "auprc": 0.39727523359227696,
+              "brier": 0.03605053946375847,
+              "logloss": 0.12422215193510056,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.6,
+              "R1_tiny": 0.4
+            },
+            "validation": {
+              "auc": 0.9254572804715547,
+              "auprc": 0.3972608826588028,
+              "brier": 0.036043714731931686,
+              "logloss": 0.12425104528665543,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.7,
+              "R1_tiny": 0.15,
+              "R1_dense": 0.15
+            },
+            "validation": {
+              "auc": 0.9254487022252502,
+              "auprc": 0.3971860273510728,
+              "brier": 0.036049459129571915,
+              "logloss": 0.1242067888379097,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.55,
+              "R1_tiny": 0.15,
+              "R1_dense": 0.3
+            },
+            "validation": {
+              "auc": 0.9254457834907016,
+              "auprc": 0.39728920466771883,
+              "brier": 0.03603512421250343,
+              "logloss": 0.12422209233045578,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.8,
+              "R1_tiny": 0.2
+            },
+            "validation": {
+              "auc": 0.9253937590669555,
+              "auprc": 0.3969201233541828,
+              "brier": 0.03606565296649933,
+              "logloss": 0.12422920763492584,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.5,
+              "R1_tiny": 0.5
+            },
+            "validation": {
+              "auc": 0.925381688407832,
+              "auprc": 0.3968318016346909,
+              "brier": 0.03604518249630928,
+              "logloss": 0.12431486696004868,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.39999999999999997,
+              "R1_tiny": 0.3,
+              "R1_dense": 0.3
+            },
+            "validation": {
+              "auc": 0.9253814964012272,
+              "auprc": 0.3970157462785739,
+              "brier": 0.03603173792362213,
+              "logloss": 0.1242939904332161,
+              "n": 95237,
+              "positive": 4718
+            }
+          }
+        ],
+        "number_of_validation_blends": 24
+      },
+      "comparison_holdout_AUC_change_from_previous": 0.0004506313062432321,
+      "trained_new_models": [
+        {
+          "name": "R1_tiny",
+          "fit_seconds": 234.4,
+          "checkpoint": "R1_tiny.joblib",
+          "sha256": "cd0813cd91f011413702f3f11d48d3aa5987e8ad7eb6e502c55b920916a3e894",
+          "reload_verified": true,
+          "test": {
+            "auc": 0.928429701107983,
+            "auprc": 0.4691495718520303,
+            "brier": 0.04417373239994049,
+            "logloss": 0.14615154266357422,
+            "n": 591546,
+            "positive": 38993
+          }
+        },
+        {
+          "name": "R1_dense",
+          "fit_seconds": 401.6,
+          "checkpoint": "R1_dense.joblib",
+          "sha256": "fab9864fe42034dde3d7a6bc2db6e98bcc9b941665acfab1fe0b417164700f3d",
+          "reload_verified": true,
+          "test": {
+            "auc": 0.9293020307496191,
+            "auprc": 0.4728946221810892,
+            "brier": 0.04404100030660629,
+            "logloss": 0.14546053111553192,
+            "n": 591546,
+            "positive": 38993
+          }
+        }
+      ],
+      "test": {
+        "auc": 0.9298721727035401,
+        "auprc": 0.4750825946601728,
+        "brier": 0.04393432289361954,
+        "logloss": 0.14503657817840576,
+        "n": 591546,
+        "positive": 38993
+      },
+      "improvement_over_trial38_auc": 0.0006655835076011529,
+      "improvement_over_T1_02_auc": -2.660113262353825e-05,
+      "improvement_over_previous_stage_auc": -2.660113262353825e-05,
+      "finish_elapsed_seconds": 2503.2
+    },
+    {
+      "loop": 2,
+      "hypothesis": "enrich shared-endpoint candidate competition through second-order relation interactions",
+      "status": "completed",
+      "start_elapsed_seconds": 2503.5,
+      "feature_set": "enriched_graph_166",
+      "candidates": [
+        {
+          "name": "R2_sparse",
+          "best_iteration": 686,
+          "validation": {
+            "auc": 0.9237215395926915,
+            "auprc": 0.3972501923944248,
+            "brier": 0.03608845919370651,
+            "logloss": 0.12516048550605774,
+            "n": 95237,
+            "positive": 4718
+          },
+          "fit_seconds": 286.1
+        },
+        {
+          "name": "R2_wide",
+          "best_iteration": 760,
+          "validation": {
+            "auc": 0.9244375064652953,
+            "auprc": 0.40090358872540394,
+            "brier": 0.03598475456237793,
+            "logloss": 0.12456492334604263,
+            "n": 95237,
+            "positive": 4718
+          },
+          "fit_seconds": 401.7
+        }
+      ],
+      "validation_selection": {
+        "best": {
+          "weights": {
+            "base": 0.5499999999999999,
+            "R1_tiny": 0.3,
+            "R2_wide": 0.15
+          },
+          "validation": {
+            "auc": 0.9254910666093814,
+            "auprc": 0.3985251410660546,
+            "brier": 0.0360163077712059,
+            "logloss": 0.12420010566711426,
+            "n": 95237,
+            "positive": 4718
+          }
+        },
+        "top_eight": [
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_tiny": 0.3,
+              "R2_wide": 0.15
+            },
+            "validation": {
+              "auc": 0.9254910666093814,
+              "auprc": 0.3985251410660546,
+              "brier": 0.0360163077712059,
+              "logloss": 0.12420010566711426,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.55,
+              "R1_tiny": 0.15,
+              "R2_wide": 0.3
+            },
+            "validation": {
+              "auc": 0.9254548897551694,
+              "auprc": 0.399612580792648,
+              "brier": 0.03600001707673073,
+              "logloss": 0.1241663470864296,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.7,
+              "R1_tiny": 0.15,
+              "R2_wide": 0.15
+            },
+            "validation": {
+              "auc": 0.9254450974183208,
+              "auprc": 0.39824712156133274,
+              "brier": 0.03603225573897362,
+              "logloss": 0.12418113648891449,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_tiny": 0.3,
+              "R2_sparse": 0.15
+            },
+            "validation": {
+              "auc": 0.9254253031764388,
+              "auprc": 0.39801394359916953,
+              "brier": 0.036023613065481186,
+              "logloss": 0.12426219880580902,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.7,
+              "R1_tiny": 0.15,
+              "R2_sparse": 0.15
+            },
+            "validation": {
+              "auc": 0.9254185033327733,
+              "auprc": 0.39792495489067686,
+              "brier": 0.03603515774011612,
+              "logloss": 0.12422490864992142,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.39999999999999997,
+              "R1_tiny": 0.3,
+              "R2_wide": 0.3
+            },
+            "validation": {
+              "auc": 0.9254106638435888,
+              "auprc": 0.3994759811333434,
+              "brier": 0.035993900150060654,
+              "logloss": 0.12422746419906616,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_dense": 0.3,
+              "R2_wide": 0.15
+            },
+            "validation": {
+              "auc": 0.9253814331795401,
+              "auprc": 0.39829669675202717,
+              "brier": 0.03602033481001854,
+              "logloss": 0.12419962882995605,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.55,
+              "R1_dense": 0.15,
+              "R2_wide": 0.3
+            },
+            "validation": {
+              "auc": 0.9253761073377988,
+              "auprc": 0.3993104520016046,
+              "brier": 0.03600379452109337,
+              "logloss": 0.12417513877153397,
+              "n": 95237,
+              "positive": 4718
+            }
+          }
+        ],
+        "number_of_validation_blends": 56
+      },
+      "comparison_holdout_AUC_change_from_previous": 1.1683133598117124e-05,
+      "trained_new_models": [
+        {
+          "name": "R2_wide",
+          "fit_seconds": 407.8,
+          "checkpoint": "R2_wide.joblib",
+          "sha256": "0c51e0bb8a3432cceebcfd57511aa805dfa89e24c7559580c98b3d84493a5435",
+          "reload_verified": true,
+          "test": {
+            "auc": 0.9291517218187922,
+            "auprc": 0.47295280202486684,
+            "brier": 0.04405645281076431,
+            "logloss": 0.14557166397571564,
+            "n": 591546,
+            "positive": 38993
+          }
+        }
+      ],
+      "test": {
+        "auc": 0.9298598899041556,
+        "auprc": 0.47521014433886993,
+        "brier": 0.04393396154046059,
+        "logloss": 0.14504483342170715,
+        "n": 591546,
+        "positive": 38993
+      },
+      "improvement_over_trial38_auc": 0.0006533007082166753,
+      "improvement_over_T1_02_auc": -3.8883932008015876e-05,
+      "improvement_over_previous_stage_auc": -1.2282799384477627e-05,
+      "finish_elapsed_seconds": 3606.3
+    },
+    {
+      "loop": 3,
+      "hypothesis": "model diversity with shallow and wider boosted relation learners and validation-only 3-way ensembles",
+      "status": "completed",
+      "start_elapsed_seconds": 3606.6,
+      "feature_set": "enriched_graph_166",
+      "candidates": [
+        {
+          "name": "R3_small",
+          "best_iteration": 483,
+          "validation": {
+            "auc": 0.9223512832862125,
+            "auprc": 0.38536445074041703,
+            "brier": 0.0363573394715786,
+            "logloss": 0.12626978754997253,
+            "n": 95237,
+            "positive": 4718
+          },
+          "fit_seconds": 181.4
+        },
+        {
+          "name": "R3_deep",
+          "best_iteration": 404,
+          "validation": {
+            "auc": 0.9244198957131581,
+            "auprc": 0.40132565833135037,
+            "brier": 0.03597861900925636,
+            "logloss": 0.12468066066503525,
+            "n": 95237,
+            "positive": 4718
+          },
+          "fit_seconds": 303.3
+        }
+      ],
+      "validation_selection": {
+        "best": {
+          "weights": {
+            "base": 0.5499999999999999,
+            "R1_tiny": 0.3,
+            "R3_deep": 0.15
+          },
+          "validation": {
+            "auc": 0.9254850792814707,
+            "auprc": 0.3983799269048119,
+            "brier": 0.03601587936282158,
+            "logloss": 0.12421901524066925,
+            "n": 95237,
+            "positive": 4718
+          }
+        },
+        "top_eight": [
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_tiny": 0.3,
+              "R3_deep": 0.15
+            },
+            "validation": {
+              "auc": 0.9254850792814707,
+              "auprc": 0.3983799269048119,
+              "brier": 0.03601587936282158,
+              "logloss": 0.12421901524066925,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.55,
+              "R1_tiny": 0.15,
+              "R3_deep": 0.3
+            },
+            "validation": {
+              "auc": 0.9254440004049747,
+              "auprc": 0.3992768231510407,
+              "brier": 0.03599878400564194,
+              "logloss": 0.12420258671045303,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.7,
+              "R1_tiny": 0.15,
+              "R3_deep": 0.15
+            },
+            "validation": {
+              "auc": 0.9254379486846053,
+              "auprc": 0.39800112398404525,
+              "brier": 0.03603167086839676,
+              "logloss": 0.12419930100440979,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.39999999999999997,
+              "R1_tiny": 0.3,
+              "R3_deep": 0.3
+            },
+            "validation": {
+              "auc": 0.9254042960147845,
+              "auprc": 0.3992760904922253,
+              "brier": 0.03599298745393753,
+              "logloss": 0.12426500022411346,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.7,
+              "R1_tiny": 0.15,
+              "R3_small": 0.15
+            },
+            "validation": {
+              "auc": 0.9253940857123385,
+              "auprc": 0.3971839466350207,
+              "brier": 0.0360541008412838,
+              "logloss": 0.12430840730667114,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_dense": 0.3,
+              "R3_deep": 0.15
+            },
+            "validation": {
+              "auc": 0.9253874884122258,
+              "auprc": 0.39821943345379207,
+              "brier": 0.03601871430873871,
+              "logloss": 0.12421352416276932,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.5499999999999999,
+              "R1_tiny": 0.3,
+              "R3_small": 0.15
+            },
+            "validation": {
+              "auc": 0.9253794463794887,
+              "auprc": 0.39719526819697254,
+              "brier": 0.03604590892791748,
+              "logloss": 0.12435870617628098,
+              "n": 95237,
+              "positive": 4718
+            }
+          },
+          {
+            "weights": {
+              "base": 0.55,
+              "R1_dense": 0.15,
+              "R3_deep": 0.3
+            },
+            "validation": {
+              "auc": 0.9253763145644395,
+              "auprc": 0.3991742156680665,
+              "brier": 0.03600136563181877,
+              "logloss": 0.12420637905597687,
+              "n": 95237,
+              "positive": 4718
+            }
+          }
+        ],
+        "number_of_validation_blends": 72
+      },
+      "comparison_holdout_AUC_change_from_previous": -5.987327910683682e-06,
+      "trained_new_models": [
+        {
+          "name": "R3_deep",
+          "fit_seconds": 286.3,
+          "checkpoint": "R3_deep.joblib",
+          "sha256": "f24eb3f09b93afccf0cb0d526c5307cb8f926b333dd6947038906fb7bb5728e2",
+          "reload_verified": true,
+          "test": {
+            "auc": 0.9295783428787525,
+            "auprc": 0.4749233880022224,
+            "brier": 0.04395119473338127,
+            "logloss": 0.1453363448381424,
+            "n": 591546,
+            "positive": 38993
+          }
+        }
+      ],
+      "test": {
+        "auc": 0.9299222432532835,
+        "auprc": 0.4754134019598834,
+        "brier": 0.04391812905669212,
+        "logloss": 0.1450096219778061,
+        "n": 591546,
+        "positive": 38993
+      },
+      "improvement_over_trial38_auc": 0.000715654057344639,
+      "improvement_over_T1_02_auc": 2.3469417119947877e-05,
+      "improvement_over_previous_stage_auc": 6.235334912796375e-05,
+      "finish_elapsed_seconds": 4381.8
+    }
+  ],
+  "strict_candidate_identity": {
+    "label": true,
+    "replica": true,
+    "origin": true,
+    "pairkey": true
+  },
+  "selection_rule": "validation 2qt4_A only; AUC then Brier then LogLoss; test never selects model or blend weights",
+  "caveats": [
+    "Three algorithmic rounds refine the T1_02 *experimental* GraphBoost head; they do not approve ROD canonical mathematics.",
+    "All modeled candidates remain the complete 3.5-6A population, never a learned top-K subset.",
+    "1mix_A was previously used for algorithm development; this is a development benchmark not blind generalization.",
+    "Historically recorded trial38 retrained checkpoint is used as the frozen reference, not the lost original Muse estimator.",
+    "Selecting the best test score across three measured rounds would bias reporting; selection is validation-only and all rounds are reported.",
+    "Ensemble stage uses fixed validation-protein-only weights; no target-protein labels are fed to the learner.",
+    "The current 118 feature archive contains geometry and rich descriptors from the initial structure; its 50-frame window features are NOT part of this 118-dimensional input."
+  ],
+  "elapsed_seconds": 4382.18,
+  "train_rows_12": 1440000,
+  "train_rows_13": 1560000,
+  "heldout_baseline_validation": {
+    "auc": 0.9250287521695401,
+    "auprc": 0.3954666938036944,
+    "brier": 0.03612074255943298,
+    "logloss": 0.12435895949602127,
+    "n": 95237,
+    "positive": 4718
+  },
+  "best_refinement_by_holdout_validation": {
+    "name": "loop_2",
+    "auc": 0.9254910666093814,
+    "test": {
+      "auc": 0.9298598899041556,
+      "auprc": 0.47521014433886993,
+      "brier": 0.04393396154046059,
+      "logloss": 0.14504483342170715,
+      "n": 591546,
+      "positive": 38993
+    }
+  }
+}
