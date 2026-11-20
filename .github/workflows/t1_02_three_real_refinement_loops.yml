@@ -1,0 +1,148 @@
+name: Three real T1_02 6A refinement loops against Muse trial38
+on:
+  push:
+    branches:
+      - research/t1-02-three-refinement-loops-20261120
+    paths:
+      - .github/workflows/t1_02_three_real_refinement_loops.yml
+      - code/t1_02_three_refinement_loops.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  three-measured-refinements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Static compile and scientific stack
+        run: |
+          set -euo pipefail
+          python -m py_compile code/t1_02_three_refinement_loops.py code/t1_02_full6a_graphboost.py
+          git clone https://github.com/Nagai121/MiniTopol.git MiniTopol
+          git -C MiniTopol checkout cc682c6ad336d20686e9ac9dc9e99e500801b4ee
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn==1.9.1" "lightgbm>=4,<5" joblib
+          mkdir -p incoming/atlas incoming/previous incoming/trial38 output atlas_experiment/workspace atlas-ws
+          ln -s "$(pwd)/atlas_experiment/workspace" atlas-ws/storage
+          python -m pip freeze > output/dependencies.txt
+      - name: Reconstruct SHA256-pinned 18 and 24 additional real ATLAS trajectories
+        run: |
+          set -euo pipefail
+          gh release download gpt-playground-atlas-20261119-v1 -R "$GITHUB_REPOSITORY" \
+            --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming/atlas
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/atlas/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/atlas/MiniTopol-A-converted-18-trajectories.zip -d atlas_experiment/workspace
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 18
+          python -u - <<'PY' 2>&1 | tee output/extra_atlas_import.log
+          from pathlib import Path
+          from minitopol import Workspace
+          from minitopol.atlas.client import AtlasClient
+          from minitopol.atlas.importer import import_atlas
+          ws=Workspace(Path("atlas_experiment/workspace"))
+          client=AtlasClient(timeout=600)
+          for name in ("1msc_A","1qw2_A","2cg7_A","2j6b_A","2qev_A","2w0g_A","3hvv_A","5ydn_A"):
+              print("IMPORT",name,flush=True)
+              client.download(ws,name,"analysis")
+              result=import_atlas(ws,name,"analysis",hydrogen_bonds=False)
+              if sum(x["A"]=="complete" for x in result["replicas"])!=3:
+                  raise RuntimeError((name,result))
+          PY
+          test "$(find atlas_experiment/workspace -name manifest.json | wc -l)" -eq 42
+      - name: Restore frozen T1_02 baseline and independent trial38 predictions
+        run: |
+          set -euo pipefail
+          gh release download iter9-beyond-trial38-44651029317 -R "$GITHUB_REPOSITORY" \
+            --pattern 'candidate_predictions.npz' --dir incoming/previous
+          gh release download t1-02-graphboost-trial38-44699627277 -R "$GITHUB_REPOSITORY" \
+            --pattern 't1_02_predictions.npz' --pattern 'T1_02_L31_relation.joblib' \
+            --pattern 'SHA256SUMS.txt' --dir incoming/previous
+          (cd incoming/previous && grep -E '[[:space:]](t1_02_predictions\.npz|T1_02_L31_relation\.joblib)$' SHA256SUMS.txt | sha256sum -c -)
+          echo '2a6f7012165688ed07653b6f0dc5d8cfebcb40cbfd08bdea84a34b3d5059f845  incoming/previous/T1_02_L31_relation.joblib' | sha256sum -c -
+          gh release download gpt-playground-trial38-r8-direct-44591618945 -R "$GITHUB_REPOSITORY" \
+            --pattern 'trial38_matched_predictions.npz' --pattern 'SHA256SUMS.txt' --dir incoming/trial38
+          (cd incoming/trial38 && grep -E '[[:space:]]trial38_matched_predictions\.npz$' SHA256SUMS.txt | sha256sum -c -)
+      - name: Execute three distinct validation-selected real training and evaluation loops
+        run: |
+          set -euo pipefail
+          python -u code/t1_02_three_refinement_loops.py \
+            --out output \
+            --prior incoming/previous/candidate_predictions.npz \
+            --trial38 incoming/trial38/trial38_matched_predictions.npz \
+            --t102 incoming/previous/t1_02_predictions.npz \
+            --t102-checkpoint incoming/previous/T1_02_L31_relation.joblib \
+            2>&1 | tee output/execution.log
+      - name: Verify three complete trained refit and matched-trial38 rounds
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json, numpy as np
+          j=json.loads(Path("output/t1_02_three_loops.json").read_text())
+          assert j["status"]=="completed"
+          assert len(j["phases"])==3
+          assert [x["loop"] for x in j["phases"]]==[1,2,3]
+          assert all(j["strict_candidate_identity"].values())
+          assert j["test_rows"]==591546 and j["test_positive"]==38993
+          assert abs(j["comparison"]["trial38"]["auc"]-.9292065891959389)<2e-7
+          assert abs(j["comparison"]["T1_02_original"]["auc"]-.9298987738361636)<2e-7
+          for x in j["phases"]:
+              assert x["status"]=="completed"
+              assert x["test"]["n"]==591546 and x["test"]["positive"]==38993
+              assert len(x["candidates"])==2 and len(x["trained_new_models"])>=1
+              assert all(y["reload_verified"] for y in x["trained_new_models"])
+              assert Path(f"output/round_{x['loop']}_predictions.npz").exists()
+              with np.load(f"output/round_{x['loop']}_predictions.npz") as f:
+                  assert len(f["prediction"])==591546 and np.isfinite(f["prediction"]).all()
+          print("THREE_REAL_T1_02_LOOPS_COMPLETE",[(p["loop"],p["test"]["auc"]) for p in j["phases"]])
+          PY
+      - name: Preserve models, predictions, reports, and partial failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: T1_02-three-refinement-rounds-${{ github.run_id }}
+          path: output/
+          retention-days: 90
+          compression-level: 3
+          if-no-files-found: warn
+      - name: Publish completed experiment in GitHub research branch
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          folder="GPT遊び場/ATLAS-実軌道-2026-11-19/experiments/T1_02_three_refinements"
+          for name in ("t1_02_three_loops.json","t1_02_three_loops.md"):
+              endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+folder+"/"+name
+              old=subprocess.run(["gh","api",endpoint+"?ref="+os.environ["GITHUB_REF_NAME"]],
+                                 capture_output=True,text=True)
+              payload={"message":"Publish three measured T1_02 refinement rounds on exact full-6A trial38 population",
+                       "branch":os.environ["GITHUB_REF_NAME"],
+                       "content":base64.b64encode(Path("output",name).read_bytes()).decode()}
+              if old.returncode==0:payload["sha"]=json.loads(old.stdout)["sha"]
+              result=subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"],
+                                    input=json.dumps(payload),capture_output=True,text=True)
+              if result.returncode:raise RuntimeError(result.stderr)
+              print("PUBLISHED",name,flush=True)
+          PY
+      - name: Publish immutable all-round model checkpoints and full-row predictions
+        if: success()
+        run: |
+          set -euo pipefail
+          (cd output && sha256sum *.joblib *.npz t1_02_three_loops.* execution.log dependencies.txt > SHA256SUMS.txt)
+          TAG="t1-02-three-refinement-loops-$GITHUB_RUN_ID"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "T1_02 three real refinement rounds: same 591546 all 6A candidates vs Muse trial38" \
+            --notes "Three sequential training/evaluation loops with 12-source heldout 2qt4_A validation, 13-protein final refits and exact 1mix_A 1ns 591546 candidate 38993-positive comparison against frozen trial38 and starting T1_02. All candidate identities, full predictions, trained models and per-loop scores retained."
+          gh release upload "$TAG" output/* -R "$GITHUB_REPOSITORY"
