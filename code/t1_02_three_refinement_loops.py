@@ -440,6 +440,8 @@ def main():
             T1_02_original=old["selected_T1_02"])
         print("REFINEMENT_LOOP_DONE",i,phase["test"],flush=True)
         persist()
+        del train12,train13,valid,testing
+        gc.collect()
 
     assert len(report["phases"])==3
     assert all(p["status"]=="completed" for p in report["phases"])
