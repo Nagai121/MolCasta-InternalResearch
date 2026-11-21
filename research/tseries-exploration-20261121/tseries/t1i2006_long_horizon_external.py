@@ -140,7 +140,7 @@ def evaluate_one(xtc,topology_md,dataset,model,static_model,history_model):
     results={}
     labels={}
     for horizon in HORIZONS_EXTERNAL[dataset]:
-        k=find_index(times,1+h,tol_ps=20)
+        k=find_index(times,1+horizon,tol_ps=20)
         if k is None:continue
         future=pos[k]
         y=(np.linalg.norm(_mic(future[b]-future[a],box_for(traj,k)),axis=1)<=3.5)
