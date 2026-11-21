@@ -61,6 +61,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/tseries-exploration-20261121/analysis/initial_trajectory_effect/
+          # Raw trajectory event probabilities (*.npz) and logs are intentionally
+          # excluded by the repository-wide .gitignore. Explicitly track these
+          # published, reproducible experimental records without changing that rule.
+          git add -f research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/atlas100/predictions_*.npz
+          git add -f research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/fs/predictions.npz
+          git add -f research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/fluc/predictions.npz
+          git add -f research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/atlas35/execution.log
+          git add -f research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/fs/execution.log
+          git add -f research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/fluc/execution.log
           if ! git diff --cached --quiet; then
             git commit -m "data: publish T1I2006 initial-trajectory 35/100 proteins and long-horizon effect curves"
             git push origin "HEAD:$GITHUB_REF_NAME"
