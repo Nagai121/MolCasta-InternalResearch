@@ -1,0 +1,392 @@
+{
+  "T1I1021": {
+    "config": [
+      "hb-constraint",
+      118,
+      "hb-origin-environment",
+      false,
+      64,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1021.pt",
+      "sha256": "51deb4215abc859fef38aed87ba4ce23622668d4dd3e75bb250f985732f0216a",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 5.70222619996639,
+      "train_rows": 565535,
+      "train_positives": 37817,
+      "temperature": 0.3,
+      "budget_emphasis": 0.2,
+      "prior_strength": 0.002,
+      "trained_threshold": -1.9477686882019043,
+      "dual": 0.4588814675807953
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.918479435940204,
+        "auprc": 0.4149609207233494,
+        "brier": 0.04162110388278961,
+        "logloss": 0.14161106944084167
+      },
+      "improvement": {
+        "auprc": -0.006453212209296233,
+        "auc": 0.00022273424238439254,
+        "brier": -0.0003268695605150376,
+        "logloss": -0.0005747407675513738
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 8430,
+          "reduction": 0.998576512455516,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": false
+    }
+  },
+  "T1I1022": {
+    "config": [
+      "hb-constraint",
+      118,
+      "hb-origin-local",
+      false,
+      64,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1022.pt",
+      "sha256": "ecb9f34731c6120c8229c76bd15e574337dd90a2085342b68e3f6cda5bd2517e",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 5.32103890000144,
+      "train_rows": 565535,
+      "train_positives": 37817,
+      "temperature": 0.25,
+      "budget_emphasis": 0.12,
+      "prior_strength": 0.004,
+      "trained_threshold": -1.9101642370224,
+      "dual": 0.45350518822669983
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.918930057707545,
+        "auprc": 0.4105164359395028,
+        "brier": 0.041617199778556824,
+        "logloss": 0.14148181676864624
+      },
+      "improvement": {
+        "auprc": -0.010897696993142802,
+        "auc": 0.000673356009725401,
+        "brier": -0.00032296545628224954,
+        "logloss": -0.00044548809535593925
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 8338,
+          "reduction": 1.009594627008875,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": false
+    }
+  },
+  "T1I1023": {
+    "config": [
+      "hb-constraint",
+      118,
+      "hb-origin-directional",
+      false,
+      96,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1023.pt",
+      "sha256": "878cee30be3302ae7fadb7e58393f76ff0e2a0033cad219a035f536308206f15",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 5.455953199998476,
+      "train_rows": 565535,
+      "train_positives": 37817,
+      "temperature": 0.4,
+      "budget_emphasis": 0.2,
+      "prior_strength": 0.003,
+      "trained_threshold": -1.980100393295288,
+      "dual": 0.45524728298187256
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9187425644222723,
+        "auprc": 0.4137101215853547,
+        "brier": 0.04173886403441429,
+        "logloss": 0.1422094702720642
+      },
+      "improvement": {
+        "auprc": -0.007704011347290929,
+        "auc": 0.0004858627244527236,
+        "brier": -0.0004446297121397172,
+        "logloss": -0.001173141598773908
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 8429,
+          "reduction": 0.9986949816111045,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": false
+    }
+  },
+  "T1I1024": {
+    "config": [
+      "hb-constraint",
+      142,
+      "hb-origin-directional",
+      false,
+      64,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1024.pt",
+      "sha256": "d210a2cfeb0ec7fe00fb50aeb0d9b6417111816b2913c0a2460abd28112f7460",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 5.432143699959852,
+      "train_rows": 565535,
+      "train_positives": 37817,
+      "temperature": 0.3,
+      "budget_emphasis": 0.35,
+      "prior_strength": 0.008,
+      "trained_threshold": -1.89945650100708,
+      "dual": 0.436337411403656
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9178867747137996,
+        "auprc": 0.4165678869299632,
+        "brier": 0.041775159537792206,
+        "logloss": 0.14226101338863373
+      },
+      "improvement": {
+        "auprc": -0.004846246002682408,
+        "auc": -0.0003699269840199415,
+        "brier": -0.0004809252155176316,
+        "logloss": -0.001224684715343427
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 8437,
+          "reduction": 0.9977480146971672,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": false
+    }
+  },
+  "T1I1025": {
+    "config": [
+      "hb-constraint",
+      166,
+      "hb-origin-directional",
+      false,
+      96,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1025.pt",
+      "sha256": "564dddd66094b0aee80d0d06af0c7662c74ffadaa6cc41aee100a12fce34700d",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 5.4766953000216745,
+      "train_rows": 565535,
+      "train_positives": 37817,
+      "temperature": 0.45,
+      "budget_emphasis": 0.1,
+      "prior_strength": 0.012,
+      "trained_threshold": -2.01369309425354,
+      "dual": 0.501590371131897
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9192392021921036,
+        "auprc": 0.41552078087978306,
+        "brier": 0.041519902646541595,
+        "logloss": 0.14124038815498352
+      },
+      "improvement": {
+        "auprc": -0.005893352052862566,
+        "auc": 0.0009825004942840554,
+        "brier": -0.00022566832426702127,
+        "logloss": -0.00020405948169321952
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 8352,
+          "reduction": 1.0079022988505748,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": false
+    }
+  },
+  "T1I1026": {
+    "config": [
+      "hb-constraint",
+      118,
+      "hb-origin-environment",
+      false,
+      96,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1026.pt",
+      "sha256": "69b08dfd8c608f5c865ec909074cbcfb5aa98a59d58484af28f5c56b2e497ee1",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 5.338280300027691,
+      "train_rows": 565535,
+      "train_positives": 37817,
+      "temperature": 0.65,
+      "budget_emphasis": 0.08,
+      "prior_strength": 0.015,
+      "trained_threshold": -2.2388558387756348,
+      "dual": 0.5955649614334106
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9196341760033466,
+        "auprc": 0.4191136798300374,
+        "brier": 0.04139363393187523,
+        "logloss": 0.14073383808135986
+      },
+      "improvement": {
+        "auprc": -0.0023004531026082353,
+        "auc": 0.0013774743055270378,
+        "brier": -9.939960960065469e-05,
+        "logloss": 0.0003024905919304377
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 8324,
+          "reduction": 1.0112926477654973,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": false
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scaling_72_class_1241": {
+    "structure_class": "\"-\"",
+    "proteins": [
+      "4pz1_A",
+      "4y7s_A",
+      "5h6x_A",
+      "5n6y_C",
+      "5x1e_D",
+      "6vjg_A",
+      "7n0j_E",
+      "7s86_A"
+    ],
+    "train_rows": 800000
+  },
+  "scaling_72_class_1242": {
+    "structure_class": "\"Alpha Beta\"",
+    "proteins": [
+      "1puc_A",
+      "2bo1_A",
+      "2ebb_A",
+      "2rff_A",
+      "3hms_A",
+      "4ew5_A",
+      "4goq_B",
+      "5z42_A"
+    ],
+    "train_rows": 800000
+  },
+  "scaling_72_class_1243": {
+    "structure_class": "\"Mainly Alpha\"",
+    "proteins": [
+      "1lri_A",
+      "1n8u_A",
+      "1z21_A",
+      "2ccq_A",
+      "2o4t_A",
+      "2p9x_D",
+      "4b6i_D",
+      "5v03_B"
+    ],
+    "train_rows": 800000
+  },
+  "scaling_72_class_1244": {
+    "structure_class": "\"Mainly Beta\"",
+    "proteins": [
+      "1cuo_A",
+      "1f9p_A",
+      "1ijt_A",
+      "1whi_A",
+      "2gc4_B",
+      "2hnu_A",
+      "3klr_A",
+      "3lyy_A"
+    ],
+    "train_rows": 800000
+  },
+  "scaling_96_800000": {
+    "proteins": [
+      "1cuo_A",
+      "1f9p_A",
+      "1ijt_A",
+      "1lri_A",
+      "1n8u_A",
+      "1puc_A",
+      "1whi_A",
+      "1z21_A",
+      "2bo1_A",
+      "2ccq_A",
+      "2ebb_A",
+      "2gc4_B",
+      "2hnu_A",
+      "2o4t_A",
+      "2p9x_D",
+      "2rff_A",
+      "3hms_A",
+      "3klr_A",
+      "3lyy_A",
+      "4b6i_D",
+      "4ew5_A",
+      "4goq_B",
+      "4pz1_A",
+      "4y7s_A",
+      "5h6x_A",
+      "5n6y_C",
+      "5v03_B",
+      "5x1e_D",
+      "5z42_A",
+      "6vjg_A",
+      "7n0j_E",
+      "7s86_A"
+    ],
+    "train_rows": 800000
+  }
+}

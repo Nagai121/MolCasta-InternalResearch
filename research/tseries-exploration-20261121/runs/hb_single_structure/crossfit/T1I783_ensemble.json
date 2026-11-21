@@ -1,0 +1,61 @@
+{
+  "config": [
+    "xgb-soft-tune-0.15-0.25-320-local",
+    118,
+    "hb-origin-union",
+    false,
+    5,
+    1.0
+  ],
+  "folds": [
+    {
+      "checkpoint": "T1I783_fold0.ubj",
+      "sha256": "ef1b266efbd8abb89f2399cceddd92091d75e4cbaf9eaec123de3d6ad9500401",
+      "fit_seconds": 5.341644899977837,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 358557,
+      "train_positives": 24444,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 2374434816
+    },
+    {
+      "checkpoint": "T1I783_fold1.ubj",
+      "sha256": "d647c8eff0481d6ad43341ebb8ad3430002eaaa1b9c93319a47fff5b743904ea",
+      "fit_seconds": 5.296894900035113,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 345034,
+      "train_positives": 23963,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 2374434816
+    },
+    {
+      "checkpoint": "T1I783_fold2.ubj",
+      "sha256": "7615ed22f2d576d64652d50011c6b723b9b14e0cf689ded6885adffff787c416",
+      "fit_seconds": 5.151367000013124,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 337171,
+      "train_positives": 18711,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 2374434816
+    },
+    {
+      "checkpoint": "T1I783_fold3.ubj",
+      "sha256": "781414acbe60d9565a96d31e8aff2d42580c85df679f0cd112bb4dc992373553",
+      "fit_seconds": 6.214954199967906,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 308689,
+      "train_positives": 19882,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 2374434816
+    }
+  ],
+  "calibration": [
+    1.022674322128296,
+    0.0,
+    -0.011644614860415459
+  ]
+}

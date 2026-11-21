@@ -1,0 +1,16 @@
+{
+  "trajectory": "atlas-1mix_A-analysis-R1",
+  "frames_read": [
+    49
+  ],
+  "expanded": 1410360,
+  "scored": 1047,
+  "columns": {
+    "environment": 126,
+    "competition": 126,
+    "interaction": 126,
+    "local": 140,
+    "flexibility": 148
+  },
+  "cuda_visible_devices": "-1"
+}
