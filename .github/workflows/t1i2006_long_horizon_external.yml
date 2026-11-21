@@ -1,0 +1,103 @@
+name: T1I2006 200-990ns real MD out-of-domain extrapolation
+on:
+  push:
+    branches:
+      - research/t1i2006-100ns-1us-extrapolation-20261121
+    paths:
+      - .github/workflows/t1i2006_long_horizon_external.yml
+      - research/tseries-exploration-20261121/tseries/t1i2006_long_horizon_external.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [fs, fluc]
+    env:
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      CUDA_VISIBLE_DEVICES: "-1"
+      LONG_DATA_ROOT: long_md
+      LONG_HORIZON_OUT: long_horizon_results
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MiniTopol MDTraj inference dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python -m pip install --upgrade pip
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" \
+            "numpy==2.3.5" "scikit-learn==1.9.1" "xgboost==3.1.3" \
+            "biopython>=1.84" "threadpoolctl>=3.5" "mdtraj>=1.10"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Retrieve public real-MD trajectories
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p long_md
+          if [ "${{ matrix.dataset }}" = "fs" ]; then
+            curl -fL --retry 4 --retry-delay 4 --connect-timeout 45 --max-time 1500 \
+              "https://ndownloader.figshare.com/articles/1030363/versions/1" -o long_md/archive.zip
+          else
+            curl -fL --retry 4 --retry-delay 4 --connect-timeout 45 --max-time 1500 \
+              "https://zenodo.org/records/20836784/files/FLuc_d4-110.zip?download=1" -o long_md/archive.zip
+          fi
+          python - <<'PY'
+          import zipfile, pathlib
+          p=pathlib.Path("long_md/archive.zip")
+          print("DOWNLOAD_BYTES",p.stat().st_size,flush=True)
+          with zipfile.ZipFile(p) as z:
+              files=z.namelist()
+              print("ARCHIVE_CONTENTS",files[:80],flush=True)
+              print("UNCOMPRESSED_SIZE",sum(x.file_size for x in z.infolist()),flush=True)
+              if sum(x.file_size for x in z.infolist())>8_000_000_000:
+                  raise RuntimeError("Public MD archive too large for free runner")
+              z.extractall("long_md")
+          p.unlink()
+          print("ALL_XTC",[str(x) for x in pathlib.Path("long_md").rglob("*.xtc")][:40],flush=True)
+          print("ALL_PDB",[str(x) for x in pathlib.Path("long_md").rglob("*.pdb")][:40],flush=True)
+          PY
+      - name: Run frozen T1I2006 on external 500ns or 1us trajectories
+        shell: bash
+        run: |
+          set -o pipefail
+          cd research/tseries-exploration-20261121
+          mkdir -p "$LONG_HORIZON_OUT"
+          python -m py_compile tseries/t1i2006_long_horizon_external.py
+          export LONG_DATA_ROOT=../../long_md
+          python -u -m tseries.t1i2006_long_horizon_external --dataset "${{ matrix.dataset }}" \
+             2>&1 | tee "$LONG_HORIZON_OUT/execution.log"
+      - name: Validate real MD predictions
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd research/tseries-exploration-20261121
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["LONG_HORIZON_OUT"])/"results.json"
+          a=json.loads(p.read_text())
+          assert a["model"]=="T1I2006" and a["frozen_calibration_horizon_ns"]==90
+          assert a["input_history_ns"]==[0,1] and len(a["calibration_proteins"])==8
+          assert a["trajectory_count"]>=1
+          assert any(int(h)>=200 for h in a["by_horizon"])
+          print("VERIFIED_REAL_LONG_MD",a["dataset"],a["trajectory_count"],sorted(a["by_horizon"]))
+          PY
+      - name: Upload evaluation evidence and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t1i2006-long-horizon-${{ matrix.dataset }}
+          path: research/tseries-exploration-20261121/long_horizon_results/
+          retention-days: 90
+          if-no-files-found: warn
