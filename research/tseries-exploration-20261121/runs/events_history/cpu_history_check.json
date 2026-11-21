@@ -1,0 +1,22 @@
+{
+  "protein": "1qw2_A",
+  "frame": 49,
+  "full_atom_pairs": 301476,
+  "radius_pairs": 19910,
+  "history_offsets_ps": [
+    100,
+    200,
+    300,
+    500,
+    800,
+    1000,
+    1300,
+    1700,
+    2000,
+    2600,
+    3200,
+    4000,
+    4900
+  ],
+  "input_cutoff": "strictly earlier than origin"
+}

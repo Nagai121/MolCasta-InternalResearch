@@ -1,0 +1,32 @@
+{
+  "winner": "T1I14",
+  "stride": 25,
+  "screen": 8.0,
+  "trial_set": "confirmation",
+  "rule": "macro validation AP, then lower macro log loss",
+  "panels": {
+    "train": [
+      "1qw2_A",
+      "2cg7_A",
+      "1bgf_A",
+      "3hvv_A"
+    ],
+    "validation": [
+      "1yu5_X",
+      "3mx7_A",
+      "4ftf_A",
+      "1knt_A"
+    ],
+    "test": [
+      "2oxl_B",
+      "4h4n_A",
+      "1vbw_A",
+      "1j2l_A"
+    ],
+    "historical": [
+      "1mix_A",
+      "2qt4_A"
+    ]
+  },
+  "checkpoint_sha256": "ea76fd8b9d6d16a648a8e931df8098673a29a5e15aaacaabf65be8f1c60a9658"
+}
