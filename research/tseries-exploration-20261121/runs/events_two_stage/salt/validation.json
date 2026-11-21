@@ -1,0 +1,929 @@
+{
+  "T1I311": {
+    "base": {
+      "rows": 13936,
+      "positives": 70,
+      "common_rows": 13540,
+      "common_positives": 70,
+      "previous": {
+        "auc": 0.9800795418390075,
+        "auprc": 0.18278000244859366,
+        "brier": 0.0045589973635694276,
+        "logloss": 0.017951873858372453
+      },
+      "candidate": {
+        "auc": 0.9921529324424647,
+        "auprc": 0.45207123716330594,
+        "brier": 0.0036208661383991003,
+        "logloss": 0.012905321305943037
+      },
+      "improvement": {
+        "auprc": 0.2692912347147123,
+        "auc": 0.012073390603457246,
+        "brier": 0.0009381312251703273,
+        "logloss": 0.005046552552429416
+      },
+      "old_review_at_80": 469,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 186,
+          "reduction": 2.521505376344086,
+          "retained": 13936,
+          "retained_positives": 70,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 56,
+      "oracle_max_reduction": 8.375,
+      "passes_accuracy": true
+    },
+    "gated": [
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 2,
+        "review_at_80": null,
+        "reduction": null,
+        "retained": 240,
+        "retained_positives": 49,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 3,
+        "review_at_80": 233,
+        "reduction": 2.0128755364806867,
+        "retained": 360,
+        "retained_positives": 62,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 4,
+        "review_at_80": 251,
+        "reduction": 1.8685258964143425,
+        "retained": 480,
+        "retained_positives": 64,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 5,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 600,
+        "retained_positives": 66,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 6,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 720,
+        "retained_positives": 67,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 8,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 960,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 12,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 1440,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 16,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 1920,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 24,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 2880,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 32,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 3840,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 48,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 5760,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I313",
+        "cap": 64,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 7680,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 2,
+        "review_at_80": null,
+        "reduction": null,
+        "retained": 240,
+        "retained_positives": 51,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 3,
+        "review_at_80": 225,
+        "reduction": 2.0844444444444443,
+        "retained": 360,
+        "retained_positives": 63,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 4,
+        "review_at_80": 204,
+        "reduction": 2.299019607843137,
+        "retained": 480,
+        "retained_positives": 65,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 5,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 600,
+        "retained_positives": 66,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 6,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 720,
+        "retained_positives": 68,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 8,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 960,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 12,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 1440,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 16,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 1920,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 24,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 2880,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 32,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 3840,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 48,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 5760,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I311",
+        "screener": "T1I234",
+        "cap": 64,
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 7680,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      }
+    ]
+  },
+  "T1I313": {
+    "base": {
+      "rows": 13936,
+      "positives": 70,
+      "common_rows": 13540,
+      "common_positives": 70,
+      "previous": {
+        "auc": 0.9800795418390075,
+        "auprc": 0.18278000244859366,
+        "brier": 0.0045589973635694276,
+        "logloss": 0.017951873858372453
+      },
+      "candidate": {
+        "auc": 0.9923183794676,
+        "auprc": 0.4881863154498686,
+        "brier": 0.003557162041173383,
+        "logloss": 0.01285696973018874
+      },
+      "improvement": {
+        "auprc": 0.30540631300127496,
+        "auc": 0.01223883762859257,
+        "brier": 0.0010018353223960447,
+        "logloss": 0.005094904128183713
+      },
+      "old_review_at_80": 469,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 217,
+          "reduction": 2.161290322580645,
+          "retained": 13936,
+          "retained_positives": 70,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 56,
+      "oracle_max_reduction": 8.375,
+      "passes_accuracy": true
+    },
+    "gated": [
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 2,
+        "review_at_80": null,
+        "reduction": null,
+        "retained": 240,
+        "retained_positives": 50,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 3,
+        "review_at_80": 207,
+        "reduction": 2.2657004830917873,
+        "retained": 360,
+        "retained_positives": 62,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 4,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 480,
+        "retained_positives": 65,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 5,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 600,
+        "retained_positives": 66,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 6,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 720,
+        "retained_positives": 68,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 8,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 960,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 12,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 1440,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 16,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 1920,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 24,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 2880,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 32,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 3840,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 48,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 5760,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I311",
+        "cap": 64,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 7680,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 2,
+        "review_at_80": null,
+        "reduction": null,
+        "retained": 240,
+        "retained_positives": 51,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 3,
+        "review_at_80": 203,
+        "reduction": 2.310344827586207,
+        "retained": 360,
+        "retained_positives": 63,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 4,
+        "review_at_80": 214,
+        "reduction": 2.191588785046729,
+        "retained": 480,
+        "retained_positives": 65,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 5,
+        "review_at_80": 215,
+        "reduction": 2.181395348837209,
+        "retained": 600,
+        "retained_positives": 66,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 6,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 720,
+        "retained_positives": 68,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 8,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 960,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 12,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 1440,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 16,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 1920,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 24,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 2880,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 32,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 3840,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 48,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 5760,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I313",
+        "screener": "T1I234",
+        "cap": 64,
+        "review_at_80": 217,
+        "reduction": 2.161290322580645,
+        "retained": 7680,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      }
+    ]
+  },
+  "T1I234": {
+    "base": {
+      "rows": 13936,
+      "positives": 70,
+      "common_rows": 13540,
+      "common_positives": 70,
+      "previous": {
+        "auc": 0.9800795418390075,
+        "auprc": 0.18278000244859366,
+        "brier": 0.0045589973635694276,
+        "logloss": 0.017951873858372453
+      },
+      "candidate": {
+        "auc": 0.9924954926291228,
+        "auprc": 0.47547415725866493,
+        "brier": 0.0035172015527119758,
+        "logloss": 0.012631810533595281
+      },
+      "improvement": {
+        "auprc": 0.29269415481007127,
+        "auc": 0.012415950790115371,
+        "brier": 0.0010417958108574518,
+        "logloss": 0.005320063324777172
+      },
+      "old_review_at_80": 469,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 212,
+          "reduction": 2.2122641509433962,
+          "retained": 13936,
+          "retained_positives": 70,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 56,
+      "oracle_max_reduction": 8.375,
+      "passes_accuracy": true
+    },
+    "gated": [
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 2,
+        "review_at_80": null,
+        "reduction": null,
+        "retained": 240,
+        "retained_positives": 50,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 3,
+        "review_at_80": 214,
+        "reduction": 2.191588785046729,
+        "retained": 360,
+        "retained_positives": 62,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 4,
+        "review_at_80": 221,
+        "reduction": 2.1221719457013575,
+        "retained": 480,
+        "retained_positives": 65,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 5,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 600,
+        "retained_positives": 66,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 6,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 720,
+        "retained_positives": 68,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 8,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 960,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 12,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 1440,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 16,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 1920,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 24,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 2880,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 32,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 3840,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 48,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 5760,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I311",
+        "cap": 64,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 7680,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 2,
+        "review_at_80": null,
+        "reduction": null,
+        "retained": 240,
+        "retained_positives": 49,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 3,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 360,
+        "retained_positives": 62,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 4,
+        "review_at_80": 221,
+        "reduction": 2.1221719457013575,
+        "retained": 480,
+        "retained_positives": 64,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 5,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 600,
+        "retained_positives": 66,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 6,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 720,
+        "retained_positives": 67,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 8,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 960,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 12,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 1440,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 16,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 1920,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 24,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 2880,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 32,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 3840,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 48,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 5760,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      },
+      {
+        "ranker": "T1I234",
+        "screener": "T1I313",
+        "cap": 64,
+        "review_at_80": 212,
+        "reduction": 2.2122641509433962,
+        "retained": 7680,
+        "retained_positives": 70,
+        "passes_accuracy": true,
+        "passes_work": false
+      }
+    ]
+  }
+}

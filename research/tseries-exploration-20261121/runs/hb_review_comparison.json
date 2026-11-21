@@ -1,0 +1,40 @@
+{
+  "protein": "1mix_A",
+  "horizon_ns": 1,
+  "origins_stride": 25,
+  "target_recall": 0.8,
+  "pooled": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "T1I14_review": 19752,
+    "reduction": 1.0102774402592143
+  },
+  "replicas": {
+    "1": {
+      "rows": 39658,
+      "positives": 2668,
+      "target_positives": 2135,
+      "trial38_review": 6546,
+      "T1I14_review": 6533,
+      "reduction": 1.0019898974437471
+    },
+    "2": {
+      "rows": 39932,
+      "positives": 2696,
+      "target_positives": 2157,
+      "trial38_review": 6893,
+      "T1I14_review": 6887,
+      "reduction": 1.0008712066211702
+    },
+    "3": {
+      "rows": 39495,
+      "positives": 2541,
+      "target_positives": 2033,
+      "trial38_review": 6476,
+      "T1I14_review": 6385,
+      "reduction": 1.0142521534847297
+    }
+  }
+}

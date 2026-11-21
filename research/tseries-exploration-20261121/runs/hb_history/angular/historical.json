@@ -1,0 +1,52 @@
+{
+  "name": "T1I504",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9498732104880554,
+      "auprc": 0.5746572677982015,
+      "brier": 0.03943503996010361,
+      "logloss": 0.12745026846449037
+    },
+    "improvement": {
+      "auprc": 0.14827300030800927,
+      "auc": 0.026833920274932477,
+      "brier": 0.006704567145327488,
+      "logloss": 0.024166924343116652
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 15591,
+        "reduction": 1.279905073439805,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "trial38": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 15591,
+    "reduction": 1.279905073439805
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "salt": {
+    "rows": 13936,
+    "positives": 70,
+    "common_rows": 13540,
+    "common_positives": 70,
+    "previous": {
+      "auc": 0.9800795418390075,
+      "auprc": 0.18278000244859366,
+      "brier": 0.0045589973635694276,
+      "logloss": 0.017951873858372453
+    },
+    "candidate": {
+      "auc": 0.9921529324424647,
+      "auprc": 0.45207123716330594,
+      "brier": 0.0036208661383991003,
+      "logloss": 0.012905321305943037
+    },
+    "improvement": {
+      "auprc": 0.2692912347147123,
+      "auc": 0.012073390603457246,
+      "brier": 0.0009381312251703273,
+      "logloss": 0.005046552552429416
+    },
+    "old_review_at_80": 469,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 186,
+        "reduction": 2.521505376344086,
+        "retained": 13936,
+        "retained_positives": 70,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 56,
+    "oracle_max_reduction": 8.375,
+    "passes_accuracy": true,
+    "passed": false,
+    "protein_bootstrap_reduction_95": [
+      1.6217105263157894,
+      2.982858009708738
+    ],
+    "bootstrap_passed": false,
+    "model": "T1I311",
+    "split": "validation"
+  },
+  "contact": {
+    "rows": 382485,
+    "positives": 2437,
+    "common_rows": 33215,
+    "common_positives": 2389,
+    "previous": {
+      "auc": 0.8953636782288206,
+      "auprc": 0.381481147561189,
+      "brier": 0.0532690325036402,
+      "logloss": 0.18121919832005112
+    },
+    "candidate": {
+      "auc": 0.9572752117048942,
+      "auprc": 0.6506059066766674,
+      "brier": 0.03768035860663334,
+      "logloss": 0.1250660915411439
+    },
+    "improvement": {
+      "auprc": 0.2691247591154784,
+      "auc": 0.06191153347607359,
+      "brier": 0.015588673897006862,
+      "logloss": 0.056153106778907225
+    },
+    "old_review_at_80": 7022,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 3988,
+        "reduction": 1.7607823470411235,
+        "retained": 382485,
+        "retained_positives": 2437,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 1950,
+    "oracle_max_reduction": 3.601025641025641,
+    "passes_accuracy": true,
+    "passed": false,
+    "protein_bootstrap_reduction_95": [
+      1.5055824339411983,
+      2.120187117668226
+    ],
+    "bootstrap_passed": false,
+    "model": "T1I325",
+    "split": "validation"
+  }
+}

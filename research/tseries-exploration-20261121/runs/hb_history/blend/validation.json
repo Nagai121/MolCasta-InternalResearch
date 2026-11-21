@@ -1,0 +1,425 @@
+[
+  {
+    "weights": {
+      "T1I504": 0.0,
+      "T1I503": 1.0
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.94760163643069,
+        "auprc": 0.5363103750622673,
+        "brier": 0.03635097732099339,
+        "logloss": 0.11975559247429897
+      },
+      "improvement": {
+        "auprc": 0.11489624212962168,
+        "auc": 0.029344934732870365,
+        "brier": 0.004943257001281183,
+        "logloss": 0.021280736198991332
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6264,
+          "reduction": 1.3438697318007662,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.125,
+      "T1I503": 0.875
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9478883200989165,
+        "auprc": 0.5370848272054584,
+        "brier": 0.03631876694486681,
+        "logloss": 0.11954717543768732
+      },
+      "improvement": {
+        "auprc": 0.11567069427281274,
+        "auc": 0.02963161840109696,
+        "brier": 0.004975467377407762,
+        "logloss": 0.02148915323560298
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6291,
+          "reduction": 1.3381020505484025,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.25,
+      "T1I503": 0.75
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.948068771189314,
+        "auprc": 0.5376281230219807,
+        "brier": 0.03630001662975236,
+        "logloss": 0.11941434984301294
+      },
+      "improvement": {
+        "auprc": 0.11621399008933508,
+        "auc": 0.029812069491494397,
+        "brier": 0.004994217692522215,
+        "logloss": 0.02162197883027736
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6308,
+          "reduction": 1.3344958782498415,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.375,
+      "T1I503": 0.625
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9481601660611764,
+        "auprc": 0.5377462869059183,
+        "brier": 0.036294726375650045,
+        "logloss": 0.11934844960059933
+      },
+      "improvement": {
+        "auprc": 0.11633215397327268,
+        "auc": 0.02990346436335678,
+        "brier": 0.004999507946624529,
+        "logloss": 0.02168787907269097
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6277,
+          "reduction": 1.341086506292815,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.5,
+      "T1I503": 0.5
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9481678041629094,
+        "auprc": 0.5375765014251246,
+        "brier": 0.03630289618255986,
+        "logloss": 0.11934567670018732
+      },
+      "improvement": {
+        "auprc": 0.11616236849247896,
+        "auc": 0.029911102465089767,
+        "brier": 0.004991338139714717,
+        "logloss": 0.02169065197310298
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6235,
+          "reduction": 1.350120288692863,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.625,
+      "T1I503": 0.375
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9481014823531629,
+        "auprc": 0.5370922788463303,
+        "brier": 0.036324526050481795,
+        "logloss": 0.1194052361359624
+      },
+      "improvement": {
+        "auprc": 0.11567814591368464,
+        "auc": 0.02984478065534335,
+        "brier": 0.004969708271792779,
+        "logloss": 0.021631092537327895
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6236,
+          "reduction": 1.349903784477229,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.75,
+      "T1I503": 0.25
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9479592742412155,
+        "auprc": 0.5364264496486916,
+        "brier": 0.036359615979415866,
+        "logloss": 0.11952894181302275
+      },
+      "improvement": {
+        "auprc": 0.11501231671604595,
+        "auc": 0.029702572543395922,
+        "brier": 0.004934618342858708,
+        "logloss": 0.021507386860267555
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6241,
+          "reduction": 1.34882230411793,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 0.875,
+      "T1I503": 0.125
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9477316153346127,
+        "auprc": 0.5354557619973163,
+        "brier": 0.03640816596936206,
+        "logloss": 0.11972180436624022
+      },
+      "improvement": {
+        "auprc": 0.11404162906467064,
+        "auc": 0.02947491363679311,
+        "brier": 0.004886068352912512,
+        "logloss": 0.02131452430705008
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6230,
+          "reduction": 1.3512038523274479,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  {
+    "weights": {
+      "T1I504": 1.0,
+      "T1I503": 0.0
+    },
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9474198660999539,
+        "auprc": 0.534178930094196,
+        "brier": 0.03647017602032039,
+        "logloss": 0.11999462972891951
+      },
+      "improvement": {
+        "auprc": 0.11276479716155041,
+        "auc": 0.02916316440213429,
+        "brier": 0.004824058301954183,
+        "logloss": 0.021041698944370787
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 6237,
+          "reduction": 1.3496873496873496,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  }
+]

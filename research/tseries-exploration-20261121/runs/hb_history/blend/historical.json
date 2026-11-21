@@ -1,0 +1,56 @@
+{
+  "name": "T1I521",
+  "weights": {
+    "T1I504": 0.875,
+    "T1I503": 0.125
+  },
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9501796250650973,
+      "auprc": 0.5758803353091211,
+      "brier": 0.0393639489120557,
+      "logloss": 0.12712868565516872
+    },
+    "improvement": {
+      "auprc": 0.14949606781892888,
+      "auc": 0.027140334851974424,
+      "brier": 0.006775658193375403,
+      "logloss": 0.024488507152438305
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 15527,
+        "reduction": 1.285180653055967,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "trial38": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 15527,
+    "reduction": 1.285180653055967
+  }
+}

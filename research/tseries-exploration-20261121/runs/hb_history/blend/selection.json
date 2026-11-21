@@ -1,0 +1,48 @@
+{
+  "name": "T1I521",
+  "weights": {
+    "T1I504": 0.875,
+    "T1I503": 0.125
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9477316153346127,
+      "auprc": 0.5354557619973163,
+      "brier": 0.03640816596936206,
+      "logloss": 0.11972180436624022
+    },
+    "improvement": {
+      "auprc": 0.11404162906467064,
+      "auc": 0.02947491363679311,
+      "brier": 0.004886068352912512,
+      "logloss": 0.02131452430705008
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 6230,
+        "reduction": 1.3512038523274479,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}
