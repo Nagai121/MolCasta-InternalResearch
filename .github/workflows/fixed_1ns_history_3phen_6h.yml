@@ -1,0 +1,53 @@
+name: Fixed 0-1ns real trajectory to three phenomena at six horizons
+on:
+  push:
+    branches:
+      - research/fixed-1ns-3phen-6h-20261121
+    paths:
+      - .github/workflows/fixed_1ns_history_3phen_6h.yml
+      - GPT遊び場/ATLAS-実軌道-2026-11-19/fixed_1ns_history_3phen_6h.py
+  workflow_dispatch:
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      EXPERIMENT_OUT: history_results
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install -U pip
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" "scikit-learn>=1.4"
+      - name: Retrieve verified real ATLAS trajectories
+        run: |
+          set -euo pipefail
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace" "$EXPERIMENT_OUT"
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Run all 3 phenomena x 6 horizons, actual measured trajectories
+        run: |
+          set -o pipefail
+          python -u 'GPT遊び場/ATLAS-実軌道-2026-11-19/fixed_1ns_history_3phen_6h.py' 2>&1 | tee history_results/execution.log
+      - name: Upload results or failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observed-0to1ns-three-phenomena-six-horizons
+          path: history_results/
+          retention-days: 30
+          if-no-files-found: warn
