@@ -1,0 +1,880 @@
+{
+  "metadata": {
+    "1bgf_A": {
+      "length": "124",
+      "UniProt": "P42228",
+      "protein_name": "Signal transducer and activator of transcription 4",
+      "alpha%": "71",
+      "beta%": "0",
+      "avg_RMSF": "1.23",
+      "CATH_class": "\"Mainly Alpha\"",
+      "CATH_architecture": "\"Orthogonal Bundle\"",
+      "non_redundant_protein": "True"
+    },
+    "1j2l_A": {
+      "length": "70",
+      "UniProt": "P21859",
+      "protein_name": "Disintegrin triflavin",
+      "alpha%": "0",
+      "beta%": "16",
+      "avg_RMSF": "1.47",
+      "CATH_class": "\"Few Secondary Structures\"",
+      "CATH_architecture": "\"Irregular\"",
+      "non_redundant_protein": "True"
+    },
+    "1knt_A": {
+      "length": "58",
+      "UniProt": "P12111",
+      "protein_name": "Collagen alpha-3(VI) chain",
+      "alpha%": "14",
+      "beta%": "29",
+      "avg_RMSF": "0.98",
+      "CATH_class": "\"Few Secondary Structures\"",
+      "CATH_architecture": "\"Irregular\"",
+      "non_redundant_protein": "True"
+    },
+    "1mix_A": {
+      "length": "206",
+      "UniProt": "P54939",
+      "protein_name": "Talin-1",
+      "alpha%": "42",
+      "beta%": "22",
+      "avg_RMSF": "1.45",
+      "CATH_class": "\"Mainly Alpha\", \"Mainly Beta\"",
+      "CATH_architecture": "\"Up-down Bundle\", \"Roll\"",
+      "non_redundant_protein": "False"
+    },
+    "1qw2_A": {
+      "length": "102",
+      "UniProt": "Q9HIX0",
+      "protein_name": "DUF1805 domain-containing protein",
+      "alpha%": "24",
+      "beta%": "32",
+      "avg_RMSF": "1.94",
+      "CATH_class": "\"Alpha Beta\"",
+      "CATH_architecture": "\"2-Layer Sandwich\"",
+      "non_redundant_protein": "False"
+    },
+    "1vbw_A": {
+      "length": "68",
+      "UniProt": "Q7M1Q1",
+      "protein_name": "Trypsin inhibitor BGIT",
+      "alpha%": "21",
+      "beta%": "25",
+      "avg_RMSF": "0.84",
+      "CATH_class": "\"Alpha Beta\"",
+      "CATH_architecture": "\"2-Layer Sandwich\"",
+      "non_redundant_protein": "True"
+    },
+    "1yu5_X": {
+      "length": "67",
+      "UniProt": "P02640",
+      "protein_name": "Villin-1",
+      "alpha%": "51",
+      "beta%": "0",
+      "avg_RMSF": "1.13",
+      "CATH_class": "\"Mainly Alpha\"",
+      "CATH_architecture": "\"Orthogonal Bundle\"",
+      "non_redundant_protein": "True"
+    },
+    "2cg7_A": {
+      "length": "90",
+      "UniProt": "P02751",
+      "protein_name": "Fibronectin",
+      "alpha%": "0",
+      "beta%": "56",
+      "avg_RMSF": "1.6",
+      "CATH_class": "\"Mainly Beta\", \"Mainly Beta\"",
+      "CATH_architecture": "\"Ribbon\", \"Ribbon\"",
+      "non_redundant_protein": "True"
+    },
+    "2oxl_B": {
+      "length": "64",
+      "UniProt": "P75993",
+      "protein_name": "Probable two-component-system connector protein AriR",
+      "alpha%": "77",
+      "beta%": "0",
+      "avg_RMSF": "1.14",
+      "CATH_class": "\"Mainly Alpha\"",
+      "CATH_architecture": "\"Up-down Bundle\"",
+      "non_redundant_protein": "True"
+    },
+    "2qt4_A": {
+      "length": "95",
+      "UniProt": "P86041",
+      "protein_name": "Scytovirin",
+      "alpha%": "13",
+      "beta%": "13",
+      "avg_RMSF": "0.72",
+      "CATH_class": "\"-\"",
+      "CATH_architecture": "\"-\"",
+      "non_redundant_protein": "False"
+    },
+    "3hvv_A": {
+      "length": "167",
+      "UniProt": "P0A862",
+      "protein_name": "Thiol peroxidase",
+      "alpha%": "24",
+      "beta%": "31",
+      "avg_RMSF": "0.77",
+      "CATH_class": "\"Alpha Beta\"",
+      "CATH_architecture": "\"3-Layer(aba) Sandwich\"",
+      "non_redundant_protein": "False"
+    },
+    "3mx7_A": {
+      "length": "90",
+      "UniProt": "Q9NVQ4",
+      "protein_name": "Fas apoptotic inhibitory molecule 1",
+      "alpha%": "0",
+      "beta%": "66",
+      "avg_RMSF": "0.8",
+      "CATH_class": "\"Mainly Beta\"",
+      "CATH_architecture": "\"Beta Barrel\"",
+      "non_redundant_protein": "True"
+    },
+    "4ftf_A": {
+      "length": "112",
+      "UniProt": "Q9KRD9",
+      "protein_name": "Uncharacterized protein",
+      "alpha%": "39",
+      "beta%": "29",
+      "avg_RMSF": "1.07",
+      "CATH_class": "\"Alpha Beta\"",
+      "CATH_architecture": "\"2-Layer Sandwich\"",
+      "non_redundant_protein": "True"
+    },
+    "4h4n_A": {
+      "length": "67",
+      "UniProt": "A0A6L7H4C2",
+      "protein_name": "Uncharacterized protein",
+      "alpha%": "0",
+      "beta%": "52",
+      "avg_RMSF": "1.77",
+      "CATH_class": "\"Mainly Beta\"",
+      "CATH_architecture": "\"Sandwich\"",
+      "non_redundant_protein": "True"
+    }
+  },
+  "cross_split": [
+    {
+      "a": "1qw2_A",
+      "b": "1yu5_X",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -93,
+      "identity_over_shorter": 0.1791044776119403,
+      "paired_identity": 0.1791044776119403,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "3mx7_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -90,
+      "identity_over_shorter": 0.07777777777777778,
+      "paired_identity": 0.07777777777777778,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "4ftf_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -88,
+      "identity_over_shorter": 0.19607843137254902,
+      "paired_identity": 0.19607843137254902,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "1knt_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -99,
+      "identity_over_shorter": 0.1206896551724138,
+      "paired_identity": 0.1206896551724138,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "1yu5_X",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -84,
+      "identity_over_shorter": 0.11940298507462686,
+      "paired_identity": 0.11940298507462686,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "3mx7_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -78,
+      "identity_over_shorter": 0.044444444444444446,
+      "paired_identity": 0.044444444444444446,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "4ftf_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -100,
+      "identity_over_shorter": 0.14444444444444443,
+      "paired_identity": 0.14444444444444443,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "1knt_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -72,
+      "identity_over_shorter": 0.20689655172413793,
+      "paired_identity": 0.20689655172413793,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "1yu5_X",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -109,
+      "identity_over_shorter": 0.16417910447761194,
+      "paired_identity": 0.16417910447761194,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "3mx7_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -109,
+      "identity_over_shorter": 0.12222222222222222,
+      "paired_identity": 0.12222222222222222,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "4ftf_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -103,
+      "identity_over_shorter": 0.125,
+      "paired_identity": 0.12844036697247707,
+      "shorter_coverage": 0.9732142857142857
+    },
+    {
+      "a": "1bgf_A",
+      "b": "1knt_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -115,
+      "identity_over_shorter": 0.15517241379310345,
+      "paired_identity": 0.15517241379310345,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "1yu5_X",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -149,
+      "identity_over_shorter": 0.26865671641791045,
+      "paired_identity": 0.26865671641791045,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "3mx7_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -146,
+      "identity_over_shorter": 0.17777777777777778,
+      "paired_identity": 0.17777777777777778,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "4ftf_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -130,
+      "identity_over_shorter": 0.23214285714285715,
+      "paired_identity": 0.24299065420560748,
+      "shorter_coverage": 0.9553571428571429
+    },
+    {
+      "a": "3hvv_A",
+      "b": "1knt_A",
+      "split_a": "train",
+      "split_b": "validation",
+      "score": -155,
+      "identity_over_shorter": 0.22413793103448276,
+      "paired_identity": 0.22413793103448276,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "2oxl_B",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -87,
+      "identity_over_shorter": 0.265625,
+      "paired_identity": 0.265625,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "4h4n_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -96,
+      "identity_over_shorter": 0.11940298507462686,
+      "paired_identity": 0.11940298507462686,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "1vbw_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -84,
+      "identity_over_shorter": 0.22058823529411764,
+      "paired_identity": 0.22058823529411764,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "1j2l_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -96,
+      "identity_over_shorter": 0.11428571428571428,
+      "paired_identity": 0.11428571428571428,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "2oxl_B",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -87,
+      "identity_over_shorter": 0.109375,
+      "paired_identity": 0.109375,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "4h4n_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -81,
+      "identity_over_shorter": 0.13432835820895522,
+      "paired_identity": 0.13432835820895522,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "1vbw_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -84,
+      "identity_over_shorter": 0.11764705882352941,
+      "paired_identity": 0.11764705882352941,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "1j2l_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -69,
+      "identity_over_shorter": 0.18571428571428572,
+      "paired_identity": 0.18571428571428572,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "2oxl_B",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -103,
+      "identity_over_shorter": 0.25,
+      "paired_identity": 0.25,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "4h4n_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -118,
+      "identity_over_shorter": 0.11940298507462686,
+      "paired_identity": 0.11940298507462686,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "1vbw_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -103,
+      "identity_over_shorter": 0.19117647058823528,
+      "paired_identity": 0.19117647058823528,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "1j2l_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -115,
+      "identity_over_shorter": 0.17142857142857143,
+      "paired_identity": 0.17142857142857143,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "2oxl_B",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -152,
+      "identity_over_shorter": 0.125,
+      "paired_identity": 0.125,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "4h4n_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -155,
+      "identity_over_shorter": 0.19402985074626866,
+      "paired_identity": 0.19402985074626866,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "1vbw_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -152,
+      "identity_over_shorter": 0.20588235294117646,
+      "paired_identity": 0.20588235294117646,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "1j2l_A",
+      "split_a": "train",
+      "split_b": "test",
+      "score": -158,
+      "identity_over_shorter": 0.17142857142857143,
+      "paired_identity": 0.17142857142857143,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "1mix_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -170,
+      "identity_over_shorter": 0.17647058823529413,
+      "paired_identity": 0.17647058823529413,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1qw2_A",
+      "b": "2qt4_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -87,
+      "identity_over_shorter": 0.08421052631578947,
+      "paired_identity": 0.08421052631578947,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "1mix_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -185,
+      "identity_over_shorter": 0.1111111111111111,
+      "paired_identity": 0.1111111111111111,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2cg7_A",
+      "b": "2qt4_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -77,
+      "identity_over_shorter": 0.1,
+      "paired_identity": 0.1,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "1mix_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -170,
+      "identity_over_shorter": 0.1693548387096774,
+      "paired_identity": 0.1693548387096774,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1bgf_A",
+      "b": "2qt4_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -112,
+      "identity_over_shorter": 0.10526315789473684,
+      "paired_identity": 0.10526315789473684,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3hvv_A",
+      "b": "1mix_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -163,
+      "identity_over_shorter": 0.17365269461077845,
+      "paired_identity": 0.18238993710691823,
+      "shorter_coverage": 0.9520958083832335
+    },
+    {
+      "a": "3hvv_A",
+      "b": "2qt4_A",
+      "split_a": "train",
+      "split_b": "historical",
+      "score": -149,
+      "identity_over_shorter": 0.12631578947368421,
+      "paired_identity": 0.12631578947368421,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1yu5_X",
+      "b": "2oxl_B",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -58,
+      "identity_over_shorter": 0.140625,
+      "paired_identity": 0.140625,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1yu5_X",
+      "b": "4h4n_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -52,
+      "identity_over_shorter": 0.07462686567164178,
+      "paired_identity": 0.07462686567164178,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1yu5_X",
+      "b": "1vbw_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -62,
+      "identity_over_shorter": 0.07462686567164178,
+      "paired_identity": 0.07462686567164178,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1yu5_X",
+      "b": "1j2l_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -52,
+      "identity_over_shorter": 0.13432835820895522,
+      "paired_identity": 0.13432835820895522,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3mx7_A",
+      "b": "2oxl_B",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -75,
+      "identity_over_shorter": 0.171875,
+      "paired_identity": 0.171875,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3mx7_A",
+      "b": "4h4n_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -81,
+      "identity_over_shorter": 0.13432835820895522,
+      "paired_identity": 0.13432835820895522,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3mx7_A",
+      "b": "1vbw_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -78,
+      "identity_over_shorter": 0.14705882352941177,
+      "paired_identity": 0.14705882352941177,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3mx7_A",
+      "b": "1j2l_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -81,
+      "identity_over_shorter": 0.08571428571428572,
+      "paired_identity": 0.08571428571428572,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4ftf_A",
+      "b": "2oxl_B",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -97,
+      "identity_over_shorter": 0.21875,
+      "paired_identity": 0.21875,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4ftf_A",
+      "b": "4h4n_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -94,
+      "identity_over_shorter": 0.22388059701492538,
+      "paired_identity": 0.22388059701492538,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4ftf_A",
+      "b": "1vbw_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -100,
+      "identity_over_shorter": 0.19117647058823528,
+      "paired_identity": 0.19117647058823528,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4ftf_A",
+      "b": "1j2l_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -97,
+      "identity_over_shorter": 0.15714285714285714,
+      "paired_identity": 0.15714285714285714,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1knt_A",
+      "b": "2oxl_B",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -67,
+      "identity_over_shorter": 0.1206896551724138,
+      "paired_identity": 0.1346153846153846,
+      "shorter_coverage": 0.896551724137931
+    },
+    {
+      "a": "1knt_A",
+      "b": "4h4n_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -61,
+      "identity_over_shorter": 0.15517241379310345,
+      "paired_identity": 0.16363636363636364,
+      "shorter_coverage": 0.9482758620689655
+    },
+    {
+      "a": "1knt_A",
+      "b": "1vbw_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -65,
+      "identity_over_shorter": 0.1724137931034483,
+      "paired_identity": 0.1724137931034483,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1knt_A",
+      "b": "1j2l_A",
+      "split_a": "validation",
+      "split_b": "test",
+      "score": -64,
+      "identity_over_shorter": 0.08620689655172414,
+      "paired_identity": 0.08620689655172414,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1yu5_X",
+      "b": "1mix_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -194,
+      "identity_over_shorter": 0.23880597014925373,
+      "paired_identity": 0.23880597014925373,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1yu5_X",
+      "b": "2qt4_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -89,
+      "identity_over_shorter": 0.16417910447761194,
+      "paired_identity": 0.16417910447761194,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3mx7_A",
+      "b": "1mix_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -179,
+      "identity_over_shorter": 0.26666666666666666,
+      "paired_identity": 0.26666666666666666,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "3mx7_A",
+      "b": "2qt4_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -68,
+      "identity_over_shorter": 0.13333333333333333,
+      "paired_identity": 0.13333333333333333,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4ftf_A",
+      "b": "1mix_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -173,
+      "identity_over_shorter": 0.17857142857142858,
+      "paired_identity": 0.17857142857142858,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4ftf_A",
+      "b": "2qt4_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -94,
+      "identity_over_shorter": 0.12631578947368421,
+      "paired_identity": 0.12631578947368421,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1knt_A",
+      "b": "1mix_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -191,
+      "identity_over_shorter": 0.2413793103448276,
+      "paired_identity": 0.2413793103448276,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1knt_A",
+      "b": "2qt4_A",
+      "split_a": "validation",
+      "split_b": "historical",
+      "score": -86,
+      "identity_over_shorter": 0.20689655172413793,
+      "paired_identity": 0.20689655172413793,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2oxl_B",
+      "b": "1mix_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -197,
+      "identity_over_shorter": 0.234375,
+      "paired_identity": 0.234375,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "2oxl_B",
+      "b": "2qt4_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -97,
+      "identity_over_shorter": 0.09375,
+      "paired_identity": 0.0967741935483871,
+      "shorter_coverage": 0.96875
+    },
+    {
+      "a": "4h4n_A",
+      "b": "1mix_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -191,
+      "identity_over_shorter": 0.208955223880597,
+      "paired_identity": 0.208955223880597,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "4h4n_A",
+      "b": "2qt4_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -83,
+      "identity_over_shorter": 0.14925373134328357,
+      "paired_identity": 0.14925373134328357,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1vbw_A",
+      "b": "1mix_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -188,
+      "identity_over_shorter": 0.22058823529411764,
+      "paired_identity": 0.22058823529411764,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1vbw_A",
+      "b": "2qt4_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -83,
+      "identity_over_shorter": 0.14705882352941177,
+      "paired_identity": 0.14705882352941177,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1j2l_A",
+      "b": "1mix_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -194,
+      "identity_over_shorter": 0.22857142857142856,
+      "paired_identity": 0.22857142857142856,
+      "shorter_coverage": 1.0
+    },
+    {
+      "a": "1j2l_A",
+      "b": "2qt4_A",
+      "split_a": "test",
+      "split_b": "historical",
+      "score": -83,
+      "identity_over_shorter": 0.18571428571428572,
+      "paired_identity": 0.18571428571428572,
+      "shorter_coverage": 1.0
+    }
+  ]
+}
