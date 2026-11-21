@@ -1,0 +1,91 @@
+name: T1I2006 initial 0-1ns history, 35 held-out protein sequences
+on:
+  push:
+    branches:
+      - research/t1i2006-initial-trajectory-35-protein-20261121
+    paths:
+      - .github/workflows/t1i2006_initial_trajectory_35.yml
+      - research/tseries-exploration-20261121/tseries/t1i2006_initial_history_35.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate-real-md:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      CUDA_VISIBLE_DEVICES: "-1"
+      T1_HISTORY_OUT: t1i2006_history_35_results
+    steps:
+      - name: Checkout saved T1I2006 models and experiment history
+        uses: actions/checkout@v4
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python -m pip install --upgrade pip
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e "./MiniTopol[acceleration]" \
+            "numpy==2.3.5" "scikit-learn==1.9.1" "xgboost==3.1.3" \
+            "biopython>=1.84" "threadpoolctl>=3.5"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python - <<'PY'
+          import numpy,torch,xgboost,sklearn
+          print("VERSIONS",numpy.__version__,torch.__version__,xgboost.__version__,sklearn.__version__)
+          PY
+      - name: Verify original checkpoints and compile evaluation source
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd research/tseries-exploration-20261121
+          python -m py_compile tseries/t1i2006_initial_history_35.py
+          test -f runs/hb_single_structure/selection.json
+          test -f runs/hb_single_structure/ensemble_gate/T1I1451.json
+          test -f runs/hb_single_structure/ensemble_gate/T1I1453.json
+          test -f runs/hb_single_structure/focus_volume/T1I1211.ubj
+          test -f runs/hb_single_structure/transition_volume/T1I1343.pt
+          test -f runs/hb_single_structure/stacked_volume/T1I1283.ubj
+          test -f atlas-info.tsv
+      - name: Evaluate 35 different held-out proteins and 105 real MD replicas
+        shell: bash
+        run: |
+          set -o pipefail
+          cd research/tseries-exploration-20261121
+          mkdir -p "$T1_HISTORY_OUT"
+          python -u -m tseries.t1i2006_initial_history_35 \
+             2>&1 | tee "$T1_HISTORY_OUT/execution.log"
+      - name: Machine-check 35 independent sequences and all 6 horizons
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd research/tseries-exploration-20261121
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("t1i2006_history_35_results/results.json")
+          d=json.loads(p.read_text())
+          assert d["selection"]=="T1I2006"
+          assert d["history_ns"]==[0,1]
+          assert d["test_protein_count"]==35
+          assert d["test_replicas"]==105
+          assert d["target_absolute_ns"]==[2,6,11,31,51,91]
+          assert len(d["by_horizon"])==6
+          assert all(v["test_n"]>0 for v in d["by_horizon"].values())
+          print("VERIFIED 35 held-out protein sequences, 105 real replica predictions, 6 horizons")
+          PY
+      - name: Persist all numerical results and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t1i2006-initial-trajectory-35-protein-results
+          path: research/tseries-exploration-20261121/t1i2006_history_35_results/
+          retention-days: 90
+          if-no-files-found: warn
