@@ -1,0 +1,100 @@
+{
+  "0": {
+    "fit": {
+      "checkpoint": "T1I1464.ubj",
+      "sha256": "36267cc3ffcc75a52c09f3ca061c40386e500f0c535866408b6d022d44137907",
+      "fit_seconds": 3.580451700021513,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 307676,
+      "train_positives": 22714,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 2995396608
+    },
+    "teacher_training": [
+      "1b2s_E",
+      "1bgf_A",
+      "1g2r_A",
+      "1krn_A",
+      "1mk0_A",
+      "1pby_C",
+      "1u84_A",
+      "1x6j_A",
+      "2b1y_A",
+      "2dlb_A",
+      "2y4x_B",
+      "3dso_A",
+      "3luu_A",
+      "3zdm_A",
+      "4u5h_G",
+      "6crk_G"
+    ],
+    "student_label_proteins": [
+      "1ifg_A",
+      "1qw2_A",
+      "1zt5_A",
+      "2b0a_A",
+      "2cg7_A",
+      "2fe5_A",
+      "2qev_A",
+      "2w0g_A",
+      "2xrh_A",
+      "2y1y_A",
+      "3a39_A",
+      "3bzl_D",
+      "3hvv_A",
+      "3u5v_A",
+      "4xqm_A",
+      "5hub_A"
+    ]
+  },
+  "1": {
+    "fit": {
+      "checkpoint": "T1I1465.ubj",
+      "sha256": "df97597767b074ce197301ef2719648a17f479dac3808d92c844a3fb209af602",
+      "fit_seconds": 5.18488640000578,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 541781,
+      "train_positives": 32836,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 3285745664
+    },
+    "teacher_training": [
+      "1ifg_A",
+      "1qw2_A",
+      "1zt5_A",
+      "2b0a_A",
+      "2cg7_A",
+      "2fe5_A",
+      "2qev_A",
+      "2w0g_A",
+      "2xrh_A",
+      "2y1y_A",
+      "3a39_A",
+      "3bzl_D",
+      "3hvv_A",
+      "3u5v_A",
+      "4xqm_A",
+      "5hub_A"
+    ],
+    "student_label_proteins": [
+      "1b2s_E",
+      "1bgf_A",
+      "1g2r_A",
+      "1krn_A",
+      "1mk0_A",
+      "1pby_C",
+      "1u84_A",
+      "1x6j_A",
+      "2b1y_A",
+      "2dlb_A",
+      "2y4x_B",
+      "3dso_A",
+      "3luu_A",
+      "3zdm_A",
+      "4u5h_G",
+      "6crk_G"
+    ]
+  }
+}

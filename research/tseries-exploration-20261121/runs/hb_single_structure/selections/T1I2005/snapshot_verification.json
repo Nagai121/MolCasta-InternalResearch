@@ -1,0 +1,27 @@
+{
+  "model": "T1I2005",
+  "device": "cpu",
+  "protein": "1mix_A",
+  "replica": 1,
+  "frames_read_for_inference": 1,
+  "origin": 49,
+  "candidates": 1047,
+  "components": {
+    "T1I1321": {
+      "weight": 0.32958984375,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1343": {
+      "weight": 0.57861328125,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1211": {
+      "weight": 0.029296875,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1281": {
+      "weight": 0.0625,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

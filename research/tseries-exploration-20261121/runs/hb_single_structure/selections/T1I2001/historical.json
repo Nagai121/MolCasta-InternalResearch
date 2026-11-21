@@ -1,0 +1,52 @@
+{
+  "name": "T1I2001",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9312101032464236,
+      "auprc": 0.4791672793802653,
+      "brier": 0.0439868492033296,
+      "logloss": 0.1448288183475539
+    },
+    "improvement": {
+      "auprc": 0.05278301189007312,
+      "auc": 0.008170813033300695,
+      "brier": 0.002152757902101503,
+      "logloss": 0.00678837446005312
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 18685,
+        "reduction": 1.0679689590580679,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "workload": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 18685,
+    "reduction": 1.0679689590580679
+  }
+}

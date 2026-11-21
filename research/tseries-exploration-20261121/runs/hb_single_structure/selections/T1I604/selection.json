@@ -1,0 +1,51 @@
+{
+  "name": "T1I604",
+  "weights": {
+    "T1I1006": 0.0,
+    "T1I982": 0.0,
+    "T1I821": 0.125,
+    "T1I902": 0.5,
+    "T1I822": 0.375
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9251759860989848,
+      "auprc": 0.45034257299289804,
+      "brier": 0.040208520563181575,
+      "logloss": 0.13649664306995235
+    },
+    "improvement": {
+      "auprc": 0.028928440060252414,
+      "auc": 0.006919284401165182,
+      "brier": 0.0010857137590929988,
+      "logloss": 0.004539685603337951
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7827,
+        "reduction": 1.0755078574166348,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}

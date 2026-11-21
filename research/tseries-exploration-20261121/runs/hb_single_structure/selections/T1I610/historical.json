@@ -1,0 +1,52 @@
+{
+  "name": "T1I610",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9312345469148787,
+      "auprc": 0.47927560009639064,
+      "brier": 0.04398211553352486,
+      "logloss": 0.14480381897406364
+    },
+    "improvement": {
+      "auprc": 0.05289133260619844,
+      "auc": 0.008195256701755804,
+      "brier": 0.002157491571906242,
+      "logloss": 0.006813373833543385
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 18644,
+        "reduction": 1.070317528427376,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "workload": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 18644,
+    "reduction": 1.070317528427376
+  }
+}

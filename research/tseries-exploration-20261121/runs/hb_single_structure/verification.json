@@ -1,0 +1,19 @@
+{
+  "trajectory": "atlas-1mix_A-analysis-R1",
+  "frames_read_for_prediction": [
+    49
+  ],
+  "scored": 1047,
+  "max_probability_difference": 0.0,
+  "trials": {
+    "basic": 14,
+    "dense": 5,
+    "flexibility": 8,
+    "geometry": 12,
+    "graph": 3,
+    "ranking": 6,
+    "refine": 12
+  },
+  "total_cuda_fits": 60,
+  "cpu_blends": 45
+}

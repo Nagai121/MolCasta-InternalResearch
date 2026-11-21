@@ -1,0 +1,39 @@
+{
+  "model": "T1I609",
+  "device": "cpu",
+  "protein": "1mix_A",
+  "replica": 1,
+  "frames_read_for_inference": 1,
+  "origin": 49,
+  "candidates": 1047,
+  "components": {
+    "T1I821": {
+      "weight": 0.02392578125,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I902": {
+      "weight": 0.095703125,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I822": {
+      "weight": 0.07177734375,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I924": {
+      "weight": 0.19140625,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I843": {
+      "weight": 0.3828125,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1003": {
+      "weight": 0.109375,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1192": {
+      "weight": 0.125,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

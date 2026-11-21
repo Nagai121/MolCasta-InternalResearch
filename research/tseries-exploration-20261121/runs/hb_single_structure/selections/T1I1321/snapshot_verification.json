@@ -1,0 +1,15 @@
+{
+  "model": "T1I1321",
+  "device": "cpu",
+  "protein": "1mix_A",
+  "replica": 1,
+  "frames_read_for_inference": 1,
+  "origin": 49,
+  "candidates": 1047,
+  "components": {
+    "T1I1321": {
+      "weight": 1.0,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

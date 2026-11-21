@@ -1,0 +1,19 @@
+{
+  "model": "T1I2006",
+  "device": "cpu",
+  "protein": "1mix_A",
+  "replica": 1,
+  "frames_read_for_inference": 1,
+  "origin": 49,
+  "candidates": 1047,
+  "components": {
+    "T1I1451": {
+      "weight": 0.90625,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1453": {
+      "weight": 0.09375,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

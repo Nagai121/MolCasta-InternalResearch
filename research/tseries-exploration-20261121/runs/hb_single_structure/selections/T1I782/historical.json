@@ -1,0 +1,52 @@
+{
+  "name": "T1I782",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9282245110498284,
+      "auprc": 0.46820606872345905,
+      "brier": 0.04451483637173364,
+      "logloss": 0.14686938629241206
+    },
+    "improvement": {
+      "auprc": 0.04182180123326684,
+      "auc": 0.005185220836705473,
+      "brier": 0.0016247707336974615,
+      "logloss": 0.004747806515194963
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 19348,
+        "reduction": 1.0313727517056026,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "workload": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 19348,
+    "reduction": 1.0313727517056026
+  }
+}

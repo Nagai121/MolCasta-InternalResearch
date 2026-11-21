@@ -1,0 +1,52 @@
+{
+  "name": "T1I2006",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.930729051782961,
+      "auprc": 0.4743000423303525,
+      "brier": 0.04419384034311568,
+      "logloss": 0.14494967390983504
+    },
+    "improvement": {
+      "auprc": 0.0479157748401603,
+      "auc": 0.007689761569838027,
+      "brier": 0.0019457667623154207,
+      "logloss": 0.006667518897771979
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 19132,
+        "reduction": 1.0430169349780471,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "workload": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 19132,
+    "reduction": 1.0430169349780471
+  }
+}

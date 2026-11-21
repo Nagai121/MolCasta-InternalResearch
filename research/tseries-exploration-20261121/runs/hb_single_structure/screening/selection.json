@@ -1,0 +1,14 @@
+{
+  "name": "T1I961",
+  "gate_model": "T1I945",
+  "ranking_model": "blend",
+  "config": [
+    null,
+    120,
+    false
+  ],
+  "retained": 14400,
+  "retained_positives": 2625,
+  "review_at_80": 7820,
+  "reduction": 1.076470588235294
+}

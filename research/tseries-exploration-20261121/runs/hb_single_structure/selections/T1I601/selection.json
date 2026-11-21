@@ -1,0 +1,48 @@
+{
+  "name": "T1I601",
+  "weights": {
+    "T1I542": 0.875,
+    "T1I589": 0.125
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9223375505624157,
+      "auprc": 0.43591881694542856,
+      "brier": 0.04074563263541975,
+      "logloss": 0.13861728679186527
+    },
+    "improvement": {
+      "auprc": 0.014504684012782931,
+      "auc": 0.004080848864596143,
+      "brier": 0.0005486016868548257,
+      "logloss": 0.002419041881425027
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 8097,
+        "reduction": 1.0396443127084105,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}

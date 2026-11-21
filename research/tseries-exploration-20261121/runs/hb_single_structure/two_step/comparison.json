@@ -1,0 +1,84 @@
+{
+  "name": "T1I1525",
+  "intermediate_ns": 0.5,
+  "endpoint_ns": 1.0,
+  "boundaries": [
+    3.5,
+    4.25
+  ],
+  "state_fit": {
+    "checkpoint": "T1I1521.ubj",
+    "sha256": "7bc593aa8db1ddb75bbaf9b6cd197518b8064186529bd7e0699465ed922402a1",
+    "fit_seconds": 8.682290099968668,
+    "train_rows": 649572,
+    "cuda": "cuda:0",
+    "updater": "grow_gpu_hist"
+  },
+  "conditional_fits": [
+    {
+      "checkpoint": "T1I1522.ubj",
+      "sha256": "12f416cb4fee36392dba9b84b7e89df8d4b1bd99d0f84d7b05058ba21b9524c6",
+      "fit_seconds": 0.6995682999840938,
+      "train_rows": 40395,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    },
+    {
+      "checkpoint": "T1I1523.ubj",
+      "sha256": "b36432be6d0076d9dbe60e2bcff4cea636bb5d2100a9e86739e506c4fa0d3a54",
+      "fit_seconds": 0.8578378999955021,
+      "train_rows": 98032,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    },
+    {
+      "checkpoint": "T1I1524.ubj",
+      "sha256": "26387d3f9569ef75223e69ce7e04f6c6c9c4f24ecce869f5f4943931fc8e2da6",
+      "fit_seconds": 2.3051915999967605,
+      "train_rows": 511145,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    }
+  ],
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9238446327355203,
+      "auprc": 0.44126015062568064,
+      "brier": 0.04047910496592522,
+      "logloss": 0.13744761049747467
+    },
+    "improvement": {
+      "auprc": 0.019846017693035012,
+      "auc": 0.005587931037700722,
+      "brier": 0.0008151293563493575,
+      "logloss": 0.0035887181758156306
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7990,
+        "reduction": 1.053566958698373,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}

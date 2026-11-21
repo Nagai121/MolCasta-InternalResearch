@@ -1,0 +1,51 @@
+{
+  "model": "T1I2003",
+  "device": "cpu",
+  "protein": "1mix_A",
+  "replica": 1,
+  "frames_read_for_inference": 1,
+  "origin": 49,
+  "candidates": 1047,
+  "components": {
+    "T1I1271": {
+      "weight": 0.14739990234375,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1132": {
+      "weight": 0.1171875,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I821": {
+      "weight": 0.055264035472646356,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I902": {
+      "weight": 0.05282799247652292,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I822": {
+      "weight": 0.03962099435739219,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I924": {
+      "weight": 0.10565598495304585,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I843": {
+      "weight": 0.2113119699060917,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1003": {
+      "weight": 0.060374848544597626,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1192": {
+      "weight": 0.14785677194595337,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I1283": {
+      "weight": 0.0625,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

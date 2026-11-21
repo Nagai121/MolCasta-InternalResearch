@@ -1,0 +1,27 @@
+{
+  "model": "T1I606",
+  "device": "cpu",
+  "protein": "1mix_A",
+  "replica": 1,
+  "frames_read_for_inference": 1,
+  "origin": 49,
+  "candidates": 1047,
+  "components": {
+    "T1I821": {
+      "weight": 0.0625,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I902": {
+      "weight": 0.25,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I822": {
+      "weight": 0.1875,
+      "maximum_absolute_error": 0.0
+    },
+    "T1I924": {
+      "weight": 0.5,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

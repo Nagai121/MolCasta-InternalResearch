@@ -1,0 +1,52 @@
+{
+  "name": "T1I605",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9298404613428101,
+      "auprc": 0.47407845493452716,
+      "brier": 0.044213946820060496,
+      "logloss": 0.1458171957407125
+    },
+    "improvement": {
+      "auprc": 0.04769418744433496,
+      "auc": 0.006801171129687145,
+      "brier": 0.0019256602853706048,
+      "logloss": 0.005799997066894519
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 19021,
+        "reduction": 1.0491036223121812,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "workload": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 19021,
+    "reduction": 1.0491036223121812
+  }
+}

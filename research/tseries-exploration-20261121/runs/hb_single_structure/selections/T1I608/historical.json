@@ -1,0 +1,52 @@
+{
+  "name": "T1I608",
+  "metrics": {
+    "rows": 119085,
+    "positives": 7905,
+    "common_rows": 119085,
+    "common_positives": 7905,
+    "previous": {
+      "auc": 0.9230392902131229,
+      "auprc": 0.4263842674901922,
+      "brier": 0.0461396071054311,
+      "logloss": 0.15161719280760702
+    },
+    "candidate": {
+      "auc": 0.9300575461050961,
+      "auprc": 0.47612959677703975,
+      "brier": 0.04417013729277111,
+      "logloss": 0.14567977029855192
+    },
+    "improvement": {
+      "auprc": 0.04974532928684755,
+      "auc": 0.007018255891973135,
+      "brier": 0.0019694698126599894,
+      "logloss": 0.005937422509055101
+    },
+    "old_review_at_80": 19955,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 18942,
+        "reduction": 1.0534790412839192,
+        "retained": 119085,
+        "retained_positives": 7905,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 6324,
+    "oracle_max_reduction": 3.1554395951929157,
+    "passes_accuracy": true
+  },
+  "workload": {
+    "rows": 119085,
+    "positives": 7905,
+    "target_positives": 6324,
+    "trial38_review": 19955,
+    "candidate_review": 18942,
+    "reduction": 1.0534790412839192
+  }
+}
