@@ -1,0 +1,306 @@
+{
+  "proteins": [
+    "4b6i_D",
+    "5v03_B",
+    "1n8u_A",
+    "1z21_A",
+    "2o4t_A",
+    "2ccq_A",
+    "2p9x_D",
+    "1lri_A",
+    "3lyy_A",
+    "1whi_A",
+    "3klr_A",
+    "1f9p_A",
+    "1ijt_A",
+    "1cuo_A",
+    "2gc4_B",
+    "2hnu_A",
+    "1puc_A",
+    "4ew5_A",
+    "4goq_B",
+    "5z42_A",
+    "2bo1_A",
+    "2ebb_A",
+    "2rff_A",
+    "3hms_A",
+    "6vjg_A",
+    "4y7s_A",
+    "5x1e_D",
+    "7n0j_E",
+    "5h6x_A",
+    "5n6y_C",
+    "7s86_A",
+    "4pz1_A"
+  ],
+  "metadata": {
+    "4b6i_D": {
+      "uniprot": "J9PBR6",
+      "length": 102,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Up-down Bundle\"",
+      "closest": "1pby_C",
+      "max_identity": 0.22784810126582278
+    },
+    "5v03_B": {
+      "uniprot": "Q9H2S1",
+      "length": 102,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "2dlb_A",
+      "max_identity": 0.275
+    },
+    "1n8u_A": {
+      "uniprot": "Q9NG96",
+      "length": 112,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "4xqm_A",
+      "max_identity": 0.23404255319148937
+    },
+    "1z21_A": {
+      "uniprot": "P68590",
+      "length": 112,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "3zdm_A",
+      "max_identity": 0.2361111111111111
+    },
+    "2o4t_A": {
+      "uniprot": "Q9K5W1",
+      "length": 100,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "2b0a_A",
+      "max_identity": 0.22
+    },
+    "2ccq_A": {
+      "uniprot": "Q96IV0",
+      "length": 99,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Up-down Bundle\"",
+      "closest": "2b0a_A",
+      "max_identity": 0.23232323232323232
+    },
+    "2p9x_D": {
+      "uniprot": "O58562",
+      "length": 99,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "2b0a_A",
+      "max_identity": 0.29292929292929293
+    },
+    "1lri_A": {
+      "uniprot": "P15570",
+      "length": 98,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "3a39_A",
+      "max_identity": 0.2289156626506024
+    },
+    "3lyy_A": {
+      "uniprot": "Q03HU7",
+      "length": 107,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Sandwich\"",
+      "closest": "1pby_C",
+      "max_identity": 0.22784810126582278
+    },
+    "1whi_A": {
+      "uniprot": "P04450",
+      "length": 122,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Beta Barrel\"",
+      "closest": "1vbw_A",
+      "max_identity": 0.29411764705882354
+    },
+    "3klr_A": {
+      "uniprot": "P20821",
+      "length": 125,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Beta Barrel\"",
+      "closest": "3mx7_A",
+      "max_identity": 0.25555555555555554
+    },
+    "1f9p_A": {
+      "uniprot": "P02775",
+      "length": 85,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Beta Barrel\"",
+      "closest": "6as3_A",
+      "max_identity": 0.24705882352941178
+    },
+    "1ijt_A": {
+      "uniprot": "P08620",
+      "length": 128,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Trefoil\"",
+      "closest": "3zdm_A",
+      "max_identity": 0.2222222222222222
+    },
+    "1cuo_A": {
+      "uniprot": "P12335",
+      "length": 129,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Sandwich\"",
+      "closest": "3dso_A",
+      "max_identity": 0.24324324324324326
+    },
+    "2gc4_B": {
+      "uniprot": "P22619",
+      "length": 131,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Sandwich\"",
+      "closest": "1yu5_X",
+      "max_identity": 0.2537313432835821
+    },
+    "2hnu_A": {
+      "uniprot": "P01175",
+      "length": 81,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Sandwich\"",
+      "closest": "3fpu_A",
+      "max_identity": 0.2222222222222222
+    },
+    "1puc_A": {
+      "uniprot": "P08463",
+      "length": 105,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "3u5v_A",
+      "max_identity": 0.2236842105263158
+    },
+    "4ew5_A": {
+      "uniprot": "Q9Z621",
+      "length": 102,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"Roll\"",
+      "closest": "2oxl_B",
+      "max_identity": 0.234375
+    },
+    "4goq_B": {
+      "uniprot": "Q9A9C4",
+      "length": 110,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"3-Layer(aba) Sandwich\"",
+      "closest": "2hnu_A",
+      "max_identity": 0.25925925925925924
+    },
+    "5z42_A": {
+      "uniprot": "O67518",
+      "length": 102,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "2qev_A",
+      "max_identity": 0.23529411764705882
+    },
+    "2bo1_A": {
+      "uniprot": "P29160",
+      "length": 101,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "6crk_G",
+      "max_identity": 0.2676056338028169
+    },
+    "2ebb_A": {
+      "uniprot": "Q5KYG7",
+      "length": 101,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "1mix_A",
+      "max_identity": 0.25742574257425743
+    },
+    "2rff_A": {
+      "uniprot": "Q97XP0",
+      "length": 111,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "2oxl_B",
+      "max_identity": 0.25
+    },
+    "3hms_A": {
+      "uniprot": "P14210",
+      "length": 101,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"3-Layer(bba) Sandwich\"",
+      "closest": "1yu5_X",
+      "max_identity": 0.23880597014925373
+    },
+    "6vjg_A": {
+      "uniprot": "O28415",
+      "length": 110,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "3hvv_A",
+      "max_identity": 0.2636363636363636
+    },
+    "4y7s_A": {
+      "uniprot": "Q5A0X8",
+      "length": 111,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "1j2l_A",
+      "max_identity": 0.24285714285714285
+    },
+    "5x1e_D": {
+      "uniprot": "Q5ZYD0",
+      "length": 111,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "2oxl_B",
+      "max_identity": 0.234375
+    },
+    "7n0j_E": {
+      "uniprot": "P64506",
+      "length": 101,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "2dlb_A",
+      "max_identity": 0.2375
+    },
+    "5h6x_A": {
+      "uniprot": "Q5ZW04",
+      "length": 100,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "2dlb_A",
+      "max_identity": 0.225
+    },
+    "5n6y_C": {
+      "uniprot": "P16857",
+      "length": 113,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "5hub_A",
+      "max_identity": 0.23333333333333334
+    },
+    "7s86_A": {
+      "uniprot": "D8QCG9",
+      "length": 99,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "1mix_A",
+      "max_identity": 0.26262626262626265
+    },
+    "4pz1_A": {
+      "uniprot": "Q99XU0",
+      "length": 98,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "3hvv_A",
+      "max_identity": 0.21428571428571427
+    }
+  },
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A"
+  ],
+  "test": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ]
+}
