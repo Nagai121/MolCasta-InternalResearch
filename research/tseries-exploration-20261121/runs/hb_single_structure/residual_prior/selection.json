@@ -1,0 +1,78 @@
+{
+  "name": "T1I1493",
+  "config": [
+    "hb-residual-prior",
+    166,
+    "hb-origin-stacked-occupied",
+    false,
+    128,
+    1.0
+  ],
+  "fit": {
+    "cuda": "cuda:0",
+    "updater": "AdamW",
+    "checkpoint": "T1I1493.pt",
+    "sha256": "0f27e7e5bd939d4dbb5584524598beabaa7772235effe696a488bc61ba7a82b5",
+    "fit_seconds": 10.762289299978875,
+    "train_rows": 849457,
+    "train_positives": 55550,
+    "cuda_allocated_peak_bytes": 1086836224,
+    "auxiliary_weight": 0.28,
+    "tail_weight": 0.04,
+    "prior": {
+      "folder": "stacked",
+      "fit": {
+        "checkpoint": "T1I1271.ubj",
+        "sha256": "f667106b28d2f7237320c634444546f2fac3a01bef0246fb6466d03d088d7ad2",
+        "fit_seconds": 13.033790399960708,
+        "cuda": "cuda:0",
+        "updater": "grow_gpu_hist",
+        "train_rows": 849457,
+        "train_positives": 55550,
+        "cuda_allocated_peak_bytes": null,
+        "process_peak_working_set_bytes": 3684921344
+      }
+    }
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9218092435287757,
+      "auprc": 0.42331356198164516,
+      "brier": 0.04138529300689697,
+      "logloss": 0.14062583446502686
+    },
+    "improvement": {
+      "auprc": 0.0018994290489995347,
+      "auc": 0.003552541830956102,
+      "brier": -9.105868462239847e-05,
+      "logloss": 0.0004104942082634455
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 8110,
+        "reduction": 1.0379778051787916,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "metric_fields": [
+    0,
+    1,
+    6,
+    7,
+    12,
+    13
+  ],
+  "scales": [
+    0.1,
+    0.5,
+    0.15,
+    0.15,
+    2.0,
+    2.0
+  ],
+  "squared_distance_cutoffs": [
+    1,
+    4,
+    9
+  ],
+  "comparisons": {
+    "1yu5_X": {
+      "exact_equal_initial_coordinates": true,
+      "matched": [
+        937,
+        1524,
+        1628
+      ],
+      "disagree": [
+        283,
+        454,
+        483
+      ]
+    },
+    "3mx7_A": {
+      "exact_equal_initial_coordinates": true,
+      "matched": [
+        454,
+        955,
+        1107
+      ],
+      "disagree": [
+        113,
+        254,
+        298
+      ]
+    },
+    "4ftf_A": {
+      "exact_equal_initial_coordinates": true,
+      "matched": [
+        1396,
+        2313,
+        2494
+      ],
+      "disagree": [
+        499,
+        823,
+        868
+      ]
+    },
+    "1knt_A": {
+      "exact_equal_initial_coordinates": true,
+      "matched": [
+        406,
+        873,
+        1003
+      ],
+      "disagree": [
+        109,
+        235,
+        286
+      ]
+    }
+  }
+}

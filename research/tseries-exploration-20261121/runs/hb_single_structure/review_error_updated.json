@@ -1,0 +1,96 @@
+{
+  "T1I2005": {
+    "threshold": 0.1353379637002945,
+    "groups": {
+      "3.50-3.75": {
+        "rows": 4094,
+        "positive": 1431,
+        "false_review": 2362,
+        "missed_positive": 23
+      },
+      "3.75-4.00": {
+        "rows": 2869,
+        "positive": 492,
+        "false_review": 1280,
+        "missed_positive": 58
+      },
+      "4.00-4.50": {
+        "rows": 6553,
+        "positive": 429,
+        "false_review": 922,
+        "missed_positive": 160
+      },
+      "4.50-5.00": {
+        "rows": 10240,
+        "positive": 289,
+        "false_review": 525,
+        "missed_positive": 151
+      },
+      "5.00-6.00": {
+        "rows": 25644,
+        "positive": 226,
+        "false_review": 187,
+        "missed_positive": 181
+      },
+      "backbone_both": {
+        "rows": 24871,
+        "positive": 1730,
+        "false_review": 3039,
+        "missed_positive": 163
+      },
+      "sidechain_any": {
+        "rows": 24529,
+        "positive": 1137,
+        "false_review": 2237,
+        "missed_positive": 410
+      }
+    }
+  },
+  "T1I14": {
+    "threshold": 0.10032929480075836,
+    "groups": {
+      "3.50-3.75": {
+        "rows": 4094,
+        "positive": 1431,
+        "false_review": 2536,
+        "missed_positive": 9
+      },
+      "3.75-4.00": {
+        "rows": 2869,
+        "positive": 492,
+        "false_review": 1575,
+        "missed_positive": 46
+      },
+      "4.00-4.50": {
+        "rows": 6553,
+        "positive": 429,
+        "false_review": 1207,
+        "missed_positive": 155
+      },
+      "4.50-5.00": {
+        "rows": 10240,
+        "positive": 289,
+        "false_review": 566,
+        "missed_positive": 178
+      },
+      "5.00-6.00": {
+        "rows": 25644,
+        "positive": 226,
+        "false_review": 240,
+        "missed_positive": 185
+      },
+      "backbone_both": {
+        "rows": 24871,
+        "positive": 1730,
+        "false_review": 3280,
+        "missed_positive": 150
+      },
+      "sidechain_any": {
+        "rows": 24529,
+        "positive": 1137,
+        "false_review": 2844,
+        "missed_positive": 423
+      }
+    }
+  }
+}

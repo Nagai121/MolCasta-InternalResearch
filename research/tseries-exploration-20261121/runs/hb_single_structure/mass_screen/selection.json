@@ -1,0 +1,16 @@
+{
+  "name": "T1I971",
+  "screen_model": "T1I821",
+  "ranking_model": "blend",
+  "probability_mass": 0.9,
+  "minimum_per_origin": 24,
+  "review_at_80": 7819,
+  "reduction": 1.0766082619260775,
+  "coverage_by_protein": {
+    "1yu5_X": 0.9194729136163983,
+    "3mx7_A": 0.9384885764499121,
+    "4ftf_A": 0.8979591836734694,
+    "1knt_A": 0.8883826879271071
+  },
+  "retained": 12873
+}

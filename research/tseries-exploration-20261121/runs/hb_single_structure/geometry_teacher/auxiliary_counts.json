@@ -1,0 +1,14 @@
+{
+  "labels": [
+    "strict_geometry",
+    "looser_orientation",
+    "hydrogen_proximity",
+    "exact_distance"
+  ],
+  "positives": [
+    11049,
+    15065,
+    22082,
+    55550
+  ]
+}

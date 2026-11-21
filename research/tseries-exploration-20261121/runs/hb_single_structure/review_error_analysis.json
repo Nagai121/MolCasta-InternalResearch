@@ -1,0 +1,48 @@
+{
+  "model": "T1I601",
+  "threshold": 0.11186605412513018,
+  "groups": {
+    "distance_3_5_to_4": {
+      "rows": 6963,
+      "positives": 1923,
+      "false_reviews": 4042,
+      "missed_true": 61
+    },
+    "distance_4_to_4_5": {
+      "rows": 6553,
+      "positives": 429,
+      "false_reviews": 1103,
+      "missed_true": 151
+    },
+    "distance_4_5_to_5": {
+      "rows": 10240,
+      "positives": 289,
+      "false_reviews": 489,
+      "missed_true": 178
+    },
+    "distance_5_to_6": {
+      "rows": 25644,
+      "positives": 226,
+      "false_reviews": 169,
+      "missed_true": 183
+    },
+    "backbone_both": {
+      "rows": 24871,
+      "positives": 1730,
+      "false_reviews": 3272,
+      "missed_true": 146
+    },
+    "sidechain_donor": {
+      "rows": 14847,
+      "positives": 764,
+      "false_reviews": 1637,
+      "missed_true": 326
+    },
+    "sidechain_acceptor": {
+      "rows": 14503,
+      "positives": 776,
+      "false_reviews": 1798,
+      "missed_true": 258
+    }
+  }
+}

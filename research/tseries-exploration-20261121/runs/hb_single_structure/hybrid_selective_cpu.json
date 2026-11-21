@@ -1,0 +1,63 @@
+{
+  "threshold": 0.025,
+  "timing_scope": "full-model scoring including checkpoint reload, excluding feature computation and cheap scores",
+  "timings": {
+    "all": {
+      "seconds": [
+        2.536348399997223,
+        2.599033300008159,
+        2.575398299959488
+      ],
+      "rows": 49400
+    },
+    "selected": {
+      "seconds": [
+        0.9651560999918729,
+        0.979662100027781,
+        0.9592851999914274
+      ],
+      "rows": 16112
+    }
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.926554030076476,
+      "auprc": 0.4562884271424928,
+      "brier": 0.03995820879936218,
+      "logloss": 0.13551147282123566
+    },
+    "improvement": {
+      "auprc": 0.03487429420984717,
+      "auc": 0.008297328378656377,
+      "brier": 0.0013360255229123916,
+      "logloss": 0.005524855852054644
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7559,
+        "reduction": 1.113639370287075,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}
