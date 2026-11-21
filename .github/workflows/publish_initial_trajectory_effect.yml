@@ -1,0 +1,69 @@
+name: Publish T1I2006 initial trajectory effect datasets and figures
+on:
+  push:
+    branches:
+      - research/t1i2006-100ns-1us-extrapolation-20261121
+    paths:
+      - .github/workflows/publish_initial_trajectory_effect.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install plotting and data dependencies
+        run: python -m pip install numpy==2.3.5 matplotlib
+      - name: Retrieve original 35, 100 and 500ns to 990ns experiments
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euxo pipefail
+          mkdir -p _trajectory_artifacts
+          gh run download 44887394482 -R "$GITHUB_REPOSITORY" \
+            --name t1i2006-initial-trajectory-35-protein-results \
+            --dir _trajectory_artifacts/atlas35
+          gh run download 44889323318 -R "$GITHUB_REPOSITORY" \
+            --name t1i2006-100-protein-complete-results \
+            --dir _trajectory_artifacts/atlas100
+          gh run download 44894286629 -R "$GITHUB_REPOSITORY" \
+            --name t1i2006-long-horizon-fs \
+            --dir _trajectory_artifacts/fs
+          gh run download 44894286629 -R "$GITHUB_REPOSITORY" \
+            --name t1i2006-long-horizon-fluc \
+            --dir _trajectory_artifacts/fluc
+      - name: Recompute all measurements, figures and manifest from originals
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python research/tseries-exploration-20261121/tools/publish_initial_trajectory_effect.py \
+            --input _trajectory_artifacts \
+            --output research/tseries-exploration-20261121/analysis/initial_trajectory_effect
+          test -s research/tseries-exploration-20261121/analysis/initial_trajectory_effect/README.md
+          test -s research/tseries-exploration-20261121/analysis/initial_trajectory_effect/effect_curve.csv
+          test -s research/tseries-exploration-20261121/analysis/initial_trajectory_effect/raw/atlas100/predictions_90ns.npz
+      - name: Commit original data and figures to the research branch
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/tseries-exploration-20261121/analysis/initial_trajectory_effect/
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish T1I2006 initial-trajectory 35/100 proteins and long-horizon effect curves"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          else
+            echo "No changes to publish"
+          fi
