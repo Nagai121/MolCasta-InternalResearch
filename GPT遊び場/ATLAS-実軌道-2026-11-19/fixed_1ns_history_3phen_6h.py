@@ -64,7 +64,7 @@ def build(tid):
     n = len(maps)
     ca = np.array([m["CA"] for m in maps],dtype=int)
     sep = np.abs(np.subtract.outer(np.arange(n),np.arange(n)))
-    ca_d = distance(pos[t,ca,None,:]-pos[t,None,ca,:],box[t])
+    ca_d = distance(pos[t,ca[:,None],:]-pos[t,ca[None,:],:],box[t])
     output = {}
 
     # donor/acceptor distance formation; same thresholds as repo's existing HB study
@@ -72,7 +72,7 @@ def build(tid):
     ac = np.asarray(acceptors,dtype=int)
     d_at,d_res,d_kind,_ = da.T
     a_at,a_res,a_kind,_ = ac.T
-    dd = distance(pos[t,d_at,None,:]-pos[t,None,a_at,:],box[t])
+    dd = distance(pos[t,d_at[:,None],:]-pos[t,a_at[None,:],:],box[t])
     ii,jj = np.where((dd>THRESH["hb"])&(dd<=REACH["hb"])&(d_res[:,None]!=a_res[None,:]))
     if len(ii):
         a,b = d_at[ii],a_at[jj]
