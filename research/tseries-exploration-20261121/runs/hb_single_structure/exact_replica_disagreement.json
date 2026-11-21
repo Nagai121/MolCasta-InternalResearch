@@ -1,0 +1,64 @@
+{
+  "proteins": {
+    "1yu5_X": {
+      "exact": true,
+      "candidates": 323,
+      "n_by_positive_replicas": [
+        280,
+        23,
+        12,
+        8
+      ],
+      "baseline_review": 198,
+      "oracle_review": 87,
+      "max_reduction": 2.2758620689655173
+    },
+    "3mx7_A": {
+      "exact": true,
+      "candidates": 485,
+      "n_by_positive_replicas": [
+        447,
+        27,
+        10,
+        1
+      ],
+      "baseline_review": 282,
+      "oracle_review": 84,
+      "max_reduction": 3.357142857142857
+    },
+    "4ftf_A": {
+      "exact": true,
+      "candidates": 594,
+      "n_by_positive_replicas": [
+        502,
+        52,
+        26,
+        14
+      ],
+      "baseline_review": 381,
+      "oracle_review": 189,
+      "max_reduction": 2.015873015873016
+    },
+    "1knt_A": {
+      "exact": true,
+      "candidates": 283,
+      "n_by_positive_replicas": [
+        240,
+        26,
+        14,
+        3
+      ],
+      "baseline_review": 246,
+      "oracle_review": 93,
+      "max_reduction": 2.6451612903225805
+    }
+  },
+  "origin_frame": 0,
+  "horizon_ns": 1,
+  "combined": {
+    "target": 264,
+    "baseline_review": 966,
+    "oracle_review": 450,
+    "max_reduction": 2.1466666666666665
+  }
+}

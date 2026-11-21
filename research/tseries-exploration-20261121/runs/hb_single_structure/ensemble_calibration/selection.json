@@ -1,0 +1,102 @@
+{
+  "name": "T1I1321",
+  "parent": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9270042695639463,
+      "auprc": 0.457011849079856,
+      "brier": 0.03998534008860588,
+      "logloss": 0.13540855050086975
+    },
+    "improvement": {
+      "auprc": 0.035597716147210356,
+      "auc": 0.008747567866126738,
+      "brier": 0.0013088942336686935,
+      "logloss": 0.00562777817242055
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7662,
+        "reduction": 1.0986687548942835,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  },
+  "fit": {
+    "checkpoint": "T1I1321.json",
+    "sha256": "f5d30469c80bf785a03d6f459dd738402fd0b7b5b36d8b7dcc08c40967e2b6f7",
+    "cuda": "cuda:0",
+    "updater": "Adam",
+    "fit_seconds": 0.9161285000154749,
+    "train_rows": 126122,
+    "option": "temperature"
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9270042733117883,
+      "auprc": 0.457011849079856,
+      "brier": 0.039982691407203674,
+      "logloss": 0.1352202147245407
+    },
+    "improvement": {
+      "auprc": 0.035597716147210356,
+      "auc": 0.008747571613968663,
+      "brier": 0.0013115429150708999,
+      "logloss": 0.0058161139487495905
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7662,
+        "reduction": 1.0986687548942835,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  },
+  "config": [
+    "hb-calibration",
+    118,
+    "hb-origin-calibration",
+    false,
+    0,
+    1.0
+  ]
+}

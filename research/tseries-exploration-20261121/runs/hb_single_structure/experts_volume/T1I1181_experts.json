@@ -1,0 +1,32 @@
+{
+  "models": [
+    [
+      "T1I1181_group0.ubj",
+      "39bd2a8d2a87b1926aa14d6d41fd4ca80ad46f5ed4b519a6869ae2a967e88da4"
+    ],
+    [
+      "T1I1181_group1.ubj",
+      "fb65e47a3e12d7ca4787939a6ad65ada147f1680ddaf68771e6a19af55a34d79"
+    ],
+    [
+      "T1I1181_group2.ubj",
+      "2050f645bb23c5f89b6e1c8ef79758a4cfcd90e89920750bbd1ef4ce9d81139e"
+    ],
+    [
+      "T1I1181_group3.ubj",
+      "937bdb8eea4712e6fa973e18832802253e3e87997bd71361afc91e5f6243ae27"
+    ]
+  ],
+  "grouping": "distance",
+  "weights": [
+    0.9328151345252991,
+    0.06718485802412033
+  ],
+  "bias": [
+    -0.03222377225756645,
+    -0.08626055717468262,
+    -0.05391955375671387,
+    -0.17958079278469086
+  ],
+  "calibration_protein": "2w0g_A"
+}

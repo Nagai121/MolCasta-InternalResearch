@@ -1,0 +1,32 @@
+{
+  "models": [
+    [
+      "T1I706_group0.ubj",
+      "028f1343cc7e3fd53b3086cb0a588b70dc483c1d7bb390104e5ca3dc7e87df96"
+    ],
+    [
+      "T1I706_group1.ubj",
+      "fa95a0f002480dc2570ce45c26ec103159f8a741f15eccaf18899b2c7813e779"
+    ],
+    [
+      "T1I706_group2.ubj",
+      "448a6d567b9ab3157194653f3d280ebac828336a5de8dcc0e5253cd9ffd3440f"
+    ],
+    [
+      "T1I706_group3.ubj",
+      "a834794a18583b98bc8d730b161238e1db93b47a70bcaf234a7c389c643b1ab2"
+    ]
+  ],
+  "grouping": "chemistry",
+  "weights": [
+    0.6773670315742493,
+    0.32263296842575073
+  ],
+  "bias": [
+    -0.0016809129156172276,
+    -0.02833895944058895,
+    -0.25519466400146484,
+    0.01715073548257351
+  ],
+  "calibration_protein": "2w0g_A"
+}

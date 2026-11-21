@@ -1,0 +1,102 @@
+{
+  "name": "T1I1451",
+  "parent": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9275216853691097,
+      "auprc": 0.45616333777582285,
+      "brier": 0.03998466953635216,
+      "logloss": 0.13500386476516724
+    },
+    "improvement": {
+      "auprc": 0.03474920484317723,
+      "auc": 0.009264983671290139,
+      "brier": 0.0013095647859224166,
+      "logloss": 0.006032463908123065
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7570,
+        "reduction": 1.1120211360634082,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  },
+  "config": [
+    "hb-calibration",
+    118,
+    "hb-origin-calibration",
+    false,
+    0,
+    1.0
+  ],
+  "fit": {
+    "checkpoint": "T1I1451.json",
+    "sha256": "8917f80cddbd3a97926e41a776572ff11be2f00a32e5ef77ade5a5b8c2935247",
+    "cuda": "cuda:0",
+    "updater": "Adam",
+    "fit_seconds": 1.3261155000072904,
+    "train_rows": 125491,
+    "option": "temperature"
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9275216853691097,
+      "auprc": 0.45616333777582285,
+      "brier": 0.03997740149497986,
+      "logloss": 0.13502143323421478
+    },
+    "improvement": {
+      "auprc": 0.03474920484317723,
+      "auc": 0.009264983671290139,
+      "brier": 0.0013168328272947158,
+      "logloss": 0.006014895439075518
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7570,
+        "reduction": 1.1120211360634082,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}

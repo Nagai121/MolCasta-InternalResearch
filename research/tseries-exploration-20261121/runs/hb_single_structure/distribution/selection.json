@@ -1,0 +1,64 @@
+{
+  "name": "T1I804",
+  "config": [
+    "hb-distribution",
+    142,
+    "hb-origin-competition",
+    false,
+    96,
+    1.0
+  ],
+  "fit": {
+    "checkpoint": "T1I804.pt",
+    "sha256": "a80d06510f23f87264f91510d8cbd1828e4b7a17f3c4c1593bab50d8f7ac4f53",
+    "cuda": "cuda:0",
+    "updater": "AdamW",
+    "fit_seconds": 3.978854199987836,
+    "train_rows": 449817,
+    "train_positives": 29000,
+    "components": 2,
+    "likelihood_weight": 0.2,
+    "prior_weight": 0.6
+  },
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9196709235928902,
+      "auprc": 0.42742128892569814,
+      "brier": 0.041058603674173355,
+      "logloss": 0.13999637961387634
+    },
+    "improvement": {
+      "auprc": 0.006007155993052515,
+      "auc": 0.0014142218950705665,
+      "brier": 0.0002356306481012191,
+      "logloss": 0.0010399490594139582
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 8298,
+        "reduction": 1.0144613159797542,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "boundaries": [
+    3.0999999046325684,
+    3.5,
+    4.0,
+    5.0,
+    7.0
+  ],
+  "models": {
+    "T1I1501": {
+      "objective": "binary:logistic",
+      "train_rows": 649572,
+      "train_positives": 41681,
+      "fit_seconds": 2.8833208000287414,
+      "cpu_scoring_seconds": 0.06971069995779544,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "checkpoint": "T1I1501.ubj",
+      "sha256": "56cc0c7ef7c6b861fc6b9e83d9f03cd995da380b2b2493acf53bae78da541173",
+      "validation": {
+        "rows": 49400,
+        "positives": 2867,
+        "common_rows": 49400,
+        "common_positives": 2867,
+        "previous": {
+          "auc": 0.9182567016978196,
+          "auprc": 0.4214141329326456,
+          "brier": 0.041294234322274574,
+          "logloss": 0.1410363286732903
+        },
+        "candidate": {
+          "auc": 0.9230720863428409,
+          "auprc": 0.44041171692850345,
+          "brier": 0.040564242750406265,
+          "logloss": 0.13794268667697906
+        },
+        "improvement": {
+          "auprc": 0.018997583995857825,
+          "auc": 0.004815384645021292,
+          "brier": 0.0007299915718683089,
+          "logloss": 0.003093641996311236
+        },
+        "old_review_at_80": 8418,
+        "screens": [
+          {
+            "screen": [
+              null,
+              null
+            ],
+            "review_at_80": 7948,
+            "reduction": 1.0591343734272773,
+            "retained": 49400,
+            "retained_positives": 2867,
+            "passes_work": false
+          }
+        ],
+        "oracle_review_at_80": 2294,
+        "oracle_max_reduction": 3.669572798605057,
+        "passes_accuracy": true
+      }
+    },
+    "T1I1502": {
+      "objective": "multi:softprob",
+      "train_rows": 649572,
+      "train_positives": 41681,
+      "fit_seconds": 17.33387719996972,
+      "cpu_scoring_seconds": 0.3628791000228375,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "checkpoint": "T1I1502.ubj",
+      "sha256": "02ac4c97e502d07bc0a5af35a9ca5e8eaa2e4b953664bc3f4904dd4e288ef001",
+      "validation": {
+        "rows": 49400,
+        "positives": 2867,
+        "common_rows": 49400,
+        "common_positives": 2867,
+        "previous": {
+          "auc": 0.9182567016978196,
+          "auprc": 0.4214141329326456,
+          "brier": 0.041294234322274574,
+          "logloss": 0.1410363286732903
+        },
+        "candidate": {
+          "auc": 0.9219310221546851,
+          "auprc": 0.43641801935382174,
+          "brier": 0.04070943966507912,
+          "logloss": 0.1389521062374115
+        },
+        "improvement": {
+          "auprc": 0.015003886421176116,
+          "auc": 0.003674320456865554,
+          "brier": 0.0005847946571954574,
+          "logloss": 0.002084222435878802
+        },
+        "old_review_at_80": 8418,
+        "screens": [
+          {
+            "screen": [
+              null,
+              null
+            ],
+            "review_at_80": 8065,
+            "reduction": 1.0437693738375697,
+            "retained": 49400,
+            "retained_positives": 2867,
+            "passes_work": false
+          }
+        ],
+        "oracle_review_at_80": 2294,
+        "oracle_max_reduction": 3.669572798605057,
+        "passes_accuracy": true
+      }
+    }
+  }
+}

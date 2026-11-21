@@ -1,0 +1,1260 @@
+{
+  "proteins": {
+    "1qw2_A": {
+      "exact": true,
+      "candidates": 465,
+      "n_by_positive_replicas": [
+        416,
+        33,
+        11,
+        5
+      ],
+      "baseline_review": 210,
+      "oracle_review": 105,
+      "max_reduction": 2.0
+    },
+    "2cg7_A": {
+      "exact": true,
+      "candidates": 512,
+      "n_by_positive_replicas": [
+        451,
+        42,
+        15,
+        4
+      ],
+      "baseline_review": 435,
+      "oracle_review": 135,
+      "max_reduction": 3.2222222222222223
+    },
+    "1bgf_A": {
+      "exact": true,
+      "candidates": 634,
+      "n_by_positive_replicas": [
+        535,
+        55,
+        25,
+        19
+      ],
+      "baseline_review": 342,
+      "oracle_review": 201,
+      "max_reduction": 1.7014925373134329
+    },
+    "3hvv_A": {
+      "exact": true,
+      "candidates": 985,
+      "n_by_positive_replicas": [
+        875,
+        74,
+        31,
+        5
+      ],
+      "baseline_review": 498,
+      "oracle_review": 240,
+      "max_reduction": 2.075
+    },
+    "1ifg_A": {
+      "exact": true,
+      "candidates": 714,
+      "n_by_positive_replicas": [
+        642,
+        51,
+        14,
+        7
+      ],
+      "baseline_review": 414,
+      "oracle_review": 156,
+      "max_reduction": 2.6538461538461537
+    },
+    "2b0a_A": {
+      "exact": true,
+      "candidates": 919,
+      "n_by_positive_replicas": [
+        830,
+        51,
+        28,
+        10
+      ],
+      "baseline_review": 531,
+      "oracle_review": 186,
+      "max_reduction": 2.8548387096774195
+    },
+    "2qev_A": {
+      "exact": true,
+      "candidates": 812,
+      "n_by_positive_replicas": [
+        692,
+        65,
+        37,
+        18
+      ],
+      "baseline_review": 396,
+      "oracle_review": 246,
+      "max_reduction": 1.6097560975609757
+    },
+    "2w0g_A": {
+      "exact": true,
+      "candidates": 652,
+      "n_by_positive_replicas": [
+        553,
+        52,
+        36,
+        11
+      ],
+      "baseline_review": 315,
+      "oracle_review": 204,
+      "max_reduction": 1.5441176470588236
+    },
+    "3dso_A": {
+      "exact": true,
+      "candidates": 342,
+      "n_by_positive_replicas": [
+        286,
+        40,
+        12,
+        4
+      ],
+      "baseline_review": 267,
+      "oracle_review": 123,
+      "max_reduction": 2.1707317073170733
+    },
+    "2fe5_A": {
+      "exact": true,
+      "candidates": 486,
+      "n_by_positive_replicas": [
+        443,
+        30,
+        9,
+        4
+      ],
+      "baseline_review": 222,
+      "oracle_review": 93,
+      "max_reduction": 2.3870967741935485
+    },
+    "3luu_A": {
+      "exact": true,
+      "candidates": 572,
+      "n_by_positive_replicas": [
+        513,
+        40,
+        18,
+        1
+      ],
+      "baseline_review": 291,
+      "oracle_review": 132,
+      "max_reduction": 2.2045454545454546
+    },
+    "1mk0_A": {
+      "exact": true,
+      "candidates": 544,
+      "n_by_positive_replicas": [
+        490,
+        30,
+        18,
+        6
+      ],
+      "baseline_review": 216,
+      "oracle_review": 114,
+      "max_reduction": 1.894736842105263
+    },
+    "3zdm_A": {
+      "exact": true,
+      "candidates": 339,
+      "n_by_positive_replicas": [
+        276,
+        37,
+        21,
+        5
+      ],
+      "baseline_review": 219,
+      "oracle_review": 135,
+      "max_reduction": 1.6222222222222222
+    },
+    "2xrh_A": {
+      "exact": true,
+      "candidates": 541,
+      "n_by_positive_replicas": [
+        448,
+        60,
+        22,
+        11
+      ],
+      "baseline_review": 327,
+      "oracle_review": 198,
+      "max_reduction": 1.6515151515151516
+    },
+    "3a39_A": {
+      "exact": true,
+      "candidates": 389,
+      "n_by_positive_replicas": [
+        356,
+        18,
+        10,
+        5
+      ],
+      "baseline_review": 174,
+      "oracle_review": 69,
+      "max_reduction": 2.5217391304347827
+    },
+    "1zt5_A": {
+      "exact": true,
+      "candidates": 407,
+      "n_by_positive_replicas": [
+        364,
+        24,
+        14,
+        5
+      ],
+      "baseline_review": 219,
+      "oracle_review": 90,
+      "max_reduction": 2.433333333333333
+    },
+    "1u84_A": {
+      "exact": true,
+      "candidates": 416,
+      "n_by_positive_replicas": [
+        346,
+        33,
+        30,
+        7
+      ],
+      "baseline_review": 279,
+      "oracle_review": 144,
+      "max_reduction": 1.9375
+    },
+    "4u5h_G": {
+      "exact": true,
+      "candidates": 478,
+      "n_by_positive_replicas": [
+        401,
+        39,
+        23,
+        15
+      ],
+      "baseline_review": 285,
+      "oracle_review": 153,
+      "max_reduction": 1.8627450980392157
+    },
+    "5hub_A": {
+      "exact": true,
+      "candidates": 465,
+      "n_by_positive_replicas": [
+        398,
+        38,
+        18,
+        11
+      ],
+      "baseline_review": 201,
+      "oracle_review": 138,
+      "max_reduction": 1.4565217391304348
+    },
+    "1x6j_A": {
+      "exact": true,
+      "candidates": 468,
+      "n_by_positive_replicas": [
+        399,
+        39,
+        18,
+        12
+      ],
+      "baseline_review": 288,
+      "oracle_review": 141,
+      "max_reduction": 2.0425531914893615
+    },
+    "2y1y_A": {
+      "exact": true,
+      "candidates": 455,
+      "n_by_positive_replicas": [
+        411,
+        25,
+        15,
+        4
+      ],
+      "baseline_review": 240,
+      "oracle_review": 93,
+      "max_reduction": 2.5806451612903225
+    },
+    "1krn_A": {
+      "exact": true,
+      "candidates": 600,
+      "n_by_positive_replicas": [
+        551,
+        35,
+        10,
+        4
+      ],
+      "baseline_review": 399,
+      "oracle_review": 108,
+      "max_reduction": 3.6944444444444446
+    },
+    "2y4x_B": {
+      "exact": true,
+      "candidates": 476,
+      "n_by_positive_replicas": [
+        430,
+        32,
+        8,
+        6
+      ],
+      "baseline_review": 294,
+      "oracle_review": 99,
+      "max_reduction": 2.9696969696969697
+    },
+    "4xqm_A": {
+      "exact": true,
+      "candidates": 490,
+      "n_by_positive_replicas": [
+        451,
+        29,
+        6,
+        4
+      ],
+      "baseline_review": 195,
+      "oracle_review": 87,
+      "max_reduction": 2.2413793103448274
+    },
+    "1b2s_E": {
+      "exact": true,
+      "candidates": 440,
+      "n_by_positive_replicas": [
+        377,
+        33,
+        19,
+        11
+      ],
+      "baseline_review": 258,
+      "oracle_review": 129,
+      "max_reduction": 2.0
+    },
+    "3bzl_D": {
+      "exact": true,
+      "candidates": 330,
+      "n_by_positive_replicas": [
+        282,
+        30,
+        10,
+        8
+      ],
+      "baseline_review": 156,
+      "oracle_review": 102,
+      "max_reduction": 1.5294117647058822
+    },
+    "1g2r_A": {
+      "exact": true,
+      "candidates": 474,
+      "n_by_positive_replicas": [
+        417,
+        30,
+        20,
+        7
+      ],
+      "baseline_review": 279,
+      "oracle_review": 117,
+      "max_reduction": 2.3846153846153846
+    },
+    "2dlb_A": {
+      "exact": true,
+      "candidates": 327,
+      "n_by_positive_replicas": [
+        287,
+        26,
+        6,
+        8
+      ],
+      "baseline_review": 204,
+      "oracle_review": 84,
+      "max_reduction": 2.4285714285714284
+    },
+    "1pby_C": {
+      "exact": true,
+      "candidates": 359,
+      "n_by_positive_replicas": [
+        295,
+        43,
+        17,
+        4
+      ],
+      "baseline_review": 465,
+      "oracle_review": 141,
+      "max_reduction": 3.297872340425532
+    },
+    "2b1y_A": {
+      "exact": true,
+      "candidates": 334,
+      "n_by_positive_replicas": [
+        274,
+        41,
+        18,
+        1
+      ],
+      "baseline_review": 234,
+      "oracle_review": 132,
+      "max_reduction": 1.7727272727272727
+    },
+    "3u5v_A": {
+      "exact": true,
+      "candidates": 381,
+      "n_by_positive_replicas": [
+        310,
+        39,
+        24,
+        8
+      ],
+      "baseline_review": 210,
+      "oracle_review": 147,
+      "max_reduction": 1.4285714285714286
+    },
+    "6crk_G": {
+      "exact": true,
+      "candidates": 264,
+      "n_by_positive_replicas": [
+        212,
+        27,
+        19,
+        6
+      ],
+      "baseline_review": 162,
+      "oracle_review": 108,
+      "max_reduction": 1.5
+    },
+    "2vm5_A": {
+      "exact": true,
+      "candidates": 535,
+      "n_by_positive_replicas": [
+        459,
+        51,
+        17,
+        8
+      ],
+      "baseline_review": 540,
+      "oracle_review": 165,
+      "max_reduction": 3.272727272727273
+    },
+    "3fp5_A": {
+      "exact": true,
+      "candidates": 531,
+      "n_by_positive_replicas": [
+        447,
+        53,
+        24,
+        7
+      ],
+      "baseline_review": 297,
+      "oracle_review": 180,
+      "max_reduction": 1.65
+    },
+    "1i4m_A": {
+      "exact": true,
+      "candidates": 606,
+      "n_by_positive_replicas": [
+        518,
+        51,
+        24,
+        13
+      ],
+      "baseline_review": 306,
+      "oracle_review": 183,
+      "max_reduction": 1.6721311475409837
+    },
+    "3fyb_A": {
+      "exact": true,
+      "candidates": 476,
+      "n_by_positive_replicas": [
+        403,
+        40,
+        22,
+        11
+      ],
+      "baseline_review": 234,
+      "oracle_review": 150,
+      "max_reduction": 1.56
+    },
+    "2oxo_A": {
+      "exact": true,
+      "candidates": 541,
+      "n_by_positive_replicas": [
+        456,
+        50,
+        22,
+        13
+      ],
+      "baseline_review": 315,
+      "oracle_review": 177,
+      "max_reduction": 1.7796610169491525
+    },
+    "2qsa_A": {
+      "exact": true,
+      "candidates": 560,
+      "n_by_positive_replicas": [
+        469,
+        53,
+        28,
+        10
+      ],
+      "baseline_review": 336,
+      "oracle_review": 192,
+      "max_reduction": 1.75
+    },
+    "5pal_A": {
+      "exact": true,
+      "candidates": 553,
+      "n_by_positive_replicas": [
+        464,
+        53,
+        24,
+        12
+      ],
+      "baseline_review": 351,
+      "oracle_review": 186,
+      "max_reduction": 1.8870967741935485
+    },
+    "1uz3_A": {
+      "exact": true,
+      "candidates": 610,
+      "n_by_positive_replicas": [
+        511,
+        55,
+        30,
+        14
+      ],
+      "baseline_review": 336,
+      "oracle_review": 204,
+      "max_reduction": 1.6470588235294117
+    },
+    "4obi_A": {
+      "exact": true,
+      "candidates": 507,
+      "n_by_positive_replicas": [
+        463,
+        39,
+        3,
+        2
+      ],
+      "baseline_review": 294,
+      "oracle_review": 102,
+      "max_reduction": 2.8823529411764706
+    },
+    "5hqh_A": {
+      "exact": true,
+      "candidates": 547,
+      "n_by_positive_replicas": [
+        486,
+        42,
+        15,
+        4
+      ],
+      "baseline_review": 342,
+      "oracle_review": 135,
+      "max_reduction": 2.533333333333333
+    },
+    "1m9z_A": {
+      "exact": true,
+      "candidates": 634,
+      "n_by_positive_replicas": [
+        568,
+        42,
+        16,
+        8
+      ],
+      "baseline_review": 435,
+      "oracle_review": 141,
+      "max_reduction": 3.0851063829787235
+    },
+    "3fpu_A": {
+      "exact": true,
+      "candidates": 505,
+      "n_by_positive_replicas": [
+        446,
+        42,
+        13,
+        4
+      ],
+      "baseline_review": 426,
+      "oracle_review": 129,
+      "max_reduction": 3.302325581395349
+    },
+    "3po8_A": {
+      "exact": true,
+      "candidates": 604,
+      "n_by_positive_replicas": [
+        546,
+        51,
+        6,
+        1
+      ],
+      "baseline_review": 576,
+      "oracle_review": 135,
+      "max_reduction": 4.266666666666667
+    },
+    "1tov_A": {
+      "exact": true,
+      "candidates": 509,
+      "n_by_positive_replicas": [
+        467,
+        28,
+        8,
+        6
+      ],
+      "baseline_review": 207,
+      "oracle_review": 90,
+      "max_reduction": 2.3
+    },
+    "3cw3_A": {
+      "exact": true,
+      "candidates": 462,
+      "n_by_positive_replicas": [
+        418,
+        26,
+        13,
+        5
+      ],
+      "baseline_review": 237,
+      "oracle_review": 93,
+      "max_reduction": 2.5483870967741935
+    },
+    "1njh_A": {
+      "exact": true,
+      "candidates": 658,
+      "n_by_positive_replicas": [
+        595,
+        39,
+        19,
+        5
+      ],
+      "baseline_review": 420,
+      "oracle_review": 135,
+      "max_reduction": 3.111111111111111
+    },
+    "7fd1_A": {
+      "exact": true,
+      "candidates": 467,
+      "n_by_positive_replicas": [
+        421,
+        35,
+        6,
+        5
+      ],
+      "baseline_review": 207,
+      "oracle_review": 102,
+      "max_reduction": 2.0294117647058822
+    },
+    "1j0p_A": {
+      "exact": true,
+      "candidates": 544,
+      "n_by_positive_replicas": [
+        464,
+        56,
+        19,
+        5
+      ],
+      "baseline_review": 516,
+      "oracle_review": 177,
+      "max_reduction": 2.9152542372881354
+    },
+    "1o4k_A": {
+      "exact": true,
+      "candidates": 665,
+      "n_by_positive_replicas": [
+        586,
+        45,
+        24,
+        10
+      ],
+      "baseline_review": 312,
+      "oracle_review": 165,
+      "max_reduction": 1.8909090909090909
+    },
+    "2nml_A": {
+      "exact": true,
+      "candidates": 539,
+      "n_by_positive_replicas": [
+        456,
+        47,
+        26,
+        10
+      ],
+      "baseline_review": 318,
+      "oracle_review": 174,
+      "max_reduction": 1.8275862068965518
+    },
+    "2fhz_A": {
+      "exact": true,
+      "candidates": 543,
+      "n_by_positive_replicas": [
+        481,
+        33,
+        23,
+        6
+      ],
+      "baseline_review": 318,
+      "oracle_review": 129,
+      "max_reduction": 2.4651162790697674
+    },
+    "2pu9_A": {
+      "exact": true,
+      "candidates": 563,
+      "n_by_positive_replicas": [
+        476,
+        44,
+        31,
+        12
+      ],
+      "baseline_review": 351,
+      "oracle_review": 177,
+      "max_reduction": 1.9830508474576272
+    },
+    "3cyi_A": {
+      "exact": true,
+      "candidates": 505,
+      "n_by_positive_replicas": [
+        442,
+        47,
+        11,
+        5
+      ],
+      "baseline_review": 402,
+      "oracle_review": 141,
+      "max_reduction": 2.851063829787234
+    },
+    "3ueb_E": {
+      "exact": true,
+      "candidates": 566,
+      "n_by_positive_replicas": [
+        485,
+        47,
+        27,
+        7
+      ],
+      "baseline_review": 405,
+      "oracle_review": 171,
+      "max_reduction": 2.3684210526315788
+    },
+    "6as3_A": {
+      "exact": true,
+      "candidates": 513,
+      "n_by_positive_replicas": [
+        443,
+        37,
+        19,
+        14
+      ],
+      "baseline_review": 213,
+      "oracle_review": 141,
+      "max_reduction": 1.5106382978723405
+    },
+    "4gn0_A": {
+      "exact": true,
+      "candidates": 573,
+      "n_by_positive_replicas": [
+        463,
+        58,
+        32,
+        20
+      ],
+      "baseline_review": 312,
+      "oracle_review": 222,
+      "max_reduction": 1.4054054054054055
+    },
+    "5cyz_C": {
+      "exact": true,
+      "candidates": 559,
+      "n_by_positive_replicas": [
+        473,
+        47,
+        26,
+        13
+      ],
+      "baseline_review": 447,
+      "oracle_review": 177,
+      "max_reduction": 2.5254237288135593
+    },
+    "6p5h_A": {
+      "exact": true,
+      "candidates": 504,
+      "n_by_positive_replicas": [
+        435,
+        40,
+        27,
+        2
+      ],
+      "baseline_review": 282,
+      "oracle_review": 147,
+      "max_reduction": 1.9183673469387754
+    },
+    "6pxz_B": {
+      "exact": true,
+      "candidates": 648,
+      "n_by_positive_replicas": [
+        562,
+        49,
+        22,
+        15
+      ],
+      "baseline_review": 309,
+      "oracle_review": 177,
+      "max_reduction": 1.7457627118644068
+    },
+    "3l4h_A": {
+      "exact": true,
+      "candidates": 594,
+      "n_by_positive_replicas": [
+        527,
+        38,
+        20,
+        9
+      ],
+      "baseline_review": 258,
+      "oracle_review": 138,
+      "max_reduction": 1.8695652173913044
+    },
+    "5ydn_A": {
+      "exact": true,
+      "candidates": 582,
+      "n_by_positive_replicas": [
+        501,
+        41,
+        32,
+        8
+      ],
+      "baseline_review": 318,
+      "oracle_review": 168,
+      "max_reduction": 1.8928571428571428
+    },
+    "4wlr_B": {
+      "exact": true,
+      "candidates": 429,
+      "n_by_positive_replicas": [
+        332,
+        55,
+        36,
+        6
+      ],
+      "baseline_review": 324,
+      "oracle_review": 204,
+      "max_reduction": 1.588235294117647
+    },
+    "4b6i_D": {
+      "exact": true,
+      "candidates": 612,
+      "n_by_positive_replicas": [
+        512,
+        56,
+        37,
+        7
+      ],
+      "baseline_review": 330,
+      "oracle_review": 210,
+      "max_reduction": 1.5714285714285714
+    },
+    "5v03_B": {
+      "exact": true,
+      "candidates": 508,
+      "n_by_positive_replicas": [
+        419,
+        56,
+        24,
+        9
+      ],
+      "baseline_review": 279,
+      "oracle_review": 189,
+      "max_reduction": 1.4761904761904763
+    },
+    "1n8u_A": {
+      "exact": true,
+      "candidates": 564,
+      "n_by_positive_replicas": [
+        479,
+        45,
+        29,
+        11
+      ],
+      "baseline_review": 336,
+      "oracle_review": 174,
+      "max_reduction": 1.9310344827586208
+    },
+    "1z21_A": {
+      "exact": true,
+      "candidates": 524,
+      "n_by_positive_replicas": [
+        452,
+        44,
+        18,
+        10
+      ],
+      "baseline_review": 264,
+      "oracle_review": 150,
+      "max_reduction": 1.76
+    },
+    "2o4t_A": {
+      "exact": true,
+      "candidates": 451,
+      "n_by_positive_replicas": [
+        367,
+        38,
+        40,
+        6
+      ],
+      "baseline_review": 276,
+      "oracle_review": 171,
+      "max_reduction": 1.6140350877192982
+    },
+    "2ccq_A": {
+      "exact": true,
+      "candidates": 500,
+      "n_by_positive_replicas": [
+        427,
+        45,
+        19,
+        9
+      ],
+      "baseline_review": 231,
+      "oracle_review": 153,
+      "max_reduction": 1.5098039215686274
+    },
+    "2p9x_D": {
+      "exact": true,
+      "candidates": 483,
+      "n_by_positive_replicas": [
+        398,
+        47,
+        29,
+        9
+      ],
+      "baseline_review": 318,
+      "oracle_review": 177,
+      "max_reduction": 1.7966101694915255
+    },
+    "1lri_A": {
+      "exact": true,
+      "candidates": 559,
+      "n_by_positive_replicas": [
+        475,
+        52,
+        22,
+        10
+      ],
+      "baseline_review": 300,
+      "oracle_review": 177,
+      "max_reduction": 1.694915254237288
+    },
+    "3lyy_A": {
+      "exact": true,
+      "candidates": 633,
+      "n_by_positive_replicas": [
+        569,
+        37,
+        20,
+        7
+      ],
+      "baseline_review": 456,
+      "oracle_review": 135,
+      "max_reduction": 3.3777777777777778
+    },
+    "1whi_A": {
+      "exact": true,
+      "candidates": 615,
+      "n_by_positive_replicas": [
+        553,
+        36,
+        15,
+        11
+      ],
+      "baseline_review": 267,
+      "oracle_review": 129,
+      "max_reduction": 2.0697674418604652
+    },
+    "3klr_A": {
+      "exact": true,
+      "candidates": 693,
+      "n_by_positive_replicas": [
+        621,
+        45,
+        24,
+        3
+      ],
+      "baseline_review": 363,
+      "oracle_review": 156,
+      "max_reduction": 2.326923076923077
+    },
+    "1f9p_A": {
+      "exact": true,
+      "candidates": 357,
+      "n_by_positive_replicas": [
+        310,
+        34,
+        11,
+        2
+      ],
+      "baseline_review": 201,
+      "oracle_review": 105,
+      "max_reduction": 1.9142857142857144
+    },
+    "1ijt_A": {
+      "exact": true,
+      "candidates": 712,
+      "n_by_positive_replicas": [
+        641,
+        40,
+        23,
+        8
+      ],
+      "baseline_review": 477,
+      "oracle_review": 147,
+      "max_reduction": 3.2448979591836733
+    },
+    "1cuo_A": {
+      "exact": true,
+      "candidates": 759,
+      "n_by_positive_replicas": [
+        676,
+        49,
+        23,
+        11
+      ],
+      "baseline_review": 381,
+      "oracle_review": 174,
+      "max_reduction": 2.189655172413793
+    },
+    "2gc4_B": {
+      "exact": true,
+      "candidates": 745,
+      "n_by_positive_replicas": [
+        666,
+        51,
+        23,
+        5
+      ],
+      "baseline_review": 552,
+      "oracle_review": 171,
+      "max_reduction": 3.2280701754385963
+    },
+    "2hnu_A": {
+      "exact": true,
+      "candidates": 381,
+      "n_by_positive_replicas": [
+        350,
+        19,
+        7,
+        5
+      ],
+      "baseline_review": 132,
+      "oracle_review": 66,
+      "max_reduction": 2.0
+    },
+    "1puc_A": {
+      "exact": true,
+      "candidates": 484,
+      "n_by_positive_replicas": [
+        414,
+        44,
+        18,
+        8
+      ],
+      "baseline_review": 360,
+      "oracle_review": 150,
+      "max_reduction": 2.4
+    },
+    "4ew5_A": {
+      "exact": true,
+      "candidates": 422,
+      "n_by_positive_replicas": [
+        369,
+        24,
+        22,
+        7
+      ],
+      "baseline_review": 309,
+      "oracle_review": 108,
+      "max_reduction": 2.861111111111111
+    },
+    "4goq_B": {
+      "exact": true,
+      "candidates": 558,
+      "n_by_positive_replicas": [
+        491,
+        49,
+        16,
+        2
+      ],
+      "baseline_review": 468,
+      "oracle_review": 150,
+      "max_reduction": 3.12
+    },
+    "5z42_A": {
+      "exact": true,
+      "candidates": 530,
+      "n_by_positive_replicas": [
+        470,
+        41,
+        9,
+        10
+      ],
+      "baseline_review": 192,
+      "oracle_review": 129,
+      "max_reduction": 1.4883720930232558
+    },
+    "2bo1_A": {
+      "exact": true,
+      "candidates": 571,
+      "n_by_positive_replicas": [
+        504,
+        36,
+        24,
+        7
+      ],
+      "baseline_review": 255,
+      "oracle_review": 138,
+      "max_reduction": 1.8478260869565217
+    },
+    "2ebb_A": {
+      "exact": true,
+      "candidates": 533,
+      "n_by_positive_replicas": [
+        467,
+        30,
+        26,
+        10
+      ],
+      "baseline_review": 273,
+      "oracle_review": 132,
+      "max_reduction": 2.0681818181818183
+    },
+    "2rff_A": {
+      "exact": true,
+      "candidates": 576,
+      "n_by_positive_replicas": [
+        515,
+        35,
+        15,
+        11
+      ],
+      "baseline_review": 237,
+      "oracle_review": 126,
+      "max_reduction": 1.880952380952381
+    },
+    "3hms_A": {
+      "exact": true,
+      "candidates": 487,
+      "n_by_positive_replicas": [
+        433,
+        37,
+        13,
+        4
+      ],
+      "baseline_review": 465,
+      "oracle_review": 117,
+      "max_reduction": 3.9743589743589745
+    },
+    "6vjg_A": {
+      "exact": true,
+      "candidates": 472,
+      "n_by_positive_replicas": [
+        422,
+        32,
+        12,
+        6
+      ],
+      "baseline_review": 174,
+      "oracle_review": 108,
+      "max_reduction": 1.6111111111111112
+    },
+    "4y7s_A": {
+      "exact": true,
+      "candidates": 525,
+      "n_by_positive_replicas": [
+        459,
+        39,
+        18,
+        9
+      ],
+      "baseline_review": 228,
+      "oracle_review": 138,
+      "max_reduction": 1.6521739130434783
+    },
+    "5x1e_D": {
+      "exact": true,
+      "candidates": 547,
+      "n_by_positive_replicas": [
+        478,
+        40,
+        19,
+        10
+      ],
+      "baseline_review": 279,
+      "oracle_review": 144,
+      "max_reduction": 1.9375
+    },
+    "7n0j_E": {
+      "exact": true,
+      "candidates": 488,
+      "n_by_positive_replicas": [
+        411,
+        40,
+        26,
+        11
+      ],
+      "baseline_review": 252,
+      "oracle_review": 156,
+      "max_reduction": 1.6153846153846154
+    },
+    "5h6x_A": {
+      "exact": true,
+      "candidates": 527,
+      "n_by_positive_replicas": [
+        432,
+        51,
+        30,
+        14
+      ],
+      "baseline_review": 282,
+      "oracle_review": 195,
+      "max_reduction": 1.4461538461538461
+    },
+    "5n6y_C": {
+      "exact": true,
+      "candidates": 639,
+      "n_by_positive_replicas": [
+        534,
+        69,
+        27,
+        9
+      ],
+      "baseline_review": 360,
+      "oracle_review": 225,
+      "max_reduction": 1.6
+    },
+    "7s86_A": {
+      "exact": true,
+      "candidates": 445,
+      "n_by_positive_replicas": [
+        384,
+        36,
+        19,
+        6
+      ],
+      "baseline_review": 408,
+      "oracle_review": 129,
+      "max_reduction": 3.1627906976744184
+    },
+    "4pz1_A": {
+      "exact": true,
+      "candidates": 455,
+      "n_by_positive_replicas": [
+        357,
+        41,
+        40,
+        17
+      ],
+      "baseline_review": 318,
+      "oracle_review": 192,
+      "max_reduction": 1.65625
+    }
+  },
+  "origin_frame": 0,
+  "horizon_ns": 1,
+  "combined": {
+    "target": 8171,
+    "baseline_review": 28488,
+    "oracle_review": 14058,
+    "max_reduction": 2.0264618011096887
+  }
+}
