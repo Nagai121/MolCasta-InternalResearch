@@ -1,0 +1,48 @@
+EXPERIMENT 100..990ns fixed 0..1ns history and frozen 90ns-trained sidecar
+catalog 1938 excluded 154 unknown excluded IDs []
+CALIBRATION_PROTEINS ['2vh3_A', '3ga3_A', '3wx4_A', '3ol3_A', '2es9_A', '2in8_A', '2iay_A', '1lsl_A']
+MODEL T1I2006 WEIGHTS {'T1I1451': 0.90625, 'T1I1453': 0.09375}
+/home/runner/work/MolCasta-InternalResearch/MolCasta-InternalResearch/MiniTopol/src/minitopol/windows_paths.py:4: SyntaxWarning: invalid escape sequence '\ '
+  Windows Python supports the native \\?\ prefix even without a system-wide
+ACQUIRED_AND_SCORED 2vh3_A replicas 3 candidates 1526
+ACQUIRED_AND_SCORED 3ga3_A replicas 3 candidates 1947
+ACQUIRED_AND_SCORED 3wx4_A replicas 3 candidates 1327
+ACQUIRED_AND_SCORED 3ol3_A replicas 3 candidates 1497
+ACQUIRED_AND_SCORED 2es9_A replicas 3 candidates 1674
+ACQUIRED_AND_SCORED 2in8_A replicas 3 candidates 2286
+ACQUIRED_AND_SCORED 2iay_A replicas 3 candidates 1841
+ACQUIRED_AND_SCORED 1lsl_A replicas 3 candidates 1710
+DATA fs XTC 28 PDB 2
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-1.xtc using 100-fs-peptide-400K.pdb candidates 46 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-10.xtc using 100-fs-peptide-400K.pdb candidates 55 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-11.xtc using 100-fs-peptide-400K.pdb candidates 41 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-12.xtc using 100-fs-peptide-400K.pdb candidates 69 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-13.xtc using 100-fs-peptide-400K.pdb candidates 49 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-14.xtc using 100-fs-peptide-400K.pdb candidates 50 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-15.xtc using 100-fs-peptide-400K.pdb candidates 58 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mdtraj/formats/pdb/pdbfile.py:214: UserWarning: Unlikely unit cell vectors detected in PDB file likely resulting from a dummy CRYST1 record. Discarding unit cell vectors.
+  warnings.warn(
+EVALUATED_REAL_MD trajectory-16.xtc using 100-fs-peptide-400K.pdb candidates 53 horizons ['30', '50', '90', '100', '200', '300', '400', '490'] maxns 499.9
+FINAL fs 30 ns 8 replicas {'T1I2006': (0.8273041571802007, 0.43513380139543373, 67, 421), 'static90': (0.8244792984231385, 0.47497764834704753, 67, 421), 'history90': (0.8071928493127583, 0.40423473687207845, 67, 421)}
+FINAL fs 50 ns 8 replicas {'T1I2006': (0.828937728937729, 0.384278265340368, 70, 421), 'static90': (0.8198412698412699, 0.3803537702412681, 70, 421), 'history90': (0.8195970695970696, 0.38586876122860386, 70, 421)}
+FINAL fs 90 ns 8 replicas {'T1I2006': (0.831206584113561, 0.4483077989834666, 77, 421), 'static90': (0.8296020839625491, 0.45239408352399124, 77, 421), 'history90': (0.8262231954092419, 0.4751837888130762, 77, 421)}
+FINAL fs 100 ns 8 replicas {'T1I2006': (0.8157278767743884, 0.4322611489589785, 77, 421), 'static90': (0.807157958320749, 0.4159778469708023, 77, 421), 'history90': (0.8145009060706736, 0.4659368349718284, 77, 421)}
+FINAL fs 200 ns 8 replicas {'T1I2006': (0.8386727688787186, 0.5133777781607314, 76, 421), 'static90': (0.8255148741418764, 0.47301032690055805, 76, 421), 'history90': (0.8231884057971014, 0.45842962540464316, 76, 421)}
+FINAL fs 300 ns 8 replicas {'T1I2006': (0.8155014958274287, 0.45827842866100965, 73, 421), 'static90': (0.8175484175720359, 0.45147240222741597, 73, 421), 'history90': (0.8163871831207684, 0.44164128002943975, 73, 421)}
+FINAL fs 400 ns 8 replicas {'T1I2006': (0.8013833992094862, 0.43386053845446626, 69, 421), 'static90': (0.7940752635046113, 0.4028038927753404, 69, 421), 'history90': (0.7937664690382082, 0.39051757067804665, 69, 421)}
+FINAL fs 490 ns 8 replicas {'T1I2006': (0.8189282627484875, 0.38899313238180955, 65, 421), 'static90': (0.8219317199654279, 0.4020161335824788, 65, 421), 'history90': (0.7987683664649957, 0.391319812475159, 65, 421)}
+SUCCESS_LONG_HORIZON fs TRAJECTORIES 8

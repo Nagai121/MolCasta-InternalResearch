@@ -1,0 +1,54 @@
+catalog 1938 excluded 154 unknown excluded IDs []
+MODEL T1I2006 WEIGHTS {'T1I1451': 0.90625, 'T1I1453': 0.09375}
+/home/runner/work/MolCasta-InternalResearch/MolCasta-InternalResearch/MiniTopol/src/minitopol/windows_paths.py:4: SyntaxWarning: invalid escape sequence '\ '
+  Windows Python supports the native \\?\ prefix even without a system-wide
+ACQUIRED_AND_SCORED 2vh3_A replicas 3 candidates 1526
+ACQUIRED_AND_SCORED 3ga3_A replicas 3 candidates 1947
+ACQUIRED_AND_SCORED 3wx4_A replicas 3 candidates 1327
+ACQUIRED_AND_SCORED 3ol3_A replicas 3 candidates 1497
+ACQUIRED_AND_SCORED 2es9_A replicas 3 candidates 1674
+ACQUIRED_AND_SCORED 2in8_A replicas 3 candidates 2286
+ACQUIRED_AND_SCORED 2iay_A replicas 3 candidates 1841
+ACQUIRED_AND_SCORED 1lsl_A replicas 3 candidates 1710
+ACQUIRED_AND_SCORED 3txs_C replicas 3 candidates 1350
+ACQUIRED_AND_SCORED 3ipf_A replicas 3 candidates 1046
+ACQUIRED_AND_SCORED 2nwv_A replicas 3 candidates 1892
+ACQUIRED_AND_SCORED 3rmq_A replicas 3 candidates 1672
+ACQUIRED_AND_SCORED 3x0g_A replicas 3 candidates 1501
+ACQUIRED_AND_SCORED 3msw_A replicas 3 candidates 2477
+ACQUIRED_AND_SCORED 3zzo_A replicas 3 candidates 1340
+ACQUIRED_AND_SCORED 4wrp_A replicas 3 candidates 1809
+ACQUIRED_AND_SCORED 1fk5_A replicas 3 candidates 1430
+ACQUIRED_AND_SCORED 3zfn_A replicas 3 candidates 2374
+ACQUIRED_AND_SCORED 3ofg_B replicas 3 candidates 1415
+ACQUIRED_AND_SCORED 4jo7_A replicas 3 candidates 1191
+ACQUIRED_AND_SCORED 2igp_A replicas 3 candidates 1521
+ACQUIRED_AND_SCORED 3ju3_A replicas 3 candidates 1473
+ACQUIRED_AND_SCORED 5bnh_A replicas 3 candidates 1853
+ACQUIRED_AND_SCORED 3t92_A replicas 3 candidates 1705
+ACQUIRED_AND_SCORED 2cyj_A replicas 3 candidates 1751
+ACQUIRED_AND_SCORED 6bk4_A replicas 3 candidates 2043
+ACQUIRED_AND_SCORED 3c9p_A replicas 3 candidates 1917
+ACQUIRED_AND_SCORED 3fpn_A replicas 3 candidates 1688
+ACQUIRED_AND_SCORED 6h86_A replicas 3 candidates 1268
+ACQUIRED_AND_SCORED 1m8s_A replicas 3 candidates 1969
+ACQUIRED_AND_SCORED 3t7z_A replicas 3 candidates 1665
+ACQUIRED_AND_SCORED 3tbn_A replicas 3 candidates 1306
+ACQUIRED_AND_SCORED 1w53_A replicas 3 candidates 1202
+ACQUIRED_AND_SCORED 2nqw_A replicas 3 candidates 1262
+ACQUIRED_AND_SCORED 2fj8_A replicas 3 candidates 1742
+ACQUIRED_AND_SCORED 2bw3_B replicas 3 candidates 1031
+ACQUIRED_AND_SCORED 1by2_A replicas 3 candidates 2233
+ACQUIRED_AND_SCORED 5by8_B replicas 3 candidates 1106
+ACQUIRED_AND_SCORED 2i5u_A replicas 3 candidates 1276
+ACQUIRED_AND_SCORED 3kz7_A replicas 3 candidates 1627
+ACQUIRED_AND_SCORED 4myy_A replicas 3 candidates 1240
+ACQUIRED_AND_SCORED 1cpq_A replicas 3 candidates 1827
+ACQUIRED_AND_SCORED 1ikt_A replicas 3 candidates 1786
+EVALUATED 1 AUC frozen/static/history 0.92757 0.92289 0.93426 AUPRC 0.48616 0.45462 0.52657 N 55988
+EVALUATED 5 AUC frozen/static/history 0.92018 0.91628 0.92685 AUPRC 0.48503 0.46499 0.51662 N 55988
+EVALUATED 10 AUC frozen/static/history 0.91474 0.91026 0.92025 AUPRC 0.48018 0.45796 0.49841 N 55988
+EVALUATED 30 AUC frozen/static/history 0.90795 0.90592 0.91463 AUPRC 0.47797 0.45882 0.48798 N 55988
+EVALUATED 50 AUC frozen/static/history 0.90443 0.90364 0.9105 AUPRC 0.45953 0.45057 0.48331 N 55988
+EVALUATED 90 AUC frozen/static/history 0.90011 0.89757 0.90402 AUPRC 0.45704 0.44208 0.4623 N 55988
+VERIFIED_35_DISTINCT_HELDOUT_PROTEINS_105_REPLICAS_SIX_HORIZONS
