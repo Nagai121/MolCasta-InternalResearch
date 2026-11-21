@@ -1,0 +1,69 @@
+name: MolCasta observed 0-1ns real history reference, 3 phenomena x 6 horizons
+on:
+  push:
+    branches: [research/fixed-1ns-3phen-6h-20261121]
+    paths:
+      - .github/workflows/fixed_1ns_threephen_multihorizon.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real_atlas_diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATLAS_EXPERIMENT_DIR: atlas_experiment
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstitute source and verify SHA256
+        run: |
+          set -euo pipefail
+          SRC='GPT遊び場/ATLAS-実軌道-2026-11-19'
+          base64 -d "$SRC/run_observed_history_3phen_6h.py.gz.b64" | gzip -dc > "$SRC/run_observed_history_3phen_6h.py"
+          echo "bfb500ff4b73ac2d8e71d9ec8d3f38b291d50897218b50147e931f991f27e268  $SRC/run_observed_history_3phen_6h.py" | sha256sum -c -
+          python -m py_compile "$SRC/run_observed_history_3phen_6h.py"
+      - name: Install MiniTopol + CPU scientific stack
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/Nagai121/MiniTopol.git MiniTopol
+          python -m pip install -e './MiniTopol[acceleration]' 'scikit-learn>=1.4' 'scipy>=1.12'
+      - name: Restore checked real ATLAS analysis A trajectories
+        run: |
+          set -euo pipefail
+          mkdir -p incoming "$ATLAS_EXPERIMENT_DIR/workspace" output
+          gh release download gpt-playground-atlas-20261119-v1 --repo "$GITHUB_REPOSITORY" --pattern 'MiniTopol-A-converted-18-trajectories.zip' --dir incoming
+          echo '62ffed9a21fafb019dad11634aaf44760178d16035544ca684de153540b47816  incoming/MiniTopol-A-converted-18-trajectories.zip' | sha256sum -c -
+          unzip -q incoming/MiniTopol-A-converted-18-trajectories.zip -d "$ATLAS_EXPERIMENT_DIR/workspace"
+          test "$(find "$ATLAS_EXPERIMENT_DIR/workspace" -name manifest.json | wc -l)" -eq 18
+      - name: Run 18 real, paired comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u GPT遊び場/ATLAS-実軌道-2026-11-19/run_observed_history_3phen_6h.py --outdir output 2>&1 | tee output/execution.log
+          python - <<'PY'
+          import json
+          r=json.load(open('output/results.json',encoding='utf-8'))
+          assert len(r['results']) == 18
+          assert all(x['test_screened_candidates'] > 0 for x in r['results'])
+          assert r['fixed_history_ns'] == [0,1]
+          assert r['absolute_targets_ns'] == [2,6,11,31,51,91]
+          print('VERIFIED: 18 paired real-trajectory results')
+          PY
+      - name: Store results, source and execution log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixed-1ns-threephen-6h-reference-results
+          path: |
+            output/
+            GPT遊び場/ATLAS-実軌道-2026-11-19/run_observed_history_3phen_6h.py
+          if-no-files-found: warn
+          retention-days: 90
