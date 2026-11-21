@@ -1,0 +1,17 @@
+{
+  "name": "T1I10",
+  "algorithm": "mlp",
+  "width": 118,
+  "representation": "environment",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "rows": 209383,
+  "positives": 4903,
+  "seed": 27182,
+  "epochs": 30,
+  "batch_size": 4096,
+  "learning_rate": 0.002,
+  "weight_decay": 0.01,
+  "active_device": "cuda:0",
+  "peak_cuda_allocated_bytes": 137109504,
+  "fit_seconds": 2.675232099951245
+}

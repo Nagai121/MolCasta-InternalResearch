@@ -1,0 +1,28 @@
+{
+  "name": "T1I04",
+  "algorithm": "xgb",
+  "width": 118,
+  "representation": "environment",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "rows": 209383,
+  "positives": 4903,
+  "seed": 27182,
+  "rounds": 240,
+  "config": {
+    "device": "cuda:0",
+    "tree_method": "hist",
+    "objective": "binary:logistic",
+    "max_depth": 5,
+    "eta": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "nthread": 4,
+    "seed": 27182
+  },
+  "active_device": "cuda:0",
+  "updater": "grow_gpu_hist",
+  "gpu_device_memory_start_mib": 2047,
+  "gpu_device_memory_sampled_peak_mib": 2109,
+  "gpu_memory_samples": 8,
+  "fit_seconds": 1.8900588999968022
+}

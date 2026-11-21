@@ -1,0 +1,39 @@
+{
+  "trajectory": "atlas-1qw2_A-analysis-R1",
+  "origin": 49,
+  "atom_count": 777,
+  "horizon_ps": 1000,
+  "screen_comparison": {
+    "none": {
+      "expanded": 301476,
+      "chemistry_orientations": 20087,
+      "eligible": 19869,
+      "eligible_positives": 16,
+      "retained": 19869,
+      "retained_positives": 16,
+      "cpu_seconds": 0.008589399978518486
+    },
+    "8A": {
+      "expanded": 301476,
+      "chemistry_orientations": 20087,
+      "eligible": 19869,
+      "eligible_positives": 16,
+      "retained": 1336,
+      "retained_positives": 16,
+      "cpu_seconds": 0.007192399993073195
+    },
+    "6A": {
+      "expanded": 301476,
+      "chemistry_orientations": 20087,
+      "eligible": 19869,
+      "eligible_positives": 16,
+      "retained": 458,
+      "retained_positives": 16,
+      "cpu_seconds": 0.007092899992130697
+    }
+  },
+  "cpu_snapshot_seconds": 0.12989029998425394,
+  "scored": 1336,
+  "candidate_id_match": true,
+  "cuda_visible_devices": "-1"
+}

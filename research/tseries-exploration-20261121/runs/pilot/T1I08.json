@@ -1,0 +1,28 @@
+{
+  "name": "T1I08",
+  "algorithm": "xgb",
+  "width": 142,
+  "representation": "interaction",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "rows": 209383,
+  "positives": 4903,
+  "seed": 27182,
+  "rounds": 240,
+  "config": {
+    "device": "cuda:0",
+    "tree_method": "hist",
+    "objective": "binary:logistic",
+    "max_depth": 5,
+    "eta": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "nthread": 4,
+    "seed": 27182
+  },
+  "active_device": "cuda:0",
+  "updater": "grow_gpu_hist",
+  "gpu_device_memory_start_mib": 2189,
+  "gpu_device_memory_sampled_peak_mib": 2255,
+  "gpu_memory_samples": 10,
+  "fit_seconds": 2.495839999988675
+}

@@ -1,0 +1,31 @@
+{
+  "winner": "T1I08",
+  "stride": 100,
+  "screen": 8.0,
+  "rule": "macro validation AP, then lower macro log loss",
+  "panels": {
+    "train": [
+      "1qw2_A",
+      "2cg7_A",
+      "1bgf_A",
+      "3hvv_A"
+    ],
+    "validation": [
+      "1yu5_X",
+      "3mx7_A",
+      "4ftf_A",
+      "1knt_A"
+    ],
+    "test": [
+      "2oxl_B",
+      "4h4n_A",
+      "1vbw_A",
+      "1j2l_A"
+    ],
+    "historical": [
+      "1mix_A",
+      "2qt4_A"
+    ]
+  },
+  "checkpoint_sha256": "8fd9910295f2d41bb9d9c5bba0e7f954d30e275d9f18b221cbaae51f793bfbee"
+}
