@@ -28,7 +28,10 @@ from .hb_cloud import cloud
 from .features import _mic
 
 HORIZONS = (1,5,10,30,50,90)
-CAL_COUNT, TEST_COUNT = 8,100
+SHARD_INDEX=int(os.environ.get("T1_SHARD_INDEX","-1"))
+SHARDS=int(os.environ.get("T1_SHARDS","4"))
+CAL_COUNT, TEST_COUNT = 8, (100//SHARDS if SHARD_INDEX>=0 else 100)
+assert SHARD_INDEX<SHARDS and (SHARD_INDEX<0 or 100%SHARDS==0)
 ROOT = Path("atlas-workspace")
 DEST = Path(os.environ.get("T1_HISTORY_OUT", "t1i2006_history_100_results"))
 DEST.mkdir(parents=True,exist_ok=True)
@@ -214,7 +217,13 @@ def experiment():
     if not Path("atlas-info.tsv").is_file():
         raise FileNotFoundError("ATLAS catalog not found")
     candidates,metadata=select_pool(160)
-    save("screened_pool.json",{"selected":candidates,"metadata":metadata,
+    selected_all=candidates[:CAL_COUNT+100]
+    assert len(selected_all)==CAL_COUNT+100
+    if SHARD_INDEX>=0:
+        start=CAL_COUNT+SHARD_INDEX*TEST_COUNT
+        candidates=candidates[:CAL_COUNT]+selected_all[start:start+TEST_COUNT]
+        assert len(candidates)==CAL_COUNT+TEST_COUNT
+    save("screened_pool.json",{"selected":candidates,"overall_first_100":selected_all[CAL_COUNT:],"metadata":metadata,
          "identity_limit_over_shorter":ALLOWED_IDENTITY,"seed":SEED,
          "excluded_training_and_validation_count":len(FORBIDDEN)})
     model=prepare_model()
@@ -245,7 +254,7 @@ def experiment():
       "test_proteins":[p for p,_ in test],"test_protein_count":len(test),
       "calibration_replicas":3*len(calibration),"test_replicas":3*len(test),
       "model":"Frozen original T1I2006, with matched HistGradientBoosting sidecars: structure-only vs structure+0-1ns",
-      "labels_from_real_MD":True,"seed":SEED,"failures":failures,"by_horizon":{}}
+      "labels_from_real_MD":True,"seed":SEED,"failures":failures,"shard_index":SHARD_INDEX,"by_horizon":{}}
     for j,h in enumerate(HORIZONS):
         tr_y=np.concatenate([r["label"][:,j] for r in cal])
         te_y=np.concatenate([r["label"][:,j] for r in held])
@@ -256,6 +265,8 @@ def experiment():
         frozen=np.concatenate([r["frozen"] for r in held])
         static=learner(x_static,tr_y).predict_proba(te_static)[:,1]
         enhanced=learner(x_history,tr_y).predict_proba(te_history)[:,1]
+        np.savez_compressed(DEST/f"predictions_{h}.npz",labels=te_y,frozen=frozen,
+                            static=static,history=enhanced)
         by_protein={}
         cursor=0
         for protein,reps in test:
@@ -283,8 +294,8 @@ def experiment():
               "AUC frozen/static/history",*[round(row[n]["auc"],5) for n in ("frozen_T1I2006","static_sidecar","history_sidecar")],
               "AUPRC",*[round(row[n]["auprc"],5) for n in ("frozen_T1I2006","static_sidecar","history_sidecar")],
               "N",len(te_y),flush=True)
-    assert len(results["by_horizon"])==6 and len(results["test_proteins"])==100
-    assert len(set(results["test_proteins"]))==100
+    assert len(results["by_horizon"])==6 and len(results["test_proteins"])==TEST_COUNT
+    assert len(set(results["test_proteins"]))==TEST_COUNT
     save("results.json",results)
     lines=["# T1I2006 / initial trajectory 100-protein evaluation","",
       "Model: frozen original T1I2006 plus paired sidecars; 100 held-out proteins × 3 replicas.",
@@ -300,7 +311,7 @@ def experiment():
         lines.append("|"+" | ".join([h]+[fmt(name,key) for key in ("auc","auprc")
                       for name in ("frozen_T1I2006","static_sidecar","history_sidecar")])+" |")
     (DEST/"summary.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-    print("VERIFIED_100_DISTINCT_HELDOUT_PROTEINS_300_REPLICAS_SIX_HORIZONS",flush=True)
+    print(f"VERIFIED_SHARD_{SHARD_INDEX}_PROTEINS_{len(test)}_REPLICAS_{3*len(test)}_HORIZONS_6",flush=True)
 
 if __name__=="__main__":
     experiment()
