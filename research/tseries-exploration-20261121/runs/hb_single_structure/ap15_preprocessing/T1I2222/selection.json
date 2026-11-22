@@ -1,0 +1,104 @@
+{
+  "name": "T1I2222",
+  "fit": {
+    "checkpoint": "T1I2222.pt",
+    "sha256": "746c8da35dc6a03841974f98393d68eca87415a492fe28509fe907f8afbfcec2",
+    "cuda": "cuda:0",
+    "updater": "AdamW",
+    "train_rows": 467412,
+    "auxiliary": 0.25,
+    "seed": 73898,
+    "fit_seconds": 25.468818499997724,
+    "cuda_allocated_peak_bytes": 1195523584
+  },
+  "config": [
+    "hb-pocket-net"
+  ],
+  "training": [
+    "1qw2_A",
+    "2cg7_A",
+    "1bgf_A",
+    "3hvv_A",
+    "3dso_A",
+    "2fe5_A",
+    "3luu_A",
+    "1mk0_A",
+    "3zdm_A",
+    "2xrh_A",
+    "3a39_A",
+    "1zt5_A",
+    "1ifg_A",
+    "2b0a_A",
+    "2qev_A",
+    "2w0g_A",
+    "1u84_A",
+    "4u5h_G",
+    "5hub_A",
+    "1x6j_A",
+    "2y1y_A",
+    "1krn_A",
+    "2y4x_B",
+    "4xqm_A",
+    "1b2s_E",
+    "3bzl_D",
+    "1g2r_A",
+    "2dlb_A",
+    "1pby_C",
+    "2b1y_A",
+    "3u5v_A",
+    "6crk_G"
+  ],
+  "validation_proteins": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "validation": {
+    "rows": 153212,
+    "positives": 10314,
+    "common_rows": 153212,
+    "common_positives": 10314,
+    "previous": {
+      "auc": 0.9202640799724492,
+      "auprc": 0.4527352659930365,
+      "brier": 0.045998447711028234,
+      "logloss": 0.15369836578004742
+    },
+    "candidate": {
+      "auc": 0.9187997348620229,
+      "auprc": 0.43899156659540606,
+      "brier": 0.046874724328517914,
+      "logloss": 0.15856118500232697
+    },
+    "improvement": {
+      "auprc": -0.013743699397630427,
+      "auc": -0.0014643451104262573,
+      "brier": -0.0008762766174896797,
+      "logloss": -0.004862819222279546
+    },
+    "old_review_at_80": 26666,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 26840,
+        "reduction": 0.9935171385991058,
+        "retained": 153212,
+        "retained_positives": 10314,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 8252,
+    "oracle_max_reduction": 3.231459040232671,
+    "passes_accuracy": false
+  }
+}

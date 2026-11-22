@@ -1,0 +1,64 @@
+{
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "rows": 153212,
+  "positives": 10314,
+  "target_ns": 1.0,
+  "diagnostic": "Observed future distances, not origin-only model results",
+  "result": {
+    "observed_distance": [
+      {
+        "early_time_ns": 0.0,
+        "auprc": 0.33905561446310467,
+        "auc": 0.8724821399257047
+      },
+      {
+        "early_time_ns": 0.1,
+        "auprc": 0.3860912749599727,
+        "auc": 0.8821863399947196
+      },
+      {
+        "early_time_ns": 0.3,
+        "auprc": 0.40415850294974714,
+        "auc": 0.893864314230214
+      },
+      {
+        "early_time_ns": 0.5,
+        "auprc": 0.4265237328587651,
+        "auc": 0.8988688517612564
+      }
+    ],
+    "minimum_so_far": [
+      {
+        "early_time_ns": 0.0,
+        "auprc": 0.33905561446310467,
+        "auc": 0.8724821399257047
+      },
+      {
+        "early_time_ns": 0.1,
+        "auprc": 0.3928077408945071,
+        "auc": 0.8968156183538605
+      },
+      {
+        "early_time_ns": 0.3,
+        "auprc": 0.4084018375574743,
+        "auc": 0.9126048207435865
+      },
+      {
+        "early_time_ns": 0.5,
+        "auprc": 0.4185938297461191,
+        "auc": 0.9218648477200635
+      }
+    ]
+  }
+}

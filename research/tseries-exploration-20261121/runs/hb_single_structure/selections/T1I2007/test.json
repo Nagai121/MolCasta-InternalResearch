@@ -1,0 +1,94 @@
+{
+  "recipe": "ap_recipe.json",
+  "recipe_sha256": "5c4a3b97f49a407e1a5362ba942693b01591588c59432365c0ba0808bc86d953",
+  "proteins": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ],
+  "baseline": {
+    "rows": 38193,
+    "positives": 2311,
+    "common_rows": 38193,
+    "common_positives": 2311,
+    "previous": {
+      "auc": 0.9107763701932661,
+      "auprc": 0.404617417684281,
+      "brier": 0.04374224581898342,
+      "logloss": 0.14939730577323526
+    },
+    "candidate": {
+      "auc": 0.9228191311050301,
+      "auprc": 0.44325999467532934,
+      "brier": 0.04216942936182022,
+      "logloss": 0.14186032116413116
+    },
+    "improvement": {
+      "auprc": 0.03864257699104834,
+      "auc": 0.012042760911764039,
+      "brier": 0.0015728164571632008,
+      "logloss": 0.007536984609104097
+    },
+    "old_review_at_80": 7061,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 6577,
+        "reduction": 1.0735897825756424,
+        "retained": 38193,
+        "retained_positives": 2311,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 1849,
+    "oracle_max_reduction": 3.8188209843158463,
+    "passes_accuracy": true
+  },
+  "selected": {
+    "rows": 38193,
+    "positives": 2311,
+    "common_rows": 38193,
+    "common_positives": 2311,
+    "previous": {
+      "auc": 0.9107763701932661,
+      "auprc": 0.404617417684281,
+      "brier": 0.04374224581898342,
+      "logloss": 0.14939730577323526
+    },
+    "candidate": {
+      "auc": 0.9280575681851164,
+      "auprc": 0.47024376958022673,
+      "brier": 0.041071203598099654,
+      "logloss": 0.13831406923279094
+    },
+    "improvement": {
+      "auprc": 0.06562635189594573,
+      "auc": 0.01728119799185035,
+      "brier": 0.002671042220883768,
+      "logloss": 0.011083236540444324
+    },
+    "old_review_at_80": 7061,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 6166,
+        "reduction": 1.145150827116445,
+        "retained": 38193,
+        "retained_positives": 2311,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 1849,
+    "oracle_max_reduction": 3.8188209843158463,
+    "passes_accuracy": true
+  },
+  "cpu_preparation_seconds": 26.12969220004743,
+  "cpu_scoring_seconds": 16.24836739996681
+}

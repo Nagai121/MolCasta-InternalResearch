@@ -1,0 +1,92 @@
+{
+  "name": "T1I1545",
+  "config": [
+    "xgb",
+    118,
+    "hb-origin-stacked-directional",
+    false,
+    6,
+    1.0
+  ],
+  "intermediate_ns": 0.5,
+  "endpoint_ns": 1.0,
+  "boundaries": [
+    3.5,
+    4.25
+  ],
+  "state_fit": {
+    "checkpoint": "T1I1541.ubj",
+    "sha256": "e092fd9073dbba51ba39a83fa52b81cda70bf57fb59d36d218aabc65c44f554f",
+    "fit_seconds": 5.237302099994849,
+    "train_rows": 131817,
+    "cuda": "cuda:0",
+    "updater": "grow_gpu_hist"
+  },
+  "conditional_fits": [
+    {
+      "checkpoint": "T1I1542.ubj",
+      "sha256": "11e805ebaffee89c880489269e83e8599aa41dc02687a03b4956db6ef4dc65a1",
+      "fit_seconds": 1.0474554999964312,
+      "train_rows": 39788,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    },
+    {
+      "checkpoint": "T1I1543.ubj",
+      "sha256": "55a6b479ce4e7a83cb8be32de67ad55a08d0c4c9ba7c221ea9cdb6450b3e7b52",
+      "fit_seconds": 1.2452256999677047,
+      "train_rows": 74937,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    },
+    {
+      "checkpoint": "T1I1544.ubj",
+      "sha256": "9315f39b4ec4ea1ef78d8e526d1c625eda6d7d01ae7edff0fefacfea2715301b",
+      "fit_seconds": 0.7747730999835767,
+      "train_rows": 17092,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    }
+  ],
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9208668561860351,
+      "auprc": 0.4525791223240475,
+      "brier": 0.040363579988479614,
+      "logloss": 0.13860903680324554
+    },
+    "improvement": {
+      "auprc": 0.031164989391401887,
+      "auc": 0.0026101544882155547,
+      "brier": 0.0009306543337949599,
+      "logloss": 0.0024272918700447565
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 8346,
+        "reduction": 1.00862688713156,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}

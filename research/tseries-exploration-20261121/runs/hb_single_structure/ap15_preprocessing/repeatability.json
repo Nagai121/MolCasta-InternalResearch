@@ -1,0 +1,134 @@
+{
+  "panel": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "verified_proteins": 10,
+  "same_origin_rows": 15492,
+  "skipped": {},
+  "positive_rows": 1088,
+  "discordant_candidates": 624,
+  "positive_candidates": 712,
+  "other_two_seed_ap": 0.3080188575199299,
+  "empirical_label_oracle_ap": 0.7236925044674549,
+  "per_protein": [
+    {
+      "protein": "1yu5_X",
+      "candidates": 323,
+      "positives": 71,
+      "triple_counts": [
+        280,
+        23,
+        12,
+        8
+      ]
+    },
+    {
+      "protein": "3mx7_A",
+      "candidates": 485,
+      "positives": 50,
+      "triple_counts": [
+        447,
+        27,
+        10,
+        1
+      ]
+    },
+    {
+      "protein": "4ftf_A",
+      "candidates": 594,
+      "positives": 146,
+      "triple_counts": [
+        502,
+        52,
+        26,
+        14
+      ]
+    },
+    {
+      "protein": "1knt_A",
+      "candidates": 283,
+      "positives": 63,
+      "triple_counts": [
+        240,
+        26,
+        14,
+        3
+      ]
+    },
+    {
+      "protein": "3txs_C",
+      "candidates": 413,
+      "positives": 144,
+      "triple_counts": [
+        326,
+        50,
+        17,
+        20
+      ]
+    },
+    {
+      "protein": "3t92_A",
+      "candidates": 539,
+      "positives": 136,
+      "triple_counts": [
+        447,
+        57,
+        26,
+        9
+      ]
+    },
+    {
+      "protein": "3msw_A",
+      "candidates": 814,
+      "positives": 118,
+      "triple_counts": [
+        734,
+        50,
+        22,
+        8
+      ]
+    },
+    {
+      "protein": "3wx4_A",
+      "candidates": 467,
+      "positives": 106,
+      "triple_counts": [
+        398,
+        38,
+        25,
+        6
+      ]
+    },
+    {
+      "protein": "2cyj_A",
+      "candidates": 634,
+      "positives": 111,
+      "triple_counts": [
+        560,
+        47,
+        17,
+        10
+      ]
+    },
+    {
+      "protein": "4wrp_A",
+      "candidates": 612,
+      "positives": 143,
+      "triple_counts": [
+        518,
+        54,
+        31,
+        9
+      ]
+    }
+  ]
+}

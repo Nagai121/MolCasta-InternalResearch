@@ -1,0 +1,162 @@
+{
+  "proteins": [
+    "3c9p_A",
+    "2w9y_A",
+    "1h02_B",
+    "1tzw_A",
+    "3zzo_A",
+    "3ig9_C",
+    "3lq9_A",
+    "4iaj_B",
+    "5b3p_A",
+    "1gqv_A",
+    "2pag_A",
+    "4o66_D",
+    "5wfy_A",
+    "6jv8_A",
+    "6ono_C",
+    "5jx1_A"
+  ],
+  "metadata": {
+    "3c9p_A": {
+      "uniprot": "A5MA43",
+      "length": 123,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "4h4n_A",
+      "max_identity": 0.26865671641791045
+    },
+    "2w9y_A": {
+      "uniprot": "Q9TZ51",
+      "length": 140,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Up-down Bundle\"",
+      "closest": "6crk_G",
+      "max_identity": 0.2676056338028169
+    },
+    "1h02_B": {
+      "uniprot": "P05019",
+      "length": 70,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "4pz1_A",
+      "max_identity": 0.2714285714285714
+    },
+    "1tzw_A": {
+      "uniprot": "Q9X286",
+      "length": 142,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "2p9x_D",
+      "max_identity": 0.26262626262626265
+    },
+    "3zzo_A": {
+      "uniprot": "Q9VAK8",
+      "length": 95,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "1ve0_A",
+      "max_identity": 0.23157894736842105
+    },
+    "3ig9_C": {
+      "uniprot": "Q7Y5B1",
+      "length": 78,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"Alpha-Beta Complex\"",
+      "closest": "2iay_A",
+      "max_identity": 0.2564102564102564
+    },
+    "3lq9_A": {
+      "uniprot": "Q9NX09",
+      "length": 134,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"Alpha-Beta Complex\"",
+      "closest": "6crk_G",
+      "max_identity": 0.2676056338028169
+    },
+    "4iaj_B": {
+      "uniprot": "A0A0H2UR98",
+      "length": 78,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "1cuo_A",
+      "max_identity": 0.2692307692307692
+    },
+    "5b3p_A": {
+      "uniprot": "Q56219",
+      "length": 134,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "2y1y_A",
+      "max_identity": 0.25555555555555554
+    },
+    "1gqv_A": {
+      "uniprot": "P10153",
+      "length": 135,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"Roll\"",
+      "closest": "2oxl_B",
+      "max_identity": 0.28125
+    },
+    "2pag_A": {
+      "uniprot": "Q87TZ9",
+      "length": 135,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"3-Layer(aba) Sandwich\"",
+      "closest": "4eo1_A",
+      "max_identity": 0.2714285714285714
+    },
+    "4o66_D": {
+      "uniprot": "Q8BJL0",
+      "length": 76,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "1ijt_A",
+      "max_identity": 0.27631578947368424
+    },
+    "5wfy_A": {
+      "uniprot": "P00970",
+      "length": 136,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "3wx4_A",
+      "max_identity": 0.3
+    },
+    "6jv8_A": {
+      "uniprot": "P08650",
+      "length": 76,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "2w0g_A",
+      "max_identity": 0.25
+    },
+    "6ono_C": {
+      "uniprot": "P9WF43",
+      "length": 76,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "3ju3_A",
+      "max_identity": 0.2894736842105263
+    },
+    "5jx1_A": {
+      "uniprot": "Q15691",
+      "length": 75,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "2b0a_A",
+      "max_identity": 0.29333333333333333
+    }
+  },
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A"
+  ],
+  "test": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ]
+}

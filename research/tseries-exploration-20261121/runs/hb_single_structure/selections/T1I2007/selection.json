@@ -1,0 +1,26 @@
+{
+  "model": "T1I2007",
+  "recipe": "ap_recipe.json",
+  "sha256": "5c4a3b97f49a407e1a5362ba942693b01591588c59432365c0ba0808bc86d953",
+  "validation_proteins": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "metrics": {
+    "auc": 0.9328549588628006,
+    "auprc": 0.500030011055471,
+    "brier": 0.043722951812874396,
+    "logloss": 0.14424523090708555
+  },
+  "review_at_80": 24114,
+  "target": 0.5,
+  "logloss_limit": 0.14796867966651917
+}

@@ -1,0 +1,2585 @@
+{
+  "parent": "T1I2006",
+  "outer_model": "T1I1535",
+  "distance_edges": [
+    4.0,
+    4.75
+  ],
+  "baseline": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.9275772021507426,
+      "auprc": 0.4565052712521731,
+      "brier": 0.03995746001601219,
+      "logloss": 0.13496337831020355
+    },
+    "improvement": {
+      "auprc": 0.03509113831952748,
+      "auc": 0.009320500452922986,
+      "brier": 0.0013367743062623824,
+      "logloss": 0.006072950363086749
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7564,
+        "reduction": 1.1129032258064515,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  },
+  "best": {
+    "near_model": "T1I1545",
+    "weights": [
+      0.5,
+      0.125,
+      0.5
+    ],
+    "auprc": 0.4633389528380815,
+    "logloss": 0.13435926823390928,
+    "meets_guard": true,
+    "validation": {
+      "rows": 49400,
+      "positives": 2867,
+      "common_rows": 49400,
+      "common_positives": 2867,
+      "previous": {
+        "auc": 0.9182567016978196,
+        "auprc": 0.4214141329326456,
+        "brier": 0.041294234322274574,
+        "logloss": 0.1410363286732903
+      },
+      "candidate": {
+        "auc": 0.9281732739132493,
+        "auprc": 0.4633389528380815,
+        "brier": 0.03977596870057907,
+        "logloss": 0.13435926823390928
+      },
+      "improvement": {
+        "auprc": 0.041924819905435895,
+        "auc": 0.009916572215429742,
+        "brier": 0.0015182656216955054,
+        "logloss": 0.006677060439381016
+      },
+      "old_review_at_80": 8418,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 7654,
+          "reduction": 1.0998170891037367,
+          "retained": 49400,
+          "retained_positives": 2867,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 2294,
+      "oracle_max_reduction": 3.669572798605057,
+      "passes_accuracy": true
+    }
+  },
+  "per_protein": {
+    "1yu5_X": {
+      "parent_auprc": 0.5051854862599732,
+      "winner_auprc": 0.5181630040656885
+    },
+    "3mx7_A": {
+      "parent_auprc": 0.38635968098186524,
+      "winner_auprc": 0.3947621215694613
+    },
+    "4ftf_A": {
+      "parent_auprc": 0.48910848594086026,
+      "winner_auprc": 0.4939584893567887
+    },
+    "1knt_A": {
+      "parent_auprc": 0.3794771311168236,
+      "winner_auprc": 0.3792585606911673
+    }
+  },
+  "trials": [
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4565052712521731,
+      "logloss": 0.13496337590120744,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.45678867057101,
+      "logloss": 0.13482353749504686,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.45699686334225814,
+      "logloss": 0.13474459746923867,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.45719901002922814,
+      "logloss": 0.13471367613866858,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4565731885325524,
+      "logloss": 0.13489174818169744,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.45686840046288796,
+      "logloss": 0.13475190977553686,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.45708165913546117,
+      "logloss": 0.13467296974972867,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.45729679150141,
+      "logloss": 0.13464204841915858,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4564924864673992,
+      "logloss": 0.13486332535601728,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4567951568095996,
+      "logloss": 0.1347234869498567,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.457013589804283,
+      "logloss": 0.1346445469240485,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4572371946933191,
+      "logloss": 0.1346136255934784,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4559060376313216,
+      "logloss": 0.1349244308905861,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4562128224521159,
+      "logloss": 0.1347845924844255,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.45644266710264086,
+      "logloss": 0.13470565245861732,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.45668414570364185,
+      "logloss": 0.1346747311280472,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.45855428371312534,
+      "logloss": 0.13484454195366147,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.45884190272050346,
+      "logloss": 0.1347047035475009,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.4590489220642461,
+      "logloss": 0.13462576352169267,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.45925289674628617,
+      "logloss": 0.1345948421911226,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4586207191558525,
+      "logloss": 0.13477291423415147,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.4589202305741891,
+      "logloss": 0.1346330758279909,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.45913228979640314,
+      "logloss": 0.1345541358021827,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.45934919883655045,
+      "logloss": 0.1345232144716126,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.45852653508492686,
+      "logloss": 0.1347444914084713,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4588334437984032,
+      "logloss": 0.1346046530023107,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.4590506456389737,
+      "logloss": 0.1345257129765025,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4592759766857808,
+      "logloss": 0.13449479164593245,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.45795047155052965,
+      "logloss": 0.13480559694304012,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4582615002272301,
+      "logloss": 0.1346657585368795,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4584900661907705,
+      "logloss": 0.13458681851107135,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.125,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.45873343615738776,
+      "logloss": 0.13455589718050126,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4600569537236741,
+      "logloss": 0.13476423390254696,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.46034846606367436,
+      "logloss": 0.13462439549638638,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.4605627297561791,
+      "logloss": 0.1345454554705782,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.46076076086265033,
+      "logloss": 0.1345145341400081,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.46011323692464756,
+      "logloss": 0.13469260618303697,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.4604166734653403,
+      "logloss": 0.13455276777687641,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.4606359894226553,
+      "logloss": 0.1344738277510682,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.46084692015115014,
+      "logloss": 0.13444290642049814,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4600308168536732,
+      "logloss": 0.1346641833573568,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.46034172544802465,
+      "logloss": 0.13452434495119622,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.46056623828516324,
+      "logloss": 0.13444540492538803,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.46078552611811785,
+      "logloss": 0.13441448359481797,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.45945447787446797,
+      "logloss": 0.13472528889192562,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4597693750370871,
+      "logloss": 0.13458545048576503,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.460005275579728,
+      "logloss": 0.13450651045995685,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.25,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.46024258939312207,
+      "logloss": 0.13447558912938676,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4611221144014863,
+      "logloss": 0.13472133673855757,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.46141623254303454,
+      "logloss": 0.13458149833239696,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.46163455919209406,
+      "logloss": 0.13450255830658878,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.46182680802199133,
+      "logloss": 0.1344716369760187,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4611888844368993,
+      "logloss": 0.13464970901904755,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.4614949614680075,
+      "logloss": 0.13450987061288697,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.46171837506329516,
+      "logloss": 0.13443093058707878,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.46192343630540644,
+      "logloss": 0.13440000925650872,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4611115165511523,
+      "logloss": 0.13462128619336738,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.46142508217065265,
+      "logloss": 0.1344814477872068,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.46165371884722617,
+      "logloss": 0.13440250776139862,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.46186709998322173,
+      "logloss": 0.13437158643082855,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.46052711848613354,
+      "logloss": 0.1346823917279362,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.46084465394993374,
+      "logloss": 0.13454255332177562,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.461084722958265,
+      "logloss": 0.13446361329596743,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.375,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.46131609472664803,
+      "logloss": 0.13443269196539734,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4616217773364536,
+      "logloss": 0.13471549733578703,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.46191229625847546,
+      "logloss": 0.13457565892962645,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.4621308464998362,
+      "logloss": 0.13449671890381823,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.4623256810335283,
+      "logloss": 0.13446579757324817,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4617181004897876,
+      "logloss": 0.134643869616277,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.46202069121164435,
+      "logloss": 0.13450403121011645,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.46224436504133054,
+      "logloss": 0.13442509118430826,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.46245216227096897,
+      "logloss": 0.13439416985373817,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.46162679302121185,
+      "logloss": 0.13461544679059687,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4619368084602386,
+      "logloss": 0.13447560838443626,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.4621656923375549,
+      "logloss": 0.13439666835862807,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.46238174956348704,
+      "logloss": 0.13436574702805798,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4610525065394879,
+      "logloss": 0.13467655232516565,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4613664987706137,
+      "logloss": 0.13453671391900507,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.46160680771848445,
+      "logloss": 0.13445777389319688,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.46184099709433946,
+      "logloss": 0.13442685256262682,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.46110842285949066,
+      "logloss": 0.1348168059006985,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.4613877212207404,
+      "logloss": 0.13467696749453792,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.46160298849801,
+      "logloss": 0.13459802746872973,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.4618058400928977,
+      "logloss": 0.13456710613815964,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.46119775481585096,
+      "logloss": 0.1347451781811885,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.46148907821556906,
+      "logloss": 0.13460533977502792,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.46170933263248926,
+      "logloss": 0.13452639974921973,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.46192515171447207,
+      "logloss": 0.13449547841864964,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.46113267882390524,
+      "logloss": 0.13471675535550834,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4614315699314818,
+      "logloss": 0.13457691694934776,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.4616570428304927,
+      "logloss": 0.13449797692353957,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.461881228171678,
+      "logloss": 0.13446705559296948,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.46058673732408906,
+      "logloss": 0.13477786089007715,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4608895747326173,
+      "logloss": 0.13463802248391657,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.461126481845228,
+      "logloss": 0.13455908245810835,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        0.75,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.46136905211634255,
+      "logloss": 0.1345281611275383,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.45891227754176506,
+      "logloss": 0.13507921417566862,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.45918883223824924,
+      "logloss": 0.13493937576950807,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.45939013543163126,
+      "logloss": 0.13486043574369985,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.4595953002819474,
+      "logloss": 0.1348295144131298,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.459021228190137,
+      "logloss": 0.13500758645615865,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.45930983368614137,
+      "logloss": 0.13486774804999804,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.4595159771618193,
+      "logloss": 0.13478880802418985,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.4597343070813559,
+      "logloss": 0.1347578866936198,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.45896428120507343,
+      "logloss": 0.1349791636304785,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.459260601994305,
+      "logloss": 0.13483932522431788,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.45947191673095805,
+      "logloss": 0.1347603851985097,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4596985209722877,
+      "logloss": 0.13472946386793963,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.458467887972912,
+      "logloss": 0.1350402691650473,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4587682677461838,
+      "logloss": 0.1349004307588867,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4589910977573856,
+      "logloss": 0.1348214907330785,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1535",
+      "weights": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.45923633627031923,
+      "logloss": 0.13479056940250841,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4565052712521731,
+      "logloss": 0.13496337590120744,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.45678867057101,
+      "logloss": 0.13482353749504686,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.45699686334225814,
+      "logloss": 0.13474459746923867,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.45719901002922814,
+      "logloss": 0.13471367613866858,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4565731885325524,
+      "logloss": 0.13489174818169744,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.45686840046288796,
+      "logloss": 0.13475190977553686,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.45708165913546117,
+      "logloss": 0.13467296974972867,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.45729679150141,
+      "logloss": 0.13464204841915858,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4564924864673992,
+      "logloss": 0.13486332535601728,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4567951568095996,
+      "logloss": 0.1347234869498567,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.457013589804283,
+      "logloss": 0.1346445469240485,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4572371946933191,
+      "logloss": 0.1346136255934784,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4559060376313216,
+      "logloss": 0.1349244308905861,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4562128224521159,
+      "logloss": 0.1347845924844255,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.45644266710264086,
+      "logloss": 0.13470565245861732,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.45668414570364185,
+      "logloss": 0.1346747311280472,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4588917842722972,
+      "logloss": 0.1348302651848034,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.4591762341962683,
+      "logloss": 0.1346904267786428,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.4593865673666513,
+      "logloss": 0.1346114867528346,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.45959224904594737,
+      "logloss": 0.13458056542226451,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.45895940182016814,
+      "logloss": 0.13475863746529337,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.45925571274460214,
+      "logloss": 0.1346187990591328,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.45947110229691324,
+      "logloss": 0.1345398590333246,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.45968973880615727,
+      "logloss": 0.13450893770275452,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4588788667664494,
+      "logloss": 0.1347302146396132,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4591825920156222,
+      "logloss": 0.13459037623345263,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.45940317423046084,
+      "logloss": 0.13451143620764444,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.45963030575572666,
+      "logloss": 0.13448051487707435,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.45830125717748293,
+      "logloss": 0.13479132017418202,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.45860898937867556,
+      "logloss": 0.13465148176802144,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.45884103481652755,
+      "logloss": 0.13457254174221323,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.125,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.4590862083853315,
+      "logloss": 0.13454162041164316,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4606596732793902,
+      "logloss": 0.1347395762478932,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.4609430509676887,
+      "logloss": 0.13459973784173263,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.4611630638542986,
+      "logloss": 0.1345207978159244,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.4613611283707303,
+      "logloss": 0.13448987648535435,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4607270579793305,
+      "logloss": 0.1346679485283832,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.46102230565496194,
+      "logloss": 0.1345281101222226,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.46124742553382647,
+      "logloss": 0.1344491700964144,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.4614584173476827,
+      "logloss": 0.13441824876584435,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4606642447775505,
+      "logloss": 0.13463952570270302,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4609669679610189,
+      "logloss": 0.13449968729654244,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.4611974003279248,
+      "logloss": 0.13442074727073425,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4614168704810705,
+      "logloss": 0.13438982594016416,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4600861632314635,
+      "logloss": 0.13470063123727183,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4603928083875863,
+      "logloss": 0.13456079283111125,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4606347034347461,
+      "logloss": 0.13448185280530306,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.25,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.4608722070892706,
+      "logloss": 0.13445093147473297,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.46182116952174984,
+      "logloss": 0.1346898367440489,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.46209845441028685,
+      "logloss": 0.13454999833788836,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.4623183712524937,
+      "logloss": 0.13447105831208014,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.46252271859634714,
+      "logloss": 0.13444013698151006,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4619133221363311,
+      "logloss": 0.1346182090245389,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.46220256123504333,
+      "logloss": 0.13447837061837833,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.4624276341423964,
+      "logloss": 0.13439943059257015,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.462645048406846,
+      "logloss": 0.13436850926200003,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4618500941942135,
+      "logloss": 0.13458978619885875,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4621467762020884,
+      "logloss": 0.13444994779269817,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.462377143340273,
+      "logloss": 0.13437100776688998,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4626030213707852,
+      "logloss": 0.1343400864363199,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.46127119161695396,
+      "logloss": 0.13465089173342756,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4615717408576091,
+      "logloss": 0.13451105332726698,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4618135424437477,
+      "logloss": 0.1344321133014588,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.375,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.4620575769370238,
+      "logloss": 0.1344011919708887,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.46251312305790254,
+      "logloss": 0.13468059571595817,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.46279491001668177,
+      "logloss": 0.1345407573097976,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.46301532833114867,
+      "logloss": 0.13446181728398937,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.46321893725641683,
+      "logloss": 0.13443089595341928,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.462603022490858,
+      "logloss": 0.13460896799644814,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.4628968023460338,
+      "logloss": 0.13446912959028753,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.4631223257195164,
+      "logloss": 0.13439018956447937,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.4633389528380815,
+      "logloss": 0.13435926823390928,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.46254364154531435,
+      "logloss": 0.13458054517076798,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4628450220387304,
+      "logloss": 0.13444070676460743,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.4630758433241305,
+      "logloss": 0.13436176673879918,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.46330083562039603,
+      "logloss": 0.13433084540822912,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4619769554443208,
+      "logloss": 0.1346416507053368,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.4622822753365565,
+      "logloss": 0.1345018122991762,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4625246051551101,
+      "logloss": 0.134422872273368,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.4627677994583847,
+      "logloss": 0.13439195094279793,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.462372236043346,
+      "logloss": 0.13478577499880276,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.4626597232902183,
+      "logloss": 0.1346459365926422,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.46287116743086,
+      "logloss": 0.134566996566834,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.46307016726048045,
+      "logloss": 0.13453607523626393,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.4624608453666726,
+      "logloss": 0.1347141472792928,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.4627604815842219,
+      "logloss": 0.13457430887313218,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.4629768384922298,
+      "logloss": 0.134495368847324,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.4631888224959263,
+      "logloss": 0.1344644475167539,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4624150195245118,
+      "logloss": 0.13468572445361263,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.4627224648073053,
+      "logloss": 0.13454588604745205,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.46294407479769323,
+      "logloss": 0.13446694602164383,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4631643963496969,
+      "logloss": 0.13443602469107377,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4618827546852682,
+      "logloss": 0.13474682998818144,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.462194223155921,
+      "logloss": 0.13460699158202083,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4624273524877021,
+      "logloss": 0.13452805155621264,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        0.75,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.46266621170825095,
+      "logloss": 0.13449713022564255,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "auprc": 0.4597182962327564,
+      "logloss": 0.1350680021565555,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.0,
+        0.125
+      ],
+      "auprc": 0.4599894006692892,
+      "logloss": 0.13492816375039493,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.0,
+        0.25
+      ],
+      "auprc": 0.46019182933062536,
+      "logloss": 0.13484922372458674,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.0,
+        0.5
+      ],
+      "auprc": 0.4603908147374211,
+      "logloss": 0.13481830239401668,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.125,
+        0.0
+      ],
+      "auprc": 0.459815641760733,
+      "logloss": 0.1349963744370455,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.125,
+        0.125
+      ],
+      "auprc": 0.4600988228129946,
+      "logloss": 0.13485653603088493,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.125,
+        0.25
+      ],
+      "auprc": 0.46030599246473486,
+      "logloss": 0.13477759600507674,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.125,
+        0.5
+      ],
+      "auprc": 0.46051801370795736,
+      "logloss": 0.13474667467450666,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.25,
+        0.0
+      ],
+      "auprc": 0.4597873767408669,
+      "logloss": 0.13496795161136535,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.25,
+        0.125
+      ],
+      "auprc": 0.46007838331235484,
+      "logloss": 0.13482811320520477,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.25,
+        0.25
+      ],
+      "auprc": 0.4602907970445544,
+      "logloss": 0.13474917317939658,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.25,
+        0.5
+      ],
+      "auprc": 0.4605111408705085,
+      "logloss": 0.1347182518488265,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.5,
+        0.0
+      ],
+      "auprc": 0.4593147595329433,
+      "logloss": 0.13502905714593416,
+      "meets_guard": false
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.5,
+        0.125
+      ],
+      "auprc": 0.45960976233915257,
+      "logloss": 0.13488921873977358,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "auprc": 0.4598338207909689,
+      "logloss": 0.13481027871396536,
+      "meets_guard": true
+    },
+    {
+      "near_model": "T1I1545",
+      "weights": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "auprc": 0.46007303235394376,
+      "logloss": 0.1347793573833953,
+      "meets_guard": true
+    }
+  ]
+}
