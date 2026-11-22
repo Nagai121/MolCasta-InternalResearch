@@ -22,3 +22,5 @@
 - [逐次探索の評価台帳](runs/hb_single_structure/ap15_preprocessing/adaptive/progress.json)
 
 ATLASの入力軌道と再生成できるMiniTopolキャッシュは、既存の再現手順と各実験の配列分割を参照してください。
+
+- [ATLAS入力データの取得・検証台帳](ATLAS_INPUTS.md)
