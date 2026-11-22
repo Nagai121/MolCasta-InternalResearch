@@ -1,0 +1,90 @@
+{
+  "proteins": [
+    "1fk5_A",
+    "1m8s_A",
+    "3zfn_A",
+    "2iay_A",
+    "3ju3_A",
+    "1by2_A",
+    "4jo7_A",
+    "5bnh_A"
+  ],
+  "metadata": {
+    "1fk5_A": {
+      "uniprot": "P19656",
+      "length": 93,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "1uz3_A",
+      "max_identity": 0.24731182795698925
+    },
+    "1m8s_A": {
+      "uniprot": "O42191",
+      "length": 124,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Up-down Bundle\"",
+      "closest": "1knt_A",
+      "max_identity": 0.29310344827586204
+    },
+    "3zfn_A": {
+      "uniprot": "Q5L4B1",
+      "length": 148,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Roll\"",
+      "closest": "4eo1_A",
+      "max_identity": 0.2857142857142857
+    },
+    "2iay_A": {
+      "uniprot": "F9UQB2",
+      "length": 114,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "3zdm_A",
+      "max_identity": 0.2361111111111111
+    },
+    "3ju3_A": {
+      "uniprot": "Q9HK35",
+      "length": 118,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"3-Layer(aba) Sandwich\"",
+      "closest": "4h4n_A",
+      "max_identity": 0.2537313432835821
+    },
+    "1by2_A": {
+      "uniprot": "Q08380",
+      "length": 119,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"Roll\"",
+      "closest": "1u84_A",
+      "max_identity": 0.23333333333333334
+    },
+    "4jo7_A": {
+      "uniprot": "Q9BVL2",
+      "length": 89,
+      "structure_class": "\"Special\"",
+      "architecture": "\"Helix non-globular\"",
+      "closest": "3t92_A",
+      "max_identity": 0.2247191011235955
+    },
+    "5bnh_A": {
+      "uniprot": "Q14527",
+      "length": 123,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "3zdm_A",
+      "max_identity": 0.2638888888888889
+    }
+  },
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A"
+  ],
+  "test": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ]
+}

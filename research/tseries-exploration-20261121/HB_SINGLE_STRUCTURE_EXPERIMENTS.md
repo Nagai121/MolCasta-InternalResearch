@@ -2,6 +2,16 @@
 
 ## 現時点の到達点
 
+固定10配列でAUPRC 0.500以上、Log LossがT1I2006以下という両条件を満たした構成を **T1I2007** として固定した。153,212候補（正例10,314）でAUPRC 0.500030011、AUC 0.932855、Brier 0.043723、Log Loss 0.144245。基準は順に0.480382、0.928210、0.044680、0.147969。正例80%までの確認数は25,035件から24,114件に減り、個別AUPRCも10配列すべてで上がった。混合比と起点の候補群ごとの確率補正は固定検証10配列で選んだ。[固定したモデル](runs/hb_single_structure/selections/T1I2007/selection.json)
+
+固定後の独立テストは2oxl_B、4h4n_A、1vbw_A、1j2l_Aの38,193候補、正例2,311件。T1I2006からT1I2007に変更すると、AUPRC 0.443260→0.470244、AUC 0.922819→0.928058、Brier 0.042169→0.041071、Log Loss 0.141860→0.138314、正例80%までの確認6,577件→6,166件。最終テスト前にファイルのSHA-256を固定し、検証のリプレイと最終テストが同じ構成であることを確認した。推論に必要なのは起点の単一構造と、その時点の明示水素座標。[固定10配列のCPU再現](runs/hb_single_structure/selections/T1I2007/validation_replay.json) · [独立テスト](runs/hb_single_structure/selections/T1I2007/test.json)
+
+今後のAUPRC探索では10配列を検証に使用する。既存4配列に3txs_C、3t92_A、3msw_A、3wx4_A、2cyj_A、4wrp_Aを追加した。追加分は学習・較正・最終テスト・履歴比較と分離し、選定時の配列同一性の最大は28.75%。10配列・153,212候補（正例10,314）でT1I2006のAUPRCは0.48038、224通りの混合探索後は0.48440。Log Lossは0.14797から0.14728、確認件数は25,035から24,919へ改善した。暫定目標0.480は基準時点ですでに達し、候補も両条件を満たした。旧4配列との絶対値の差には評価母集団の変更が含まれる。最終テストは未使用。[固定した検証10配列](runs/hb_single_structure/validation10.json) · [探索結果](runs/hb_single_structure/ap_search_validation10.json)
+
+AUPRCを主指標とし、T1I2006の検証Log Lossを上限に224通りの混合比をCPUで比較した。最良構成は起点4 Å未満でT1I1545を50%、4.0 Å以上4.75 Å未満でT1I1535を12.5%、4.75 Å以上でT1I1535を50%混合。検証AUPRC 0.46334、AUC 0.92817、Brier 0.03978、Log Loss 0.13436、確認7,654件。AUPRCは4配列中3配列で上がり、1knt_Aで0.37948から0.37926に低下した。混合比選定と計測は同じ検証セットで、最終テストは未使用。[AUPRC優先の全試行](runs/hb_single_structure/ap_search.json)
+
+32配列・849,457例の複合特徴量で中間状態モデルT1I1535をCUDA学習した。単独は検証7,861件、AUPRC 0.45654。T1I2006に起点4 Å未満で6.25%、4.75 Å以上で25%を混ぜると、検証7,554件、AUC 0.92790、AUPRC 0.45801、Brier 0.03991、Log Loss 0.13468。同じ検証4配列で混合比を選んだ探索結果で、3分の1の合格ラインには未達。[複合特徴量の中間状態モデル](runs/hb_single_structure/two_step_stacked/comparison.json) · [混合比較](runs/hb_single_structure/hybrid_two_step_comparison.json)
+
 再開後は1 nsの距離を補助教師とするモデル、0.5 nsの中間距離3状態を推定して1 nsの形成確率を統合するモデル、現行モデルへの距離帯別混合を比較した。二値対照T1I1501の7,948件に対し、中間状態方式T1I1525単独は7,990件。T1I2006にT1I1525を起点4.0–4.75 Åで25%、4.75 Å以上で6.25%混ぜた検証候補は7,562件、AUC 0.92766、AUPRC 0.45681、Brier 0.03992、Log Loss 0.13480。同じ4配列で混合比を選んだ探索値で、合格ラインには達していない。[中間状態方式](runs/hb_single_structure/two_step/comparison.json) · [距離帯別混合](runs/hb_single_structure/hybrid_two_step_comparison.json)
 
 T1I2006は検証4配列の共通49,400候補上で、正例80%までの確認を8,418件から7,564件に減らした。AUC 0.92758、AUPRC 0.45651、Brier 0.03996、Log Loss 0.13496。1mix_Aの共通119,085候補では、試行38再学習版の19,955件から19,132件に減った。検証の合格上限2,806件は未達。最終テスト4配列は温存した。[最新の検証結果](runs/hb_single_structure/selection.json) · [試行38との比較](runs/hb_single_structure/historical.json) · [起点1フレームの照合](runs/hb_single_structure/selections/T1I2006/snapshot_verification.json)
@@ -120,9 +130,88 @@ RODで全重原子組み合わせを展開し、以前の3.5–6 Å候補に評�
 
 - MiniTopolの変換済みAは重原子を保持し、ATLASの解析用元軌道はタンパク質の水素原子も保持している。明示水素の試行では元軌道の同じ時刻の座標を使い、時刻・原子順・重原子の座標一致を検査した。一部の元PDBとTPRでは原子の並びが対応しなかったため、その場合は同じ残基内で最も近い重原子との幾何から水素の付着先を判定した。水素座標を入力に持つ起点で使う構成。[ATLAS原著](https://academic.oup.com/nar/article/52/D1/D384/7438909)
 
+## 固定10配列でのAUPRC探索
+
+固定10配列での順位最適化では、同一の153,212候補と10,314正例で T1I2006 の AUPRC 0.480382、AUC 0.928210、Brier 0.044680、Log Loss 0.147969 を基準にした。候補グラフの残差と起点の明示水素を使うモデルを混ぜた検証値は AUPRC 0.486746、AUC 0.929337、Brier 0.044396、Log Loss 0.146847。再現率80%の確認候補は25,035件から24,756件になった。明示水素を含む構成には起点の水素座標が必要。AUPRC 0.500を探索目安とし、モデル選定には固定10配列のみを使う。実測と混合係数は `runs/hb_single_structure/ap_search_validation10_extended_sweep.json` に保存する。
+
+64配列で、同一候補の0.8–1.2 nsにおける接触割合または連続距離の近さを、1 nsの二値ラベルと混ぜてCUDAで学習した。CPU推論での検証AUPRCは T1I1651 が0.478142、T1I1652 が0.479062、T1I1653 が0.476332。いずれも単体でT1I2006を下回った。この比較の学習ラベルと条件は `runs/hb_single_structure/ap10_window_comparison.json` を参照。再実行は `python -m tseries.hb_ap_window --size 64` を使い、配列数を含む比較ファイルに結果を保存する。
+
+128配列に拡張した同条件の比較では T1I1661、T1I1662、T1I1663 の AUPRC がそれぞれ0.482058、0.481623、0.480429、Log Loss が0.148214、0.148297、0.149711。3モデルとも対応する64配列版よりAUPRCが上がったが、単体ではLog Loss条件を満たさなかった。学習は各37.9〜45.9秒、学習プロセスのピークワーキングセットは約8.9〜9.9 GB。条件と指標は `runs/hb_single_structure/ap10_window_comparison_128.json` を参照。
+
+64配列の時間窓モデルとCatBoost PairLogitを含めて混合を再探索したところ、AUPRCは0.487172、AUCは0.929415、Brierは0.044371、Log Lossは0.146781となった。PairLogitのT1I1642は混合に採用された。再現率80%の確認数は24,755件で、T1I2006に対して個別AUPRCが10配列すべてで向上した。固定検証パネルを混合係数の選定にも使っているため、値は検証での改善を示す。
+
+起点の明示水素を128配列に拡張した T1I1671 はAUPRC 0.483041、AUC 0.928114、Brier 0.044603、Log Loss 0.147794。T1I1672 は順に0.482756、0.927765、0.044610、0.148027。64配列の対応モデルよりAUPRCが高く、T1I1671は単体でもLog Loss条件を満たした。CUDA学習は36.6秒と45.5秒、学習プロセスのピークワーキングセットは9.19 GBと10.17 GB。ログは `runs/hb_single_structure/ap10_train_1671/selection.json` と `runs/hb_single_structure/ap10_train_1672/selection.json`。
+
+候補が共有するドナー・アクセプターごとに、同じ起点の明示水素から計算した競合候補の最高値、合計、自己の比率、最高値との差を追加8列に入れた。128配列で学習した T1I1681 と T1I1682 の単体 AUPRC は0.482229と0.482732。175件の保存済みモデルも評価して混合を更新すると、グラフモデル T1I1221、距離分布モデル T1I1192・T1I1193、明示水素モデル T1I1671・T1I1682 などを含む構成でAUPRC 0.489019、AUC 0.930020、Brier 0.044251、Log Loss 0.146321を得た。再現率80%で24,449件。実測は `runs/hb_single_structure/ap_search_validation10_extended_sweep.json`。
+
+ATLASから16配列を学習に追加した。固定検証10、最終テスト、既存学習・校正とUniProtを分離し、選定時の整列一致率上限を0.30とした。追加の内訳は主にα 4、α/β 7、その他5。配列と選定情報は `runs/hb_single_structure/ap10_volume_144_training_panel.json`。起点の明示水素を使う T1I1691 と T1I1692 の AUPRC は0.483534、0.482674、Log Lossは0.147811、0.147977。学習はCUDAで41.0秒、50.3秒、学習プロセスのピークワーキングセットは10.02 GB、11.12 GB。再実行は `python -m tseries.hb_ap_train10 --explicit --size 144 --prepare-extra`。
+
+144配列の距離分布モデルの初回は、拡張パネルが補助教師の許可リストに未登録だったため学習前に停止した。許可リストに新しい学習用マニフェストを追加し、固定検証10、最終テスト、既存開発2配列の除外を学習用補助教師の共通経路で検査するようにした。
+
+128配列のグラフ CUDA 学習は T1I1711 が62.1秒／ピークCUDA割り当て42.4 MB、T1I1712 が81.6秒／53.9 MB。固定10配列での単体AUPRCは0.465581と0.461285。これらを明示水素モデル等と混ぜるとAUPRC 0.491473、AUC 0.930771、Brier 0.044137、Log Loss 0.145761、再現率80%で24,400件に改善した。再開後の144配列距離分布モデル T1I1721・T1I1722 は1,400,000候補でCUDA学習し、単体AUPRCは0.473833・0.474379だった。記録は `runs/hb_single_structure/ap10_graph_expanded/validation.json`、`runs/hb_single_structure/ap10_distribution_expanded/validation.json`、`runs/hb_single_structure/ap_search_validation10_extended_sweep_focused.json`。
+
+144配列の明示水素モデルを420ラウンドに伸ばした T1I1731（深さ7）と T1I1732（深さ8）の AUPRC は0.488650と0.490161、Log Loss は0.146043と0.145769。CUDA学習は68.1秒と74.7秒、ホストのピークワーキングセットは10.92 GBと10.95 GB。深さ・ラウンド数と一部重みを同時に変更したため、この比較から寄与を個別には推定できない。独立した校正用8配列で混合係数を学んだ T1I1751〜T1I1753 も、固定10配列でAUPRC 0.490069〜0.490163、Log Loss 0.145984〜0.146040を得た。結果は `runs/hb_single_structure/ap10_train_1731/selection.json`、`runs/hb_single_structure/ap10_train_1732/selection.json`、`runs/hb_single_structure/ap10_portfolio_expanded/validation.json`。
+
+T1I1732とT1I1731を含む混合に更新すると、固定10配列のAUPRCは0.494283、AUCは0.931672、Brierは0.043964、Log Lossは0.145046、再現率80%で24,327件。個別AUPRCは10配列すべてでT1I2006を上回った。近傍への寄与を学習したグラフ T1I1741・T1I1742 の単体AUPRCは0.468374・0.465945。比較は `runs/hb_single_structure/ap10_graph_weighted/validation.json` と `runs/hb_single_structure/ap_search_validation10_extended_sweep_focused.json`。
+
+600ラウンドで学習した深さ9と10の T1I1761・T1I1762 の単体AUPRCは0.490067と0.490129。CPUで同じチェックポイントの先頭の木だけを評価すると、深さ9は420ラウンドで0.490406、深さ10は320ラウンドで0.490561が最良だった。深さ8は240〜420ラウンドの範囲では伸びており、対照としてラウンド数をさらに伸ばす。数値は `runs/hb_single_structure/ap10_depth_curve.json`。
+
+深さ9・10と重み付きグラフ T1I1741・T1I1742 を含む混合で、固定10配列のAUPRCは0.497648、AUCは0.932318、Brierは0.043805、Log Lossは0.144471。再現率80%では24,071件で、T1I2006から964件減った。別の校正用8配列で確率を学んだ144配列の順位モデル T1I1771・T1I1772 は単体AUPRCがそれぞれ0.471591と0.487784。詳細は `runs/hb_single_structure/ap10_rank_expanded/validation.json`。
+
+CUDAを無効にした独立プロセスで保存済み混合を読み戻し、AUPRC 0.497648と他3指標の一致を確認した。153,212候補のスコア計算は31.78秒。順位学習と重なりのある距離区間を使った混合比を比較すると、AUPRC 0.498063、AUC 0.932387、Brier 0.043787、Log Loss 0.144424となった。再現率80%は24,082件。CPU再現は `python -m tseries.hb_ap_replay`、比較結果は `runs/hb_single_structure/ap_search_validation10_extended_sweep_focused_bands.json`。
+
+32学習配列で起点間隔を10 nsから5 nsにした T1I1781 は、学習候補が2,703,258件から3,220,416件に増えた。CUDA学習は586.3秒、ピークワーキングセットは12.04 GB、単体AUPRCは0.489982、Log Lossは0.145789。深さとラウンド数をそろえた T1I1732 はそれぞれ0.490161、0.145769だった。結果は `runs/hb_single_structure/ap10_train_1781/selection.json`。
+
+主鎖・側鎖の組み合わせ別の混合を加えるとAUPRC 0.498440、AUC 0.932495、Brier 0.043766、Log Loss 0.144353。個別AUPRCは10配列すべてで基準より高かった。再現率80%の確認は24,136件で、AUPRC 0.497648の構成より65件多く、基準T1I2006より899件少なかった。混合比を別の8配列で学んだ T1I1811〜T1I1813 は、固定10配列でAUPRC 0.496045〜0.496109、Log Loss 0.144511〜0.144529だった。結果は `runs/hb_single_structure/ap10_portfolio_deep/validation.json`。
+
+深さ8でラウンド数だけを800に延ばした T1I1782 はCUDA学習375.9秒、単体AUPRC 0.491162。先頭420ラウンドはT1I1732と同じAUPRC 0.490161を再現し、700ラウンドではAUPRC 0.491372、Log Loss 0.145464。700ラウンドまでを T1I1783 として切り出した。結果は `runs/hb_single_structure/ap10_depth_curve.json` と `runs/hb_single_structure/ap10_train_1783/selection.json`。
+
+ATLASから学習専用の32配列をさらに追加した。176配列版 T1I1791 はタンパク質ごとに候補数を調整し、144配列版と同じ2,703,258件で学習した。深さ8、420ラウンドの比較で、単体AUPRCは0.489151、Log Lossは0.145902。CUDA学習は273.5秒、ピークワーキングセットは13.91 GB。配列と分割監査は `runs/hb_single_structure/ap10_volume_176_training_panel.json`、成績は `runs/hb_single_structure/ap10_train_1791/selection.json`。
+
+既存の電荷・柔軟性・露出・モチーフ・局所変形・ねじれを含む244保存モデルを固定10配列で採点した。従来の探索範囲より広げたが、この再探索のAUPRCは0.498546だった。主鎖・側鎖の組み合わせと距離帯ごとの定義済みオッズ補正を比べた構成で、AUPRC 0.498735、AUC 0.932509、Brier 0.043757、Log Loss 0.144336、正例80%まで24,059件。最終テストは別に管理している。コードは `python -m tseries.hb_ap_replay --calibrate`、実測は `runs/hb_single_structure/ap_search_validation10_extended_sweep_geometry.json` と `runs/hb_single_structure/ap_search_validation10_extended_sweep_calibration.json`。
+
+144配列で主鎖・側鎖の4分類ごとに独立した深さ7、420ラウンドのCUDA分類器を学習した T1I1831 は、固定10配列の単体AUPRC 0.492820。T1I1831を起点距離が4 Å未満、4〜4.75 Å、4.75 Å以上でそれぞれ25%、6.25%、12.5%混ぜると、AUPRC 0.499202、AUC 0.932672、Brier 0.043740、Log Loss 0.144200、再現率80%で24,062件。混合の試行は `runs/hb_single_structure/ap_search_validation10_extended_sweep_incremental.json`。
+
+種類別 T1I1831 と距離帯別 T1I1832 のCUDA学習時間は308秒、834秒。距離帯別版の単体AUPRCは0.489680、Log Lossは0.145981。T1I1813の構成要素が使っていない32配列（528,026候補）で学習した残差補正 T1I1841・T1I1842 は、単体AUPRC 0.496092・0.496189、CUDA学習3.33秒・6.42秒。各構成の固定10配列の評価は `runs/hb_single_structure/ap10_experts_expanded/validation.json` と `runs/hb_single_structure/ap10_residual_deep/validation.json`。
+
+距離帯と化学分類を掛け合わせた混合を使うとAUPRC 0.499707。続いて同じ候補群に対して確率オッズのずれと傾きを比較し、AUPRC 0.500030、Log Loss 0.144245を得た。目標を満たした別構成（AUPRC 0.500000333、Log Loss 0.144089）も保存した。最終テスト開始前に、主指標AUPRCが高かった構成をT1I2007として固定した。構成とチェックサムは `runs/hb_single_structure/selections/T1I2007/`。
+
+別試行の144配列重み付きグラフでは、1 ns先の距離変化を補助教師に加えると、対照T1I1861からT1I1862へAUPRCが0.476593→0.481875、Log Lossが0.148582→0.147899。CUDA学習は552.8秒、578.3秒、ピークCUDA割り当ては両方とも約48.7 MB。結果の確定はT1I2007の固定後で、固定済み構成の比較とは独立した試行として記録した。[グラフの対照実験](runs/hb_single_structure/ap10_graph_motion/validation.json)
+
+## 単一構造から生成する前段の試行
+
+T1I2007を固定し、起点の重原子座標だけから候補周りの変形を試行した。候補集合と1 ns先の教師は共通。T1I1882は6本・8ステップの減衰調和モデルで残基を並進させ、T1I1883は同じ試行に残基内の微小回転を加えた。ステップの時間単位は物理時刻に換算していない。T1I1884・T1I1885は既存の実装による、立体衝突を検査したペプチド面・側鎖の変形サンプル。各方式の8特徴を既存の起点特徴量に加えた。学習用32配列・849,457候補、固定検証10配列・153,212候補。T1I2007の既存スコアの再現にのみ同じ起点の明示水素座標を使った。
+
+| モデル | 前段 | AUPRC | Log Loss | CUDA学習秒 |
+|---|---|---:|---:|---:|
+| T1I1881 | 静的対照 | 0.477008 | 0.149117 | 13.54 |
+| T1I1882 | Cα接触グラフによる残基並進 | 0.476486 | 0.149244 | 13.74 |
+| T1I1883 | 残基並進と微小回転 | 0.476154 | 0.149266 | 13.74 |
+| T1I1884 | ペプチド面回転 | 0.475260 | 0.149225 | 14.33 |
+| T1I1885 | 側鎖回転 | 0.476951 | 0.149146 | 13.66 |
+
+各モデルのCPU推論値を使用。学習プロセスのピークワーキングセットは約3.85〜3.96 GB。全候補一律の混合は全ての非ゼロ比率でAUPRCとLog Lossの両方が悪化した。実測の全指標とチェックポイントは `runs/hb_single_structure/ap10_pseudotrajectory/` および `runs/hb_single_structure/ap10_pseudotrajectory_local/`。距離帯別の比較は `runs/hb_single_structure/ap10_pseudotrajectory_bands.json`。今回の構成は調和運動または局所変形の近似で、溶媒力場を使うMDは別条件になる。
+
+距離帯別は1モデルあたり64通りを測定した。各モデルともT1I2007のAUPRC 0.500030を上回る非ゼロ混合はなかった。前段ありの最良は、側鎖回転を4.75 Å以上に6.25%混ぜたAUPRC 0.499979、Log Loss 0.144271。最終テストはこの探索に使用していない。
+
+```powershell
+python -m tseries.hb_pseudotrajectory
+python -m tseries.hb_pseudotrajectory --local
+$env:CUDA_VISIBLE_DEVICES = '-1'
+python -m tseries.hb_pseudotrajectory --compare
+```
+
 ## 再実行
 
 既存のMiniTopol・Python環境、軌道キャッシュ、T1I14、試行38再学習チェックポイントを利用する。
+
+`T1I2007` のCPUスコア計算は固定10配列で54.48秒、独立テスト4配列で16.25秒。配列読込と特徴量準備は別に4.75秒、26.13秒。実測は固定モデルのJSONに保存した。
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = '-1'
+python -m tseries.hb_ap_replay --recipe runs/hb_single_structure/selections/T1I2007/ap_recipe.json
+python -m tseries.hb_ap_replay --recipe runs/hb_single_structure/selections/T1I2007/ap_recipe.json --test
+```
 
 ```powershell
 python -m tseries.hb_single_structure --stage basic

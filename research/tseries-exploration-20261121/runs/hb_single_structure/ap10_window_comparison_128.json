@@ -1,0 +1,344 @@
+{
+  "training": [
+    "1qw2_A",
+    "2cg7_A",
+    "1bgf_A",
+    "3hvv_A",
+    "1ifg_A",
+    "2b0a_A",
+    "2qev_A",
+    "2w0g_A",
+    "3dso_A",
+    "2fe5_A",
+    "3luu_A",
+    "1mk0_A",
+    "3zdm_A",
+    "2xrh_A",
+    "3a39_A",
+    "1zt5_A",
+    "1u84_A",
+    "4u5h_G",
+    "5hub_A",
+    "1x6j_A",
+    "2y1y_A",
+    "1krn_A",
+    "2y4x_B",
+    "4xqm_A",
+    "1b2s_E",
+    "3bzl_D",
+    "1g2r_A",
+    "2dlb_A",
+    "1pby_C",
+    "2b1y_A",
+    "3u5v_A",
+    "6crk_G",
+    "2vm5_A",
+    "3fp5_A",
+    "1i4m_A",
+    "3fyb_A",
+    "2oxo_A",
+    "2qsa_A",
+    "5pal_A",
+    "1uz3_A",
+    "4obi_A",
+    "5hqh_A",
+    "1m9z_A",
+    "3fpu_A",
+    "3po8_A",
+    "1tov_A",
+    "3cw3_A",
+    "1njh_A",
+    "7fd1_A",
+    "1j0p_A",
+    "1o4k_A",
+    "2nml_A",
+    "2fhz_A",
+    "2pu9_A",
+    "3cyi_A",
+    "3ueb_E",
+    "6as3_A",
+    "4gn0_A",
+    "5cyz_C",
+    "6p5h_A",
+    "6pxz_B",
+    "3l4h_A",
+    "5ydn_A",
+    "4wlr_B",
+    "4b6i_D",
+    "5v03_B",
+    "1n8u_A",
+    "1z21_A",
+    "2o4t_A",
+    "2ccq_A",
+    "2p9x_D",
+    "1lri_A",
+    "3lyy_A",
+    "1whi_A",
+    "3klr_A",
+    "1f9p_A",
+    "1ijt_A",
+    "1cuo_A",
+    "2gc4_B",
+    "2hnu_A",
+    "1puc_A",
+    "4ew5_A",
+    "4goq_B",
+    "5z42_A",
+    "2bo1_A",
+    "2ebb_A",
+    "2rff_A",
+    "3hms_A",
+    "6vjg_A",
+    "4y7s_A",
+    "5x1e_D",
+    "7n0j_E",
+    "5h6x_A",
+    "5n6y_C",
+    "7s86_A",
+    "4pz1_A",
+    "2pyq_B",
+    "3onj_A",
+    "3qfl_A",
+    "1yoz_B",
+    "3mhs_B",
+    "3mxz_A",
+    "4ykd_A",
+    "2y39_A",
+    "3v0r_A",
+    "1ve0_A",
+    "2y7b_A",
+    "4q0y_A",
+    "1ok0_A",
+    "3m7a_A",
+    "2j6a_A",
+    "2nuk_A",
+    "3ic3_B",
+    "3agn_A",
+    "4hwx_A",
+    "2fip_A",
+    "3mwz_A",
+    "3emi_A",
+    "3fkc_A",
+    "1rlk_A",
+    "5v0m_A",
+    "1f3u_G",
+    "3p4h_A",
+    "4ndt_A",
+    "6fub_B",
+    "6uof_A",
+    "4oe9_B",
+    "4tsh_A"
+  ],
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "models": {
+    "T1I1661": {
+      "result": {
+        "config": [
+          "xgb",
+          118,
+          "hb-origin-stacked-directional",
+          false,
+          6,
+          1.0
+        ],
+        "fit": {
+          "checkpoint": "T1I1661.ubj",
+          "sha256": "00e6e6ae8f48063b9553f29339268ecae882d4acb86c8a013edb197d1641f6aa",
+          "fit_seconds": 37.89642429997912,
+          "cuda": "cuda:0",
+          "updater": "grow_gpu_hist",
+          "train_rows": 2449695,
+          "train_positives": 160716,
+          "cuda_allocated_peak_bytes": null,
+          "process_peak_working_set_bytes": 8920158208
+        },
+        "validation": {
+          "rows": 153212,
+          "positives": 10314,
+          "common_rows": 153212,
+          "common_positives": 10314,
+          "previous": {
+            "auc": 0.9202640799724492,
+            "auprc": 0.4527352659930365,
+            "brier": 0.045998447711028234,
+            "logloss": 0.15369836578004742
+          },
+          "candidate": {
+            "auc": 0.9275370885578847,
+            "auprc": 0.4820577526298082,
+            "brier": 0.044685391582382376,
+            "logloss": 0.14821380457799746
+          },
+          "improvement": {
+            "auprc": 0.029322486636771727,
+            "auc": 0.007273008585435559,
+            "brier": 0.0013130561286458578,
+            "logloss": 0.005484561202049959
+          },
+          "old_review_at_80": 26666,
+          "screens": [
+            {
+              "screen": [
+                null,
+                null
+              ],
+              "review_at_80": 25376,
+              "reduction": 1.0508354350567466,
+              "retained": 153212,
+              "retained_positives": 10314,
+              "passes_work": false
+            }
+          ],
+          "oracle_review_at_80": 8252,
+          "oracle_max_reduction": 3.231459040232671,
+          "passes_accuracy": true
+        }
+      },
+      "window_column": 0,
+      "window_weight": 0.15
+    },
+    "T1I1662": {
+      "result": {
+        "config": [
+          "xgb",
+          166,
+          "hb-origin-stacked-directional",
+          false,
+          6,
+          1.0
+        ],
+        "fit": {
+          "checkpoint": "T1I1662.ubj",
+          "sha256": "ba89c2dec5d9060449de7e460f16d5f0dc7f645c05f44c89ac216af0dd2947e2",
+          "fit_seconds": 45.93693580001127,
+          "cuda": "cuda:0",
+          "updater": "grow_gpu_hist",
+          "train_rows": 2449695,
+          "train_positives": 160716,
+          "cuda_allocated_peak_bytes": null,
+          "process_peak_working_set_bytes": 9912545280
+        },
+        "validation": {
+          "rows": 153212,
+          "positives": 10314,
+          "common_rows": 153212,
+          "common_positives": 10314,
+          "previous": {
+            "auc": 0.9202640799724492,
+            "auprc": 0.4527352659930365,
+            "brier": 0.045998447711028234,
+            "logloss": 0.15369836578004742
+          },
+          "candidate": {
+            "auc": 0.9274087929351333,
+            "auprc": 0.4816232519741937,
+            "brier": 0.044712131808190995,
+            "logloss": 0.14829732953742766
+          },
+          "improvement": {
+            "auprc": 0.028887985981157216,
+            "auc": 0.007144712962684152,
+            "brier": 0.0012863159028372387,
+            "logloss": 0.005401036242619756
+          },
+          "old_review_at_80": 26666,
+          "screens": [
+            {
+              "screen": [
+                null,
+                null
+              ],
+              "review_at_80": 25389,
+              "reduction": 1.050297372878018,
+              "retained": 153212,
+              "retained_positives": 10314,
+              "passes_work": false
+            }
+          ],
+          "oracle_review_at_80": 8252,
+          "oracle_max_reduction": 3.231459040232671,
+          "passes_accuracy": true
+        }
+      },
+      "window_column": 0,
+      "window_weight": 0.35
+    },
+    "T1I1663": {
+      "result": {
+        "config": [
+          "xgb",
+          118,
+          "hb-origin-stacked-directional",
+          false,
+          6,
+          1.0
+        ],
+        "fit": {
+          "checkpoint": "T1I1663.ubj",
+          "sha256": "06a071e0419648048dcfc856954d98eb08e11521ec46761543dad335912ff166",
+          "fit_seconds": 39.15663650003262,
+          "cuda": "cuda:0",
+          "updater": "grow_gpu_hist",
+          "train_rows": 2449695,
+          "train_positives": 160716,
+          "cuda_allocated_peak_bytes": null,
+          "process_peak_working_set_bytes": 9912545280
+        },
+        "validation": {
+          "rows": 153212,
+          "positives": 10314,
+          "common_rows": 153212,
+          "common_positives": 10314,
+          "previous": {
+            "auc": 0.9202640799724492,
+            "auprc": 0.4527352659930365,
+            "brier": 0.045998447711028234,
+            "logloss": 0.15369836578004742
+          },
+          "candidate": {
+            "auc": 0.9264014509205419,
+            "auprc": 0.4804290596148404,
+            "brier": 0.045028236995558704,
+            "logloss": 0.1497109267972344
+          },
+          "improvement": {
+            "auprc": 0.027693793621803908,
+            "auc": 0.006137370948092746,
+            "brier": 0.00097021071546953,
+            "logloss": 0.0039874389828130075
+          },
+          "old_review_at_80": 26666,
+          "screens": [
+            {
+              "screen": [
+                null,
+                null
+              ],
+              "review_at_80": 25474,
+              "reduction": 1.0467928083536155,
+              "retained": 153212,
+              "retained_positives": 10314,
+              "passes_work": false
+            }
+          ],
+          "oracle_review_at_80": 8252,
+          "oracle_max_reduction": 3.231459040232671,
+          "passes_accuracy": true
+        }
+      },
+      "window_column": 2,
+      "window_weight": 0.55
+    }
+  }
+}

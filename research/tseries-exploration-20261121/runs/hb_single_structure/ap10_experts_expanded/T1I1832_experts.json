@@ -1,0 +1,37 @@
+{
+  "models": [
+    [
+      "T1I1832_group0.ubj",
+      "f983faafc58ad9e8d00a92e9eb4cbdf323064a39fac4f38b7f779ef0b2d3b664"
+    ],
+    [
+      "T1I1832_group1.ubj",
+      "df421bd2103fdaa9d1e38d5c4fca62a84e7fe7a451f82367c1f65b0a28283eae"
+    ],
+    [
+      "T1I1832_group2.ubj",
+      "777cac7ea6db84ac988439b838ecefeaebcf320f40cb5d2caf7133f7b9449271"
+    ]
+  ],
+  "grouping": "coarse",
+  "weights": [
+    0.9265891313552856,
+    0.07341090589761734
+  ],
+  "bias": [
+    -0.03155439347028732,
+    0.02123486064374447,
+    0.0056272526271641254
+  ],
+  "calibration_proteins": [
+    "1fk5_A",
+    "1m8s_A",
+    "3zfn_A",
+    "2iay_A",
+    "3ju3_A",
+    "1by2_A",
+    "4jo7_A",
+    "5bnh_A"
+  ],
+  "calibration_protein": null
+}

@@ -1,0 +1,122 @@
+{
+  "T1I1601": {
+    "config": [
+      "catboost",
+      118,
+      "hb-origin-stacked-directional",
+      false,
+      6,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1601.cbm",
+      "sha256": "17efca0449bc131b9e4efeac0d3e20d3b044994729bbe3642c8a3feed4810ed1",
+      "cuda": "cuda:0",
+      "updater": "CatBoost GPU",
+      "fit_seconds": 8.829477599996608,
+      "train_rows": 849457,
+      "catboost": "1.2.10"
+    },
+    "validation": {
+      "rows": 153212,
+      "positives": 10314,
+      "common_rows": 153212,
+      "common_positives": 10314,
+      "previous": {
+        "auc": 0.9202640799724492,
+        "auprc": 0.4527352659930365,
+        "brier": 0.045998447711028234,
+        "logloss": 0.15369836578004742
+      },
+      "candidate": {
+        "auc": 0.9240566474699502,
+        "auprc": 0.47393189040533085,
+        "brier": 0.04507743710401715,
+        "logloss": 0.1508248209385803
+      },
+      "improvement": {
+        "auprc": 0.021196624412294363,
+        "auc": 0.0037925674975010093,
+        "brier": 0.0009210106070110871,
+        "logloss": 0.002873544841467124
+      },
+      "old_review_at_80": 26666,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 25825,
+          "reduction": 1.032565343659245,
+          "retained": 153212,
+          "retained_positives": 10314,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 8252,
+      "oracle_max_reduction": 3.231459040232671,
+      "passes_accuracy": true
+    }
+  },
+  "T1I1602": {
+    "config": [
+      "catboost",
+      166,
+      "hb-origin-stacked-directional",
+      false,
+      8,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1602.cbm",
+      "sha256": "b53fe9ad3896a9a593fbe421fd35aa46dff364abe18935ade3ea0b29f9cd343b",
+      "cuda": "cuda:0",
+      "updater": "CatBoost GPU",
+      "fit_seconds": 16.090255099989008,
+      "train_rows": 849457,
+      "catboost": "1.2.10"
+    },
+    "validation": {
+      "rows": 153212,
+      "positives": 10314,
+      "common_rows": 153212,
+      "common_positives": 10314,
+      "previous": {
+        "auc": 0.9202640799724492,
+        "auprc": 0.4527352659930365,
+        "brier": 0.045998447711028234,
+        "logloss": 0.15369836578004742
+      },
+      "candidate": {
+        "auc": 0.9258026949299287,
+        "auprc": 0.47728154872919343,
+        "brier": 0.04482245344742477,
+        "logloss": 0.14944888732844336
+      },
+      "improvement": {
+        "auprc": 0.024546282736156944,
+        "auc": 0.005538614957479537,
+        "brier": 0.001175994263603465,
+        "logloss": 0.004249478451604061
+      },
+      "old_review_at_80": 26666,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 25316,
+          "reduction": 1.0533259598672775,
+          "retained": 153212,
+          "retained_positives": 10314,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 8252,
+      "oracle_max_reduction": 3.231459040232671,
+      "passes_accuracy": true
+    }
+  }
+}

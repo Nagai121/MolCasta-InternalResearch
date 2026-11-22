@@ -40,7 +40,7 @@ ATLASのMiniTopol A表現を使用し、1 ns後の残基間水素結合形成を
 
 ## 再実行
 
-Python 3.12、MiniTopolの `minitopol.atlas` と `Registry.blocks` を利用できる環境、NVIDIA CUDAドライバーを用意する。確認環境はWindowsのRTX 4060 Ti。MiniTopolをインストール済みのPython環境で次を実行する。
+Python 3.12、MiniTopolの `minitopol.atlas` と `Registry.blocks` を利用できる環境、NVIDIA CUDAドライバーを用意する。確認環境はWindowsのRTX 4060 Ti。今回のローカルMiniTopolソースは `D:\MiniTopol readerテスト\release-integration\MiniTopol\src`。MiniTopolをインストール済みのPython環境で次を実行する。
 
 ```powershell
 python -m pip install -r tseries/requirements.txt

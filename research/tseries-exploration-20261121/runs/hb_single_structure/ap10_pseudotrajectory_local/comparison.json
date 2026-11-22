@@ -1,0 +1,146 @@
+{
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "training": [
+    "1qw2_A",
+    "2cg7_A",
+    "1bgf_A",
+    "3hvv_A",
+    "1ifg_A",
+    "2b0a_A",
+    "2qev_A",
+    "2w0g_A",
+    "3dso_A",
+    "2fe5_A",
+    "3luu_A",
+    "1mk0_A",
+    "3zdm_A",
+    "2xrh_A",
+    "3a39_A",
+    "1zt5_A",
+    "1u84_A",
+    "4u5h_G",
+    "5hub_A",
+    "1x6j_A",
+    "2y1y_A",
+    "1krn_A",
+    "2y4x_B",
+    "4xqm_A",
+    "1b2s_E",
+    "3bzl_D",
+    "1g2r_A",
+    "2dlb_A",
+    "1pby_C",
+    "2b1y_A",
+    "3u5v_A",
+    "6crk_G"
+  ],
+  "cpu_feature_wall_seconds": 9.67072559997905,
+  "baseline": {
+    "rows": 153212,
+    "positives": 10314,
+    "common_rows": 153212,
+    "common_positives": 10314,
+    "previous": {
+      "auc": 0.9202640799724492,
+      "auprc": 0.4527352659930365,
+      "brier": 0.045998447711028234,
+      "logloss": 0.15369836578004742
+    },
+    "candidate": {
+      "auc": 0.9328549588628006,
+      "auprc": 0.500030011055471,
+      "brier": 0.043722951812874396,
+      "logloss": 0.14424523090708555
+    },
+    "improvement": {
+      "auprc": 0.04729474506243447,
+      "auc": 0.012590878890351376,
+      "brier": 0.0022754958981538384,
+      "logloss": 0.009453134872961871
+    },
+    "old_review_at_80": 26666,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 24114,
+        "reduction": 1.1058306378037654,
+        "retained": 153212,
+        "retained_positives": 10314,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 8252,
+    "oracle_max_reduction": 3.231459040232671,
+    "passes_accuracy": true
+  },
+  "mixtures": {
+    "T1I1884": [
+      {
+        "weight": 0.0,
+        "auprc": 0.500030011055471,
+        "logloss": 0.14424523090708555
+      },
+      {
+        "weight": 0.0625,
+        "auprc": 0.49955639335145485,
+        "logloss": 0.14433818542209562
+      },
+      {
+        "weight": 0.125,
+        "auprc": 0.498946676259349,
+        "logloss": 0.14445819912267788
+      },
+      {
+        "weight": 0.25,
+        "auprc": 0.4972639809296541,
+        "logloss": 0.14477695525006937
+      },
+      {
+        "weight": 0.5,
+        "auprc": 0.49212942114420594,
+        "logloss": 0.14573084630744673
+      }
+    ],
+    "T1I1885": [
+      {
+        "weight": 0.0,
+        "auprc": 0.500030011055471,
+        "logloss": 0.14424523090708555
+      },
+      {
+        "weight": 0.0625,
+        "auprc": 0.49964577586685405,
+        "logloss": 0.14433345692814056
+      },
+      {
+        "weight": 0.125,
+        "auprc": 0.499135658870198,
+        "logloss": 0.14444878021089008
+      },
+      {
+        "weight": 0.25,
+        "auprc": 0.49764930924077716,
+        "logloss": 0.14475829122633818
+      },
+      {
+        "weight": 0.5,
+        "auprc": 0.49301619028866733,
+        "logloss": 0.1456941118237593
+      }
+    ]
+  }
+}

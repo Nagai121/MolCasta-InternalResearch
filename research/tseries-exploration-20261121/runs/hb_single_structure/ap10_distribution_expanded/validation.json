@@ -1,0 +1,128 @@
+{
+  "T1I1721": {
+    "config": [
+      "hb-distribution",
+      118,
+      "hb-origin-directional",
+      false,
+      128,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1721.pt",
+      "sha256": "54c888570c175509804f8aabf9457f474c99958461305d1a16edc4a16cb15f58",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 11.146883199980948,
+      "train_rows": 1400000,
+      "train_positives": 95218,
+      "components": 2,
+      "likelihood_weight": 0.12,
+      "prior_weight": 0.1
+    },
+    "validation": {
+      "rows": 153212,
+      "positives": 10314,
+      "common_rows": 153212,
+      "common_positives": 10314,
+      "previous": {
+        "auc": 0.9202640799724492,
+        "auprc": 0.4527352659930365,
+        "brier": 0.045998447711028234,
+        "logloss": 0.15369836578004742
+      },
+      "candidate": {
+        "auc": 0.9278663374700666,
+        "auprc": 0.47383339727676665,
+        "brier": 0.044853951781988144,
+        "logloss": 0.14840884506702423
+      },
+      "improvement": {
+        "auprc": 0.02109813128373017,
+        "auc": 0.007602257497617448,
+        "brier": 0.0011444959290400902,
+        "logloss": 0.005289520713023188
+      },
+      "old_review_at_80": 26666,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 24819,
+          "reduction": 1.0744187920544743,
+          "retained": 153212,
+          "retained_positives": 10314,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 8252,
+      "oracle_max_reduction": 3.231459040232671,
+      "passes_accuracy": true
+    }
+  },
+  "T1I1722": {
+    "config": [
+      "hb-distribution",
+      166,
+      "hb-origin-directional",
+      false,
+      160,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I1722.pt",
+      "sha256": "ec8efd06af813fa21188245d0239860a315772aa7fcbdedf3c79ffd3fc49178c",
+      "cuda": "cuda:0",
+      "updater": "AdamW",
+      "fit_seconds": 10.92993420001585,
+      "train_rows": 1400000,
+      "train_positives": 95218,
+      "components": 3,
+      "likelihood_weight": 0.06,
+      "prior_weight": 0.1
+    },
+    "validation": {
+      "rows": 153212,
+      "positives": 10314,
+      "common_rows": 153212,
+      "common_positives": 10314,
+      "previous": {
+        "auc": 0.9202640799724492,
+        "auprc": 0.4527352659930365,
+        "brier": 0.045998447711028234,
+        "logloss": 0.15369836578004742
+      },
+      "candidate": {
+        "auc": 0.9265211574736864,
+        "auprc": 0.47437887096892384,
+        "brier": 0.04510223865509033,
+        "logloss": 0.15012098848819733
+      },
+      "improvement": {
+        "auprc": 0.021643604975887354,
+        "auc": 0.006257077501237163,
+        "brier": 0.0008962090559379021,
+        "logloss": 0.0035773772918500923
+      },
+      "old_review_at_80": 26666,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 25167,
+          "reduction": 1.0595621250049667,
+          "retained": 153212,
+          "retained_positives": 10314,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 8252,
+      "oracle_max_reduction": 3.231459040232671,
+      "passes_accuracy": true
+    }
+  }
+}
