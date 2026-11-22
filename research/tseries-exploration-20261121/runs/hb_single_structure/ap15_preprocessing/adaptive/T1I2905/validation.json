@@ -1,0 +1,64 @@
+{
+  "T1I2905": {
+    "config": [
+      "xgb-rounds-560",
+      118,
+      "hb-origin-stacked-adaptive",
+      false,
+      7,
+      1.0
+    ],
+    "fit": {
+      "checkpoint": "T1I2905.ubj",
+      "sha256": "3e1c0bffd3b57375d2eca6d979916e69673c350b152db75fa03c1d4c400fa42f",
+      "fit_seconds": 80.53024260001257,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist",
+      "train_rows": 2067650,
+      "train_positives": 136263,
+      "cuda_allocated_peak_bytes": null,
+      "process_peak_working_set_bytes": 14976548864
+    },
+    "validation": {
+      "rows": 153212,
+      "positives": 10314,
+      "common_rows": 153212,
+      "common_positives": 10314,
+      "previous": {
+        "auc": 0.9202640799724492,
+        "auprc": 0.4527352659930365,
+        "brier": 0.045998447711028234,
+        "logloss": 0.15369836578004742
+      },
+      "candidate": {
+        "auc": 0.9321083401289368,
+        "auprc": 0.49420058565759944,
+        "brier": 0.04397561373629494,
+        "logloss": 0.14474907442858956
+      },
+      "improvement": {
+        "auprc": 0.04146531966456296,
+        "auc": 0.011844260156487652,
+        "brier": 0.0020228339747332957,
+        "logloss": 0.008949291351457861
+      },
+      "old_review_at_80": 26666,
+      "screens": [
+        {
+          "screen": [
+            null,
+            null
+          ],
+          "review_at_80": 24252,
+          "reduction": 1.0995381824179449,
+          "retained": 153212,
+          "retained_positives": 10314,
+          "passes_work": false
+        }
+      ],
+      "oracle_review_at_80": 8252,
+      "oracle_max_reduction": 3.231459040232671,
+      "passes_accuracy": true
+    }
+  }
+}
