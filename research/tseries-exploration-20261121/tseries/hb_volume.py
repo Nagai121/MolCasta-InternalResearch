@@ -22,7 +22,10 @@ def choose(existing, path, per_class=8):
     record={}
     classes=(("Mainly Alpha",),("Mainly Beta",),("Alpha Beta",),
              ("Special","Few Secondary Structures","-"))
-    for group in classes:
+    quotas=(per_class,)*len(classes) if isinstance(per_class,int) else per_class
+    for group,quota in zip(classes,quotas,strict=True):
+        if quota == 0:
+            continue
         candidates=[r for r in rows.values() if r["non_redundant_protein"]=="True"
                     and r["CATH_class"].strip('"') in group and 70<=int(r["length"])<=150
                     and r["UniProt"] not in used and r["UniProt"] not in ("","-")
@@ -47,9 +50,9 @@ def choose(existing, path, per_class=8):
             count+=1
             used.add(r["UniProt"])
             architectures.add(arch)
-            if count==per_class:
+            if count==quota:
                 break
-        if count!=per_class:
+        if count!=quota:
             raise ValueError(f"Only {count} independent training chains in {group}")
     dump(path,dict(proteins=list(record),metadata=record,validation=PANELS["validation"],test=PANELS["test"]))
     return list(record)
@@ -70,10 +73,12 @@ def main():
     if args.size==128:
         previous+=tuple(json.loads(panel.read_text(encoding="utf-8"))["proteins"])
         panel=OUT/"volume_128_training_panel.json"
-    cal_paths=(OUT/"ensemble_calibration_panel.json",OUT/"ensemble_gate_panel.json")
+    cal_paths=(OUT/"ensemble_calibration_panel.json",OUT/"ensemble_gate_panel.json",OUT/"ap10_calibration_panel.json")
     reserved=tuple(p for path in cal_paths if path.is_file()
                    for p in json.loads(path.read_text(encoding="utf-8"))["proteins"])
-    added=choose(existing+previous+reserved,panel)
+    validation_path=OUT/"validation10_added.json"
+    validation_reserved=tuple(json.loads(validation_path.read_text(encoding="utf-8"))["proteins"]) if validation_path.is_file() else ()
+    added=choose(existing+previous+reserved+validation_reserved,panel)
     print("VOLUME_TRAIN_ONLY",added,flush=True)
     if args.prepare:
         def get(p):

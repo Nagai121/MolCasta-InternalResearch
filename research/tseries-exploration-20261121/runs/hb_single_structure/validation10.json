@@ -1,0 +1,31 @@
+{
+  "proteins": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "added": [
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "main_metric": "pooled AUPRC",
+  "target": 0.48,
+  "logloss_reference": "T1I2006",
+  "final_test": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ]
+}

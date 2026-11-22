@@ -1,0 +1,72 @@
+{
+  "proteins": [
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "metadata": {
+    "3txs_C": {
+      "uniprot": "Q6U9F0",
+      "length": 94,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Orthogonal Bundle\"",
+      "closest": "3hvv_A",
+      "max_identity": 0.22340425531914893
+    },
+    "3t92_A": {
+      "uniprot": "Q09472",
+      "length": 121,
+      "structure_class": "\"Mainly Alpha\"",
+      "architecture": "\"Up-down Bundle\"",
+      "closest": "1j2l_A",
+      "max_identity": 0.22857142857142856
+    },
+    "3msw_A": {
+      "uniprot": "Q5LAR6",
+      "length": 145,
+      "structure_class": "\"Mainly Beta\"",
+      "architecture": "\"Beta Barrel\"",
+      "closest": "1yu5_X",
+      "max_identity": 0.2537313432835821
+    },
+    "3wx4_A": {
+      "uniprot": "P39510",
+      "length": 100,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"2-Layer Sandwich\"",
+      "closest": "2dlb_A",
+      "max_identity": 0.2875
+    },
+    "2cyj_A": {
+      "uniprot": "O59174",
+      "length": 118,
+      "structure_class": "\"Alpha Beta\"",
+      "architecture": "\"3-Layer(aba) Sandwich\"",
+      "closest": "3zdm_A",
+      "max_identity": 0.2638888888888889
+    },
+    "4wrp_A": {
+      "uniprot": "Q5ZWY9",
+      "length": 122,
+      "structure_class": "\"-\"",
+      "architecture": "\"-\"",
+      "closest": "1mix_A",
+      "max_identity": 0.2459016393442623
+    }
+  },
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A"
+  ],
+  "test": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ]
+}

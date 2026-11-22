@@ -284,6 +284,10 @@ def fit(name, out, train, config):
                 raise ValueError("Training soft labels must lie in [0, 1]")
             objective_labels = np.clip(objective_labels, 0, 1).astype(np.float32)
         rounds = 240
+        if selector.startswith("xgb-rounds-"):
+            rounds = int(selector.removeprefix("xgb-rounds-"))
+            if rounds < 1:
+                raise ValueError("Boosting rounds must be positive")
         if "-soft" in selector:
             distances = np.concatenate([part["future_distance"] for part in train])
             bandwidth = .50 if "-wide" in selector else .25
@@ -294,6 +298,7 @@ def fit(name, out, train, config):
             proximity = 1/(1+np.exp(np.clip((distances-train[0]["threshold"])/bandwidth, -30, 30)))
             objective_labels = (1-fraction)*y + fraction*proximity
         matrix = xgb.QuantileDMatrix(x, label=objective_labels, weight=local_weight, nthread=4)
+        del x
         booster = xgb.Booster(params, [matrix])
         booster.update(matrix, 0)
         actual = json.loads(booster.save_config())["learner"]
@@ -303,6 +308,8 @@ def fit(name, out, train, config):
             raise RuntimeError(f"Expected CUDA XGBoost updates, received {cuda} {updater}")
         for step in range(1, rounds):
             booster.update(matrix, step)
+            if rounds >= 400 and (step + 1) % 100 == 0:
+                print(name, "CUDA boosting", step + 1, "/", rounds, flush=True)
         checkpoint = path.with_suffix(".ubj")
         booster.save_model(checkpoint)
         peak = None

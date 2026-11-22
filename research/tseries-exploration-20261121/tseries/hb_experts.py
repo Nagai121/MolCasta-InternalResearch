@@ -61,7 +61,7 @@ def predict_experts(parts,folder,record):
     return result
 
 
-def fit_experts(name,folder,train,calibration,cfg,mode,aux):
+def fit_experts(name,folder,train,calibration,cfg,mode,aux,rounds=180):
     started=time.perf_counter()
     x=np.concatenate([view(p,cfg) for p in train])
     y=np.concatenate([p["y"] for p in train])
@@ -89,13 +89,17 @@ def fit_experts(name,folder,train,calibration,cfg,mode,aux):
         updater=info["gradient_booster"]["gbtree_train_param"]["updater_seq"]
         if actual!="cuda:0" or "gpu_hist" not in updater:
             raise RuntimeError("Expert training did not use the CUDA histogram updater")
-        for i in range(1,180):
+        for i in range(1,rounds):
             model.update(data,i)
         path=folder/f"{name}_group{index}.ubj"
         model.save_model(path)
         paths.append((path.name,hashlib.sha256(path.read_bytes()).hexdigest()))
-        model.set_param(dict(device="cpu",nthread=4))
-        models.append(model)
+        cpu=xgb.Booster(model_file=path)
+        cpu.set_param(dict(device="cpu",nthread=4))
+        models.append(cpu)
+        del model, data
+        if rounds >= 400:
+            print(name,"CUDA expert",index+1,"/",count,flush=True)
     pairs=list(logits(calibration,models,cfg,mode))
     feature=np.column_stack((np.concatenate([p[0] for p in pairs]),
                              logit(np.concatenate([p["old"] for p in calibration]))))
@@ -114,11 +118,13 @@ def fit_experts(name,folder,train,calibration,cfg,mode,aux):
         optimizer.step()
     torch.cuda.synchronize()
     path=folder/f"{name}_experts.json"
+    proteins=tuple(dict.fromkeys(part["protein"] for part in calibration))
     dump(path,dict(models=paths,grouping=mode,weights=raw.softmax(dim=0).detach().cpu().tolist(),
-                   bias=bias.detach().cpu().tolist(),calibration_protein="2w0g_A"))
+                   bias=bias.detach().cpu().tolist(),calibration_proteins=proteins,
+                   calibration_protein=proteins[0] if len(proteins)==1 else None))
     return dict(checkpoint=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 cuda=actual,updater=updater,fit_seconds=time.perf_counter()-started,
-                train_rows=len(y),train_positives=int(y.sum()),grouping=mode,soft_target=aux)
+                train_rows=len(y),train_positives=int(y.sum()),grouping=mode,soft_target=aux,rounds=rounds)
 
 
 def main():
@@ -126,26 +132,76 @@ def main():
     from .hb_single_structure import ADDITIONAL_TRAINING
 
     parser=argparse.ArgumentParser()
-    parser.add_argument("--volume",action="store_true")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--volume",action="store_true")
+    modes.add_argument("--expanded10",action="store_true")
+    parser.add_argument("--long",action="store_true")
     args=parser.parse_args()
-    folder=OUT/("experts_volume" if args.volume else "experts")
+    if args.long and not args.expanded10:
+        parser.error("--long requires --expanded10")
+    folder=OUT/("ap10_experts_long" if args.long else "ap10_experts_expanded" if args.expanded10
+                else "experts_volume" if args.volume else "experts")
     folder.mkdir(exist_ok=True)
-    train=load(TRAIN,25,True,True)+load(tuple(p for p in EXTRA_TRAINING if p!="2w0g_A"),50,True,True)
-    calibration=load(("2w0g_A",),50,geometry=True)
-    valid=load(VALIDATION,100,geometry=True)
     controls=(("distance","local",118,4,False),("distance","environment",118,5,True),
               ("coarse","local",142,5,True),("coarse","competition",142,4,False),
               ("chemistry","environment",118,6,False),("chemistry","local",166,5,True))
+    if args.expanded10:
+        from concurrent.futures import ThreadPoolExecutor
+        from .hb_cloud import add_cloud
+        from .hb_directional import add_directional
+        from .hb_explicit_context import add_explicit_context
+        from .hb_explicit_hydrogen import add_explicit
+        from .hb_occupied import add_occupied
+        from .hb_validation10 import panel10
+
+        validation_names=panel10()
+        calibration_names=tuple(json.loads((OUT/"ap10_calibration_panel.json").read_text())["proteins"])
+        panels=("diverse_training_panel","volume_training_panel","volume_96_training_panel",
+                "volume_128_training_panel","ap10_volume_144_training_panel")
+        extra=tuple(p for name in panels for p in json.loads((OUT/f"{name}.json").read_text())["proteins"])
+        middle=EXTRA_TRAINING+ADDITIONAL_TRAINING
+        if set(TRAIN+middle+extra)&set(validation_names+calibration_names):
+            raise ValueError("Training overlaps validation or calibration")
+        if set(validation_names)&set(calibration_names):
+            raise ValueError("Calibration overlaps validation")
+        batches=[(load(names,stride,geometry=True),stride) for names,stride in
+                 ((TRAIN,25),(middle,50),(extra,100))]
+        calibration=load(calibration_names,100,geometry=True)
+        valid=load(validation_names,100,geometry=True)
+
+        def prepare(part, stride):
+            add_cloud(part,stride)
+            add_directional(part,stride)
+            add_occupied(part,stride)
+            add_explicit(part,stride)
+            add_explicit_context(part)
+
+        with ThreadPoolExecutor(3) as pool:
+            jobs=[pool.submit(prepare,p,stride) for parts,stride in
+                  (*batches,(calibration,100),(valid,100)) for p in parts]
+            for job in jobs:
+                job.result()
+        train=[p for parts,_ in batches for p in parts]
+        controls=(("chemistry","stacked-explicit",166,7,False),
+                  ("coarse","stacked-explicit_context",166,7,False))
+        if args.long:
+            controls=controls[:1]
+    else:
+        train=load(TRAIN,25,True,True)+load(tuple(p for p in EXTRA_TRAINING if p!="2w0g_A"),50,True,True)
+        calibration=load(("2w0g_A",),50,geometry=True)
+        valid=load(VALIDATION,100,geometry=True)
     if args.volume:
         panels=(OUT/"diverse_training_panel.json",OUT/"volume_training_panel.json")
         extra=tuple(p for panel in panels for p in json.loads(panel.read_text(encoding="utf-8"))["proteins"])
         train+=load(ADDITIONAL_TRAINING,50,True,True)+load(extra,100,True,True)
         controls=controls[1::2]
     result={}
-    for index,(group,kind,width,depth,aux) in enumerate(controls,1181 if args.volume else 701):
+    first=1871 if args.long else 1831 if args.expanded10 else 1181 if args.volume else 701
+    for index,(group,kind,width,depth,aux) in enumerate(controls,first):
         tag=f"T1I{index}"
         cfg=("hb-experts",width,"hb-origin-"+kind,False,depth,1.0)
-        r=dict(config=cfg,fit=fit_experts(tag,folder,train,calibration,cfg,group,aux))
+        r=dict(config=cfg,fit=fit_experts(tag,folder,train,calibration,cfg,group,aux,
+                                        rounds=600 if args.long else 420 if args.expanded10 else 180))
         r["validation"]=validation_report(valid,predict_experts(valid,folder,r))
         result[tag]=r
         dump(folder/"validation.json",result)

@@ -56,13 +56,19 @@ def main():
     if args.include_two_step:
         from .hb_two_step import predict_two_step
 
-        stage = OUT / "two_step"
-        record = json.loads((stage / "comparison.json").read_text(encoding="utf-8"))
-        candidates[record["name"]] = predict_two_step(valid, stage, record["state_fit"],
-                                                       record["conditional_fits"])
+        for stage_name in ("two_step", "two_step_stacked", "two_step_near"):
+            stage = OUT / stage_name
+            path = stage / "comparison.json"
+            if not path.is_file():
+                continue
+            record = json.loads(path.read_text(encoding="utf-8"))
+            args_for_prediction = (record["config"],) if "config" in record else ()
+            candidates[record["name"]] = predict_two_step(valid, stage, record["state_fit"],
+                                                           record["conditional_fits"], *args_for_prediction)
     for name, candidate in candidates.items():
         grid = (0., .0625, .125, .25) if args.include_two_step else (0., .125, .25)
-        for weights in itertools.product(grid, repeat=3):
+        weights_grid = itertools.product(grid, (0.,), (0.,)) if name == "T1I1545" else itertools.product(grid, repeat=3)
+        for weights in weights_grid:
             if not any(weights):
                 continue
             scores = []
@@ -75,6 +81,25 @@ def main():
         report = row["validation"]
         return (report["passes_accuracy"], -report["screens"][0]["review_at_80"],
                 -report["candidate"]["logloss"])
+    if args.include_two_step:
+        state_name = "T1I1535" if "T1I1535" in candidates else "T1I1525"
+        for near, middle, far in itertools.product((0., .0625), (.125, .25), (.0625, .125)):
+            scores = []
+            for prev, state, soft, distance in zip(incumbent, candidates[state_name],
+                                                    candidates["T1I1512"], distances):
+                scores.append(np.where(distance < 4., prev + near * (soft - prev),
+                                       np.where(distance < 4.75, prev + middle * (state - prev),
+                                                prev + far / 2 * (state + soft - 2 * prev))))
+            reports.append(dict(model=f"{state_name}+T1I1512", weights=[near, middle, far],
+                                validation=validation_report(valid, scores)))
+        if "T1I1545" in candidates and "T1I1535" in candidates:
+            for near, far in itertools.product((.03125, .0625, .125), (.125, .25, .375)):
+                scores = [prev + np.where(distance < 4., near * (expert - prev),
+                                          np.where(distance >= 4.75, far * (general - prev), 0.))
+                          for prev, expert, general, distance in zip(incumbent, candidates["T1I1545"],
+                                                                    candidates["T1I1535"], distances)]
+                reports.append(dict(model="T1I1545+T1I1535", weights=[near, 0., far],
+                                    validation=validation_report(valid, scores)))
     best = max(reports, key=rank)
     filename = "hybrid_two_step_comparison.json" if args.include_two_step else "hybrid_distance_comparison.json"
     dump(OUT / filename, dict(parent="T1I2006", distance_edges=[4., 4.75], best=best, trials=reports))

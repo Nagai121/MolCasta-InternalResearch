@@ -91,33 +91,75 @@ def fit_distribution(name,folder,parts,cfg,count,coefficient,prior):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--volume",action="store_true")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--volume",action="store_true")
+    modes.add_argument("--expanded10",action="store_true")
+    parser.add_argument("--explicit",action="store_true")
     args=parser.parse_args()
-    folder=OUT/("distribution_volume" if args.volume else "distribution")
+    if args.explicit and not args.expanded10:
+        parser.error("--explicit requires --expanded10")
+    folder=OUT/("ap10_distribution_explicit" if args.explicit else "ap10_distribution_expanded" if args.expanded10 else
+                "distribution_volume" if args.volume else "distribution")
     folder.mkdir(exist_ok=True)
     basic=load(TRAIN,25,True,True)
     middle=load(EXTRA_TRAINING,50,True,True)
     train=basic+middle
-    valid=load(VALIDATION,100,geometry=True)
+    validation=VALIDATION
+    if args.expanded10:
+        from .hb_validation10 import panel10
+        validation=panel10()
+    valid=load(validation,100,geometry=True)
     choices=((118,"environment",96,2,.12,.35),(118,"local",96,3,.15,.50),
              (166,"local",128,3,.06,.40),(142,"competition",96,2,.20,.60),
              (118,"local",96,2,.06,.70))
-    if args.volume:
+    if args.volume or args.expanded10:
         from .hb_directional import add_directional
         from .hb_scaling import take_groups
 
         panels=(OUT/"diverse_training_panel.json",OUT/"volume_training_panel.json")
+        if args.expanded10:
+            panels+=tuple(OUT/f"{name}.json" for name in (
+                "volume_96_training_panel", "volume_128_training_panel", "ap10_volume_144_training_panel"))
         extra=tuple(p for panel in panels for p in json.loads(panel.read_text(encoding="utf-8"))["proteins"])
+        if set(TRAIN+EXTRA_TRAINING+ADDITIONAL_TRAINING+extra)&set(validation):
+            raise ValueError("Training and validation proteins overlap")
         groups=((basic,25),(middle+load(ADDITIONAL_TRAINING,50,True,True),50),
                 (load(extra,100,True,True),100))
         for parts,stride in (*groups,(valid,100)):
             for part in parts:
                 add_directional(part,stride)
-        train=take_groups([part for parts,_ in groups for part in parts],720000,27182)
+        if args.explicit:
+            from concurrent.futures import ThreadPoolExecutor
+            from .hb_cloud import add_cloud
+            from .hb_explicit_context import add_explicit_context
+            from .hb_explicit_hydrogen import add_explicit
+            from .hb_occupied import add_occupied
+
+            def prepare(part, stride):
+                add_cloud(part,stride)
+                add_occupied(part,stride)
+                add_explicit(part,stride)
+                add_explicit_context(part)
+
+            with ThreadPoolExecutor(3) as executor:
+                jobs = [executor.submit(prepare,part,stride)
+                        for parts,stride in (*groups,(valid,100)) for part in parts]
+                for job in jobs:
+                    job.result()
+        train=take_groups([part for parts,_ in groups for part in parts],
+                          1_400_000 if args.expanded10 else 720_000,27182)
         choices=(choices[3],(118,"directional",128,3,.08,.25),
                  (118,"directional",128,2,.12,.1))
+    if args.expanded10:
+        choices=((118,"directional",128,2,.12,.10),(166,"directional",160,3,.06,.10))
+        print("AP_DISTANCE_DISTRIBUTION_DATA",len({p["protein"] for p in train}),
+              sum(len(p["y"]) for p in train),len(validation),flush=True)
+    if args.explicit:
+        choices=((118,"stacked-explicit",128,2,.10,.10),
+                 (118,"stacked-explicit_context",128,3,.06,.10))
     log={}
-    for nr,(width,rep,hidden,components,loss,prior) in enumerate(choices,1191 if args.volume else 801):
+    first=1821 if args.explicit else 1721 if args.expanded10 else 1191 if args.volume else 801
+    for nr,(width,rep,hidden,components,loss,prior) in enumerate(choices,first):
         name=f"T1I{nr}"
         cfg=("hb-distribution",width,f"hb-origin-{rep}",False,hidden,1.)
         row=dict(config=cfg,fit=fit_distribution(name,folder,train,cfg,components,loss,prior))

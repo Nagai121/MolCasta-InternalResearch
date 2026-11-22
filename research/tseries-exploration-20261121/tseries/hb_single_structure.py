@@ -2,13 +2,15 @@
 import argparse
 import hashlib
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
 from .compare_horizons import trial38
-from .data import REPLICAS, TEST, TRAIN, VALIDATION, cell, inputs, registry, shard, topology, trajectory
+from .data import HISTORICAL, REPLICAS, TEST, TRAIN, VALIDATION, cell, inputs, registry, shard, topology, trajectory
 from .features import _mic
 from .models import load_cpu
 from .search_events import EXTRA_TRAINING, bench, cpu_predict, dump, fit, test_report, view
@@ -48,26 +50,46 @@ def trajectory_parts(protein, replica, stride, targets, baseline):
     part = dict(pair=pair, base=x, y=y, old=old, origin=origins, ends=ends, protein=protein,
                 replica=replica)
     if targets:
+        validation_path = OUT / "validation10.json"
+        reserved = VALIDATION + TEST + HISTORICAL
+        if validation_path.is_file():
+            reserved += tuple(json.loads(validation_path.read_text(encoding="utf-8"))["proteins"])
+        if protein in reserved:
+            raise ValueError("Auxiliary labels are restricted to training proteins")
         if protein not in TRAIN + EXTRA_TRAINING + ADDITIONAL_TRAINING:
             panels=(OUT/"diverse_training_panel.json", OUT/"volume_training_panel.json",
-                    OUT/"volume_96_training_panel.json", OUT/"volume_128_training_panel.json")
+                    OUT/"volume_96_training_panel.json", OUT/"volume_128_training_panel.json",
+                    OUT/"ap10_volume_144_training_panel.json")
             extra={name for panel in panels if panel.is_file()
                    for name in json.loads(panel.read_text())["proteins"]}
-            if protein in VALIDATION + TEST + ("1mix_A","2qt4_A") or protein not in extra:
+            if protein not in extra:
                 raise ValueError("Auxiliary labels are restricted to training proteins")
-        reg = registry(ROOT, protein)
-        tid = trajectory(protein, replica)
-        labels = []
-        for start, end in zip(np.r_[0,ends[:-1]], ends):
-            t = int(origins[start])
-            frame = next(reg.blocks(tid, start=t, stop=t+11, chunk_frames=11))
-            if abs(float(frame.time[-1]-frame.time[0])-1000) > .01:
-                raise ValueError("Auxiliary labels must be exactly 1 ns ahead")
-            a,b = pair[start:end,:2].astype(np.int64).T
-            p = frame.positions[-1]
-            labels.append(np.linalg.norm(_mic(p[b]-p[a],cell(frame.box[-1])),axis=1))
-        future = np.concatenate(labels)
-        assert np.array_equal(y, future<=3.5)
+        cache = path.with_name(f"{path.stem}.hb-future-distance-v1.npy")
+        if cache.is_file():
+            future = np.load(cache, allow_pickle=False)
+        else:
+            reg = registry(ROOT, protein)
+            tid = trajectory(protein, replica)
+            labels = []
+            for start, end in zip(np.r_[0,ends[:-1]], ends):
+                t = int(origins[start])
+                frame = next(reg.blocks(tid, start=t, stop=t+11, chunk_frames=11))
+                if abs(float(frame.time[-1]-frame.time[0])-1000) > .01:
+                    raise ValueError("Auxiliary labels must be exactly 1 ns ahead")
+                a,b = pair[start:end,:2].astype(np.int64).T
+                p = frame.positions[-1]
+                labels.append(np.linalg.norm(_mic(p[b]-p[a],cell(frame.box[-1])),axis=1))
+            future = np.concatenate(labels)
+        if not np.isfinite(future).all() or not np.array_equal(y, future<=3.5):
+            raise ValueError("Auxiliary distances do not match the binary labels")
+        if not cache.is_file():
+            temp = NamedTemporaryFile(dir=cache.parent, delete=False)
+            try:
+                with temp:
+                    np.save(temp, future, allow_pickle=False)
+                os.replace(temp.name, cache)
+            finally:
+                Path(temp.name).unlink(missing_ok=True)
         part.update(future_distance=future, threshold=3.5)
     return part
 

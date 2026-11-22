@@ -1,0 +1,92 @@
+{
+  "name": "T1I1535",
+  "config": [
+    "xgb",
+    118,
+    "hb-origin-stacked-directional",
+    false,
+    6,
+    1.0
+  ],
+  "intermediate_ns": 0.5,
+  "endpoint_ns": 1.0,
+  "boundaries": [
+    3.5,
+    4.25
+  ],
+  "state_fit": {
+    "checkpoint": "T1I1531.ubj",
+    "sha256": "c8228d7db4ba76f08f22a5f2ee0c51f110edc32f864f6fe161e484081cffc7f3",
+    "fit_seconds": 18.33631250000326,
+    "train_rows": 849457,
+    "cuda": "cuda:0",
+    "updater": "grow_gpu_hist"
+  },
+  "conditional_fits": [
+    {
+      "checkpoint": "T1I1532.ubj",
+      "sha256": "235b764d2f2dfb4ed5ca4f21de3a367f5c58ae775c7e44847aad9f1012237add",
+      "fit_seconds": 1.1391832000226714,
+      "train_rows": 53666,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    },
+    {
+      "checkpoint": "T1I1533.ubj",
+      "sha256": "294f2715f90f40336f40124cb9eeaf399f9912f06c2fb2d63b67747656389968",
+      "fit_seconds": 1.5592210000031628,
+      "train_rows": 129701,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    },
+    {
+      "checkpoint": "T1I1534.ubj",
+      "sha256": "a4e671cfbfe309a82144897fcce4c4f207e4a6218418d20a20a08ce00160bc90",
+      "fit_seconds": 4.586138000013307,
+      "train_rows": 666090,
+      "cuda": "cuda:0",
+      "updater": "grow_gpu_hist"
+    }
+  ],
+  "validation": {
+    "rows": 49400,
+    "positives": 2867,
+    "common_rows": 49400,
+    "common_positives": 2867,
+    "previous": {
+      "auc": 0.9182567016978196,
+      "auprc": 0.4214141329326456,
+      "brier": 0.041294234322274574,
+      "logloss": 0.1410363286732903
+    },
+    "candidate": {
+      "auc": 0.926139563739663,
+      "auprc": 0.4565441604837597,
+      "brier": 0.04010669142007828,
+      "logloss": 0.135798841714859
+    },
+    "improvement": {
+      "auprc": 0.03513002755111405,
+      "auc": 0.007882862041843408,
+      "brier": 0.0011875429021962966,
+      "logloss": 0.005237486958431292
+    },
+    "old_review_at_80": 8418,
+    "screens": [
+      {
+        "screen": [
+          null,
+          null
+        ],
+        "review_at_80": 7861,
+        "reduction": 1.0708561251749142,
+        "retained": 49400,
+        "retained_positives": 2867,
+        "passes_work": false
+      }
+    ],
+    "oracle_review_at_80": 2294,
+    "oracle_max_reduction": 3.669572798605057,
+    "passes_accuracy": true
+  }
+}
