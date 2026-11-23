@@ -1,0 +1,20 @@
+{
+  "name": "T2I71",
+  "metrics": {
+    "auc": 0.9172721559013652,
+    "auprc": 0.42813782801304706,
+    "brier": 0.042990874499082565,
+    "logloss": 0.1457650512456894,
+    "rows": 38193,
+    "positives": 2311,
+    "r80": 6809
+  },
+  "score_seconds": 0.12897780002094805,
+  "proteins": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ],
+  "selection": "validation AUPRC then logloss"
+}

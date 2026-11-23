@@ -1,0 +1,53 @@
+{
+  "train": [
+    "2vm5_A",
+    "3fp5_A",
+    "1i4m_A",
+    "3fyb_A",
+    "2oxo_A",
+    "2qsa_A",
+    "5pal_A",
+    "1uz3_A",
+    "4obi_A",
+    "5hqh_A",
+    "1m9z_A",
+    "3fpu_A",
+    "3po8_A",
+    "1tov_A",
+    "3cw3_A",
+    "1njh_A",
+    "7fd1_A",
+    "1j0p_A",
+    "1o4k_A",
+    "2nml_A",
+    "2fhz_A",
+    "2pu9_A",
+    "3cyi_A",
+    "3ueb_E"
+  ],
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "test": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ],
+  "stride": 100,
+  "horizon_ns": 1,
+  "origin_first_frame": 49,
+  "epochs": 5,
+  "cuda": "12.8",
+  "accelerator": "NVIDIA GeForce RTX 4060 Ti",
+  "source_sha256": "ad5e2e91ab5b3934ef8f42db266e1f0f9b9528991caa1a3b8a800ae123df69d5"
+}
