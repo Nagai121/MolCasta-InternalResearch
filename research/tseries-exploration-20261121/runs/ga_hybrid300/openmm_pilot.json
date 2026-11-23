@@ -1,0 +1,155 @@
+{
+  "costs": [
+    {
+      "protein": "1yu5_X",
+      "origin": 49,
+      "production_seconds": 5.626725899986923,
+      "setup_seconds": 0.940906299976632
+    },
+    {
+      "protein": "1yu5_X",
+      "origin": 149,
+      "production_seconds": 5.568824999965727,
+      "setup_seconds": 0.8223311000037938
+    },
+    {
+      "protein": "1yu5_X",
+      "origin": 249,
+      "production_seconds": 5.628996099927463,
+      "setup_seconds": 0.8003200000384822
+    },
+    {
+      "protein": "1knt_A",
+      "origin": 49,
+      "production_seconds": 5.783021499984898,
+      "setup_seconds": 1.6922814999707043
+    },
+    {
+      "protein": "1knt_A",
+      "origin": 149,
+      "production_seconds": 5.5610836000414565,
+      "setup_seconds": 0.6290140999481082
+    },
+    {
+      "protein": "1knt_A",
+      "origin": 249,
+      "production_seconds": 5.565734899952076,
+      "setup_seconds": 0.6853939000284299
+    },
+    {
+      "protein": "3txs_C",
+      "origin": 49,
+      "production_seconds": 5.676939000026323,
+      "setup_seconds": 1.9045249000191689
+    },
+    {
+      "protein": "3txs_C",
+      "origin": 149,
+      "production_seconds": 5.739221299998462,
+      "setup_seconds": 0.9629429000196978
+    },
+    {
+      "protein": "3txs_C",
+      "origin": 249,
+      "production_seconds": 5.972014300059527,
+      "setup_seconds": 0.8602388999424875
+    }
+  ],
+  "errors": [],
+  "integrated_ps_each": 100,
+  "scores": {
+    "frozen": {
+      "auc": 0.9362696664676863,
+      "auprc": 0.5032690122539618,
+      "brier": 0.0418470647660531,
+      "logloss": 0.13994023553401594,
+      "rows": 3088,
+      "positives": 202,
+      "r80": 458
+    },
+    "closing": {
+      "auc": 0.9380947970056882,
+      "auprc": 0.5171292906956949,
+      "brier": 0.041445569153972975,
+      "logloss": 0.1382089954594088,
+      "rows": 3088,
+      "positives": 202,
+      "r80": 433
+    },
+    "occupancy": {
+      "auc": 0.9372422689254373,
+      "auprc": 0.5099002314510404,
+      "brier": 0.04169580191426489,
+      "logloss": 0.13951867540219837,
+      "rows": 3088,
+      "positives": 202,
+      "r80": 428
+    }
+  },
+  "conditional": {
+    "proteins": [
+      "1yu5_X",
+      "1knt_A",
+      "3txs_C"
+    ],
+    "positive_rows": 202,
+    "matched_positives": 132,
+    "matched_pairs": 2112,
+    "distance_bin_angstrom": 0.1,
+    "logit_bin": 0.2,
+    "results": {
+      "frozen_t1": {
+        "concordance": 0.5307765151515151,
+        "delta_vs_t1": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "by_protein": {
+          "1yu5_X": 0.3733974358974359,
+          "1knt_A": 0.4659090909090909,
+          "3txs_C": 0.614329268292683
+        }
+      },
+      "closing": {
+        "concordance": 0.6013257575757576,
+        "delta_vs_t1": 0.07054924242424243,
+        "delta_ci95": [
+          -0.022103658536585365,
+          0.23076923076923078
+        ],
+        "by_protein": {
+          "1yu5_X": 0.6041666666666666,
+          "1knt_A": 0.6590909090909091,
+          "3txs_C": 0.5922256097560976
+        }
+      },
+      "occupancy": {
+        "concordance": 0.5629734848484849,
+        "delta_vs_t1": 0.032196969696969696,
+        "delta_ci95": [
+          -0.056402439024390245,
+          0.20454545454545456
+        ],
+        "by_protein": {
+          "1yu5_X": 0.5432692307692307,
+          "1knt_A": 0.6704545454545454,
+          "3txs_C": 0.5579268292682927
+        }
+      },
+      "md_delta": {
+        "concordance": 0.587594696969697,
+        "delta_vs_t1": 0.056818181818181816,
+        "delta_ci95": [
+          -0.07545731707317073,
+          0.28525641025641024
+        ],
+        "by_protein": {
+          "1yu5_X": 0.6586538461538461,
+          "1knt_A": 0.6988636363636364,
+          "3txs_C": 0.5388719512195121
+        }
+      }
+    }
+  }
+}

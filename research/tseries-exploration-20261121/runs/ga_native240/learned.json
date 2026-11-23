@@ -1,0 +1,797 @@
+{
+  "baseline": {
+    "auc": 0.9362696664676863,
+    "auprc": 0.5032690122539618,
+    "brier": 0.0418470647660531,
+    "logloss": 0.13994023553401594,
+    "rows": 3088,
+    "positives": 202,
+    "r80": 458
+  },
+  "trials": {
+    "5/1/mean": {
+      "metrics": {
+        "auc": 0.9356178341326856,
+        "auprc": 0.49818020334749263,
+        "brier": 0.04194151982665062,
+        "logloss": 0.13975700736045837,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 456
+      },
+      "checkpoint": "learned-5-1-mean.pt",
+      "fit_cv_seconds": 1.7751733999466524
+    },
+    "5/1/distribution": {
+      "metrics": {
+        "auc": 0.9344942810289344,
+        "auprc": 0.48350973547587534,
+        "brier": 0.04245125502347946,
+        "logloss": 0.14096397161483765,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "learned-5-1-distribution.pt",
+      "fit_cv_seconds": 0.21232759999111295
+    },
+    "5/1/endpoint": {
+      "metrics": {
+        "auc": 0.9361667455726862,
+        "auprc": 0.5017386252082094,
+        "brier": 0.04194130748510361,
+        "logloss": 0.13944412767887115,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "learned-5-1-endpoint.pt",
+      "fit_cv_seconds": 0.24371840001549572
+    },
+    "5/1/rod": {
+      "metrics": {
+        "auc": 0.936016652600811,
+        "auprc": 0.5032248072164003,
+        "brier": 0.04168951138854027,
+        "logloss": 0.13911867141723633,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "checkpoint": "learned-5-1-rod.pt",
+      "fit_cv_seconds": 0.22587630001362413
+    },
+    "5/1/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9328990071564329,
+        "auprc": 0.47762181648067,
+        "brier": 0.042793698608875275,
+        "logloss": 0.14207224547863007,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 463
+      },
+      "checkpoint": "learned-5-1-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.23085330007597804
+    },
+    "5/1/adaptive": {
+      "metrics": {
+        "auc": 0.9358785670666859,
+        "auprc": 0.4871690736223242,
+        "brier": 0.04228432849049568,
+        "logloss": 0.1401790976524353,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "learned-5-1-adaptive.pt",
+      "fit_cv_seconds": 0.24491330003365874
+    },
+    "5/2/mean": {
+      "metrics": {
+        "auc": 0.9358974358974359,
+        "auprc": 0.5030418976264228,
+        "brier": 0.041845422238111496,
+        "logloss": 0.13949896395206451,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "learned-5-2-mean.pt",
+      "fit_cv_seconds": 0.24919570004567504
+    },
+    "5/2/distribution": {
+      "metrics": {
+        "auc": 0.935914589379936,
+        "auprc": 0.5030001158435455,
+        "brier": 0.04181264340877533,
+        "logloss": 0.1395370215177536,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "learned-5-2-distribution.pt",
+      "fit_cv_seconds": 0.23344880004879087
+    },
+    "5/2/endpoint": {
+      "metrics": {
+        "auc": 0.9364223324619364,
+        "auprc": 0.501406784645998,
+        "brier": 0.04174230620265007,
+        "logloss": 0.13911667466163635,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "learned-5-2-endpoint.pt",
+      "fit_cv_seconds": 0.25077190005686134
+    },
+    "5/2/rod": {
+      "metrics": {
+        "auc": 0.936060393981186,
+        "auprc": 0.5021650622771882,
+        "brier": 0.04166872799396515,
+        "logloss": 0.1390952169895172,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "checkpoint": "learned-5-2-rod.pt",
+      "fit_cv_seconds": 0.22302230005152524
+    },
+    "5/2/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9354034156014354,
+        "auprc": 0.49929128619464597,
+        "brier": 0.042055174708366394,
+        "logloss": 0.14001932740211487,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 463
+      },
+      "checkpoint": "learned-5-2-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.2611657000379637
+    },
+    "5/2/adaptive": {
+      "metrics": {
+        "auc": 0.9362730971641864,
+        "auprc": 0.49974082611752013,
+        "brier": 0.041829194873571396,
+        "logloss": 0.13936758041381836,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "learned-5-2-adaptive.pt",
+      "fit_cv_seconds": 0.2676588000031188
+    },
+    "10/1/mean": {
+      "metrics": {
+        "auc": 0.9360398098021862,
+        "auprc": 0.5030695501063049,
+        "brier": 0.0418364554643631,
+        "logloss": 0.13933499157428741,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "learned-10-1-mean.pt",
+      "fit_cv_seconds": 0.2679049000144005
+    },
+    "10/1/distribution": {
+      "metrics": {
+        "auc": 0.9343158848109343,
+        "auprc": 0.48855246501954525,
+        "brier": 0.04240279644727707,
+        "logloss": 0.14077924191951752,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "checkpoint": "learned-10-1-distribution.pt",
+      "fit_cv_seconds": 0.2586751999333501
+    },
+    "10/1/endpoint": {
+      "metrics": {
+        "auc": 0.9362610897264363,
+        "auprc": 0.50188032616516,
+        "brier": 0.041817303746938705,
+        "logloss": 0.13913019001483917,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "checkpoint": "learned-10-1-endpoint.pt",
+      "fit_cv_seconds": 0.21541579999029636
+    },
+    "10/1/rod": {
+      "metrics": {
+        "auc": 0.9356898787591856,
+        "auprc": 0.5024578444584799,
+        "brier": 0.041807204484939575,
+        "logloss": 0.13949334621429443,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "checkpoint": "learned-10-1-rod.pt",
+      "fit_cv_seconds": 0.18568400002550334
+    },
+    "10/1/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9338184338184337,
+        "auprc": 0.48726507784895845,
+        "brier": 0.04259831830859184,
+        "logloss": 0.14132313430309296,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 463
+      },
+      "checkpoint": "learned-10-1-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.22002429992426187
+    },
+    "10/1/adaptive": {
+      "metrics": {
+        "auc": 0.9357053168934355,
+        "auprc": 0.4926784157307142,
+        "brier": 0.042066771537065506,
+        "logloss": 0.13975657522678375,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "learned-10-1-adaptive.pt",
+      "fit_cv_seconds": 0.1973776000086218
+    },
+    "10/2/mean": {
+      "metrics": {
+        "auc": 0.9364497780339366,
+        "auprc": 0.502136520674723,
+        "brier": 0.04172859713435173,
+        "logloss": 0.13894449174404144,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "learned-10-2-mean.pt",
+      "fit_cv_seconds": 0.22619979991577566
+    },
+    "10/2/distribution": {
+      "metrics": {
+        "auc": 0.9363554338801864,
+        "auprc": 0.4997537332649115,
+        "brier": 0.041827552020549774,
+        "logloss": 0.13922646641731262,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "learned-10-2-distribution.pt",
+      "fit_cv_seconds": 0.2552949999226257
+    },
+    "10/2/endpoint": {
+      "metrics": {
+        "auc": 0.9363725873626864,
+        "auprc": 0.5010224943936379,
+        "brier": 0.0417611300945282,
+        "logloss": 0.13903582096099854,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "learned-10-2-endpoint.pt",
+      "fit_cv_seconds": 0.20090050005819649
+    },
+    "10/2/rod": {
+      "metrics": {
+        "auc": 0.9357327624654357,
+        "auprc": 0.4967396009315388,
+        "brier": 0.04184938967227936,
+        "logloss": 0.13956710696220398,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 456
+      },
+      "checkpoint": "learned-10-2-rod.pt",
+      "fit_cv_seconds": 0.1931683000875637
+    },
+    "10/2/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9363794487556863,
+        "auprc": 0.4989140838676594,
+        "brier": 0.04184429347515106,
+        "logloss": 0.1393624246120453,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "learned-10-2-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.21182189998216927
+    },
+    "10/2/adaptive": {
+      "metrics": {
+        "auc": 0.9362559436816862,
+        "auprc": 0.49930884733244985,
+        "brier": 0.04178433492779732,
+        "logloss": 0.13925647735595703,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "learned-10-2-adaptive.pt",
+      "fit_cv_seconds": 0.22161000000778586
+    },
+    "25/1/mean": {
+      "metrics": {
+        "auc": 0.9362061985824361,
+        "auprc": 0.5028145534321445,
+        "brier": 0.04177180305123329,
+        "logloss": 0.13909165561199188,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "learned-25-1-mean.pt",
+      "fit_cv_seconds": 0.23006319999694824
+    },
+    "25/1/distribution": {
+      "metrics": {
+        "auc": 0.9349145413501848,
+        "auprc": 0.4967900935458765,
+        "brier": 0.04212889447808266,
+        "logloss": 0.14012937247753143,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "learned-25-1-distribution.pt",
+      "fit_cv_seconds": 0.2295165000250563
+    },
+    "25/1/endpoint": {
+      "metrics": {
+        "auc": 0.935991780051186,
+        "auprc": 0.5035885616588236,
+        "brier": 0.041874706745147705,
+        "logloss": 0.13936762511730194,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 451
+      },
+      "checkpoint": "learned-25-1-endpoint.pt",
+      "fit_cv_seconds": 0.2255093000130728
+    },
+    "25/1/rod": {
+      "metrics": {
+        "auc": 0.9357893689576857,
+        "auprc": 0.5012225221938411,
+        "brier": 0.04182737320661545,
+        "logloss": 0.13955211639404297,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "checkpoint": "learned-25-1-rod.pt",
+      "fit_cv_seconds": 0.2214649000670761
+    },
+    "25/1/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9351392519709352,
+        "auprc": 0.5029603103599884,
+        "brier": 0.04204568266868591,
+        "logloss": 0.13997790217399597,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 457
+      },
+      "checkpoint": "learned-25-1-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.24297730007674545
+    },
+    "25/1/adaptive": {
+      "metrics": {
+        "auc": 0.9354137076909355,
+        "auprc": 0.49699002465835557,
+        "brier": 0.042052313685417175,
+        "logloss": 0.1398916095495224,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 453
+      },
+      "checkpoint": "learned-25-1-adaptive.pt",
+      "fit_cv_seconds": 0.21800230001099408
+    },
+    "25/2/mean": {
+      "metrics": {
+        "auc": 0.9367431025846867,
+        "auprc": 0.5041408117408922,
+        "brier": 0.04167216643691063,
+        "logloss": 0.13861103355884552,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "learned-25-2-mean.pt",
+      "fit_cv_seconds": 0.19626570004038513
+    },
+    "25/2/distribution": {
+      "metrics": {
+        "auc": 0.9366041593764366,
+        "auprc": 0.5029166278358134,
+        "brier": 0.041649527847766876,
+        "logloss": 0.138743594288826,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "checkpoint": "learned-25-2-distribution.pt",
+      "fit_cv_seconds": 0.20101489999797195
+    },
+    "25/2/endpoint": {
+      "metrics": {
+        "auc": 0.9359609037826858,
+        "auprc": 0.4990612308350259,
+        "brier": 0.04190507158637047,
+        "logloss": 0.1392734944820404,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "learned-25-2-endpoint.pt",
+      "fit_cv_seconds": 0.18968550011049956
+    },
+    "25/2/rod": {
+      "metrics": {
+        "auc": 0.9357087475899357,
+        "auprc": 0.4990459961739693,
+        "brier": 0.04182571545243263,
+        "logloss": 0.13954100012779236,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "checkpoint": "learned-25-2-rod.pt",
+      "fit_cv_seconds": 0.18692460004240274
+    },
+    "25/2/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9365681370631865,
+        "auprc": 0.5104224026914659,
+        "brier": 0.04162358492612839,
+        "logloss": 0.13870838284492493,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "learned-25-2-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.18104129994753748
+    },
+    "25/2/adaptive": {
+      "metrics": {
+        "auc": 0.9362456515921862,
+        "auprc": 0.5001620665112491,
+        "brier": 0.04180354252457619,
+        "logloss": 0.13903990387916565,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "learned-25-2-adaptive.pt",
+      "fit_cv_seconds": 0.19903259992133826
+    },
+    "50/1/mean": {
+      "metrics": {
+        "auc": 0.9366058747246868,
+        "auprc": 0.5043771851931546,
+        "brier": 0.04166549816727638,
+        "logloss": 0.13873761892318726,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "checkpoint": "learned-50-1-mean.pt",
+      "fit_cv_seconds": 0.18916959990747273
+    },
+    "50/1/distribution": {
+      "metrics": {
+        "auc": 0.9361633148761862,
+        "auprc": 0.504036164896835,
+        "brier": 0.04170018434524536,
+        "logloss": 0.13901463150978088,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "learned-50-1-distribution.pt",
+      "fit_cv_seconds": 0.19031259999610484
+    },
+    "50/1/endpoint": {
+      "metrics": {
+        "auc": 0.9369317908921869,
+        "auprc": 0.5064716366648482,
+        "brier": 0.041586022824048996,
+        "logloss": 0.13858294486999512,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "learned-50-1-endpoint.pt",
+      "fit_cv_seconds": 0.16486899997107685
+    },
+    "50/1/rod": {
+      "metrics": {
+        "auc": 0.936029517712686,
+        "auprc": 0.5047257050855565,
+        "brier": 0.041668906807899475,
+        "logloss": 0.13912194967269897,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "checkpoint": "learned-50-1-rod.pt",
+      "fit_cv_seconds": 0.18722119997255504
+    },
+    "50/1/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9360157949266859,
+        "auprc": 0.5060183966636901,
+        "brier": 0.04170307144522667,
+        "logloss": 0.13904818892478943,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "learned-50-1-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.18490850005764514
+    },
+    "50/1/adaptive": {
+      "metrics": {
+        "auc": 0.9368631769621868,
+        "auprc": 0.5048422965863499,
+        "brier": 0.04148047789931297,
+        "logloss": 0.1384488046169281,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "checkpoint": "learned-50-1-adaptive.pt",
+      "fit_cv_seconds": 0.20817790005821735
+    },
+    "50/2/mean": {
+      "metrics": {
+        "auc": 0.936947229026437,
+        "auprc": 0.5039783209440587,
+        "brier": 0.041588541120290756,
+        "logloss": 0.13835588097572327,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "learned-50-2-mean.pt",
+      "fit_cv_seconds": 0.23042150004766881
+    },
+    "50/2/distribution": {
+      "metrics": {
+        "auc": 0.9373143135519374,
+        "auprc": 0.5100525300485447,
+        "brier": 0.04132421687245369,
+        "logloss": 0.13788050413131714,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "learned-50-2-distribution.pt",
+      "fit_cv_seconds": 0.2524084000615403
+    },
+    "50/2/endpoint": {
+      "metrics": {
+        "auc": 0.9365990133316866,
+        "auprc": 0.5026821922389136,
+        "brier": 0.04173734784126282,
+        "logloss": 0.13877931237220764,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "learned-50-2-endpoint.pt",
+      "fit_cv_seconds": 0.2353378999978304
+    },
+    "50/2/rod": {
+      "metrics": {
+        "auc": 0.936153022786686,
+        "auprc": 0.5047954264987122,
+        "brier": 0.041581474244594574,
+        "logloss": 0.13891330361366272,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 457
+      },
+      "checkpoint": "learned-50-2-rod.pt",
+      "fit_cv_seconds": 0.2888389000436291
+    },
+    "50/2/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9373434744721874,
+        "auprc": 0.5096781939245724,
+        "brier": 0.041326992213726044,
+        "logloss": 0.13786007463932037,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "learned-50-2-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.26272350002545863
+    },
+    "50/2/adaptive": {
+      "metrics": {
+        "auc": 0.9373005907659374,
+        "auprc": 0.5086629219249682,
+        "brier": 0.04139026626944542,
+        "logloss": 0.13804419338703156,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "learned-50-2-adaptive.pt",
+      "fit_cv_seconds": 0.2326065000379458
+    },
+    "100/1/mean": {
+      "metrics": {
+        "auc": 0.9371788010401871,
+        "auprc": 0.5102206440653161,
+        "brier": 0.04151351377367973,
+        "logloss": 0.13818515837192535,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "checkpoint": "learned-100-1-mean.pt",
+      "fit_cv_seconds": 0.19490180001594126
+    },
+    "100/1/distribution": {
+      "metrics": {
+        "auc": 0.9372662838009372,
+        "auprc": 0.5151679765191092,
+        "brier": 0.04138687998056412,
+        "logloss": 0.13801904022693634,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "learned-100-1-distribution.pt",
+      "fit_cv_seconds": 0.19634920009411871
+    },
+    "100/1/endpoint": {
+      "metrics": {
+        "auc": 0.936967813205437,
+        "auprc": 0.5129004628663978,
+        "brier": 0.04150426760315895,
+        "logloss": 0.13817515969276428,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "learned-100-1-endpoint.pt",
+      "fit_cv_seconds": 0.17908709996845573
+    },
+    "100/1/rod": {
+      "metrics": {
+        "auc": 0.9357550619926857,
+        "auprc": 0.5078311994699332,
+        "brier": 0.041569825261831284,
+        "logloss": 0.13891668617725372,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 463
+      },
+      "checkpoint": "learned-100-1-rod.pt",
+      "fit_cv_seconds": 0.21590239997021854
+    },
+    "100/1/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9367310951469368,
+        "auprc": 0.5112151775722145,
+        "brier": 0.04151330143213272,
+        "logloss": 0.1383434683084488,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "checkpoint": "learned-100-1-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.23649419995490462
+    },
+    "100/1/adaptive": {
+      "metrics": {
+        "auc": 0.9368734690516869,
+        "auprc": 0.5139971420020831,
+        "brier": 0.04138356074690819,
+        "logloss": 0.13816094398498535,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "learned-100-1-adaptive.pt",
+      "fit_cv_seconds": 0.1993011999875307
+    },
+    "100/2/mean": {
+      "metrics": {
+        "auc": 0.9383555299396884,
+        "auprc": 0.5124595303504902,
+        "brier": 0.04130200296640396,
+        "logloss": 0.13728314638137817,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "learned-100-2-mean.pt",
+      "fit_cv_seconds": 0.18787529994733632
+    },
+    "100/2/distribution": {
+      "metrics": {
+        "auc": 0.9387243298134387,
+        "auprc": 0.5170945656869845,
+        "brier": 0.041012849658727646,
+        "logloss": 0.13678021728992462,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "learned-100-2-distribution.pt",
+      "fit_cv_seconds": 0.2071597999893129
+    },
+    "100/2/endpoint": {
+      "metrics": {
+        "auc": 0.9381119504881881,
+        "auprc": 0.5127301689667063,
+        "brier": 0.04136699065566063,
+        "logloss": 0.13740426301956177,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "checkpoint": "learned-100-2-endpoint.pt",
+      "fit_cv_seconds": 0.2141689999261871
+    },
+    "100/2/rod": {
+      "metrics": {
+        "auc": 0.9359094433351859,
+        "auprc": 0.5032179142128373,
+        "brier": 0.04163269326090813,
+        "logloss": 0.13901260495185852,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "checkpoint": "learned-100-2-rod.pt",
+      "fit_cv_seconds": 0.18065500003285706
+    },
+    "100/2/distribution_and_rod": {
+      "metrics": {
+        "auc": 0.9385116266304384,
+        "auprc": 0.5164686987381909,
+        "brier": 0.0410996675491333,
+        "logloss": 0.13694460690021515,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "learned-100-2-distribution_and_rod.pt",
+      "fit_cv_seconds": 0.18564560008235276
+    },
+    "100/2/adaptive": {
+      "metrics": {
+        "auc": 0.9383263690194383,
+        "auprc": 0.5153605062257611,
+        "brier": 0.04114031046628952,
+        "logloss": 0.13711392879486084,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "learned-100-2-adaptive.pt",
+      "fit_cv_seconds": 0.241516700014472
+    }
+  },
+  "locked": [
+    "100/2/distribution",
+    "100/2/distribution_and_rod"
+  ]
+}

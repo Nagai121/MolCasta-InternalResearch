@@ -1,0 +1,5157 @@
+{
+  "train": [
+    "2vm5_A",
+    "3fp5_A",
+    "1i4m_A",
+    "3fyb_A",
+    "2oxo_A",
+    "2qsa_A",
+    "5pal_A",
+    "1uz3_A",
+    "4obi_A",
+    "5hqh_A",
+    "1m9z_A",
+    "3fpu_A",
+    "3po8_A",
+    "1tov_A",
+    "3cw3_A",
+    "1njh_A",
+    "7fd1_A",
+    "1j0p_A",
+    "1o4k_A",
+    "2nml_A",
+    "2fhz_A",
+    "2pu9_A",
+    "3cyi_A",
+    "3ueb_E"
+  ],
+  "validation": [
+    "1yu5_X",
+    "3mx7_A",
+    "4ftf_A",
+    "1knt_A",
+    "3txs_C",
+    "3t92_A",
+    "3msw_A",
+    "3wx4_A",
+    "2cyj_A",
+    "4wrp_A"
+  ],
+  "source_sha256": "2d54bbc14e73e6132b0f91c30facd320f824b14c01be890c5871e11f079564db",
+  "training_rows": 65536,
+  "cpu_features_seconds": [
+    156.9023541000206,
+    66.78092019993346
+  ],
+  "baseline": {
+    "auc": 0.9328549588628006,
+    "auprc": 0.500030011055471,
+    "brier": 0.043722951812874396,
+    "logloss": 0.14424523090708555,
+    "rows": 153212,
+    "positives": 10314,
+    "r80": 24114
+  },
+  "trials": {
+    "hybrid-001": {
+      "view": "distance",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326632392133329,
+        "auprc": 0.49952855907964533,
+        "brier": 0.04376370087265968,
+        "logloss": 0.1446518748998642,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23884
+      },
+      "checkpoint": "hybrid-001.pt",
+      "fit_seconds": 1.4997874000109732,
+      "sha256": "65c3ec4faeeeb2697453bc02ba78e4a2c22ae571c27e8aaacbb29e0000da92d2"
+    },
+    "hybrid-002": {
+      "view": "distance",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328414829321582,
+        "auprc": 0.499995890724954,
+        "brier": 0.04373347759246826,
+        "logloss": 0.1441890150308609,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24101
+      },
+      "checkpoint": "hybrid-002.pt",
+      "fit_seconds": 0.13972189999185503,
+      "sha256": "d3b10d3921ad15836ba675c7358bc943e6f209f264188cbabcf76347b369b43c"
+    },
+    "hybrid-003": {
+      "view": "distance",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932855512514811,
+        "auprc": 0.5000331081019667,
+        "brier": 0.04372091963887215,
+        "logloss": 0.14412924647331238,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24115
+      },
+      "checkpoint": "hybrid-003.pt",
+      "fit_seconds": 0.12228839995805174,
+      "sha256": "ce22f09e9b3512c8bdbb6ca54bc011ec64e55937363d0c111d443931b16f6801"
+    },
+    "hybrid-004": {
+      "view": "distance",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328496092681,
+        "auprc": 0.5000283149086007,
+        "brier": 0.04371436685323715,
+        "logloss": 0.14414562284946442,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24128
+      },
+      "checkpoint": "hybrid-004.pt",
+      "fit_seconds": 0.12272640003357083,
+      "sha256": "240630fcde685dab8fec0fa14c7e339792c859b49fa97b3368bc06dc845d8e1f"
+    },
+    "hybrid-005": {
+      "view": "distance",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328169946866206,
+        "auprc": 0.4998953970055045,
+        "brier": 0.04373742640018463,
+        "logloss": 0.14414940774440765,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24018
+      },
+      "checkpoint": "hybrid-005.pt",
+      "fit_seconds": 0.1163542999420315,
+      "sha256": "3f90488f4b8bad782f67e49e26ad2a9db47f6de844e5df1cb62774101bd90b9b"
+    },
+    "hybrid-006": {
+      "view": "distance",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328466832579348,
+        "auprc": 0.5000036347878013,
+        "brier": 0.043764878064394,
+        "logloss": 0.14429481327533722,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24114
+      },
+      "checkpoint": "hybrid-006.pt",
+      "fit_seconds": 0.10878150002099574,
+      "sha256": "89675e5da041e9958e6511bfa46cf4c06d9eb028b6ea2c392fb58cc78a1e11e0"
+    },
+    "hybrid-007": {
+      "view": "distance",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.932775586808506,
+        "auprc": 0.4998289000035113,
+        "brier": 0.043755609542131424,
+        "logloss": 0.1442827582359314,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23989
+      },
+      "checkpoint": "hybrid-007.pt",
+      "fit_seconds": 0.13908470002934337,
+      "sha256": "151b72cfd01e7c9c77b3efc77eaa8379b9e623680c11f6ebfc53a13db540b0ac"
+    },
+    "hybrid-008": {
+      "view": "distance",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932812322569288,
+        "auprc": 0.49994064007900235,
+        "brier": 0.0437445193529129,
+        "logloss": 0.1442529857158661,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24004
+      },
+      "checkpoint": "hybrid-008.pt",
+      "fit_seconds": 0.11483320000115782,
+      "sha256": "84c577055e8fbd20342f9550d14d915dd2819bc84da3357e1deffb8f4a4c69d7"
+    },
+    "hybrid-009": {
+      "view": "distance",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328526743697628,
+        "auprc": 0.5000238961053075,
+        "brier": 0.04373748600482941,
+        "logloss": 0.1442354917526245,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24118
+      },
+      "checkpoint": "hybrid-009.pt",
+      "fit_seconds": 0.1239441999932751,
+      "sha256": "852f103598b2aeafd9e58c3d0419b166dcbb9c5ffeacd2a192d5a1ca54c50cae"
+    },
+    "hybrid-010": {
+      "view": "distance",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328095536307409,
+        "auprc": 0.4999196656830352,
+        "brier": 0.043749626725912094,
+        "logloss": 0.14420177042484283,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23966
+      },
+      "checkpoint": "hybrid-010.pt",
+      "fit_seconds": 0.10999130003619939,
+      "sha256": "434e492b65e5dd70cda076ee42da371c9ed263f65ae59ef43ce45b41c8e44304"
+    },
+    "hybrid-011": {
+      "view": "distance",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327165173634104,
+        "auprc": 0.49969991983366313,
+        "brier": 0.04403500631451607,
+        "logloss": 0.14559726417064667,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23926
+      },
+      "checkpoint": "hybrid-011.pt",
+      "fit_seconds": 0.1367407999932766,
+      "sha256": "c1d1c83d94aef4f8cf8216a9bd2fec3f2770325365955e03d5e28d3b7282a490"
+    },
+    "hybrid-012": {
+      "view": "distance",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328315036260693,
+        "auprc": 0.4999986163256673,
+        "brier": 0.04405132308602333,
+        "logloss": 0.14534206688404083,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24096
+      },
+      "checkpoint": "hybrid-012.pt",
+      "fit_seconds": 0.18692020000889897,
+      "sha256": "c7d89111e2ba07b13dd81b1a18a9287e258c256d10ba55a45ec77c872cd22696"
+    },
+    "hybrid-013": {
+      "view": "distance",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328533603283197,
+        "auprc": 0.5000239942345259,
+        "brier": 0.044111985713243484,
+        "logloss": 0.1455480456352234,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24111
+      },
+      "checkpoint": "hybrid-013.pt",
+      "fit_seconds": 0.16259550000540912,
+      "sha256": "27c909cd36364b20163d2404af7e69a72759288359054bd58c8dfff2f4dc601a"
+    },
+    "hybrid-014": {
+      "view": "distance",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932849814512871,
+        "auprc": 0.5000083567660633,
+        "brier": 0.044056013226509094,
+        "logloss": 0.14528249204158783,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24112
+      },
+      "checkpoint": "hybrid-014.pt",
+      "fit_seconds": 0.13718389999121428,
+      "sha256": "8beeba56ad5bfed39d7331476f0c6b4324803f498064dfc52981613a21bce929"
+    },
+    "hybrid-015": {
+      "view": "distance",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328250419778819,
+        "auprc": 0.4999838928172736,
+        "brier": 0.04405974969267845,
+        "logloss": 0.14548662304878235,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24026
+      },
+      "checkpoint": "hybrid-015.pt",
+      "fit_seconds": 0.11011629994027317,
+      "sha256": "9d6b2d904611b6f40682d16a503874a178b6df99da1cf99aab37540c8419aab0"
+    },
+    "hybrid-016": {
+      "view": "distance",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328122106175947,
+        "auprc": 0.49991132106069097,
+        "brier": 0.04378994181752205,
+        "logloss": 0.14451661705970764,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23983
+      },
+      "checkpoint": "hybrid-016.pt",
+      "fit_seconds": 0.24378070002421737,
+      "sha256": "94b3279f223b37048e286834b6ddd7c164798c3216f593cffa3dbd6bbe097de2"
+    },
+    "hybrid-017": {
+      "view": "distance",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328258239434971,
+        "auprc": 0.4998837266673343,
+        "brier": 0.04374698922038078,
+        "logloss": 0.144194558262825,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-017.pt",
+      "fit_seconds": 0.18664490000810474,
+      "sha256": "01f675701edc44a9dac777d809209ef0fb4b7c0b16317325f312c39697d451bd"
+    },
+    "hybrid-018": {
+      "view": "distance",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328462059366242,
+        "auprc": 0.5000236315883632,
+        "brier": 0.04371907562017441,
+        "logloss": 0.14413921535015106,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24077
+      },
+      "checkpoint": "hybrid-018.pt",
+      "fit_seconds": 0.16595039993990213,
+      "sha256": "d40a38256d80975f9a64722239591597713779e628b152dd556038c218a0b33a"
+    },
+    "hybrid-019": {
+      "view": "distance",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328542393187357,
+        "auprc": 0.5000334965200628,
+        "brier": 0.04371199011802673,
+        "logloss": 0.14413030445575714,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24133
+      },
+      "checkpoint": "hybrid-019.pt",
+      "fit_seconds": 0.16685719997622073,
+      "sha256": "f9b5bb5b078f4834d51f9e6d61a35271c22040eff20b7187848add1e5a3eb50b"
+    },
+    "hybrid-020": {
+      "view": "distance",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328011084020972,
+        "auprc": 0.49988003530124764,
+        "brier": 0.04376799613237381,
+        "logloss": 0.14420709013938904,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23973
+      },
+      "checkpoint": "hybrid-020.pt",
+      "fit_seconds": 0.15890709997620434,
+      "sha256": "5deab8b3e360b7e03459bde8264213c8b8b5ccb9ef24a357404a98c2da43e635"
+    },
+    "hybrid-021": {
+      "view": "distance",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327266008184991,
+        "auprc": 0.49966042794977594,
+        "brier": 0.04375459998846054,
+        "logloss": 0.14424428343772888,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24153
+      },
+      "checkpoint": "hybrid-021.pt",
+      "fit_seconds": 0.09964280005078763,
+      "sha256": "93cd056f68f3dfad4c0a7f7e2bb4de074dae78c49378946eefff45c43587d0ec"
+    },
+    "hybrid-022": {
+      "view": "distance",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328169977398486,
+        "auprc": 0.49997178657741403,
+        "brier": 0.04374687373638153,
+        "logloss": 0.14426495134830475,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24062
+      },
+      "checkpoint": "hybrid-022.pt",
+      "fit_seconds": 0.10950419993605465,
+      "sha256": "c5ead30c7a4844d23bee3673705cd1333b968f439d0239018b0c4ae0ad567344"
+    },
+    "hybrid-023": {
+      "view": "distance",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932835714027479,
+        "auprc": 0.4999838949271454,
+        "brier": 0.04373059794306755,
+        "logloss": 0.14421392977237701,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24026
+      },
+      "checkpoint": "hybrid-023.pt",
+      "fit_seconds": 0.12273930001538247,
+      "sha256": "48beb4ab75e664371bdd9162bd76b364f61839ed6d37a52a7738cdb39eaed124"
+    },
+    "hybrid-024": {
+      "view": "distance",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328532483766265,
+        "auprc": 0.5000274097506002,
+        "brier": 0.04372214153409004,
+        "logloss": 0.14419864118099213,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24101
+      },
+      "checkpoint": "hybrid-024.pt",
+      "fit_seconds": 0.1303683000151068,
+      "sha256": "4cce06e1b6a8be54d291d79629df2d94e2d296ee9e0a442cf850a22dc3b291af"
+    },
+    "hybrid-025": {
+      "view": "distance",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327739536707743,
+        "auprc": 0.4998876193162997,
+        "brier": 0.04376131668686867,
+        "logloss": 0.14428092539310455,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23959
+      },
+      "checkpoint": "hybrid-025.pt",
+      "fit_seconds": 0.09893850004300475,
+      "sha256": "467cd15359b41581aaa5fdb71b1523c869047e1384f8225c54b33330a6bb4245"
+    },
+    "hybrid-026": {
+      "view": "static",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.932710033664132,
+        "auprc": 0.49955139426669803,
+        "brier": 0.04376253858208656,
+        "logloss": 0.14429546892642975,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24153
+      },
+      "checkpoint": "hybrid-026.pt",
+      "fit_seconds": 0.1079226000001654,
+      "sha256": "c56a5d317a39553eacdf14e51acb3860cac253556fa867b08e817753ec3842f0"
+    },
+    "hybrid-027": {
+      "view": "static",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327124229846645,
+        "auprc": 0.4999310036231457,
+        "brier": 0.04374200478196144,
+        "logloss": 0.14425313472747803,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24133
+      },
+      "checkpoint": "hybrid-027.pt",
+      "fit_seconds": 0.12222729995846748,
+      "sha256": "f589499922ddc7dd02cb2c21c70dc5b73182b4d54890610202a0a256498b4f3f"
+    },
+    "hybrid-028": {
+      "view": "static",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327566310121013,
+        "auprc": 0.4999326511044069,
+        "brier": 0.043738387525081635,
+        "logloss": 0.1442626565694809,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24125
+      },
+      "checkpoint": "hybrid-028.pt",
+      "fit_seconds": 0.11523520003538579,
+      "sha256": "ee0451bcd9be50cd5d6ec08cf603f6a8040e783e1ef79b2f6897904f19c94926"
+    },
+    "hybrid-029": {
+      "view": "static",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327730651814267,
+        "auprc": 0.5001413910327314,
+        "brier": 0.04373587295413017,
+        "logloss": 0.14426031708717346,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24077
+      },
+      "checkpoint": "hybrid-029.pt",
+      "fit_seconds": 0.11098070000298321,
+      "sha256": "8dc9bd8a6f95a9a7c305afa0832aef59cc4e8bb78e8866ef5c000a3fa29353cd"
+    },
+    "hybrid-030": {
+      "view": "static",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9326849510568774,
+        "auprc": 0.499977749494743,
+        "brier": 0.04374507814645767,
+        "logloss": 0.14428873360157013,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24177
+      },
+      "checkpoint": "hybrid-030.pt",
+      "fit_seconds": 0.11538700002711266,
+      "sha256": "d18b3a823100085f2a1bc758c4cb5fcca1c1735649ae0bf73cb69100c2980084"
+    },
+    "hybrid-031": {
+      "view": "static",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327922808414587,
+        "auprc": 0.49988782286579697,
+        "brier": 0.04375699162483215,
+        "logloss": 0.14437219500541687,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24115
+      },
+      "checkpoint": "hybrid-031.pt",
+      "fit_seconds": 0.10258209996391088,
+      "sha256": "71d58a921b37e740f51892a802076335be858e7fe747de4e984b2d6883ec99f0"
+    },
+    "hybrid-032": {
+      "view": "static",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327514018502826,
+        "auprc": 0.4999626097223604,
+        "brier": 0.04375194013118744,
+        "logloss": 0.1442837119102478,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24136
+      },
+      "checkpoint": "hybrid-032.pt",
+      "fit_seconds": 0.1382308000465855,
+      "sha256": "8cc58516f3d7e39b75937103ed42da46e7f62d5ab42c780863506093e26399c6"
+    },
+    "hybrid-033": {
+      "view": "static",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327757981597329,
+        "auprc": 0.500105786531965,
+        "brier": 0.043756019324064255,
+        "logloss": 0.1443658173084259,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24134
+      },
+      "checkpoint": "hybrid-033.pt",
+      "fit_seconds": 0.15909370000008494,
+      "sha256": "d3e77026d77550680b087257cba2b2bd860de23361e64598e1bc0ab27e256deb"
+    },
+    "hybrid-034": {
+      "view": "static",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327731584745046,
+        "auprc": 0.5002983979118454,
+        "brier": 0.04373348131775856,
+        "logloss": 0.14429230988025665,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24134
+      },
+      "checkpoint": "hybrid-034.pt",
+      "fit_seconds": 0.15462170005775988,
+      "sha256": "ce52c58c72fde434f75ea32d394c4ac58484b23d1b383362a0e943941c61d622"
+    },
+    "hybrid-035": {
+      "view": "static",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327638963377474,
+        "auprc": 0.4998886581930677,
+        "brier": 0.04375673085451126,
+        "logloss": 0.14429350197315216,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24125
+      },
+      "checkpoint": "hybrid-035.pt",
+      "fit_seconds": 0.15999859990552068,
+      "sha256": "7012de5e7116543b1194cbd4fa3668ca3e942450859ec4caccf43c52790943c5"
+    },
+    "hybrid-036": {
+      "view": "static",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327799871885467,
+        "auprc": 0.49866623489517886,
+        "brier": 0.04404400289058685,
+        "logloss": 0.1453070044517517,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24092
+      },
+      "checkpoint": "hybrid-036.pt",
+      "fit_seconds": 0.14134570001624525,
+      "sha256": "ed6da372f3a8b5d8f7abbd6c2528d245109a467b3018a83c9ec316b8c3b33954"
+    },
+    "hybrid-037": {
+      "view": "static",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327979391514347,
+        "auprc": 0.49922631644712956,
+        "brier": 0.044096577912569046,
+        "logloss": 0.1455729752779007,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-037.pt",
+      "fit_seconds": 0.16596949996892363,
+      "sha256": "b16d165dbf098785ffbe1ada83e1f68b07cba71e207dd62daa741503507996e1"
+    },
+    "hybrid-038": {
+      "view": "static",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327975541054594,
+        "auprc": 0.4999019031417469,
+        "brier": 0.044067565351724625,
+        "logloss": 0.14534658193588257,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24045
+      },
+      "checkpoint": "hybrid-038.pt",
+      "fit_seconds": 0.14753439999185503,
+      "sha256": "9cec20d5bb47e8dff73c157db7be404610902c74b9f70d0deb07de65d2260271"
+    },
+    "hybrid-039": {
+      "view": "static",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328089976039976,
+        "auprc": 0.49971310923042084,
+        "brier": 0.04391947761178017,
+        "logloss": 0.14494796097278595,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24056
+      },
+      "checkpoint": "hybrid-039.pt",
+      "fit_seconds": 0.1285424999659881,
+      "sha256": "49f2d45de88e28b8fa46eaf3906aa73b31873dc13ddbe56ae73ec8e5d2386dce"
+    },
+    "hybrid-040": {
+      "view": "static",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932797290510109,
+        "auprc": 0.4996506021808331,
+        "brier": 0.04408717155456543,
+        "logloss": 0.14551836252212524,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24094
+      },
+      "checkpoint": "hybrid-040.pt",
+      "fit_seconds": 0.126974800019525,
+      "sha256": "5c68f5ab3978f6a9b360160b244522df409e2bee941cf2da5b564f401cccb8e4"
+    },
+    "hybrid-041": {
+      "view": "static",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327277908989232,
+        "auprc": 0.4997859370989911,
+        "brier": 0.04375031962990761,
+        "logloss": 0.14432257413864136,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24072
+      },
+      "checkpoint": "hybrid-041.pt",
+      "fit_seconds": 0.16204209998250008,
+      "sha256": "e93d419195fb5c09de4748ca16aa7f34f76d673eb513ef4c1375d6dfbd4d5a42"
+    },
+    "hybrid-042": {
+      "view": "static",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.93271391126369,
+        "auprc": 0.4996135790271289,
+        "brier": 0.04375218227505684,
+        "logloss": 0.14425137639045715,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24133
+      },
+      "checkpoint": "hybrid-042.pt",
+      "fit_seconds": 0.24036489997524768,
+      "sha256": "b8eb26e355dd868eece513657d650b14d294170d98c024cce3dbf429beb126a6"
+    },
+    "hybrid-043": {
+      "view": "static",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327786899058951,
+        "auprc": 0.5001089961279223,
+        "brier": 0.04372994229197502,
+        "logloss": 0.1442403644323349,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24186
+      },
+      "checkpoint": "hybrid-043.pt",
+      "fit_seconds": 0.17025339999236166,
+      "sha256": "a6004197556dcdfdce71a029b0e99a1fe3d9e10ba7cbae87325223e88d303d8d"
+    },
+    "hybrid-044": {
+      "view": "static",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327501561332595,
+        "auprc": 0.5002445725244674,
+        "brier": 0.04373084753751755,
+        "logloss": 0.1442638486623764,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24104
+      },
+      "checkpoint": "hybrid-044.pt",
+      "fit_seconds": 0.1799574000760913,
+      "sha256": "11bec81fe11d96725c672ef43d1fee140ae2969a4aae100eb65cf76501b70020"
+    },
+    "hybrid-045": {
+      "view": "static",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932742131910832,
+        "auprc": 0.49974218218452676,
+        "brier": 0.04374835267663002,
+        "logloss": 0.1442491114139557,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24145
+      },
+      "checkpoint": "hybrid-045.pt",
+      "fit_seconds": 0.18341180006973445,
+      "sha256": "68c168c8a7a7700ffdf7772edae4aefc12366066d180e3bbe510ec71ba1fd79e"
+    },
+    "hybrid-046": {
+      "view": "static",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326497429278372,
+        "auprc": 0.4999168342472548,
+        "brier": 0.043773043900728226,
+        "logloss": 0.1444159895181656,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24136
+      },
+      "checkpoint": "hybrid-046.pt",
+      "fit_seconds": 0.10685139999259263,
+      "sha256": "809bc93ed541d90999f328492a46f3b81ca21b3551c42613323f23729aab5adb"
+    },
+    "hybrid-047": {
+      "view": "static",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328188337476184,
+        "auprc": 0.5001090168467976,
+        "brier": 0.04372875392436981,
+        "logloss": 0.14424806833267212,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24080
+      },
+      "checkpoint": "hybrid-047.pt",
+      "fit_seconds": 0.11967450007796288,
+      "sha256": "c08527068e1f92255e38d308752be11cd9ebf11505174a7c49928c621daae41d"
+    },
+    "hybrid-048": {
+      "view": "static",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932799605535427,
+        "auprc": 0.5001899719900984,
+        "brier": 0.043740008026361465,
+        "logloss": 0.14431659877300262,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24093
+      },
+      "checkpoint": "hybrid-048.pt",
+      "fit_seconds": 0.1914835999486968,
+      "sha256": "e85a878cba1507ecf449f4fd55b764312f0e1778d28f2b1d92ec99e8ec437b2a"
+    },
+    "hybrid-049": {
+      "view": "static",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328180097153064,
+        "auprc": 0.5000090207629742,
+        "brier": 0.043729133903980255,
+        "logloss": 0.14426890015602112,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24127
+      },
+      "checkpoint": "hybrid-049.pt",
+      "fit_seconds": 0.1586509000044316,
+      "sha256": "ed42c0d88afe5255d81d9315414cc42406f0eec56f1a626fd383d06cbd97f0aa"
+    },
+    "hybrid-050": {
+      "view": "static",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327382824688211,
+        "auprc": 0.4998495916062089,
+        "brier": 0.04375605657696724,
+        "logloss": 0.14434167742729187,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24039
+      },
+      "checkpoint": "hybrid-050.pt",
+      "fit_seconds": 0.13501139997970313,
+      "sha256": "0e47c6f5bbc23ce48b1237cb54f271aa8d796570da1be09c17ec1c687afa8aab"
+    },
+    "hybrid-051": {
+      "view": "heavy_early",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.932729247627926,
+        "auprc": 0.4994265095265653,
+        "brier": 0.0437343493103981,
+        "logloss": 0.14431975781917572,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23956
+      },
+      "checkpoint": "hybrid-051.pt",
+      "fit_seconds": 0.10524300008546561,
+      "sha256": "caf58c10ec2870580f928d1f4719408a6c86ac23f5db779482066237b56cc70b"
+    },
+    "hybrid-052": {
+      "view": "heavy_early",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328112498685179,
+        "auprc": 0.4998608080728401,
+        "brier": 0.04372534900903702,
+        "logloss": 0.14416509866714478,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24063
+      },
+      "checkpoint": "hybrid-052.pt",
+      "fit_seconds": 0.14673170004971325,
+      "sha256": "4f093df61b2a3d369dcb2d793405cfafcef531ee1bc8d0fe6b78078249e80ecd"
+    },
+    "hybrid-053": {
+      "view": "heavy_early",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328185253715906,
+        "auprc": 0.49976400596306053,
+        "brier": 0.04373057931661606,
+        "logloss": 0.14423035085201263,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24065
+      },
+      "checkpoint": "hybrid-053.pt",
+      "fit_seconds": 0.17557590000797063,
+      "sha256": "943e79cde611a74e39f8c629053fea1f063ef59c01ca0cb5d64ed4e9016f92d1"
+    },
+    "hybrid-054": {
+      "view": "heavy_early",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328090444201602,
+        "auprc": 0.49966353505695865,
+        "brier": 0.04372694343328476,
+        "logloss": 0.14421257376670837,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24110
+      },
+      "checkpoint": "hybrid-054.pt",
+      "fit_seconds": 0.11012660001870245,
+      "sha256": "3399501c1a42e9482c9d6f3595bb2934760d5160d8bcc2ebc6ce167798ba0f4a"
+    },
+    "hybrid-055": {
+      "view": "heavy_early",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327869278542823,
+        "auprc": 0.49938137571087504,
+        "brier": 0.04373256489634514,
+        "logloss": 0.14417918026447296,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24078
+      },
+      "checkpoint": "hybrid-055.pt",
+      "fit_seconds": 0.12134699989110231,
+      "sha256": "3800d4beffb9e4996ecd19d786a1741e4a433c522605f9cd4f02268b026c9441"
+    },
+    "hybrid-056": {
+      "view": "heavy_early",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327973281665878,
+        "auprc": 0.4997424334693656,
+        "brier": 0.04373853653669357,
+        "logloss": 0.14421474933624268,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24116
+      },
+      "checkpoint": "hybrid-056.pt",
+      "fit_seconds": 0.14924830000381917,
+      "sha256": "73b4d07fca7f52b4f8a053bba5465253a8610aed67ed0ff1af77e1f87403a9cd"
+    },
+    "hybrid-057": {
+      "view": "heavy_early",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328243763741783,
+        "auprc": 0.49963867277040713,
+        "brier": 0.04373818263411522,
+        "logloss": 0.14426521956920624,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24026
+      },
+      "checkpoint": "hybrid-057.pt",
+      "fit_seconds": 0.16495520004536957,
+      "sha256": "e9e347a5c8eb51d62ac1849ad387e73df8cb663be3da0f65d3ef77d7e8004531"
+    },
+    "hybrid-058": {
+      "view": "heavy_early",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327908627866772,
+        "auprc": 0.4998322069605863,
+        "brier": 0.04374213144183159,
+        "logloss": 0.1442774087190628,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24104
+      },
+      "checkpoint": "hybrid-058.pt",
+      "fit_seconds": 0.13688060001004487,
+      "sha256": "bb87b0e32e936a3888218c09d22dc5bf8c288a0b42de51d7336b70f57bf5e441"
+    },
+    "hybrid-059": {
+      "view": "heavy_early",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932819110234376,
+        "auprc": 0.49985584177821424,
+        "brier": 0.04373799264431,
+        "logloss": 0.14424654841423035,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24168
+      },
+      "checkpoint": "hybrid-059.pt",
+      "fit_seconds": 0.12591299996711314,
+      "sha256": "20d48bc96129535925e71b91b8358e12250dfc256be5c649a34240adece50afb"
+    },
+    "hybrid-060": {
+      "view": "heavy_early",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328232843362975,
+        "auprc": 0.49987097004897924,
+        "brier": 0.04373477026820183,
+        "logloss": 0.14419855177402496,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24084
+      },
+      "checkpoint": "hybrid-060.pt",
+      "fit_seconds": 0.12081939994823188,
+      "sha256": "fd44c776c324cfe855972e7b0d5c69a0ccd1672fcbe9fefa8514804f59a0bfbd"
+    },
+    "hybrid-061": {
+      "view": "heavy_early",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327642250686287,
+        "auprc": 0.4993990367143919,
+        "brier": 0.04413202032446861,
+        "logloss": 0.14561285078525543,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24125
+      },
+      "checkpoint": "hybrid-061.pt",
+      "fit_seconds": 0.12492820003535599,
+      "sha256": "fcae13cac5ec3d56fd442d63fce47e59fa36afcfafba5f1604ff208336b5aa35"
+    },
+    "hybrid-062": {
+      "view": "heavy_early",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327949866799603,
+        "auprc": 0.4992789875949703,
+        "brier": 0.04413989931344986,
+        "logloss": 0.14567068219184875,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24073
+      },
+      "checkpoint": "hybrid-062.pt",
+      "fit_seconds": 0.15607320005074143,
+      "sha256": "230010f50ad1f77f9eec9b48b804eb39615479d3a93c65f170cc20cfee946810"
+    },
+    "hybrid-063": {
+      "view": "heavy_early",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328379503473642,
+        "auprc": 0.4998269498856633,
+        "brier": 0.044104211032390594,
+        "logloss": 0.14557375013828278,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24097
+      },
+      "checkpoint": "hybrid-063.pt",
+      "fit_seconds": 0.19993250002153218,
+      "sha256": "2dd455979e3421137470dd28f1dc93eba753a15c05e2ba37101d366c6f68d50a"
+    },
+    "hybrid-064": {
+      "view": "heavy_early",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932806999775144,
+        "auprc": 0.49931015425218583,
+        "brier": 0.04394853860139847,
+        "logloss": 0.14499004185199738,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24143
+      },
+      "checkpoint": "hybrid-064.pt",
+      "fit_seconds": 0.11950090003665537,
+      "sha256": "e924f1be69ebbf419a41617cad7d84b4609ad997dfb98db8bc6664e1c78783cd"
+    },
+    "hybrid-065": {
+      "view": "heavy_early",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932797590404948,
+        "auprc": 0.49914464911739187,
+        "brier": 0.04406155273318291,
+        "logloss": 0.14550144970417023,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24043
+      },
+      "checkpoint": "hybrid-065.pt",
+      "fit_seconds": 0.11893599992617965,
+      "sha256": "5205c422718c9ae0cb17d92ad017750e037f69d840c45723bcbfd67635571dba"
+    },
+    "hybrid-066": {
+      "view": "heavy_early",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326460610741187,
+        "auprc": 0.49784891539026727,
+        "brier": 0.04385111853480339,
+        "logloss": 0.14449696242809296,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24081
+      },
+      "checkpoint": "hybrid-066.pt",
+      "fit_seconds": 0.1982567000668496,
+      "sha256": "7fd879049003850434043bd66721e8abe154bf583102d9dde34264d64e3909a3"
+    },
+    "hybrid-067": {
+      "view": "heavy_early",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328086977091586,
+        "auprc": 0.49957402421941083,
+        "brier": 0.04372263327240944,
+        "logloss": 0.14419211447238922,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24046
+      },
+      "checkpoint": "hybrid-067.pt",
+      "fit_seconds": 0.2844739999854937,
+      "sha256": "6503e1ef49510cad07bb52ce1b40eb618c1dfdabae5b0ee2e9619007f11a17e1"
+    },
+    "hybrid-068": {
+      "view": "heavy_early",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328132829791173,
+        "auprc": 0.4998082065101923,
+        "brier": 0.043732717633247375,
+        "logloss": 0.14422619342803955,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24122
+      },
+      "checkpoint": "hybrid-068.pt",
+      "fit_seconds": 0.2116477000527084,
+      "sha256": "bf32ed542123d7f714e0391165d69fe5da06ecfe05141ecee43dc787e7e2ad8f"
+    },
+    "hybrid-069": {
+      "view": "heavy_early",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328114096541161,
+        "auprc": 0.4997374780168853,
+        "brier": 0.043729159981012344,
+        "logloss": 0.14421670138835907,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24131
+      },
+      "checkpoint": "hybrid-069.pt",
+      "fit_seconds": 0.2119480000110343,
+      "sha256": "6de58e0d7c9a1a71dc38af51282c783c96fe4d838b4502844d16baaa775de221"
+    },
+    "hybrid-070": {
+      "view": "heavy_early",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328062072928546,
+        "auprc": 0.4997728843408358,
+        "brier": 0.043725065886974335,
+        "logloss": 0.14415456354618073,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24088
+      },
+      "checkpoint": "hybrid-070.pt",
+      "fit_seconds": 0.16700199991464615,
+      "sha256": "665818546fe21102d410c30435174d3ce5862f35d49948ac349c0bc1e7887df1"
+    },
+    "hybrid-071": {
+      "view": "heavy_early",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328366720625756,
+        "auprc": 0.49940836865491756,
+        "brier": 0.04373874515295029,
+        "logloss": 0.1442221999168396,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24083
+      },
+      "checkpoint": "hybrid-071.pt",
+      "fit_seconds": 0.12289700005203485,
+      "sha256": "df0909425b9202d725c94b0de08f3df0d5169ace720aa48627fb53c40f7d720d"
+    },
+    "hybrid-072": {
+      "view": "heavy_early",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327922577726249,
+        "auprc": 0.49927939778307046,
+        "brier": 0.04373444989323616,
+        "logloss": 0.1442573219537735,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24062
+      },
+      "checkpoint": "hybrid-072.pt",
+      "fit_seconds": 0.13922439992893487,
+      "sha256": "75561727996700941b3e08c459b1d3c0646685c38cf355a5225aa7de9056475e"
+    },
+    "hybrid-073": {
+      "view": "heavy_early",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328176701285035,
+        "auprc": 0.4997829513241482,
+        "brier": 0.04373573884367943,
+        "logloss": 0.1442512720823288,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24119
+      },
+      "checkpoint": "hybrid-073.pt",
+      "fit_seconds": 0.18079800007399172,
+      "sha256": "81581734467e19a245654301c967ace0dbc0dda1a0570d6c977af7cb64269e0b"
+    },
+    "hybrid-074": {
+      "view": "heavy_early",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328357147059742,
+        "auprc": 0.4996830486119629,
+        "brier": 0.0437312051653862,
+        "logloss": 0.14428503811359406,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24091
+      },
+      "checkpoint": "hybrid-074.pt",
+      "fit_seconds": 0.17532619996927679,
+      "sha256": "50d59ec3dfb61c71941e6ef004a1659bbe44ab989f315f744aacce2a772e9f45"
+    },
+    "hybrid-075": {
+      "view": "heavy_early",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328191329639621,
+        "auprc": 0.49985228607897375,
+        "brier": 0.04373231530189514,
+        "logloss": 0.14422626793384552,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24075
+      },
+      "checkpoint": "hybrid-075.pt",
+      "fit_seconds": 0.14468350005336106,
+      "sha256": "e5c9be29ac5c1a4390a151ce36fa7444442e21a7da10e5e4d739bc720b2eec82"
+    },
+    "hybrid-076": {
+      "view": "heavy_late",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327401978605189,
+        "auprc": 0.49967943097484996,
+        "brier": 0.04373833164572716,
+        "logloss": 0.14426591992378235,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24133
+      },
+      "checkpoint": "hybrid-076.pt",
+      "fit_seconds": 0.1084868999896571,
+      "sha256": "81912fb13467bcc8953cff52dcfa097a5181f1dcbfe83bb539613a352992aadb"
+    },
+    "hybrid-077": {
+      "view": "heavy_late",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327845962058342,
+        "auprc": 0.4998900176981166,
+        "brier": 0.0437438003718853,
+        "logloss": 0.14424949884414673,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24135
+      },
+      "checkpoint": "hybrid-077.pt",
+      "fit_seconds": 0.12385340000037104,
+      "sha256": "a62e76e0dd0ee5e2230057e9154fb206a3352333f9b4526e549a27e8ba48f34e"
+    },
+    "hybrid-078": {
+      "view": "heavy_late",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328147668479245,
+        "auprc": 0.5000613484024146,
+        "brier": 0.043727751821279526,
+        "logloss": 0.14421553909778595,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24083
+      },
+      "checkpoint": "hybrid-078.pt",
+      "fit_seconds": 0.12755400000605732,
+      "sha256": "c49cae410a90cc826834998bd0631cb6233aeccbf3a014101fe4daf55340df91"
+    },
+    "hybrid-079": {
+      "view": "heavy_late",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328062035611314,
+        "auprc": 0.4999598068975944,
+        "brier": 0.04371759667992592,
+        "logloss": 0.14420928061008453,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24102
+      },
+      "checkpoint": "hybrid-079.pt",
+      "fit_seconds": 0.13831449998542666,
+      "sha256": "f5b2de6206ce71e60bc56a49444e1036bcd71950849394c75d157b8f48bf1222"
+    },
+    "hybrid-080": {
+      "view": "heavy_late",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328131289607271,
+        "auprc": 0.5000210146916849,
+        "brier": 0.04371895641088486,
+        "logloss": 0.1441686451435089,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-080.pt",
+      "fit_seconds": 0.11124170001130551,
+      "sha256": "5f4af205f68255c3c97255f48c3326a22e3fb6b4e9f7dbf5d03e2c0306f9077e"
+    },
+    "hybrid-081": {
+      "view": "heavy_late",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327702606218864,
+        "auprc": 0.49956606245407376,
+        "brier": 0.04375582933425903,
+        "logloss": 0.1443544179201126,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24098
+      },
+      "checkpoint": "hybrid-081.pt",
+      "fit_seconds": 0.1746371000772342,
+      "sha256": "2ce83602650a6e41e6818a18cc8da267c5f73a4297a62c4dc39e9b56a4fcf5e9"
+    },
+    "hybrid-082": {
+      "view": "heavy_late",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.932757795648959,
+        "auprc": 0.49975852468681625,
+        "brier": 0.04372681304812431,
+        "logloss": 0.14421917498111725,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24094
+      },
+      "checkpoint": "hybrid-082.pt",
+      "fit_seconds": 0.14746200002264231,
+      "sha256": "d887bae73f18cef735f912b146f047c68700edc4d38efee38e3c04e524485b88"
+    },
+    "hybrid-083": {
+      "view": "heavy_late",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328245514259168,
+        "auprc": 0.500164743088753,
+        "brier": 0.04373534396290779,
+        "logloss": 0.144271582365036,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24099
+      },
+      "checkpoint": "hybrid-083.pt",
+      "fit_seconds": 0.14982779999263585,
+      "sha256": "1b3d9dd6170e11cb7e235bea48186720d31a14a9e35ae008aeb0c3f69d4a3674"
+    },
+    "hybrid-084": {
+      "view": "heavy_late",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328185457264438,
+        "auprc": 0.5001030606904465,
+        "brier": 0.04373324662446976,
+        "logloss": 0.1443021446466446,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24079
+      },
+      "checkpoint": "hybrid-084.pt",
+      "fit_seconds": 0.13240860006771982,
+      "sha256": "2b246f575a8f5f9545603ddad329f4509dcda4bd6061a540ae074bea4c2801a5"
+    },
+    "hybrid-085": {
+      "view": "heavy_late",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328272267321387,
+        "auprc": 0.499977038128392,
+        "brier": 0.04374275356531143,
+        "logloss": 0.14424820244312286,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24045
+      },
+      "checkpoint": "hybrid-085.pt",
+      "fit_seconds": 0.1446992999408394,
+      "sha256": "a719c2279335afa66abdd71b39c024b9af52a286e8ea7a3573c8cf66ab128d14"
+    },
+    "hybrid-086": {
+      "view": "heavy_late",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327882566869568,
+        "auprc": 0.4998755047803973,
+        "brier": 0.043965041637420654,
+        "logloss": 0.14497512578964233,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24079
+      },
+      "checkpoint": "hybrid-086.pt",
+      "fit_seconds": 0.14223949995357543,
+      "sha256": "bcad334fcde2751ae30073c932d3489f7219e0abb6393634ff942f04cd9af25d"
+    },
+    "hybrid-087": {
+      "view": "heavy_late",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328210412314613,
+        "auprc": 0.4998056866059766,
+        "brier": 0.04403940588235855,
+        "logloss": 0.1452399343252182,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24103
+      },
+      "checkpoint": "hybrid-087.pt",
+      "fit_seconds": 0.14026240003295243,
+      "sha256": "9dfa0553590af3ade93383f309cdf0aebb0b899a3a0cf2336adb24c74fdb7425"
+    },
+    "hybrid-088": {
+      "view": "heavy_late",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328307219997016,
+        "auprc": 0.5000831580648764,
+        "brier": 0.044049154967069626,
+        "logloss": 0.14540952444076538,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24121
+      },
+      "checkpoint": "hybrid-088.pt",
+      "fit_seconds": 0.1664231000468135,
+      "sha256": "6f017cabf5ba8d026c063323781b86e619054a267f0ea2982bf1b268833f6142"
+    },
+    "hybrid-089": {
+      "view": "heavy_late",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328214591844496,
+        "auprc": 0.5000136616279818,
+        "brier": 0.043988555669784546,
+        "logloss": 0.14518630504608154,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24131
+      },
+      "checkpoint": "hybrid-089.pt",
+      "fit_seconds": 0.1289256999734789,
+      "sha256": "6b7260af61e556927d6dd0d2d33f5e30c16f095be18f601301ea5f251fbcd0b7"
+    },
+    "hybrid-090": {
+      "view": "heavy_late",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328087048333573,
+        "auprc": 0.49983625940468385,
+        "brier": 0.043996840715408325,
+        "logloss": 0.14531226456165314,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24085
+      },
+      "checkpoint": "hybrid-090.pt",
+      "fit_seconds": 0.14404150005429983,
+      "sha256": "fb177f93c3fe136614eb10895a58bab2e82563dab164e49dd9fdb27f68e3635a"
+    },
+    "hybrid-091": {
+      "view": "heavy_late",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326297710850044,
+        "auprc": 0.49851350456265914,
+        "brier": 0.043817099183797836,
+        "logloss": 0.14458206295967102,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24012
+      },
+      "checkpoint": "hybrid-091.pt",
+      "fit_seconds": 0.21204139990732074,
+      "sha256": "8406de24cd62bb9d81bfd0173468b994a82f0efacf52bc63bf336efcd828a5f2"
+    },
+    "hybrid-092": {
+      "view": "heavy_late",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328029715496714,
+        "auprc": 0.49968088886450235,
+        "brier": 0.04372963309288025,
+        "logloss": 0.14419510960578918,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24123
+      },
+      "checkpoint": "hybrid-092.pt",
+      "fit_seconds": 0.2373549999902025,
+      "sha256": "70c4903a7a28badb96ddd4d202928e7499c84baf0a8fec2176958c230c7db29a"
+    },
+    "hybrid-093": {
+      "view": "heavy_late",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327989175413844,
+        "auprc": 0.5000368266834091,
+        "brier": 0.0437217578291893,
+        "logloss": 0.14421601593494415,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-093.pt",
+      "fit_seconds": 0.21268070000223815,
+      "sha256": "1e47aab299dbd8cea10b9ba9203eea600d4f172db9e96bdd05749ee767355949"
+    },
+    "hybrid-094": {
+      "view": "heavy_late",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328261129824141,
+        "auprc": 0.4998124453656281,
+        "brier": 0.043726444244384766,
+        "logloss": 0.144239142537117,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24068
+      },
+      "checkpoint": "hybrid-094.pt",
+      "fit_seconds": 0.20868699997663498,
+      "sha256": "8f5e0571f22b4a7a8ed367d869c207cfdb0d09d5a47302402ba6d08b757456cd"
+    },
+    "hybrid-095": {
+      "view": "heavy_late",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327946983195383,
+        "auprc": 0.4999386072733457,
+        "brier": 0.04372149705886841,
+        "logloss": 0.14417152106761932,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24124
+      },
+      "checkpoint": "hybrid-095.pt",
+      "fit_seconds": 0.2561596999876201,
+      "sha256": "f54670778a2068b056b70adfed40913eaed060c60befb56c87bb20f0b93e2b8f"
+    },
+    "hybrid-096": {
+      "view": "heavy_late",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328069960434209,
+        "auprc": 0.49991933503362734,
+        "brier": 0.04376399144530296,
+        "logloss": 0.14437104761600494,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24038
+      },
+      "checkpoint": "hybrid-096.pt",
+      "fit_seconds": 0.1780358999967575,
+      "sha256": "5ba9e220d2a19b5853ce41fd4af5b16b1bce1b094706a3bb62eba475d2199d3d"
+    },
+    "hybrid-097": {
+      "view": "heavy_late",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327534224087226,
+        "auprc": 0.49914847804615203,
+        "brier": 0.04375360906124115,
+        "logloss": 0.144313246011734,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24110
+      },
+      "checkpoint": "hybrid-097.pt",
+      "fit_seconds": 0.2160358999390155,
+      "sha256": "0fab0bca17128affd2a704a851980033bfd710ea2d39028e10b731788d99b605"
+    },
+    "hybrid-098": {
+      "view": "heavy_late",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328352370454163,
+        "auprc": 0.5001203103036539,
+        "brier": 0.043727923184633255,
+        "logloss": 0.1442546248435974,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24108
+      },
+      "checkpoint": "hybrid-098.pt",
+      "fit_seconds": 0.1956696999259293,
+      "sha256": "789c5cb39e963ec59718e273541758a693dfa3cdaaa3977bd89e1e86d5581296"
+    },
+    "hybrid-099": {
+      "view": "heavy_late",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932846132319905,
+        "auprc": 0.5002140254297366,
+        "brier": 0.043712519109249115,
+        "logloss": 0.14423978328704834,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24125
+      },
+      "checkpoint": "hybrid-099.pt",
+      "fit_seconds": 0.12718670000322163,
+      "sha256": "8c204451afd2953bc3a77e156e6c649187f9177516ea5fe58a25eeb86f6bcd88"
+    },
+    "hybrid-100": {
+      "view": "heavy_late",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932831425938379,
+        "auprc": 0.49995953566277146,
+        "brier": 0.04372105747461319,
+        "logloss": 0.14423827826976776,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24066
+      },
+      "checkpoint": "hybrid-100.pt",
+      "fit_seconds": 0.11558100010734051,
+      "sha256": "64eb831b182b8e1d6e915ea93d183ccceea0af064367986f4d1c9be3baae8abd"
+    },
+    "hybrid-101": {
+      "view": "heavy_full",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326509414894505,
+        "auprc": 0.4984614661243986,
+        "brier": 0.04378197342157364,
+        "logloss": 0.14435698091983795,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24061
+      },
+      "checkpoint": "hybrid-101.pt",
+      "fit_seconds": 0.10779600008390844,
+      "sha256": "245967ae6e7f37e262d26c6de1858e667d2ce35ee1885d7337201a07d5b48044"
+    },
+    "hybrid-102": {
+      "view": "heavy_full",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327525468107823,
+        "auprc": 0.4992228422244182,
+        "brier": 0.04373842850327492,
+        "logloss": 0.14423054456710815,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24064
+      },
+      "checkpoint": "hybrid-102.pt",
+      "fit_seconds": 0.13316420000046492,
+      "sha256": "578cb9174897320618db54f8da92d5e3849a3a7ca6ee4acf7f2a28fbe98925de"
+    },
+    "hybrid-103": {
+      "view": "heavy_full",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328014510421283,
+        "auprc": 0.49995831644391786,
+        "brier": 0.04371930658817291,
+        "logloss": 0.14424273371696472,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24123
+      },
+      "checkpoint": "hybrid-103.pt",
+      "fit_seconds": 0.14997769996989518,
+      "sha256": "a9724998c0889e715c58cc3f562c5948c3cee9ee8fe5a153a58447a5ded1c08b"
+    },
+    "hybrid-104": {
+      "view": "heavy_full",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328264420525428,
+        "auprc": 0.49975921010259006,
+        "brier": 0.04373149201273918,
+        "logloss": 0.14421840012073517,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24107
+      },
+      "checkpoint": "hybrid-104.pt",
+      "fit_seconds": 0.12487930001225322,
+      "sha256": "9d6787d389611501e6d467bbf93d42c0454edc86b417b42b6e3503b5f4862bac"
+    },
+    "hybrid-105": {
+      "view": "heavy_full",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327979707014575,
+        "auprc": 0.49964184738036793,
+        "brier": 0.04373425990343094,
+        "logloss": 0.1442319005727768,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24097
+      },
+      "checkpoint": "hybrid-105.pt",
+      "fit_seconds": 0.1131545000243932,
+      "sha256": "d2a6f9a42760f60997562d85c5f2f9fe0853d713160d65fa1c48f83daf52b41a"
+    },
+    "hybrid-106": {
+      "view": "heavy_full",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327668237049028,
+        "auprc": 0.49943471594631555,
+        "brier": 0.043766412883996964,
+        "logloss": 0.1444418877363205,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24039
+      },
+      "checkpoint": "hybrid-106.pt",
+      "fit_seconds": 0.1157676000148058,
+      "sha256": "ecf71c68ba3d43a827e153c70a63f73c0e59085c54faeeca53ab0882c378c21e"
+    },
+    "hybrid-107": {
+      "view": "heavy_full",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328218666207636,
+        "auprc": 0.4996929951567597,
+        "brier": 0.04373186081647873,
+        "logloss": 0.1442791223526001,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24129
+      },
+      "checkpoint": "hybrid-107.pt",
+      "fit_seconds": 0.1583083999576047,
+      "sha256": "37cc03b2db5f856a577b85b91a8f9174408e8982832bba08d9b809cf32260349"
+    },
+    "hybrid-108": {
+      "view": "heavy_full",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328147559920027,
+        "auprc": 0.5000589932354637,
+        "brier": 0.04374224692583084,
+        "logloss": 0.14427614212036133,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24105
+      },
+      "checkpoint": "hybrid-108.pt",
+      "fit_seconds": 0.1497323999647051,
+      "sha256": "6638a93cd796d5d65ee9ee9e346cb542851edb875adfff7a797419f73ebc671d"
+    },
+    "hybrid-109": {
+      "view": "heavy_full",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328248601411921,
+        "auprc": 0.4999323299420187,
+        "brier": 0.04373466596007347,
+        "logloss": 0.14426513016223907,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24135
+      },
+      "checkpoint": "hybrid-109.pt",
+      "fit_seconds": 0.14737100002821535,
+      "sha256": "4083bb643409fe383946697b84bae60c2d2dda9514e2b0b7ee57de4da22f0aa8"
+    },
+    "hybrid-110": {
+      "view": "heavy_full",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327981966403294,
+        "auprc": 0.499702567871527,
+        "brier": 0.04374907910823822,
+        "logloss": 0.1442892700433731,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24023
+      },
+      "checkpoint": "hybrid-110.pt",
+      "fit_seconds": 0.11776970000937581,
+      "sha256": "adf79f760db61ae55eb0cfc4ba93174aa3f627441a620aa8fe84324aa78abd08"
+    },
+    "hybrid-111": {
+      "view": "heavy_full",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328332605891586,
+        "auprc": 0.5002526704482855,
+        "brier": 0.044113997370004654,
+        "logloss": 0.14568793773651123,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-111.pt",
+      "fit_seconds": 0.1308287000283599,
+      "sha256": "fc34e8fa974e1400c58c13532a19ab5c8e6b27507ff78ba12e33067d24741b05"
+    },
+    "hybrid-112": {
+      "view": "heavy_full",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328068443997637,
+        "auprc": 0.4997763785407375,
+        "brier": 0.0440935343503952,
+        "logloss": 0.1454690843820572,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24093
+      },
+      "checkpoint": "hybrid-112.pt",
+      "fit_seconds": 0.17399709997698665,
+      "sha256": "bcbad8242809c67184dd08ef763475349c82e82c141eddccecd99936825d437a"
+    },
+    "hybrid-113": {
+      "view": "heavy_full",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328130434703432,
+        "auprc": 0.49984205186384645,
+        "brier": 0.04405314475297928,
+        "logloss": 0.14525578916072845,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24088
+      },
+      "checkpoint": "hybrid-113.pt",
+      "fit_seconds": 0.17207860003691167,
+      "sha256": "183b498431667a390aa5b0db79ac6d1ecf94371108ed315341d93528eaff95bb"
+    },
+    "hybrid-114": {
+      "view": "heavy_full",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328257828945429,
+        "auprc": 0.4999650824420632,
+        "brier": 0.04393788054585457,
+        "logloss": 0.14497916400432587,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24080
+      },
+      "checkpoint": "hybrid-114.pt",
+      "fit_seconds": 0.13618999999016523,
+      "sha256": "30f31b364ea7189cf1f16ceaba3c28d08f56a75a16d19b2fea42ddb25887a090"
+    },
+    "hybrid-115": {
+      "view": "heavy_full",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328364023607689,
+        "auprc": 0.4999730152736434,
+        "brier": 0.044040948152542114,
+        "logloss": 0.1453341543674469,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-115.pt",
+      "fit_seconds": 0.1542473000008613,
+      "sha256": "1a95c600b1ef14448a73d64b056fc9344713acfad8551599273892e4e7cc5500"
+    },
+    "hybrid-116": {
+      "view": "heavy_full",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9325421671887782,
+        "auprc": 0.49821746639363335,
+        "brier": 0.04386817663908005,
+        "logloss": 0.14453868567943573,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24081
+      },
+      "checkpoint": "hybrid-116.pt",
+      "fit_seconds": 0.2264580000191927,
+      "sha256": "3ee7461dd3e38c82115aa8723b2ef39529ea8ac99c8172c61d218cd89b4277fe"
+    },
+    "hybrid-117": {
+      "view": "heavy_full",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.932792163122557,
+        "auprc": 0.4996166777393497,
+        "brier": 0.043723300099372864,
+        "logloss": 0.1441960334777832,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24090
+      },
+      "checkpoint": "hybrid-117.pt",
+      "fit_seconds": 0.2403191999765113,
+      "sha256": "6d331d74477cf59bbd9d9ef244120a7000e3013cd032746dd8aed3295e50c881"
+    },
+    "hybrid-118": {
+      "view": "heavy_full",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328217665427347,
+        "auprc": 0.4999396134817847,
+        "brier": 0.04372302070260048,
+        "logloss": 0.14422623813152313,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24111
+      },
+      "checkpoint": "hybrid-118.pt",
+      "fit_seconds": 0.22266420000232756,
+      "sha256": "8f86162be88a6c2bd7d6e4f3073dde65ad0e757acf673b865a55670f61bdbd71"
+    },
+    "hybrid-119": {
+      "view": "heavy_full",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327851410374083,
+        "auprc": 0.4999063258693815,
+        "brier": 0.04372307285666466,
+        "logloss": 0.1442543864250183,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24132
+      },
+      "checkpoint": "hybrid-119.pt",
+      "fit_seconds": 0.2286832999670878,
+      "sha256": "3ae18c5cc3b93625d76b38f7417812406562a6038f5904e42cb22fe532f2f166"
+    },
+    "hybrid-120": {
+      "view": "heavy_full",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327729267684242,
+        "auprc": 0.4999622770384179,
+        "brier": 0.04372658208012581,
+        "logloss": 0.14420539140701294,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24030
+      },
+      "checkpoint": "hybrid-120.pt",
+      "fit_seconds": 0.20269780000671744,
+      "sha256": "4b78bab843951a520a74924e4996d16a7133cf8dd70c2751ad5a20811991eb3a"
+    },
+    "hybrid-121": {
+      "view": "heavy_full",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327292584838478,
+        "auprc": 0.4996451798928688,
+        "brier": 0.04375777393579483,
+        "logloss": 0.14448077976703644,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23998
+      },
+      "checkpoint": "hybrid-121.pt",
+      "fit_seconds": 0.11116920004133135,
+      "sha256": "cb9c6b18c6fce89bbb01eeb29c097cd020656f67380de269490c61b817940ca1"
+    },
+    "hybrid-122": {
+      "view": "heavy_full",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327986848175617,
+        "auprc": 0.4996771697529633,
+        "brier": 0.04373282566666603,
+        "logloss": 0.14425911009311676,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24106
+      },
+      "checkpoint": "hybrid-122.pt",
+      "fit_seconds": 0.1252016999060288,
+      "sha256": "547e91a007f1b8dbddefa3b530e1b49b8dd856a978c8480d6229f655e9690d12"
+    },
+    "hybrid-123": {
+      "view": "heavy_full",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328289358613225,
+        "auprc": 0.5000614744685923,
+        "brier": 0.043719660490751266,
+        "logloss": 0.14424043893814087,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24091
+      },
+      "checkpoint": "hybrid-123.pt",
+      "fit_seconds": 0.1336937000742182,
+      "sha256": "7023583210b860c78957e218f305e64cce971e538e35fca36b79b4dfdda9b68e"
+    },
+    "hybrid-124": {
+      "view": "heavy_full",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328238349350798,
+        "auprc": 0.4999681650051813,
+        "brier": 0.04372858256101608,
+        "logloss": 0.14425773918628693,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24137
+      },
+      "checkpoint": "hybrid-124.pt",
+      "fit_seconds": 0.1242179999826476,
+      "sha256": "0a0994faa8385c95361e0338f6fea4ca96efaf5ddba60b58be59a1d5f468c31d"
+    },
+    "hybrid-125": {
+      "view": "heavy_full",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328217299039987,
+        "auprc": 0.4998105790643151,
+        "brier": 0.04372269660234451,
+        "logloss": 0.14418883621692657,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24031
+      },
+      "checkpoint": "hybrid-125.pt",
+      "fit_seconds": 0.12987489998340607,
+      "sha256": "92b43017d210c357e4defe167ed6135448fce912cff01ecaadf36c78ad71df05"
+    },
+    "hybrid-126": {
+      "view": "heavy_geometry",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326107966299844,
+        "auprc": 0.49949281058867323,
+        "brier": 0.04376622661948204,
+        "logloss": 0.14432451128959656,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24104
+      },
+      "checkpoint": "hybrid-126.pt",
+      "fit_seconds": 0.14244059997145087,
+      "sha256": "f39f188ed7071ba41e5fad19b79f5f71a0d571abc03cc40ba49a5bce39125042"
+    },
+    "hybrid-127": {
+      "view": "heavy_geometry",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.932738679388461,
+        "auprc": 0.49986156348110194,
+        "brier": 0.043729040771722794,
+        "logloss": 0.14421677589416504,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24034
+      },
+      "checkpoint": "hybrid-127.pt",
+      "fit_seconds": 0.14155860000755638,
+      "sha256": "48d3fd43e22907e3d9f101c97af97277b3daaa2b7362527c6e17b65c9ed9f13b"
+    },
+    "hybrid-128": {
+      "view": "heavy_geometry",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327544099583563,
+        "auprc": 0.5000799333014203,
+        "brier": 0.043737370520830154,
+        "logloss": 0.1442568451166153,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24122
+      },
+      "checkpoint": "hybrid-128.pt",
+      "fit_seconds": 0.15324080002028495,
+      "sha256": "adf2d8f50d912928256eb2fba5d30c0a5ef1f4f6a3d6269002bbf0685e286a7d"
+    },
+    "hybrid-129": {
+      "view": "heavy_geometry",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328026706370899,
+        "auprc": 0.5000968012504557,
+        "brier": 0.04372413828969002,
+        "logloss": 0.14422400295734406,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24068
+      },
+      "checkpoint": "hybrid-129.pt",
+      "fit_seconds": 0.13001670001540333,
+      "sha256": "6978baecb885f565ff9b0c8fcc377fee8567217196ddafeb48ccbc912f5cc8d2"
+    },
+    "hybrid-130": {
+      "view": "heavy_geometry",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327044991795135,
+        "auprc": 0.4998445512327462,
+        "brier": 0.04375365749001503,
+        "logloss": 0.14426366984844208,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24076
+      },
+      "checkpoint": "hybrid-130.pt",
+      "fit_seconds": 0.11775830003898591,
+      "sha256": "9acc4bdf738d2572a5c17dd2a45bcaa35b6a8b6c1cf5ad0a41f9d766497cc2f0"
+    },
+    "hybrid-131": {
+      "view": "heavy_geometry",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9325796872899081,
+        "auprc": 0.49971472688998575,
+        "brier": 0.043776899576187134,
+        "logloss": 0.1444402039051056,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24111
+      },
+      "checkpoint": "hybrid-131.pt",
+      "fit_seconds": 0.21943060006015003,
+      "sha256": "d0a8b9b8741ac49039ca997f2d4366cd3dad2479a7f46b37230a29c0a44e3c65"
+    },
+    "hybrid-132": {
+      "view": "heavy_geometry",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327871381877667,
+        "auprc": 0.49983365844262895,
+        "brier": 0.04374033212661743,
+        "logloss": 0.14427237212657928,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24087
+      },
+      "checkpoint": "hybrid-132.pt",
+      "fit_seconds": 0.19204190000891685,
+      "sha256": "1f8cd5b019d7481e2d25fcc2522685f60a39a24e5c100a727edf17f4e2822522"
+    },
+    "hybrid-133": {
+      "view": "heavy_geometry",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328052611314227,
+        "auprc": 0.5001407849900911,
+        "brier": 0.04374182969331741,
+        "logloss": 0.14436554908752441,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24079
+      },
+      "checkpoint": "hybrid-133.pt",
+      "fit_seconds": 0.14244969992432743,
+      "sha256": "2057b90874f663747eae6b7e764b4285e2d0828dc90c014dbfacee81267a9a1d"
+    },
+    "hybrid-134": {
+      "view": "heavy_geometry",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327316851216116,
+        "auprc": 0.4995939422696276,
+        "brier": 0.04375431314110756,
+        "logloss": 0.14432571828365326,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24112
+      },
+      "checkpoint": "hybrid-134.pt",
+      "fit_seconds": 0.1444238000549376,
+      "sha256": "9280437fc471ccab83c5c6595165d38788930af1c7b7c51ac18122fbdbcb9cdd"
+    },
+    "hybrid-135": {
+      "view": "heavy_geometry",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327860383471921,
+        "auprc": 0.5001804910800531,
+        "brier": 0.04374515265226364,
+        "logloss": 0.144294872879982,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24068
+      },
+      "checkpoint": "hybrid-135.pt",
+      "fit_seconds": 0.1378393000923097,
+      "sha256": "cbfad702e75c17f30eb81624f4624ef5723ba09d40ba74046d49f6ef6a9419f9"
+    },
+    "hybrid-136": {
+      "view": "heavy_geometry",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326944968045907,
+        "auprc": 0.49811265561285273,
+        "brier": 0.04402434825897217,
+        "logloss": 0.14522743225097656,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24090
+      },
+      "checkpoint": "hybrid-136.pt",
+      "fit_seconds": 0.20876159996259958,
+      "sha256": "db75ae4033ae92b477ee364505e5426800e0e27d4dc5149a1410f28b2b2c56af"
+    },
+    "hybrid-137": {
+      "view": "heavy_geometry",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327743105592026,
+        "auprc": 0.49912243053200805,
+        "brier": 0.04402979463338852,
+        "logloss": 0.1454026848077774,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24051
+      },
+      "checkpoint": "hybrid-137.pt",
+      "fit_seconds": 0.18545020010787994,
+      "sha256": "3fcae4fd1213135e9ce80512963bb793d15557478f3d3b5fca3d1420e3c87c53"
+    },
+    "hybrid-138": {
+      "view": "heavy_geometry",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328094844242395,
+        "auprc": 0.4999464099008855,
+        "brier": 0.044047996401786804,
+        "logloss": 0.14540760219097137,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24059
+      },
+      "checkpoint": "hybrid-138.pt",
+      "fit_seconds": 0.20796300005167723,
+      "sha256": "734b95f17cea58f3f160b208db86705e2366198ca9cc773a45f8cbe6db895a4a"
+    },
+    "hybrid-139": {
+      "view": "heavy_geometry",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327714130458319,
+        "auprc": 0.4991377056395787,
+        "brier": 0.043956879526376724,
+        "logloss": 0.14508980512619019,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24081
+      },
+      "checkpoint": "hybrid-139.pt",
+      "fit_seconds": 0.1632111999206245,
+      "sha256": "2caa4bfea547a1bd528cebd67e3f3de57382227b95a8db72382bee1e5e60f626"
+    },
+    "hybrid-140": {
+      "view": "heavy_geometry",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327680402466364,
+        "auprc": 0.4995841820931751,
+        "brier": 0.044064778834581375,
+        "logloss": 0.14554743468761444,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24047
+      },
+      "checkpoint": "hybrid-140.pt",
+      "fit_seconds": 0.17583860002923757,
+      "sha256": "6b0c9025f638d58c06db3b0bbc0c442cdf03fa8d4324a304b698710acb0b6900"
+    },
+    "hybrid-141": {
+      "view": "heavy_geometry",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326465855508393,
+        "auprc": 0.49981301034750275,
+        "brier": 0.043755143880844116,
+        "logloss": 0.14433622360229492,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24087
+      },
+      "checkpoint": "hybrid-141.pt",
+      "fit_seconds": 0.24244109995197505,
+      "sha256": "1cc1061aa1d3906a024ccc924a3045d288d983313b08d266d638a5d644c1643b"
+    },
+    "hybrid-142": {
+      "view": "heavy_geometry",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327203454328254,
+        "auprc": 0.5000644282366009,
+        "brier": 0.04372810199856758,
+        "logloss": 0.1442464143037796,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24141
+      },
+      "checkpoint": "hybrid-142.pt",
+      "fit_seconds": 0.22236540005542338,
+      "sha256": "1041db70b3b0145236652c8f2118afc330ccb452e1b968df1b4e6a05ec592b70"
+    },
+    "hybrid-143": {
+      "view": "heavy_geometry",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327481694995751,
+        "auprc": 0.49967523917100876,
+        "brier": 0.04374609887599945,
+        "logloss": 0.14428608119487762,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24076
+      },
+      "checkpoint": "hybrid-143.pt",
+      "fit_seconds": 0.2557726999511942,
+      "sha256": "5e951756d2e39775810ef76cfeb2e483027a11702e8da004f3961be523dd176a"
+    },
+    "hybrid-144": {
+      "view": "heavy_geometry",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932776429838681,
+        "auprc": 0.4999502196323713,
+        "brier": 0.043731797486543655,
+        "logloss": 0.14425233006477356,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24084
+      },
+      "checkpoint": "hybrid-144.pt",
+      "fit_seconds": 0.25431730004493147,
+      "sha256": "b6f0f7d01713a92d4bd066dc87d2bf69b19483603ed0b4031b4123cf3beaf7be"
+    },
+    "hybrid-145": {
+      "view": "heavy_geometry",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327725040659701,
+        "auprc": 0.5002917071940591,
+        "brier": 0.04372872784733772,
+        "logloss": 0.14422234892845154,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24032
+      },
+      "checkpoint": "hybrid-145.pt",
+      "fit_seconds": 0.22073930001351982,
+      "sha256": "753d675b425058e3ab7e613959f263b9c77c7d59db0cdebe37c445078c0e68e6"
+    },
+    "hybrid-146": {
+      "view": "heavy_geometry",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327020681315316,
+        "auprc": 0.4998184900364801,
+        "brier": 0.043763745576143265,
+        "logloss": 0.14441996812820435,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24038
+      },
+      "checkpoint": "hybrid-146.pt",
+      "fit_seconds": 0.11860889999661595,
+      "sha256": "f6b9f6d79ff87654bedce11feaa97f8c7d9f744e0b2a7cc3e03c846913e27758"
+    },
+    "hybrid-147": {
+      "view": "heavy_geometry",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327311786250114,
+        "auprc": 0.4996949104652713,
+        "brier": 0.04375852644443512,
+        "logloss": 0.14431728422641754,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24031
+      },
+      "checkpoint": "hybrid-147.pt",
+      "fit_seconds": 0.15864009992219508,
+      "sha256": "14b496401d52c1c4ad63f85bec40517a2e312bf7705787360497d075ff324ce2"
+    },
+    "hybrid-148": {
+      "view": "heavy_geometry",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328116657860207,
+        "auprc": 0.5001163355489283,
+        "brier": 0.04373275488615036,
+        "logloss": 0.14428868889808655,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24120
+      },
+      "checkpoint": "hybrid-148.pt",
+      "fit_seconds": 0.1510298999492079,
+      "sha256": "eb17ded962239549213bb46b72b5cb190a8cfd328c67cea2c296200eb87de514"
+    },
+    "hybrid-149": {
+      "view": "heavy_geometry",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328237321430706,
+        "auprc": 0.500336982990694,
+        "brier": 0.04372300207614899,
+        "logloss": 0.14429329335689545,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24084
+      },
+      "checkpoint": "hybrid-149.pt",
+      "fit_seconds": 0.12200670002494007,
+      "sha256": "cec3d2d2ae90b4656706584a866e2f656fa0a96229b61cb713685529de995e8c"
+    },
+    "hybrid-150": {
+      "view": "heavy_geometry",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327141446660082,
+        "auprc": 0.4998811152739889,
+        "brier": 0.043744783848524094,
+        "logloss": 0.1442810446023941,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24069
+      },
+      "checkpoint": "hybrid-150.pt",
+      "fit_seconds": 0.11304630001541227,
+      "sha256": "a7a1e46414a521b5e0190dc0a136e0d06892a68d7c1a3291cd9746840a15dd9d"
+    },
+    "hybrid-151": {
+      "view": "distance_rod",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326559372489509,
+        "auprc": 0.4979778693911919,
+        "brier": 0.0437978096306324,
+        "logloss": 0.1443629264831543,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24127
+      },
+      "checkpoint": "hybrid-151.pt",
+      "fit_seconds": 0.11208170000463724,
+      "sha256": "db887ab8b80697f03eb2a856a9be1074bed86f370822d2fd90a16babebbf0139"
+    },
+    "hybrid-152": {
+      "view": "distance_rod",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327947254593427,
+        "auprc": 0.49970538404193526,
+        "brier": 0.0437123067677021,
+        "logloss": 0.14415870606899261,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24126
+      },
+      "checkpoint": "hybrid-152.pt",
+      "fit_seconds": 0.14311969990376383,
+      "sha256": "a9b7029148ec559ec3657ab10db38aab502a20e3344d435e77324e72efa11d25"
+    },
+    "hybrid-153": {
+      "view": "distance_rod",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327968695038927,
+        "auprc": 0.49999139661940634,
+        "brier": 0.04371447488665581,
+        "logloss": 0.1441594660282135,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24132
+      },
+      "checkpoint": "hybrid-153.pt",
+      "fit_seconds": 0.1300995999481529,
+      "sha256": "ed78d4432caa95090c803b34204337e8daa936dcd2f31c66621870b37d54b4af"
+    },
+    "hybrid-154": {
+      "view": "distance_rod",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328000167034639,
+        "auprc": 0.5000927183890075,
+        "brier": 0.04374360293149948,
+        "logloss": 0.14423170685768127,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24146
+      },
+      "checkpoint": "hybrid-154.pt",
+      "fit_seconds": 0.126539200078696,
+      "sha256": "65aa6b958acb926ae99600a9855ecb5bb8f55ce44ce2ae8c3b067eb137025351"
+    },
+    "hybrid-155": {
+      "view": "distance_rod",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327998494544193,
+        "auprc": 0.49969154271206084,
+        "brier": 0.043724868446588516,
+        "logloss": 0.1441720873117447,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24050
+      },
+      "checkpoint": "hybrid-155.pt",
+      "fit_seconds": 0.12359580001793802,
+      "sha256": "bfb41a1bcc99e133c86a6ba94dcf83aade8b6399d0a61413fe636ef7ae2703d7"
+    },
+    "hybrid-156": {
+      "view": "distance_rod",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328284992497188,
+        "auprc": 0.500151871661036,
+        "brier": 0.04372624680399895,
+        "logloss": 0.14420822262763977,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24095
+      },
+      "checkpoint": "hybrid-156.pt",
+      "fit_seconds": 0.15878329996485263,
+      "sha256": "9d4b720e6011d350bd20ae758fb9a73158377d80a0f8c55f23228b7f9caac3b1"
+    },
+    "hybrid-157": {
+      "view": "distance_rod",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328384704138664,
+        "auprc": 0.49982422940748744,
+        "brier": 0.04371583089232445,
+        "logloss": 0.14420455694198608,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24104
+      },
+      "checkpoint": "hybrid-157.pt",
+      "fit_seconds": 0.14152770000509918,
+      "sha256": "a6b8574ff423c95a1eed134dcb9d0bc368c28000e969efb4d7670fabff6ab4b6"
+    },
+    "hybrid-158": {
+      "view": "distance_rod",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327801205128361,
+        "auprc": 0.49990229946516185,
+        "brier": 0.04374471679329872,
+        "logloss": 0.14424918591976166,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24158
+      },
+      "checkpoint": "hybrid-158.pt",
+      "fit_seconds": 0.16820209997240454,
+      "sha256": "b7e9b30603e546f396fd5210563da9856c05cca5a6f86910997688cf8f069ff9"
+    },
+    "hybrid-159": {
+      "view": "distance_rod",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328220745795149,
+        "auprc": 0.49994571709035035,
+        "brier": 0.04372226446866989,
+        "logloss": 0.14420729875564575,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24103
+      },
+      "checkpoint": "hybrid-159.pt",
+      "fit_seconds": 0.1391685000853613,
+      "sha256": "fd4b1badb27a01bbdb37a7058c20447b3ad14bec9fa660d7038578b79653774a"
+    },
+    "hybrid-160": {
+      "view": "distance_rod",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328221000230815,
+        "auprc": 0.4999597760002444,
+        "brier": 0.04373016208410263,
+        "logloss": 0.14419004321098328,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24115
+      },
+      "checkpoint": "hybrid-160.pt",
+      "fit_seconds": 0.12836670002434403,
+      "sha256": "00e88fcbbcc18b2ec454736100770a897886a8a53d08756bd8afb01565d629b0"
+    },
+    "hybrid-161": {
+      "view": "distance_rod",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328243275225302,
+        "auprc": 0.49939641110966976,
+        "brier": 0.04400934651494026,
+        "logloss": 0.14525723457336426,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-161.pt",
+      "fit_seconds": 0.12768869998399168,
+      "sha256": "0f3ef7d61fa86bdc33f0afc4a6223ecb67557b5a31552c0969f0345c274a2fac"
+    },
+    "hybrid-162": {
+      "view": "distance_rod",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328268766286614,
+        "auprc": 0.49878451458667417,
+        "brier": 0.04404018074274063,
+        "logloss": 0.1454230695962906,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24075
+      },
+      "checkpoint": "hybrid-162.pt",
+      "fit_seconds": 0.16006130003370345,
+      "sha256": "4ed2a1362c92307f50884d6016163668f7cf64666f435bbdda0a3a169ba09d48"
+    },
+    "hybrid-163": {
+      "view": "distance_rod",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328092286315828,
+        "auprc": 0.4991191139484554,
+        "brier": 0.043942082673311234,
+        "logloss": 0.14516375958919525,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24071
+      },
+      "checkpoint": "hybrid-163.pt",
+      "fit_seconds": 0.1394860000582412,
+      "sha256": "6fccd1ec258ad5dc39d85ce7b7b5a690db45b9f3ecd9e9a351d155422739b95f"
+    },
+    "hybrid-164": {
+      "view": "distance_rod",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328267402511441,
+        "auprc": 0.4996359230162689,
+        "brier": 0.04394462704658508,
+        "logloss": 0.1451415866613388,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24085
+      },
+      "checkpoint": "hybrid-164.pt",
+      "fit_seconds": 0.14260799996554852,
+      "sha256": "b15bb61c8a84be6f02b46e686c409370437367d8e4f965f113e6117b3116aa8b"
+    },
+    "hybrid-165": {
+      "view": "distance_rod",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327567276976547,
+        "auprc": 0.49909854382414387,
+        "brier": 0.04404973238706589,
+        "logloss": 0.14565350115299225,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24000
+      },
+      "checkpoint": "hybrid-165.pt",
+      "fit_seconds": 0.19088629994075745,
+      "sha256": "7deddff63a9e918ee5cb2c57f85ce2c1e99e3177930b2e4d48f0620500dd816b"
+    },
+    "hybrid-166": {
+      "view": "distance_rod",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328115100713927,
+        "auprc": 0.49979885797654267,
+        "brier": 0.04374115541577339,
+        "logloss": 0.14421844482421875,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24099
+      },
+      "checkpoint": "hybrid-166.pt",
+      "fit_seconds": 0.1994387999875471,
+      "sha256": "d6380a4710f7c64b828fa967c6514bd83474ce99a126b8059041a05c5bc11db6"
+    },
+    "hybrid-167": {
+      "view": "distance_rod",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328047760074184,
+        "auprc": 0.4996815956095964,
+        "brier": 0.0437181293964386,
+        "logloss": 0.144171342253685,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24133
+      },
+      "checkpoint": "hybrid-167.pt",
+      "fit_seconds": 0.22058890003245324,
+      "sha256": "04ba7e1732bfc6041a6af151eb1fdeef571e2e1cf46ad5c4ab5b1c8684f9e623"
+    },
+    "hybrid-168": {
+      "view": "distance_rod",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327703427197949,
+        "auprc": 0.49994236636115624,
+        "brier": 0.04371948912739754,
+        "logloss": 0.14415910840034485,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24157
+      },
+      "checkpoint": "hybrid-168.pt",
+      "fit_seconds": 0.19214539998210967,
+      "sha256": "f6a89a2683eef6217125f3d03b04a1e35376a66951837f581b290f919ab5f929"
+    },
+    "hybrid-169": {
+      "view": "distance_rod",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932810292172669,
+        "auprc": 0.4997900979513919,
+        "brier": 0.0437130331993103,
+        "logloss": 0.14418214559555054,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24120
+      },
+      "checkpoint": "hybrid-169.pt",
+      "fit_seconds": 0.209423299995251,
+      "sha256": "ab9f0f82957202d1ab2679391befa396f0d045bee16b6b5427c2812eeb9a8601"
+    },
+    "hybrid-170": {
+      "view": "distance_rod",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327570733909136,
+        "auprc": 0.49984999781757833,
+        "brier": 0.04374586418271065,
+        "logloss": 0.1442255824804306,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24108
+      },
+      "checkpoint": "hybrid-170.pt",
+      "fit_seconds": 0.23170819994993508,
+      "sha256": "c8a77b8fc799188f65fa3a73c695ec6d1301702f849c9da3ccd2515ad7e8d5df"
+    },
+    "hybrid-171": {
+      "view": "distance_rod",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327605856208545,
+        "auprc": 0.499689190093955,
+        "brier": 0.04375600069761276,
+        "logloss": 0.14437182247638702,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24068
+      },
+      "checkpoint": "hybrid-171.pt",
+      "fit_seconds": 0.13770239998120815,
+      "sha256": "5a911d7e17536781aad10338be282ffbbe0337596bb7cf3de691e45061ce6273"
+    },
+    "hybrid-172": {
+      "view": "distance_rod",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328163779345648,
+        "auprc": 0.49967403564983526,
+        "brier": 0.04372008517384529,
+        "logloss": 0.14424903690814972,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24100
+      },
+      "checkpoint": "hybrid-172.pt",
+      "fit_seconds": 0.14857089996803552,
+      "sha256": "721b74ad9b3cf3a610e4947d29be9e303cbc70faffe6d866574b27557f01cb69"
+    },
+    "hybrid-173": {
+      "view": "distance_rod",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328378685887033,
+        "auprc": 0.5000733044007705,
+        "brier": 0.043719783425331116,
+        "logloss": 0.1442427635192871,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24115
+      },
+      "checkpoint": "hybrid-173.pt",
+      "fit_seconds": 0.1673693999182433,
+      "sha256": "f3756b7b59123836fdc0a3fc5bf4422a0a5a948f0e140e18e2d69d19a8e91dbb"
+    },
+    "hybrid-174": {
+      "view": "distance_rod",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328070503230299,
+        "auprc": 0.4996080056001998,
+        "brier": 0.04372257739305496,
+        "logloss": 0.144199401140213,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24047
+      },
+      "checkpoint": "hybrid-174.pt",
+      "fit_seconds": 0.1529089999385178,
+      "sha256": "8864d388192a25f798c6cd9bb7457e9cdb2e61a86d9b3ae2f6f94acd6c946b05"
+    },
+    "hybrid-175": {
+      "view": "distance_rod",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328275083076094,
+        "auprc": 0.49997530989899575,
+        "brier": 0.0437379889190197,
+        "logloss": 0.14426548779010773,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24064
+      },
+      "checkpoint": "hybrid-175.pt",
+      "fit_seconds": 0.12796730000991374,
+      "sha256": "5ad2626948ff35b607f655b651b548a9c4eebbb5b60264c4c691550cedecde6c"
+    },
+    "hybrid-176": {
+      "view": "rod_competition",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327750582608145,
+        "auprc": 0.49975393018091896,
+        "brier": 0.043724291026592255,
+        "logloss": 0.1441822350025177,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24105
+      },
+      "checkpoint": "hybrid-176.pt",
+      "fit_seconds": 0.11308989999815822,
+      "sha256": "b93d92ba7620b40a3af2b150716bd98c34e8ea1827df79ea8738a2b80d392074"
+    },
+    "hybrid-177": {
+      "view": "rod_competition",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327720287801451,
+        "auprc": 0.4998045637600011,
+        "brier": 0.04372464865446091,
+        "logloss": 0.14417673647403717,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24169
+      },
+      "checkpoint": "hybrid-177.pt",
+      "fit_seconds": 0.1723477999912575,
+      "sha256": "d1c28335f107be45272b26d6c1b69e5ddd7ab2026a9f951ffed67ec7e6ca92c6"
+    },
+    "hybrid-178": {
+      "view": "rod_competition",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327913451967008,
+        "auprc": 0.49989931792068576,
+        "brier": 0.043717075139284134,
+        "logloss": 0.14417873322963715,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24106
+      },
+      "checkpoint": "hybrid-178.pt",
+      "fit_seconds": 0.14403849991504103,
+      "sha256": "39b5e73da95d457b88d600008c9f027e97833ad5af871421859f489a1270738c"
+    },
+    "hybrid-179": {
+      "view": "rod_competition",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328167093794266,
+        "auprc": 0.4999948107178214,
+        "brier": 0.04371368885040283,
+        "logloss": 0.14416569471359253,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24109
+      },
+      "checkpoint": "hybrid-179.pt",
+      "fit_seconds": 0.11207889998331666,
+      "sha256": "5a3f57499b8591d2d1713d5e8b570b55ad997a8711e0dec663eb2e48f9ac8923"
+    },
+    "hybrid-180": {
+      "view": "rod_competition",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932808004626403,
+        "auprc": 0.4996682214421236,
+        "brier": 0.043719369918107986,
+        "logloss": 0.14415307343006134,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24102
+      },
+      "checkpoint": "hybrid-180.pt",
+      "fit_seconds": 0.1360339999664575,
+      "sha256": "ce4935a5962bc0cd94a34c4d705c367d1435078ff5c03deea5b9e8e054a556f7"
+    },
+    "hybrid-181": {
+      "view": "rod_competition",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.932778422918069,
+        "auprc": 0.499542751808855,
+        "brier": 0.04375173896551132,
+        "logloss": 0.1442687213420868,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24192
+      },
+      "checkpoint": "hybrid-181.pt",
+      "fit_seconds": 0.1369475000537932,
+      "sha256": "327c8578516032d5569181c25d521f7219f21c5c402e37bec5bef7bdb6a33a6b"
+    },
+    "hybrid-182": {
+      "view": "rod_competition",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328096764383561,
+        "auprc": 0.499384077529824,
+        "brier": 0.043722156435251236,
+        "logloss": 0.14421392977237701,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24110
+      },
+      "checkpoint": "hybrid-182.pt",
+      "fit_seconds": 0.1682408000342548,
+      "sha256": "bca5642916692dc55356b5117bdbdb63773bf852904d0b49d0a1c3b51ed93a3f"
+    },
+    "hybrid-183": {
+      "view": "rod_competition",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327850755626299,
+        "auprc": 0.49985912615323835,
+        "brier": 0.04373415559530258,
+        "logloss": 0.14422950148582458,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24151
+      },
+      "checkpoint": "hybrid-183.pt",
+      "fit_seconds": 0.1472684999462217,
+      "sha256": "5a9c759a510dcf8c50291436c57262de38dc177296b4df5a4bd0ee6be44f347a"
+    },
+    "hybrid-184": {
+      "view": "rod_competition",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328170574474184,
+        "auprc": 0.4991979233606894,
+        "brier": 0.04372105002403259,
+        "logloss": 0.1442044973373413,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24146
+      },
+      "checkpoint": "hybrid-184.pt",
+      "fit_seconds": 0.16067280003335327,
+      "sha256": "96dff815638e4d31446d306855b691f7aa510d9976938677aedbab7a5b38e9da"
+    },
+    "hybrid-185": {
+      "view": "rod_competition",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932828034480568,
+        "auprc": 0.49946719285293245,
+        "brier": 0.043727319687604904,
+        "logloss": 0.14420758187770844,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-185.pt",
+      "fit_seconds": 0.1491993999807164,
+      "sha256": "daed6c4aa7bdfce3c673813249a4c1d5637dc53ec0b7298b1f5c261f11eb6680"
+    },
+    "hybrid-186": {
+      "view": "rod_competition",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326795980697009,
+        "auprc": 0.4968206445676848,
+        "brier": 0.04398004338145256,
+        "logloss": 0.14532490074634552,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24035
+      },
+      "checkpoint": "hybrid-186.pt",
+      "fit_seconds": 0.12536399997770786,
+      "sha256": "6012ec732d30827338a010e812e20f0383828ed4983ea0c70493822ab8bf0df0"
+    },
+    "hybrid-187": {
+      "view": "rod_competition",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327249758227087,
+        "auprc": 0.49694051259684924,
+        "brier": 0.04398069530725479,
+        "logloss": 0.14536194503307343,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24074
+      },
+      "checkpoint": "hybrid-187.pt",
+      "fit_seconds": 0.17153569997753948,
+      "sha256": "0f1d559ded496658bd3a46a91021fbbdae5193770f06f79b1960c93a8c10fec9"
+    },
+    "hybrid-188": {
+      "view": "rod_competition",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327486909230677,
+        "auprc": 0.49807544610480964,
+        "brier": 0.044032614678144455,
+        "logloss": 0.145511656999588,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24091
+      },
+      "checkpoint": "hybrid-188.pt",
+      "fit_seconds": 0.15674959996249527,
+      "sha256": "d32a803e78c7ca8cdeddbdc89882ce5287796eb89225a409d241dd10a2d06573"
+    },
+    "hybrid-189": {
+      "view": "rod_competition",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327619666976524,
+        "auprc": 0.4981559945495765,
+        "brier": 0.043978601694107056,
+        "logloss": 0.1453016847372055,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24096
+      },
+      "checkpoint": "hybrid-189.pt",
+      "fit_seconds": 0.15689240000210702,
+      "sha256": "4b2eec618106b473aae802ca205ad6335485b21e655c6cc392b867823969b7eb"
+    },
+    "hybrid-190": {
+      "view": "rod_competition",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327683584608434,
+        "auprc": 0.49877832557860674,
+        "brier": 0.044122468680143356,
+        "logloss": 0.14587336778640747,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24042
+      },
+      "checkpoint": "hybrid-190.pt",
+      "fit_seconds": 0.14637510001193732,
+      "sha256": "0d0b535ffa06f3b391db79e39ed0555508457dbe004b354e385e11e24f8bce0b"
+    },
+    "hybrid-191": {
+      "view": "rod_competition",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327105452494455,
+        "auprc": 0.4993072931953025,
+        "brier": 0.043740902096033096,
+        "logloss": 0.14421643316745758,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24158
+      },
+      "checkpoint": "hybrid-191.pt",
+      "fit_seconds": 0.19747889996506274,
+      "sha256": "d2ad41fb674a6d32ca1cc17c38c97c03e1f65fb240547d335d021d34e289b083"
+    },
+    "hybrid-192": {
+      "view": "rod_competition",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327021244466258,
+        "auprc": 0.4995664499415794,
+        "brier": 0.043759603053331375,
+        "logloss": 0.1442662924528122,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24154
+      },
+      "checkpoint": "hybrid-192.pt",
+      "fit_seconds": 0.2620155999902636,
+      "sha256": "afdac2ddfaa760d147b5bcbb95a18e48d9be5e890e02086440f1ff8ae02be2e8"
+    },
+    "hybrid-193": {
+      "view": "rod_competition",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932780147991888,
+        "auprc": 0.49975902002456224,
+        "brier": 0.04372153803706169,
+        "logloss": 0.14420421421527863,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24093
+      },
+      "checkpoint": "hybrid-193.pt",
+      "fit_seconds": 0.23094090004451573,
+      "sha256": "4f403e90d8e26e85c8e5df7e1fed552b381fe30dd70b4d5c5ba062829931ac91"
+    },
+    "hybrid-194": {
+      "view": "rod_competition",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328172352131375,
+        "auprc": 0.5000001587530931,
+        "brier": 0.04371403530240059,
+        "logloss": 0.14417092502117157,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24127
+      },
+      "checkpoint": "hybrid-194.pt",
+      "fit_seconds": 0.22970780008472502,
+      "sha256": "b063b76a4b9c2de5188a7239a71ff4e48d8ddef05f112b516a040eddc372c75b"
+    },
+    "hybrid-195": {
+      "view": "rod_competition",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327872569244111,
+        "auprc": 0.4999651726971089,
+        "brier": 0.04373183101415634,
+        "logloss": 0.14417004585266113,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24124
+      },
+      "checkpoint": "hybrid-195.pt",
+      "fit_seconds": 0.23877010005526245,
+      "sha256": "1892a2cf360c33d5ae62e05547d2bb058fddc0e817961c144bdc7ddfb592fef3"
+    },
+    "hybrid-196": {
+      "view": "rod_competition",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327814741105822,
+        "auprc": 0.49999337722151593,
+        "brier": 0.043745264410972595,
+        "logloss": 0.14425764977931976,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24091
+      },
+      "checkpoint": "hybrid-196.pt",
+      "fit_seconds": 0.14094359998125583,
+      "sha256": "a4533580503f9e315dc9a0c73aa4fe7c4df5d2d7059c182da9540999b4d981ad"
+    },
+    "hybrid-197": {
+      "view": "rod_competition",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327755488127797,
+        "auprc": 0.4996875525197585,
+        "brier": 0.04378440976142883,
+        "logloss": 0.14437706768512726,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24164
+      },
+      "checkpoint": "hybrid-197.pt",
+      "fit_seconds": 0.15708149992860854,
+      "sha256": "22500cdda25ba5cb829bd531fc76adcf7743b17db49734d0fe0bcbd97d3cfd35"
+    },
+    "hybrid-198": {
+      "view": "rod_competition",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328481460933934,
+        "auprc": 0.5001806065864051,
+        "brier": 0.04370467737317085,
+        "logloss": 0.14417357742786407,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24126
+      },
+      "checkpoint": "hybrid-198.pt",
+      "fit_seconds": 0.18173089995980263,
+      "sha256": "c6b6865737e89a5acff6560dd99ca0525584a80c485388db99341465c74e659c"
+    },
+    "hybrid-199": {
+      "view": "rod_competition",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328493036060524,
+        "auprc": 0.5001030762384561,
+        "brier": 0.043706219643354416,
+        "logloss": 0.14421354234218597,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24080
+      },
+      "checkpoint": "hybrid-199.pt",
+      "fit_seconds": 0.15516780002508312,
+      "sha256": "e83133297e62bf52683c3b45260ae8ad95eda7c43c3b5e6c5363e47453a4a8bf"
+    },
+    "hybrid-200": {
+      "view": "rod_competition",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328211677707994,
+        "auprc": 0.49981484329188036,
+        "brier": 0.04373269900679588,
+        "logloss": 0.1442309319972992,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24059
+      },
+      "checkpoint": "hybrid-200.pt",
+      "fit_seconds": 0.19347259995993227,
+      "sha256": "b001f602ad3646470aa1c243b8245488140209c961a3c2a30da7494d0f64e405"
+    },
+    "hybrid-201": {
+      "view": "heavy_and_rod",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327797337706228,
+        "auprc": 0.4992584100192972,
+        "brier": 0.04372691735625267,
+        "logloss": 0.14417976140975952,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24042
+      },
+      "checkpoint": "hybrid-201.pt",
+      "fit_seconds": 0.16422759997658432,
+      "sha256": "96e4da9f2374c963ab254803c10067b3b8093b77ffc27910b99578ffcd7ad1e6"
+    },
+    "hybrid-202": {
+      "view": "heavy_and_rod",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.932787510342335,
+        "auprc": 0.49961774220371935,
+        "brier": 0.0437302403151989,
+        "logloss": 0.14420773088932037,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24131
+      },
+      "checkpoint": "hybrid-202.pt",
+      "fit_seconds": 0.13734180002938956,
+      "sha256": "0338d2c0b8dbe39018190fc827418d870d8f00be9e61c2c12c5c0f4c598d6647"
+    },
+    "hybrid-203": {
+      "view": "heavy_and_rod",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328255145497265,
+        "auprc": 0.5001734918757658,
+        "brier": 0.0437101274728775,
+        "logloss": 0.14419618248939514,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-203.pt",
+      "fit_seconds": 0.1706712000304833,
+      "sha256": "de25670114c9d891deb0af29b709f4960d8953eeab18d016d9cdb7481cdd2cb2"
+    },
+    "hybrid-204": {
+      "view": "heavy_and_rod",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328090084599194,
+        "auprc": 0.49983822188770577,
+        "brier": 0.04371054843068123,
+        "logloss": 0.14417600631713867,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24096
+      },
+      "checkpoint": "hybrid-204.pt",
+      "fit_seconds": 0.1321252000052482,
+      "sha256": "421123238de00aba1f17b10688a0e9bfcb59e7f68e515a6c73eb419172e5eae3"
+    },
+    "hybrid-205": {
+      "view": "heavy_and_rod",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328064624070163,
+        "auprc": 0.49996920188642185,
+        "brier": 0.04371872544288635,
+        "logloss": 0.14416787028312683,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24026
+      },
+      "checkpoint": "hybrid-205.pt",
+      "fit_seconds": 0.15201060008257627,
+      "sha256": "df4f1601f4e80aa04bab5e13e60f1126cb2b7a4d45b56031382dc3e212437277"
+    },
+    "hybrid-206": {
+      "view": "heavy_and_rod",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328248825315308,
+        "auprc": 0.4994337121995896,
+        "brier": 0.04372313246130943,
+        "logloss": 0.14421944320201874,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23957
+      },
+      "checkpoint": "hybrid-206.pt",
+      "fit_seconds": 0.15559670003131032,
+      "sha256": "8f432ca8957c20e922e3420d13a9f6b03b7ea06bddc04e90386aa449ac0d9177"
+    },
+    "hybrid-207": {
+      "view": "heavy_and_rod",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328366849539825,
+        "auprc": 0.5002959401662669,
+        "brier": 0.04372755438089371,
+        "logloss": 0.1442602574825287,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24072
+      },
+      "checkpoint": "hybrid-207.pt",
+      "fit_seconds": 0.1962608000030741,
+      "sha256": "217d8249b9cdea98daf880a69f43d65bff7cf5a2772e74c016b83326823b83c5"
+    },
+    "hybrid-208": {
+      "view": "heavy_and_rod",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328012837930835,
+        "auprc": 0.5000783646477625,
+        "brier": 0.04371672868728638,
+        "logloss": 0.1441984474658966,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24099
+      },
+      "checkpoint": "hybrid-208.pt",
+      "fit_seconds": 0.18266719998791814,
+      "sha256": "27b198d01601f35f404621d0b2ab14a9e75f986a100626dce6f02def8e07b77f"
+    },
+    "hybrid-209": {
+      "view": "heavy_and_rod",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327939516356688,
+        "auprc": 0.5000941192710882,
+        "brier": 0.04371076822280884,
+        "logloss": 0.14417552947998047,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24083
+      },
+      "checkpoint": "hybrid-209.pt",
+      "fit_seconds": 0.14406630001030862,
+      "sha256": "3f63c1405e8f43ca837f4776d32faed0c41e2d839d63707568563ba9aa45b5d3"
+    },
+    "hybrid-210": {
+      "view": "heavy_and_rod",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327761964363628,
+        "auprc": 0.4998506426672196,
+        "brier": 0.04373333975672722,
+        "logloss": 0.14423637092113495,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24090
+      },
+      "checkpoint": "hybrid-210.pt",
+      "fit_seconds": 0.12268739996943623,
+      "sha256": "a839cabab1b59b5f3772963d96b720635a25c6d7e16aef242a902524b288c91b"
+    },
+    "hybrid-211": {
+      "view": "heavy_and_rod",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327972772794544,
+        "auprc": 0.4991573353988487,
+        "brier": 0.043943241238594055,
+        "logloss": 0.14523348212242126,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24088
+      },
+      "checkpoint": "hybrid-211.pt",
+      "fit_seconds": 0.12789799994789064,
+      "sha256": "a1b02d9a2d1242c140fedf27d799b0424ebf32c65eea113073a2a128349883ea"
+    },
+    "hybrid-212": {
+      "view": "heavy_and_rod",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327512810781531,
+        "auprc": 0.4983660025899328,
+        "brier": 0.04406117647886276,
+        "logloss": 0.14557938277721405,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24034
+      },
+      "checkpoint": "hybrid-212.pt",
+      "fit_seconds": 0.16616160003468394,
+      "sha256": "e38857bd3f5cce020850e47311c9e701165f7c081d04d568c554e778a15bb756"
+    },
+    "hybrid-213": {
+      "view": "heavy_and_rod",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328221926376643,
+        "auprc": 0.4995674470851621,
+        "brier": 0.04393945634365082,
+        "logloss": 0.14515714347362518,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24074
+      },
+      "checkpoint": "hybrid-213.pt",
+      "fit_seconds": 0.14155279996339232,
+      "sha256": "33a8a44e239785dafede186e9806bf3522b96e014a50cedbda478956c6f1a986"
+    },
+    "hybrid-214": {
+      "view": "heavy_and_rod",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328000791250142,
+        "auprc": 0.4991077696398968,
+        "brier": 0.043967243283987045,
+        "logloss": 0.14533714950084686,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24033
+      },
+      "checkpoint": "hybrid-214.pt",
+      "fit_seconds": 0.13282029994297773,
+      "sha256": "6ab6d9abf187fa9cfd75fc5c78e0480f67ec3e7e37a2591b7f9f941812ecf757"
+    },
+    "hybrid-215": {
+      "view": "heavy_and_rod",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327901598657423,
+        "auprc": 0.4992565691885093,
+        "brier": 0.044081445783376694,
+        "logloss": 0.14570008218288422,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24053
+      },
+      "checkpoint": "hybrid-215.pt",
+      "fit_seconds": 0.14265179994981736,
+      "sha256": "964c5d97eba3696997ac6b1653e9cbf2ab5445d95228bf41c6b852f9c7d01350"
+    },
+    "hybrid-216": {
+      "view": "heavy_and_rod",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326834699020505,
+        "auprc": 0.499513237343709,
+        "brier": 0.04376935958862305,
+        "logloss": 0.14434073865413666,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-216.pt",
+      "fit_seconds": 0.21926450007595122,
+      "sha256": "76424dcefdaad11a04b8adb5ee399ab988522d606b2a84ed0f338df091fc5688"
+    },
+    "hybrid-217": {
+      "view": "heavy_and_rod",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327234831334651,
+        "auprc": 0.49987755879444473,
+        "brier": 0.04374634474515915,
+        "logloss": 0.14423975348472595,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24140
+      },
+      "checkpoint": "hybrid-217.pt",
+      "fit_seconds": 0.22068529995158315,
+      "sha256": "e916fd143cacddb9f57a36349f3a5efd784bad3f6c0d3f2238407dc5681fb086"
+    },
+    "hybrid-218": {
+      "view": "heavy_and_rod",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327782973964734,
+        "auprc": 0.5000049867954631,
+        "brier": 0.043715834617614746,
+        "logloss": 0.14417602121829987,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24142
+      },
+      "checkpoint": "hybrid-218.pt",
+      "fit_seconds": 0.21435100003145635,
+      "sha256": "f7c062ce0b248c789f65834fafcc753fd188d54436dcaa006b89da058fac1705"
+    },
+    "hybrid-219": {
+      "view": "heavy_and_rod",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328104770625866,
+        "auprc": 0.49981510296469617,
+        "brier": 0.04371220991015434,
+        "logloss": 0.14418558776378632,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24068
+      },
+      "checkpoint": "hybrid-219.pt",
+      "fit_seconds": 0.2143748999806121,
+      "sha256": "c46e786c73d72e5cafa55525940a90675486b4bc245efd672933868fda34bdba"
+    },
+    "hybrid-220": {
+      "view": "heavy_and_rod",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932719307335306,
+        "auprc": 0.4998433800912445,
+        "brier": 0.043748244643211365,
+        "logloss": 0.14423798024654388,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24078
+      },
+      "checkpoint": "hybrid-220.pt",
+      "fit_seconds": 0.20002770004794002,
+      "sha256": "9a318d7d7a555e4a24f9bac8122763169bcd27b5e7c7e35af29092fef3ccdbf2"
+    },
+    "hybrid-221": {
+      "view": "heavy_and_rod",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327513472314262,
+        "auprc": 0.4997211863848284,
+        "brier": 0.04375859349966049,
+        "logloss": 0.14431174099445343,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24047
+      },
+      "checkpoint": "hybrid-221.pt",
+      "fit_seconds": 0.1378195999423042,
+      "sha256": "98a695028d7e7beb83328fb23d50c9d58226b6acecd7ca7897d8dee2e6db6ca3"
+    },
+    "hybrid-222": {
+      "view": "heavy_and_rod",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327932707658253,
+        "auprc": 0.4996326559226427,
+        "brier": 0.043734800070524216,
+        "logloss": 0.1442478597164154,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24104
+      },
+      "checkpoint": "hybrid-222.pt",
+      "fit_seconds": 0.15564640006050467,
+      "sha256": "1536bb5c7a1f613b4870fde4d4c7f83d828cd0af436948d90df4f30ea433e15e"
+    },
+    "hybrid-223": {
+      "view": "heavy_and_rod",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328118588178796,
+        "auprc": 0.5001200352765941,
+        "brier": 0.04372257739305496,
+        "logloss": 0.14422102272510529,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24091
+      },
+      "checkpoint": "hybrid-223.pt",
+      "fit_seconds": 0.1538700999226421,
+      "sha256": "c328fd3eb008b32e90edb2eb2894b98492d6c16b0bbbc2a8258f6dbd4798bfb4"
+    },
+    "hybrid-224": {
+      "view": "heavy_and_rod",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328267293952224,
+        "auprc": 0.4999803345012229,
+        "brier": 0.043724074959754944,
+        "logloss": 0.14423897862434387,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24066
+      },
+      "checkpoint": "hybrid-224.pt",
+      "fit_seconds": 0.14182589994743466,
+      "sha256": "70aa2d42fd465133cd1ab50fbd9e7b050bc75d3ee73b3df2d427b93c65ff5d71"
+    },
+    "hybrid-225": {
+      "view": "heavy_and_rod",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328449720932654,
+        "auprc": 0.5001488852140011,
+        "brier": 0.043710920959711075,
+        "logloss": 0.14421731233596802,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24114
+      },
+      "checkpoint": "hybrid-225.pt",
+      "fit_seconds": 0.1342704000417143,
+      "sha256": "b767fa7ec3ccfdf80f40fbeee452a06b98cdd6d88276ec72418eb6a0c1fd7306"
+    },
+    "hybrid-226": {
+      "view": "heavy_seeded_rod",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327474116205364,
+        "auprc": 0.49954132852965605,
+        "brier": 0.043727509677410126,
+        "logloss": 0.14420679211616516,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24116
+      },
+      "checkpoint": "hybrid-226.pt",
+      "fit_seconds": 0.10857259994372725,
+      "sha256": "989b95b65b52f549da7b62a63e92b35b9246a18446407007fdb9e3cd8dbb3da2"
+    },
+    "hybrid-227": {
+      "view": "heavy_seeded_rod",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327695777165576,
+        "auprc": 0.4994140687239988,
+        "brier": 0.04372292757034302,
+        "logloss": 0.1441953480243683,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24057
+      },
+      "checkpoint": "hybrid-227.pt",
+      "fit_seconds": 0.19500369997695088,
+      "sha256": "bd39ae5057960b77dc40d6116ff3881472d691311bcbdf71e534488bab343594"
+    },
+    "hybrid-228": {
+      "view": "heavy_seeded_rod",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932767957470233,
+        "auprc": 0.4999062991101261,
+        "brier": 0.043716996908187866,
+        "logloss": 0.14418868720531464,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24091
+      },
+      "checkpoint": "hybrid-228.pt",
+      "fit_seconds": 0.1527494000038132,
+      "sha256": "8c5f508efc703638b3bf33ffe7f1fbab24ae4e22ad73d1f647877783852128cb"
+    },
+    "hybrid-229": {
+      "view": "heavy_seeded_rod",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328345463373933,
+        "auprc": 0.4997569622475959,
+        "brier": 0.043704427778720856,
+        "logloss": 0.1441740244626999,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24078
+      },
+      "checkpoint": "hybrid-229.pt",
+      "fit_seconds": 0.12353310000617057,
+      "sha256": "a2fc076d3d874c171fb6b00a68179419a9499ece18e10421376eb0d48bd512ba"
+    },
+    "hybrid-230": {
+      "view": "heavy_seeded_rod",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327742535656132,
+        "auprc": 0.4997847420314784,
+        "brier": 0.04373612627387047,
+        "logloss": 0.14423532783985138,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24125
+      },
+      "checkpoint": "hybrid-230.pt",
+      "fit_seconds": 0.14046630007214844,
+      "sha256": "05c4b053e12c9bddbc028f105492219db27b68b62522eede69c7b113059f9453"
+    },
+    "hybrid-231": {
+      "view": "heavy_seeded_rod",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327558208889392,
+        "auprc": 0.49971527004497096,
+        "brier": 0.043742142617702484,
+        "logloss": 0.1442633420228958,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24137
+      },
+      "checkpoint": "hybrid-231.pt",
+      "fit_seconds": 0.16811960004270077,
+      "sha256": "4b833538f8a7f4210f4900f5351caf29299b7b06000cb103290c6b4b30af3c1a"
+    },
+    "hybrid-232": {
+      "view": "heavy_seeded_rod",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327816461090925,
+        "auprc": 0.4997543374554196,
+        "brier": 0.04372495785355568,
+        "logloss": 0.14424072206020355,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24082
+      },
+      "checkpoint": "hybrid-232.pt",
+      "fit_seconds": 0.16339589993003756,
+      "sha256": "26da4fac9b16b3d918e036c5673c40cc937fd2281a594c8ec3202b3ceb4f3ef9"
+    },
+    "hybrid-233": {
+      "view": "heavy_seeded_rod",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327947634550688,
+        "auprc": 0.5000351956146352,
+        "brier": 0.04373035207390785,
+        "logloss": 0.1442486047744751,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24110
+      },
+      "checkpoint": "hybrid-233.pt",
+      "fit_seconds": 0.1408485999563709,
+      "sha256": "9064dd4c7d8f57c72a656982d89d604f80febb363a3e5c7e5672229c3756d954"
+    },
+    "hybrid-234": {
+      "view": "heavy_seeded_rod",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932807737638577,
+        "auprc": 0.49973166170103317,
+        "brier": 0.043721795082092285,
+        "logloss": 0.14424176514148712,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24080
+      },
+      "checkpoint": "hybrid-234.pt",
+      "fit_seconds": 0.16204379999544472,
+      "sha256": "434c89409f9b42cecf657b1a38d6cd1aabfeb4e8f0aa025bbaccd82cc846459a"
+    },
+    "hybrid-235": {
+      "view": "heavy_seeded_rod",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327709330105414,
+        "auprc": 0.4993863229729742,
+        "brier": 0.04374350979924202,
+        "logloss": 0.14424920082092285,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24043
+      },
+      "checkpoint": "hybrid-235.pt",
+      "fit_seconds": 0.12817340006586164,
+      "sha256": "e34161da9af6765b915d5d0a11caaac6bfba83425f907e6041a3978334abdcb5"
+    },
+    "hybrid-236": {
+      "view": "heavy_seeded_rod",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328186084872416,
+        "auprc": 0.49883926018627367,
+        "brier": 0.04403332620859146,
+        "logloss": 0.1453571319580078,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24125
+      },
+      "checkpoint": "hybrid-236.pt",
+      "fit_seconds": 0.13178870000410825,
+      "sha256": "e0ec053ed9115c267cc126b4cabdfcfd011e458430ae21a058bb9188dbf6d80c"
+    },
+    "hybrid-237": {
+      "view": "heavy_seeded_rod",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327519212382901,
+        "auprc": 0.4985282856301655,
+        "brier": 0.04402301833033562,
+        "logloss": 0.14548905193805695,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24108
+      },
+      "checkpoint": "hybrid-237.pt",
+      "fit_seconds": 0.16474069992545992,
+      "sha256": "ffdb80ab91e2e15b8ba8d1897ce1758d347b95d674fc8da17d3cbe51912f570e"
+    },
+    "hybrid-238": {
+      "view": "heavy_seeded_rod",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328042617081245,
+        "auprc": 0.49946495538338453,
+        "brier": 0.04393009841442108,
+        "logloss": 0.1451421082019806,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24108
+      },
+      "checkpoint": "hybrid-238.pt",
+      "fit_seconds": 0.146563500049524,
+      "sha256": "1125d424d2f6c226ba977b10ec4409c32445d6d2104cde680c88bb7bd4559eed"
+    },
+    "hybrid-239": {
+      "view": "heavy_seeded_rod",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327793772214421,
+        "auprc": 0.4992237776626151,
+        "brier": 0.043960507959127426,
+        "logloss": 0.14525063335895538,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24073
+      },
+      "checkpoint": "hybrid-239.pt",
+      "fit_seconds": 0.15193859999999404,
+      "sha256": "fc1ecd6cb538051f34d1649b90be9906aff70b653e420191d6b0f02034c0978d"
+    },
+    "hybrid-240": {
+      "view": "heavy_seeded_rod",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327886546243392,
+        "auprc": 0.4989999355925314,
+        "brier": 0.04403986409306526,
+        "logloss": 0.14561089873313904,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24060
+      },
+      "checkpoint": "hybrid-240.pt",
+      "fit_seconds": 0.15170889999717474,
+      "sha256": "0a481daab12a3f7976635f3abfd4f818dbd2788ef0f1cb5f0124ac27ee12830f"
+    },
+    "hybrid-241": {
+      "view": "heavy_seeded_rod",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.932773258891781,
+        "auprc": 0.4995009706802213,
+        "brier": 0.04372355714440346,
+        "logloss": 0.14419050514698029,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23991
+      },
+      "checkpoint": "hybrid-241.pt",
+      "fit_seconds": 0.21764089993666857,
+      "sha256": "75e85c8c73d5be5b334664e030617fd40458d533c65ed7e1aa3bee00eb8cb698"
+    },
+    "hybrid-242": {
+      "view": "heavy_seeded_rod",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327855712033084,
+        "auprc": 0.4999996314176475,
+        "brier": 0.043707311153411865,
+        "logloss": 0.14416742324829102,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24057
+      },
+      "checkpoint": "hybrid-242.pt",
+      "fit_seconds": 0.26193359994795173,
+      "sha256": "559101244731fddb1353a932ea8465a9d257885fd0ea1d170bce5b2a08ed4a01"
+    },
+    "hybrid-243": {
+      "view": "heavy_seeded_rod",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932789458980293,
+        "auprc": 0.49984854840808346,
+        "brier": 0.043724581599235535,
+        "logloss": 0.14420726895332336,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-243.pt",
+      "fit_seconds": 0.2124004999641329,
+      "sha256": "b5e6f7e46d25866d1b55210673f970c63a59d2f6868630bf7efa10df44aff961"
+    },
+    "hybrid-244": {
+      "view": "heavy_seeded_rod",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327778502681954,
+        "auprc": 0.4999464650846908,
+        "brier": 0.04371608793735504,
+        "logloss": 0.14418445527553558,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-244.pt",
+      "fit_seconds": 0.22155859996564686,
+      "sha256": "18ae464a5849fc471d31bbbb5b60534316aa4663f04685930d7ddc007cac0870"
+    },
+    "hybrid-245": {
+      "view": "heavy_seeded_rod",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327847101930127,
+        "auprc": 0.49998587726305144,
+        "brier": 0.04370995610952377,
+        "logloss": 0.1441776603460312,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24087
+      },
+      "checkpoint": "hybrid-245.pt",
+      "fit_seconds": 0.2209838000126183,
+      "sha256": "8c3e2444cf061de140c627fc153420aa6168194b18b7a967c09b7171e697f6db"
+    },
+    "hybrid-246": {
+      "view": "heavy_seeded_rod",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328208519313256,
+        "auprc": 0.49965772486442234,
+        "brier": 0.04374467208981514,
+        "logloss": 0.1442628800868988,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24026
+      },
+      "checkpoint": "hybrid-246.pt",
+      "fit_seconds": 0.11901180003769696,
+      "sha256": "454d85b098c7a292ae9919d144613ee0a5881d18aa07be29dfca33fdfb51b9f9"
+    },
+    "hybrid-247": {
+      "view": "heavy_seeded_rod",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327985423335883,
+        "auprc": 0.49955957892820946,
+        "brier": 0.043727610260248184,
+        "logloss": 0.14423738420009613,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24019
+      },
+      "checkpoint": "hybrid-247.pt",
+      "fit_seconds": 0.14369069994427264,
+      "sha256": "eea87582dd776f29d182c7576016f7d0454b04bf0c6c2c9d08cc9f9b91fce87a"
+    },
+    "hybrid-248": {
+      "view": "heavy_seeded_rod",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328139597779902,
+        "auprc": 0.5001098884954129,
+        "brier": 0.043718673288822174,
+        "logloss": 0.14422066509723663,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24079
+      },
+      "checkpoint": "hybrid-248.pt",
+      "fit_seconds": 0.1376695999642834,
+      "sha256": "8a0a4ef7323700f1968013b4c910f69059bbbc269ded70d62366e67d63b8b6f7"
+    },
+    "hybrid-249": {
+      "view": "heavy_seeded_rod",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.932825103720937,
+        "auprc": 0.5001133103163601,
+        "brier": 0.04371331259608269,
+        "logloss": 0.1442044973373413,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24113
+      },
+      "checkpoint": "hybrid-249.pt",
+      "fit_seconds": 0.14416110003367066,
+      "sha256": "da5dbe8bb52d55c2fbebb9d185ffc5eb477b728d2eae8be9008ce3016549a43c"
+    },
+    "hybrid-250": {
+      "view": "heavy_seeded_rod",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328219778939617,
+        "auprc": 0.49977901326592,
+        "brier": 0.0437217652797699,
+        "logloss": 0.1442020684480667,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24111
+      },
+      "checkpoint": "hybrid-250.pt",
+      "fit_seconds": 0.13395699998363853,
+      "sha256": "9a17124b5a4a85b960cff767b47e3fd079ae3617aeed8de0075cf1ad9bd43e8a"
+    },
+    "hybrid-251": {
+      "view": "heavy_seeded_competition",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9328096747421183,
+        "auprc": 0.49949918142333677,
+        "brier": 0.04373062402009964,
+        "logloss": 0.1442207545042038,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 23977
+      },
+      "checkpoint": "hybrid-251.pt",
+      "fit_seconds": 0.13739030004944652,
+      "sha256": "c70daf9c584d1f8b437d924899bfcfa5f3a0ee63dd8015d36d83ff1c92e0c60d"
+    },
+    "hybrid-252": {
+      "view": "heavy_seeded_competition",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327854321118105,
+        "auprc": 0.49942656756353826,
+        "brier": 0.043716855347156525,
+        "logloss": 0.14416900277137756,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24094
+      },
+      "checkpoint": "hybrid-252.pt",
+      "fit_seconds": 0.15465869999025017,
+      "sha256": "8bffc7c9964faaf1ec8b520a68938559075e836497f105161dbdb6842fdcf363"
+    },
+    "hybrid-253": {
+      "view": "heavy_seeded_competition",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327814978579108,
+        "auprc": 0.4999369654225175,
+        "brier": 0.04371461272239685,
+        "logloss": 0.14416174590587616,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24122
+      },
+      "checkpoint": "hybrid-253.pt",
+      "fit_seconds": 0.13862810004502535,
+      "sha256": "80889bc697edaeecbdffc4cad3330defa53eda6cddc0129225998136d38abb7f"
+    },
+    "hybrid-254": {
+      "view": "heavy_seeded_competition",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327909313146835,
+        "auprc": 0.4997320506449618,
+        "brier": 0.043715983629226685,
+        "logloss": 0.1441783756017685,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24059
+      },
+      "checkpoint": "hybrid-254.pt",
+      "fit_seconds": 0.1338577000424266,
+      "sha256": "e749e8267ddeeae7a2acad5ef89bb7923feda6aa0ece0e9d757f6e2d9f9b1055"
+    },
+    "hybrid-255": {
+      "view": "heavy_seeded_competition",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328576701292633,
+        "auprc": 0.4998828483984636,
+        "brier": 0.04370265081524849,
+        "logloss": 0.14415720105171204,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24076
+      },
+      "checkpoint": "hybrid-255.pt",
+      "fit_seconds": 0.12687679997179657,
+      "sha256": "fa159e755215e3e1746c6cb8ff1def2c520ea2cdc2b0908cfdaaeae1ab703523"
+    },
+    "hybrid-256": {
+      "view": "heavy_seeded_competition",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327760743072431,
+        "auprc": 0.49901178015917796,
+        "brier": 0.0437658354640007,
+        "logloss": 0.14429187774658203,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24148
+      },
+      "checkpoint": "hybrid-256.pt",
+      "fit_seconds": 0.12825980002526194,
+      "sha256": "872050c7a0e5ed747433f04a7a4fa451ff5f67d4fa16e65bca4c1b3cc69f79f3"
+    },
+    "hybrid-257": {
+      "view": "heavy_seeded_competition",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327970503228397,
+        "auprc": 0.500043079890636,
+        "brier": 0.04371275380253792,
+        "logloss": 0.14420124888420105,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24018
+      },
+      "checkpoint": "hybrid-257.pt",
+      "fit_seconds": 0.1463512999471277,
+      "sha256": "a601e55389e4f7e09a67e7daa83e7bef9ac60782f0c3b61fb6a8745907abf98a"
+    },
+    "hybrid-258": {
+      "view": "heavy_seeded_competition",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327468033496695,
+        "auprc": 0.49983806042417733,
+        "brier": 0.043733421713113785,
+        "logloss": 0.1442445069551468,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24102
+      },
+      "checkpoint": "hybrid-258.pt",
+      "fit_seconds": 0.1557054000440985,
+      "sha256": "92f84795a90c5e84593469194da329bf01675d773dda31c2045b9067c363e63a"
+    },
+    "hybrid-259": {
+      "view": "heavy_seeded_competition",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327972474256696,
+        "auprc": 0.49988367661069855,
+        "brier": 0.04371762275695801,
+        "logloss": 0.14420923590660095,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24098
+      },
+      "checkpoint": "hybrid-259.pt",
+      "fit_seconds": 0.12804470001719892,
+      "sha256": "13f3662fe4cf708e6a252246a4b21de9d6bb40e068304ee0cfb267f112d0aa01"
+    },
+    "hybrid-260": {
+      "view": "heavy_seeded_competition",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328244632215524,
+        "auprc": 0.5001104501906568,
+        "brier": 0.04378461837768555,
+        "logloss": 0.14442852139472961,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24087
+      },
+      "checkpoint": "hybrid-260.pt",
+      "fit_seconds": 0.14057509996928275,
+      "sha256": "2417b8447c349f99200f16327ddb2e4a7a4b7672bda1b64c9d0a7378978eb022"
+    },
+    "hybrid-261": {
+      "view": "heavy_seeded_competition",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327417363481826,
+        "auprc": 0.4986327931964972,
+        "brier": 0.04399726167321205,
+        "logloss": 0.14538583159446716,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24031
+      },
+      "checkpoint": "hybrid-261.pt",
+      "fit_seconds": 0.16173669998534024,
+      "sha256": "9c41cce3289dbfa3e0da4484c788fdb2ea086523882b12f808d6ec80da5bca15"
+    },
+    "hybrid-262": {
+      "view": "heavy_seeded_competition",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9326471259721949,
+        "auprc": 0.4962292067977073,
+        "brier": 0.04409770667552948,
+        "logloss": 0.14581334590911865,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24054
+      },
+      "checkpoint": "hybrid-262.pt",
+      "fit_seconds": 0.17572629998903722,
+      "sha256": "2f768b415d470bb84fbbe6caeff90bcdf203dc5a5dece7f09b418e289e2b7b86"
+    },
+    "hybrid-263": {
+      "view": "heavy_seeded_competition",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327491312663945,
+        "auprc": 0.49854584401490665,
+        "brier": 0.04406115785241127,
+        "logloss": 0.14561913907527924,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24092
+      },
+      "checkpoint": "hybrid-263.pt",
+      "fit_seconds": 0.17598149995319545,
+      "sha256": "b4be19f78a77045e302d49b2c29dd116ad4ede96a3a0a4a0cf1bf3791548adbe"
+    },
+    "hybrid-264": {
+      "view": "heavy_seeded_competition",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9326931313331802,
+        "auprc": 0.4991112259190691,
+        "brier": 0.043940819799900055,
+        "logloss": 0.1452324241399765,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24038
+      },
+      "checkpoint": "hybrid-264.pt",
+      "fit_seconds": 0.16932849993463606,
+      "sha256": "79693b3aa83f6fc0097e42eda736663887d611f4e8d8384af9f75551678dae2d"
+    },
+    "hybrid-265": {
+      "view": "heavy_seeded_competition",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327267589078598,
+        "auprc": 0.4977978150563321,
+        "brier": 0.04405941441655159,
+        "logloss": 0.1456649750471115,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24057
+      },
+      "checkpoint": "hybrid-265.pt",
+      "fit_seconds": 0.19117710005957633,
+      "sha256": "d03ca20696c92fb5585e590d719762a6f45863af1d8794e56927897154d8a2d9"
+    },
+    "hybrid-266": {
+      "view": "heavy_seeded_competition",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326321451393969,
+        "auprc": 0.4992629670162245,
+        "brier": 0.04374656081199646,
+        "logloss": 0.14429111778736115,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24199
+      },
+      "checkpoint": "hybrid-266.pt",
+      "fit_seconds": 0.19708359998185188,
+      "sha256": "4cdfca29aefdfa1022ef6ae8c43d67c621aaef35fe79a0280d45e9b8614c657f"
+    },
+    "hybrid-267": {
+      "view": "heavy_seeded_competition",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327633857701765,
+        "auprc": 0.49922616543134185,
+        "brier": 0.04372478649020195,
+        "logloss": 0.1441958099603653,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24120
+      },
+      "checkpoint": "hybrid-267.pt",
+      "fit_seconds": 0.21527329995296896,
+      "sha256": "9e87ec5cd9018b318e0bbbe84ed489d812b3f45257a6184c1293338fcd8a1bf2"
+    },
+    "hybrid-268": {
+      "view": "heavy_seeded_competition",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9326894162332015,
+        "auprc": 0.4996029955464872,
+        "brier": 0.04374442994594574,
+        "logloss": 0.1442478895187378,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24131
+      },
+      "checkpoint": "hybrid-268.pt",
+      "fit_seconds": 0.22266749991104007,
+      "sha256": "64c723fb06c611769da48ed64bddfbd33fb2467b5384f3b6f19415b1a2525224"
+    },
+    "hybrid-269": {
+      "view": "heavy_seeded_competition",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327311470749886,
+        "auprc": 0.49952589554108073,
+        "brier": 0.043737806379795074,
+        "logloss": 0.1442483812570572,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24139
+      },
+      "checkpoint": "hybrid-269.pt",
+      "fit_seconds": 0.22657149995211512,
+      "sha256": "338106d20a816b991e1e116a6bc0848885f9517a5aeb8702fa5a2644420e0cfb"
+    },
+    "hybrid-270": {
+      "view": "heavy_seeded_competition",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327166900404162,
+        "auprc": 0.4996002216069251,
+        "brier": 0.04373304545879364,
+        "logloss": 0.14420609176158905,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24117
+      },
+      "checkpoint": "hybrid-270.pt",
+      "fit_seconds": 0.23959549993742257,
+      "sha256": "364eee7e6ed09c188576a1056bfb5f96aeef0ae791c02c53e0a5180093b85827"
+    },
+    "hybrid-271": {
+      "view": "heavy_seeded_competition",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.932700304383491,
+        "auprc": 0.49940615675015393,
+        "brier": 0.04378975182771683,
+        "logloss": 0.1443777084350586,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24058
+      },
+      "checkpoint": "hybrid-271.pt",
+      "fit_seconds": 0.14723659993615001,
+      "sha256": "0499e2e4f444fa7579ad0a6ef93cc0890a7fb71be23fe16b3ca1897dd6968b98"
+    },
+    "hybrid-272": {
+      "view": "heavy_seeded_competition",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9328016359320459,
+        "auprc": 0.4992739618692853,
+        "brier": 0.043738558888435364,
+        "logloss": 0.14428654313087463,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24050
+      },
+      "checkpoint": "hybrid-272.pt",
+      "fit_seconds": 0.13678419997449964,
+      "sha256": "1783c9333cc3c2d7589e15373eb815c5b994cdfe9206f1c771de96928aed85bf"
+    },
+    "hybrid-273": {
+      "view": "heavy_seeded_competition",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328231985066661,
+        "auprc": 0.500162953840977,
+        "brier": 0.04370436817407608,
+        "logloss": 0.14418990910053253,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-273.pt",
+      "fit_seconds": 0.1679038000293076,
+      "sha256": "f5037e752c10e3e3af22e1abc191fca7fa4151346ae1f9627a0d55eff02d5743"
+    },
+    "hybrid-274": {
+      "view": "heavy_seeded_competition",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328265553612264,
+        "auprc": 0.49975299410280394,
+        "brier": 0.0437217578291893,
+        "logloss": 0.14425836503505707,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24079
+      },
+      "checkpoint": "hybrid-274.pt",
+      "fit_seconds": 0.14954590005800128,
+      "sha256": "b6fbebd4b028ad2b396825db046cdad1ad54601f89b183260e0ab09ff72b04b5"
+    },
+    "hybrid-275": {
+      "view": "heavy_seeded_competition",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327950782768003,
+        "auprc": 0.5000286868976564,
+        "brier": 0.04372421279549599,
+        "logloss": 0.1442628800868988,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24097
+      },
+      "checkpoint": "hybrid-275.pt",
+      "fit_seconds": 0.13935150008182973,
+      "sha256": "1530749644b3baafaba860012b147bb2501196f91292af630add4fb5b8f79b17"
+    },
+    "hybrid-276": {
+      "view": "all",
+      "loss": "binary",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327218143747402,
+        "auprc": 0.4997112005670013,
+        "brier": 0.043738387525081635,
+        "logloss": 0.14418962597846985,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24087
+      },
+      "checkpoint": "hybrid-276.pt",
+      "fit_seconds": 0.14210189995355904,
+      "sha256": "4e9683c1ad0aaf866640df632109dbe5a4fbc1c055859063808c066c37248800"
+    },
+    "hybrid-277": {
+      "view": "all",
+      "loss": "binary",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9326141514490595,
+        "auprc": 0.4987487706899107,
+        "brier": 0.04382701963186264,
+        "logloss": 0.14443819224834442,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24191
+      },
+      "checkpoint": "hybrid-277.pt",
+      "fit_seconds": 0.1591296000406146,
+      "sha256": "e67945a667e1109a72f0ed0350d709280bca7632205f07e27e3cc65f2e0c931c"
+    },
+    "hybrid-278": {
+      "view": "all",
+      "loss": "binary",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.932714756668598,
+        "auprc": 0.4998884965700154,
+        "brier": 0.0437297560274601,
+        "logloss": 0.14419957995414734,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24103
+      },
+      "checkpoint": "hybrid-278.pt",
+      "fit_seconds": 0.15347150003071874,
+      "sha256": "9ef1aecda3346161cd47ce81eaed841fcd5b2c80483a6aa3e64b0b3f82276a41"
+    },
+    "hybrid-279": {
+      "view": "all",
+      "loss": "binary",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327386681932917,
+        "auprc": 0.49961642670190193,
+        "brier": 0.04372105747461319,
+        "logloss": 0.14418864250183105,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24084
+      },
+      "checkpoint": "hybrid-279.pt",
+      "fit_seconds": 0.16595699999015778,
+      "sha256": "d2efc8ed74cb534b1e3665d576314c3ec23e461046d26e35a92742763cab24a8"
+    },
+    "hybrid-280": {
+      "view": "all",
+      "loss": "binary",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327312332438676,
+        "auprc": 0.4991349927836303,
+        "brier": 0.04373910650610924,
+        "logloss": 0.14421023428440094,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24119
+      },
+      "checkpoint": "hybrid-280.pt",
+      "fit_seconds": 0.17968860000837594,
+      "sha256": "bc54c98498d74624534e03be6223533f2aa92940cf3d8de0a6deeefd5c9c6524"
+    },
+    "hybrid-281": {
+      "view": "all",
+      "loss": "brier",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326556499062714,
+        "auprc": 0.49754585699175163,
+        "brier": 0.043792255222797394,
+        "logloss": 0.1444079428911209,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24074
+      },
+      "checkpoint": "hybrid-281.pt",
+      "fit_seconds": 0.148072800016962,
+      "sha256": "b8961e5d8a8d135f95e06930c36cede479c1291aec5925b332536fdd270f9dca"
+    },
+    "hybrid-282": {
+      "view": "all",
+      "loss": "brier",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327305042008712,
+        "auprc": 0.49919642629030814,
+        "brier": 0.043740544468164444,
+        "logloss": 0.14425206184387207,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24101
+      },
+      "checkpoint": "hybrid-282.pt",
+      "fit_seconds": 0.19062000000849366,
+      "sha256": "2fb2d569cfd74084bca41a8e1c228c655a5d9f3c503daed8148a23a8480d885c"
+    },
+    "hybrid-283": {
+      "view": "all",
+      "loss": "brier",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327791000561894,
+        "auprc": 0.49940257048740433,
+        "brier": 0.04372341185808182,
+        "logloss": 0.14421726763248444,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24116
+      },
+      "checkpoint": "hybrid-283.pt",
+      "fit_seconds": 0.15067239990457892,
+      "sha256": "e76c16417c84e32da7f95d92351771ced187cb6229463c7c91df4b4ae49df12b"
+    },
+    "hybrid-284": {
+      "view": "all",
+      "loss": "brier",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327547186736317,
+        "auprc": 0.4995382869374843,
+        "brier": 0.043730199337005615,
+        "logloss": 0.14422675967216492,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24135
+      },
+      "checkpoint": "hybrid-284.pt",
+      "fit_seconds": 0.19516420003492385,
+      "sha256": "77a92e4cd07dd1c5d8bb564ca61ee6a1d6956b12081b9627dca8de2a9ed6480a"
+    },
+    "hybrid-285": {
+      "view": "all",
+      "loss": "brier",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327614452741598,
+        "auprc": 0.4991680043863858,
+        "brier": 0.04373207315802574,
+        "logloss": 0.14423713088035583,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24019
+      },
+      "checkpoint": "hybrid-285.pt",
+      "fit_seconds": 0.1463905000127852,
+      "sha256": "2f6e69b2ced2f6e5c830f78d819877453989ba778f650be335ced3d54a1bdeb4"
+    },
+    "hybrid-286": {
+      "view": "all",
+      "loss": "focal",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9327196126581057,
+        "auprc": 0.49957164266026716,
+        "brier": 0.04428919777274132,
+        "logloss": 0.14626279473304749,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-286.pt",
+      "fit_seconds": 0.1688097999431193,
+      "sha256": "6339a9ef91a27ccb34ea1ec3c4d7e39afe3d2eff8a503fa10a4410b08e27b538"
+    },
+    "hybrid-287": {
+      "view": "all",
+      "loss": "focal",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327355518652479,
+        "auprc": 0.4971888026497575,
+        "brier": 0.04409187287092209,
+        "logloss": 0.14577873051166534,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24083
+      },
+      "checkpoint": "hybrid-287.pt",
+      "fit_seconds": 0.18740950000938028,
+      "sha256": "4727ab30d36e7cbd7d6db386d65279154cc305b6e76da7afe1a473aa61ff74a4"
+    },
+    "hybrid-288": {
+      "view": "all",
+      "loss": "focal",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9326402188919675,
+        "auprc": 0.4981750284550805,
+        "brier": 0.044131189584732056,
+        "logloss": 0.14609788358211517,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24076
+      },
+      "checkpoint": "hybrid-288.pt",
+      "fit_seconds": 0.22210759995505214,
+      "sha256": "f4795711443e8f0fae89a7419c01de7e67c640c16bf26cf4bacb4d0ceb8190d7"
+    },
+    "hybrid-289": {
+      "view": "all",
+      "loss": "focal",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9326779951250017,
+        "auprc": 0.49733822579960113,
+        "brier": 0.04404684156179428,
+        "logloss": 0.14571130275726318,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24099
+      },
+      "checkpoint": "hybrid-289.pt",
+      "fit_seconds": 0.14192570000886917,
+      "sha256": "71aa7d7e11767c11fd3a9a3472c7a249dbd094d59d74b90258c5347f4dde16dc"
+    },
+    "hybrid-290": {
+      "view": "all",
+      "loss": "focal",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9327004461889694,
+        "auprc": 0.4967599312687606,
+        "brier": 0.04412311315536499,
+        "logloss": 0.14604569971561432,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24052
+      },
+      "checkpoint": "hybrid-290.pt",
+      "fit_seconds": 0.1844547000946477,
+      "sha256": "6a12d0d162624649273f6927789337119bfa055f2a879f8c616306e9d5f5b9d5"
+    },
+    "hybrid-291": {
+      "view": "all",
+      "loss": "pairwise",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.9326281070757451,
+        "auprc": 0.49953474720386587,
+        "brier": 0.043760377913713455,
+        "logloss": 0.14426951110363007,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24088
+      },
+      "checkpoint": "hybrid-291.pt",
+      "fit_seconds": 0.22836359997745603,
+      "sha256": "6a4d8ecae2e165d076acbc8be233000a1d552813715b18c3b5404da7aba24cff"
+    },
+    "hybrid-292": {
+      "view": "all",
+      "loss": "pairwise",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327095831433784,
+        "auprc": 0.49905163578366263,
+        "brier": 0.04374139755964279,
+        "logloss": 0.14423373341560364,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24123
+      },
+      "checkpoint": "hybrid-292.pt",
+      "fit_seconds": 0.2428949000313878,
+      "sha256": "abe864ea137959a24c52e5fa924645ca5798c05f7fe643b6201a199f3dbb6477"
+    },
+    "hybrid-293": {
+      "view": "all",
+      "loss": "pairwise",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9327635852477392,
+        "auprc": 0.4996993862119153,
+        "brier": 0.043725427240133286,
+        "logloss": 0.14418870210647583,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24105
+      },
+      "checkpoint": "hybrid-293.pt",
+      "fit_seconds": 0.2527851000195369,
+      "sha256": "dac69fd8eb7dd7f87b04a19305338439b670e1e44407fa8528c93958db8c4dfe"
+    },
+    "hybrid-294": {
+      "view": "all",
+      "loss": "pairwise",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9327184568416845,
+        "auprc": 0.4992595695553744,
+        "brier": 0.04374842718243599,
+        "logloss": 0.14425136148929596,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24109
+      },
+      "checkpoint": "hybrid-294.pt",
+      "fit_seconds": 0.2527285000542179,
+      "sha256": "2ed72f3efab8bc0e61cc058e916fac221e9ef05248fce5a183c56fdb3427fdd8"
+    },
+    "hybrid-295": {
+      "view": "all",
+      "loss": "pairwise",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.932757654521976,
+        "auprc": 0.49974850604648735,
+        "brier": 0.043729279190301895,
+        "logloss": 0.14419421553611755,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24081
+      },
+      "checkpoint": "hybrid-295.pt",
+      "fit_seconds": 0.25078919995576143,
+      "sha256": "4a014e71adefba105dc700c4340c87467f3c31f1b4872c52a459e4e221f25e17"
+    },
+    "hybrid-296": {
+      "view": "all",
+      "loss": "local",
+      "architecture": "additive",
+      "metrics": {
+        "auc": 0.932758062636785,
+        "auprc": 0.4988414624428078,
+        "brier": 0.04374759644269943,
+        "logloss": 0.14427410066127777,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24089
+      },
+      "checkpoint": "hybrid-296.pt",
+      "fit_seconds": 0.1520907999947667,
+      "sha256": "608d69ed852332ead0b8f39f0e34d99913d643e4eac22b161ceac357fae5a1b1"
+    },
+    "hybrid-297": {
+      "view": "all",
+      "loss": "local",
+      "architecture": "lowrank",
+      "metrics": {
+        "auc": 0.9327397103617816,
+        "auprc": 0.49886438729460486,
+        "brier": 0.043780069798231125,
+        "logloss": 0.14437994360923767,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24119
+      },
+      "checkpoint": "hybrid-297.pt",
+      "fit_seconds": 0.17264410003554076,
+      "sha256": "5e437a2c5c595214e50fa4e8a86af4532b53ecc0054672f39c262ca4cf83b20d"
+    },
+    "hybrid-298": {
+      "view": "all",
+      "loss": "local",
+      "architecture": "gated",
+      "metrics": {
+        "auc": 0.9328182383681586,
+        "auprc": 0.4998578764537894,
+        "brier": 0.04371103271842003,
+        "logloss": 0.1441943496465683,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24069
+      },
+      "checkpoint": "hybrid-298.pt",
+      "fit_seconds": 0.18466829997487366,
+      "sha256": "a8b43a28ec3d763052fee5ea7468abd5243fff4698add67c3ee8cbace67a2405"
+    },
+    "hybrid-299": {
+      "view": "all",
+      "loss": "local",
+      "architecture": "experts",
+      "metrics": {
+        "auc": 0.9328020840780664,
+        "auprc": 0.49950436395673203,
+        "brier": 0.04372728615999222,
+        "logloss": 0.1442268341779709,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24082
+      },
+      "checkpoint": "hybrid-299.pt",
+      "fit_seconds": 0.1731657999334857,
+      "sha256": "e2780dd138dc9ae11c7d5cdab908f8fbecac983658933ceff37d17d8c3a9bb6c"
+    },
+    "hybrid-300": {
+      "view": "all",
+      "loss": "local",
+      "architecture": "residual",
+      "metrics": {
+        "auc": 0.9328007671190564,
+        "auprc": 0.4994723994120869,
+        "brier": 0.04372766241431236,
+        "logloss": 0.14422479271888733,
+        "rows": 153212,
+        "positives": 10314,
+        "r80": 24055
+      },
+      "checkpoint": "hybrid-300.pt",
+      "fit_seconds": 0.14511479996144772,
+      "sha256": "504d68b67eda7bab42efed41e634f40796b171f52048202beb937527d1385573"
+    }
+  }
+}
