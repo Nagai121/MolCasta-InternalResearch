@@ -1,0 +1,48 @@
+{
+  "proteins": [
+    "2oxl_B",
+    "4h4n_A",
+    "1vbw_A",
+    "1j2l_A"
+  ],
+  "rows_8a": 103951,
+  "positive_8a": 2451,
+  "rod": {
+    "expanded": 15957210,
+    "eligible_positives": 2513,
+    "retained_positives": 2451
+  },
+  "baseline_6a_candidates": 38193,
+  "baseline_6a_positive": 2311,
+  "primary": "combined-multiscale",
+  "secondary": "combined-multiscale",
+  "results": {
+    "combined-multiscale": {
+      "fixed_6a": {
+        "auc": 0.9087559610204619,
+        "auprc": 0.39977445318595234,
+        "brier": 0.04561726748943329,
+        "logloss": 0.15485341846942902,
+        "rows": 38193,
+        "positives": 2311,
+        "r80_conditioned": 7362
+      },
+      "screened": {
+        "auc": 0.8845509539961196,
+        "auprc": 0.3851905168085168,
+        "brier": 0.048858392983675,
+        "logloss": 0.17154909670352936,
+        "rows": 38193,
+        "positives": 2438,
+        "r80_conditioned": 8541
+      },
+      "selection": {
+        "positive_recall": 0.9701551929964186,
+        "retained_positives": 2438,
+        "gained_outside": 128,
+        "lost_inside": 1
+      },
+      "all8_r80": 8720
+    }
+  }
+}
