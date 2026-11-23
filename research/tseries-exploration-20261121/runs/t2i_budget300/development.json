@@ -1,0 +1,3913 @@
+{
+  "baseline": {
+    "auc": 0.9362696664676863,
+    "auprc": 0.5032690122539618,
+    "brier": 0.0418470647660531,
+    "logloss": 0.13994023553401594,
+    "rows": 3088,
+    "positives": 202,
+    "r80": 458
+  },
+  "trial": {
+    "100/1/basic/logloss": {
+      "metrics": {
+        "auc": 0.9371993852191872,
+        "auprc": 0.5154818672601809,
+        "brier": 0.041385192424058914,
+        "logloss": 0.13796333968639374,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-basic-logloss.pt"
+    },
+    "100/1/basic/brier_joint": {
+      "metrics": {
+        "auc": 0.9372508456666873,
+        "auprc": 0.5153028654776173,
+        "brier": 0.041344206780195236,
+        "logloss": 0.13783253729343414,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-basic-brier_joint.pt"
+    },
+    "100/1/basic/rank_joint": {
+      "metrics": {
+        "auc": 0.9372216847464373,
+        "auprc": 0.5149768170055368,
+        "brier": 0.041379109025001526,
+        "logloss": 0.13788118958473206,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-basic-rank_joint.pt"
+    },
+    "100/1/basic/temperature": {
+      "metrics": {
+        "auc": 0.9373623433029374,
+        "auprc": 0.5165972212707316,
+        "brier": 0.04130028188228607,
+        "logloss": 0.13782760500907898,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-basic-temperature.pt"
+    },
+    "100/1/basic/gated": {
+      "metrics": {
+        "auc": 0.9372559917114373,
+        "auprc": 0.515374160576222,
+        "brier": 0.041371989995241165,
+        "logloss": 0.13790220022201538,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-basic-gated.pt"
+    },
+    "100/1/basic/shrink": {
+      "metrics": {
+        "auc": 0.9369472290264369,
+        "auprc": 0.5109405622957889,
+        "brier": 0.04158637672662735,
+        "logloss": 0.13896778225898743,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-basic-shrink.pt"
+    },
+    "100/1/mean/logloss": {
+      "metrics": {
+        "auc": 0.9372456996219373,
+        "auprc": 0.510644906666147,
+        "brier": 0.04150572791695595,
+        "logloss": 0.13808880746364594,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-mean-logloss.pt"
+    },
+    "100/1/mean/brier_joint": {
+      "metrics": {
+        "auc": 0.9374343879294375,
+        "auprc": 0.5109043019312732,
+        "brier": 0.04148717597126961,
+        "logloss": 0.13797546923160553,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-mean-brier_joint.pt"
+    },
+    "100/1/mean/rank_joint": {
+      "metrics": {
+        "auc": 0.9374669795461875,
+        "auprc": 0.510570826305141,
+        "brier": 0.04148631915450096,
+        "logloss": 0.13792434334754944,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-mean-rank_joint.pt"
+    },
+    "100/1/mean/temperature": {
+      "metrics": {
+        "auc": 0.9374223804916875,
+        "auprc": 0.5112184424501237,
+        "brier": 0.041523341089487076,
+        "logloss": 0.13810855150222778,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-mean-temperature.pt"
+    },
+    "100/1/mean/gated": {
+      "metrics": {
+        "auc": 0.9369472290264369,
+        "auprc": 0.5095289846625483,
+        "brier": 0.041559673845767975,
+        "logloss": 0.13833728432655334,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-mean-gated.pt"
+    },
+    "100/1/mean/shrink": {
+      "metrics": {
+        "auc": 0.9368974839271869,
+        "auprc": 0.5082671667545743,
+        "brier": 0.04166756197810173,
+        "logloss": 0.1391669511795044,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-mean-shrink.pt"
+    },
+    "100/1/occupancy/logloss": {
+      "metrics": {
+        "auc": 0.9373760660889374,
+        "auprc": 0.5176789807250629,
+        "brier": 0.04126530885696411,
+        "logloss": 0.13780564069747925,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-occupancy-logloss.pt"
+    },
+    "100/1/occupancy/brier_joint": {
+      "metrics": {
+        "auc": 0.9375853385754377,
+        "auprc": 0.5185055935808649,
+        "brier": 0.04119695723056793,
+        "logloss": 0.13754089176654816,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-occupancy-brier_joint.pt"
+    },
+    "100/1/occupancy/rank_joint": {
+      "metrics": {
+        "auc": 0.9375476009139376,
+        "auprc": 0.5179202289858027,
+        "brier": 0.04119940102100372,
+        "logloss": 0.13756777346134186,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-occupancy-rank_joint.pt"
+    },
+    "100/1/occupancy/temperature": {
+      "metrics": {
+        "auc": 0.9376831134256877,
+        "auprc": 0.5191626733546071,
+        "brier": 0.04117019847035408,
+        "logloss": 0.1375369131565094,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-occupancy-temperature.pt"
+    },
+    "100/1/occupancy/gated": {
+      "metrics": {
+        "auc": 0.9374721255909375,
+        "auprc": 0.5185904335067227,
+        "brier": 0.041212860494852066,
+        "logloss": 0.13769392669200897,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-occupancy-gated.pt"
+    },
+    "100/1/occupancy/shrink": {
+      "metrics": {
+        "auc": 0.9367654021119368,
+        "auprc": 0.5113469364123817,
+        "brier": 0.0415959469974041,
+        "logloss": 0.13909943401813507,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-occupancy-shrink.pt"
+    },
+    "100/1/agreement/logloss": {
+      "metrics": {
+        "auc": 0.9367774095496868,
+        "auprc": 0.5164203108893435,
+        "brier": 0.04141904041171074,
+        "logloss": 0.13816773891448975,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-agreement-logloss.pt"
+    },
+    "100/1/agreement/brier_joint": {
+      "metrics": {
+        "auc": 0.9368974839271869,
+        "auprc": 0.5159646544901616,
+        "brier": 0.04139048233628273,
+        "logloss": 0.1380593627691269,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-agreement-brier_joint.pt"
+    },
+    "100/1/agreement/rank_joint": {
+      "metrics": {
+        "auc": 0.9367774095496867,
+        "auprc": 0.5173986215802394,
+        "brier": 0.04138142988085747,
+        "logloss": 0.13810545206069946,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-agreement-rank_joint.pt"
+    },
+    "100/1/agreement/temperature": {
+      "metrics": {
+        "auc": 0.9370072662151869,
+        "auprc": 0.5165456109394748,
+        "brier": 0.041379962116479874,
+        "logloss": 0.13805916905403137,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-agreement-temperature.pt"
+    },
+    "100/1/agreement/gated": {
+      "metrics": {
+        "auc": 0.9365192496380615,
+        "auprc": 0.5144204497111559,
+        "brier": 0.041515227407217026,
+        "logloss": 0.13848310708999634,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-agreement-gated.pt"
+    },
+    "100/1/agreement/shrink": {
+      "metrics": {
+        "auc": 0.9365767138044365,
+        "auprc": 0.5144881972949412,
+        "brier": 0.04147224873304367,
+        "logloss": 0.13876186311244965,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 461
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-agreement-shrink.pt"
+    },
+    "100/1/weighted/logloss": {
+      "metrics": {
+        "auc": 0.9372319768359373,
+        "auprc": 0.5173509907271123,
+        "brier": 0.04137449711561203,
+        "logloss": 0.13789954781532288,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-weighted-logloss.pt"
+    },
+    "100/1/weighted/brier_joint": {
+      "metrics": {
+        "auc": 0.9371702242989371,
+        "auprc": 0.5165560359226088,
+        "brier": 0.04136233776807785,
+        "logloss": 0.13786868751049042,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-weighted-brier_joint.pt"
+    },
+    "100/1/weighted/rank_joint": {
+      "metrics": {
+        "auc": 0.937055295966187,
+        "auprc": 0.515857009237262,
+        "brier": 0.04143005609512329,
+        "logloss": 0.13801145553588867,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-weighted-rank_joint.pt"
+    },
+    "100/1/weighted/temperature": {
+      "metrics": {
+        "auc": 0.9372731451939372,
+        "auprc": 0.519266783148762,
+        "brier": 0.04130503162741661,
+        "logloss": 0.13787519931793213,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-weighted-temperature.pt"
+    },
+    "100/1/weighted/gated": {
+      "metrics": {
+        "auc": 0.9369849666879371,
+        "auprc": 0.5150625474951848,
+        "brier": 0.04151923581957817,
+        "logloss": 0.13828158378601074,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-weighted-gated.pt"
+    },
+    "100/1/weighted/shrink": {
+      "metrics": {
+        "auc": 0.9370587266626871,
+        "auprc": 0.5133654192828891,
+        "brier": 0.04159320518374443,
+        "logloss": 0.13895829021930695,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-weighted-shrink.pt"
+    },
+    "100/1/tail/logloss": {
+      "metrics": {
+        "auc": 0.937971291931688,
+        "auprc": 0.518847464941173,
+        "brier": 0.041265808045864105,
+        "logloss": 0.13745532929897308,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-tail-logloss.pt"
+    },
+    "100/1/tail/brier_joint": {
+      "metrics": {
+        "auc": 0.937945561707938,
+        "auprc": 0.5180886937742107,
+        "brier": 0.04125738516449928,
+        "logloss": 0.13741934299468994,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-tail-brier_joint.pt"
+    },
+    "100/1/tail/rank_joint": {
+      "metrics": {
+        "auc": 0.9378563635989379,
+        "auprc": 0.5168866683735972,
+        "brier": 0.041341632604599,
+        "logloss": 0.1376207172870636,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-tail-rank_joint.pt"
+    },
+    "100/1/tail/temperature": {
+      "metrics": {
+        "auc": 0.9378049031514378,
+        "auprc": 0.5192174072001486,
+        "brier": 0.04125399515032768,
+        "logloss": 0.13763023912906647,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-tail-temperature.pt"
+    },
+    "100/1/tail/gated": {
+      "metrics": {
+        "auc": 0.9375561776551875,
+        "auprc": 0.5194184237205289,
+        "brier": 0.04130659997463226,
+        "logloss": 0.13792186975479126,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-tail-gated.pt"
+    },
+    "100/1/tail/shrink": {
+      "metrics": {
+        "auc": 0.937082741538187,
+        "auprc": 0.5114574716642972,
+        "brier": 0.04159005731344223,
+        "logloss": 0.13894161581993103,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-tail-shrink.pt"
+    },
+    "100/1/endpoint/logloss": {
+      "metrics": {
+        "auc": 0.9378100491961878,
+        "auprc": 0.5176929550996278,
+        "brier": 0.04123687371611595,
+        "logloss": 0.1373591423034668,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-endpoint-logloss.pt"
+    },
+    "100/1/endpoint/brier_joint": {
+      "metrics": {
+        "auc": 0.9378597942954379,
+        "auprc": 0.517780962990583,
+        "brier": 0.04122902825474739,
+        "logloss": 0.13733235001564026,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-endpoint-brier_joint.pt"
+    },
+    "100/1/endpoint/rank_joint": {
+      "metrics": {
+        "auc": 0.9377723115346878,
+        "auprc": 0.5172682944906031,
+        "brier": 0.041265953332185745,
+        "logloss": 0.1374005526304245,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-endpoint-rank_joint.pt"
+    },
+    "100/1/endpoint/temperature": {
+      "metrics": {
+        "auc": 0.9377036976046877,
+        "auprc": 0.5186095219180347,
+        "brier": 0.04121780022978783,
+        "logloss": 0.13751982152462006,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-endpoint-temperature.pt"
+    },
+    "100/1/endpoint/gated": {
+      "metrics": {
+        "auc": 0.9377654501416878,
+        "auprc": 0.517899305313329,
+        "brier": 0.04135081544518471,
+        "logloss": 0.13774435222148895,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-endpoint-gated.pt"
+    },
+    "100/1/endpoint/shrink": {
+      "metrics": {
+        "auc": 0.9367945630321869,
+        "auprc": 0.5105361381683685,
+        "brier": 0.04159506410360336,
+        "logloss": 0.13900192081928253,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-endpoint-shrink.pt"
+    },
+    "100/1/context/logloss": {
+      "metrics": {
+        "auc": 0.937950707752688,
+        "auprc": 0.5215036627990373,
+        "brier": 0.04115477576851845,
+        "logloss": 0.13731686770915985,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-context-logloss.pt"
+    },
+    "100/1/context/brier_joint": {
+      "metrics": {
+        "auc": 0.9377877496689379,
+        "auprc": 0.5208627563706224,
+        "brier": 0.04118426516652107,
+        "logloss": 0.13743241131305695,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-context-brier_joint.pt"
+    },
+    "100/1/context/rank_joint": {
+      "metrics": {
+        "auc": 0.9376831134256878,
+        "auprc": 0.5185585869105676,
+        "brier": 0.04123172536492348,
+        "logloss": 0.13752630352973938,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-context-rank_joint.pt"
+    },
+    "100/1/context/temperature": {
+      "metrics": {
+        "auc": 0.937899247305188,
+        "auprc": 0.5213367492046326,
+        "brier": 0.041152648627758026,
+        "logloss": 0.13734830915927887,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-context-temperature.pt"
+    },
+    "100/1/context/gated": {
+      "metrics": {
+        "auc": 0.9376333683264375,
+        "auprc": 0.5178293716544657,
+        "brier": 0.04129019007086754,
+        "logloss": 0.13763649761676788,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 412
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-context-gated.pt"
+    },
+    "100/1/context/shrink": {
+      "metrics": {
+        "auc": 0.9377139896941877,
+        "auprc": 0.5155081330006499,
+        "brier": 0.041370976716279984,
+        "logloss": 0.13826285302639008,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-context-shrink.pt"
+    },
+    "100/1/competition/logloss": {
+      "metrics": {
+        "auc": 0.9366899267889366,
+        "auprc": 0.5127717959281809,
+        "brier": 0.041522689163684845,
+        "logloss": 0.1381380409002304,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-competition-logloss.pt"
+    },
+    "100/1/competition/brier_joint": {
+      "metrics": {
+        "auc": 0.9365183919639364,
+        "auprc": 0.511912505598593,
+        "brier": 0.04152938351035118,
+        "logloss": 0.13823364675045013,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-competition-brier_joint.pt"
+    },
+    "100/1/competition/rank_joint": {
+      "metrics": {
+        "auc": 0.9368803304446868,
+        "auprc": 0.5121286838216534,
+        "brier": 0.04148474708199501,
+        "logloss": 0.13790223002433777,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-competition-rank_joint.pt"
+    },
+    "100/1/competition/temperature": {
+      "metrics": {
+        "auc": 0.9370347117871869,
+        "auprc": 0.513925695799378,
+        "brier": 0.041410382837057114,
+        "logloss": 0.13791108131408691,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-competition-temperature.pt"
+    },
+    "100/1/competition/gated": {
+      "metrics": {
+        "auc": 0.9362559436816862,
+        "auprc": 0.5053815067734558,
+        "brier": 0.04162485525012016,
+        "logloss": 0.1386311948299408,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-competition-gated.pt"
+    },
+    "100/1/competition/shrink": {
+      "metrics": {
+        "auc": 0.9373983656161874,
+        "auprc": 0.5146555729151802,
+        "brier": 0.041414182633161545,
+        "logloss": 0.13838623464107513,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-competition-shrink.pt"
+    },
+    "100/1/combined/logloss": {
+      "metrics": {
+        "auc": 0.936906060668437,
+        "auprc": 0.5129995581125161,
+        "brier": 0.04161272943019867,
+        "logloss": 0.13823431730270386,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-combined-logloss.pt"
+    },
+    "100/1/combined/brier_joint": {
+      "metrics": {
+        "auc": 0.9368563155691868,
+        "auprc": 0.5120871926127416,
+        "brier": 0.04164090007543564,
+        "logloss": 0.13830791413784027,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-combined-brier_joint.pt"
+    },
+    "100/1/combined/rank_joint": {
+      "metrics": {
+        "auc": 0.9369009146236867,
+        "auprc": 0.510710842136146,
+        "brier": 0.041639938950538635,
+        "logloss": 0.1382722407579422,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-combined-rank_joint.pt"
+    },
+    "100/1/combined/temperature": {
+      "metrics": {
+        "auc": 0.9371290559409372,
+        "auprc": 0.5141748050182721,
+        "brier": 0.04159596934914589,
+        "logloss": 0.13817574083805084,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-combined-temperature.pt"
+    },
+    "100/1/combined/gated": {
+      "metrics": {
+        "auc": 0.9368597462656869,
+        "auprc": 0.5047472831052531,
+        "brier": 0.04177432507276535,
+        "logloss": 0.1388058066368103,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-combined-gated.pt"
+    },
+    "100/1/combined/shrink": {
+      "metrics": {
+        "auc": 0.9372439842736873,
+        "auprc": 0.5168254019074067,
+        "brier": 0.04137396812438965,
+        "logloss": 0.13831759989261627,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.316452033403847,
+      "checkpoint": "100-1-combined-shrink.pt"
+    },
+    "50/2/basic/logloss": {
+      "metrics": {
+        "auc": 0.9372697144974372,
+        "auprc": 0.5098797950096511,
+        "brier": 0.0413418710231781,
+        "logloss": 0.13793495297431946,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-basic-logloss.pt"
+    },
+    "50/2/basic/brier_joint": {
+      "metrics": {
+        "auc": 0.9373194595966874,
+        "auprc": 0.5107356036932929,
+        "brier": 0.041287291795015335,
+        "logloss": 0.1377788782119751,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-basic-brier_joint.pt"
+    },
+    "50/2/basic/rank_joint": {
+      "metrics": {
+        "auc": 0.9372439842736873,
+        "auprc": 0.509718073256153,
+        "brier": 0.04134761914610863,
+        "logloss": 0.13789959251880646,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-basic-rank_joint.pt"
+    },
+    "50/2/basic/temperature": {
+      "metrics": {
+        "auc": 0.9375270167349375,
+        "auprc": 0.5128332053849917,
+        "brier": 0.04123622924089432,
+        "logloss": 0.13772012293338776,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-basic-temperature.pt"
+    },
+    "50/2/basic/gated": {
+      "metrics": {
+        "auc": 0.9373966502679373,
+        "auprc": 0.5120159339072261,
+        "brier": 0.041318073868751526,
+        "logloss": 0.13794061541557312,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-basic-gated.pt"
+    },
+    "50/2/basic/shrink": {
+      "metrics": {
+        "auc": 0.9371410633786872,
+        "auprc": 0.508480819681272,
+        "brier": 0.04152228683233261,
+        "logloss": 0.1388644278049469,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-basic-shrink.pt"
+    },
+    "50/2/mean/logloss": {
+      "metrics": {
+        "auc": 0.9368889071859369,
+        "auprc": 0.5006903662394363,
+        "brier": 0.041609689593315125,
+        "logloss": 0.13836851716041565,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-mean-logloss.pt"
+    },
+    "50/2/mean/brier_joint": {
+      "metrics": {
+        "auc": 0.937003835518687,
+        "auprc": 0.500663583864223,
+        "brier": 0.0415894016623497,
+        "logloss": 0.13823482394218445,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-mean-brier_joint.pt"
+    },
+    "50/2/mean/rank_joint": {
+      "metrics": {
+        "auc": 0.9373194595966874,
+        "auprc": 0.5013254513250432,
+        "brier": 0.04156194627285004,
+        "logloss": 0.1380433440208435,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-mean-rank_joint.pt"
+    },
+    "50/2/mean/temperature": {
+      "metrics": {
+        "auc": 0.9371427787269372,
+        "auprc": 0.5029822754602408,
+        "brier": 0.04160444065928459,
+        "logloss": 0.13828733563423157,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-mean-temperature.pt"
+    },
+    "50/2/mean/gated": {
+      "metrics": {
+        "auc": 0.9372731451939373,
+        "auprc": 0.5035656359201673,
+        "brier": 0.041555359959602356,
+        "logloss": 0.13828611373901367,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-mean-gated.pt"
+    },
+    "50/2/mean/shrink": {
+      "metrics": {
+        "auc": 0.9365732831079366,
+        "auprc": 0.504433234480756,
+        "brier": 0.041735149919986725,
+        "logloss": 0.13938657939434052,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-mean-shrink.pt"
+    },
+    "50/2/occupancy/logloss": {
+      "metrics": {
+        "auc": 0.9378066184996878,
+        "auprc": 0.5132999653900954,
+        "brier": 0.04116547852754593,
+        "logloss": 0.13751846551895142,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-occupancy-logloss.pt"
+    },
+    "50/2/occupancy/brier_joint": {
+      "metrics": {
+        "auc": 0.9380073142449379,
+        "auprc": 0.5141778208152502,
+        "brier": 0.04109055548906326,
+        "logloss": 0.1372341364622116,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-occupancy-brier_joint.pt"
+    },
+    "50/2/occupancy/rank_joint": {
+      "metrics": {
+        "auc": 0.938057059344188,
+        "auprc": 0.5142765799363959,
+        "brier": 0.041073448956012726,
+        "logloss": 0.1372150331735611,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-occupancy-rank_joint.pt"
+    },
+    "50/2/occupancy/temperature": {
+      "metrics": {
+        "auc": 0.9381033737469382,
+        "auprc": 0.5152944969457297,
+        "brier": 0.041070304811000824,
+        "logloss": 0.13727037608623505,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-occupancy-temperature.pt"
+    },
+    "50/2/occupancy/gated": {
+      "metrics": {
+        "auc": 0.938096512353938,
+        "auprc": 0.5155927506266964,
+        "brier": 0.04108235612511635,
+        "logloss": 0.13735204935073853,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-occupancy-gated.pt"
+    },
+    "50/2/occupancy/shrink": {
+      "metrics": {
+        "auc": 0.9371444940751871,
+        "auprc": 0.5084609681914033,
+        "brier": 0.04148868843913078,
+        "logloss": 0.13883163034915924,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-occupancy-shrink.pt"
+    },
+    "50/2/agreement/logloss": {
+      "metrics": {
+        "auc": 0.938055343995938,
+        "auprc": 0.5102786571191517,
+        "brier": 0.041320402175188065,
+        "logloss": 0.13758258521556854,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-agreement-logloss.pt"
+    },
+    "50/2/agreement/brier_joint": {
+      "metrics": {
+        "auc": 0.9381119504881882,
+        "auprc": 0.5107098785341657,
+        "brier": 0.04128552973270416,
+        "logloss": 0.13747885823249817,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-agreement-brier_joint.pt"
+    },
+    "50/2/agreement/rank_joint": {
+      "metrics": {
+        "auc": 0.9377603040969378,
+        "auprc": 0.5064288184935131,
+        "brier": 0.04141215234994888,
+        "logloss": 0.1378294974565506,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-agreement-rank_joint.pt"
+    },
+    "50/2/agreement/temperature": {
+      "metrics": {
+        "auc": 0.9383486685466883,
+        "auprc": 0.5120226327645087,
+        "brier": 0.04123718664050102,
+        "logloss": 0.13734951615333557,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-agreement-temperature.pt"
+    },
+    "50/2/agreement/gated": {
+      "metrics": {
+        "auc": 0.9366762040029367,
+        "auprc": 0.4944970125238673,
+        "brier": 0.04192956164479256,
+        "logloss": 0.13924403488636017,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-agreement-gated.pt"
+    },
+    "50/2/agreement/shrink": {
+      "metrics": {
+        "auc": 0.9373743507406873,
+        "auprc": 0.5082081298334924,
+        "brier": 0.041478946805000305,
+        "logloss": 0.1386139690876007,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-agreement-shrink.pt"
+    },
+    "50/2/weighted/logloss": {
+      "metrics": {
+        "auc": 0.9374378186259374,
+        "auprc": 0.5092118116738044,
+        "brier": 0.041333917528390884,
+        "logloss": 0.13786715269088745,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-weighted-logloss.pt"
+    },
+    "50/2/weighted/brier_joint": {
+      "metrics": {
+        "auc": 0.9374035116609374,
+        "auprc": 0.5093640552543819,
+        "brier": 0.04130427911877632,
+        "logloss": 0.13779477775096893,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-weighted-brier_joint.pt"
+    },
+    "50/2/weighted/rank_joint": {
+      "metrics": {
+        "auc": 0.9373451898204374,
+        "auprc": 0.5099028049181946,
+        "brier": 0.04132471978664398,
+        "logloss": 0.1378314048051834,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-weighted-rank_joint.pt"
+    },
+    "50/2/weighted/temperature": {
+      "metrics": {
+        "auc": 0.9375441702174375,
+        "auprc": 0.5117565978136926,
+        "brier": 0.04127012938261032,
+        "logloss": 0.13781102001667023,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-weighted-temperature.pt"
+    },
+    "50/2/weighted/gated": {
+      "metrics": {
+        "auc": 0.9373777814371874,
+        "auprc": 0.509147501558523,
+        "brier": 0.04139678180217743,
+        "logloss": 0.13806726038455963,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-weighted-gated.pt"
+    },
+    "50/2/weighted/shrink": {
+      "metrics": {
+        "auc": 0.9372456996219373,
+        "auprc": 0.5077425394438646,
+        "brier": 0.04153655469417572,
+        "logloss": 0.13884350657463074,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-weighted-shrink.pt"
+    },
+    "50/2/tail/logloss": {
+      "metrics": {
+        "auc": 0.9378186259374378,
+        "auprc": 0.511840884730523,
+        "brier": 0.041268691420555115,
+        "logloss": 0.13766008615493774,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 451
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-tail-logloss.pt"
+    },
+    "50/2/tail/brier_joint": {
+      "metrics": {
+        "auc": 0.9379198314841879,
+        "auprc": 0.5126010230534808,
+        "brier": 0.04122993350028992,
+        "logloss": 0.13752995431423187,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-tail-brier_joint.pt"
+    },
+    "50/2/tail/rank_joint": {
+      "metrics": {
+        "auc": 0.9379524231009378,
+        "auprc": 0.5132903282039813,
+        "brier": 0.04132519289851189,
+        "logloss": 0.13768059015274048,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-tail-rank_joint.pt"
+    },
+    "50/2/tail/temperature": {
+      "metrics": {
+        "auc": 0.937871801733188,
+        "auprc": 0.5156927694897692,
+        "brier": 0.041206128895282745,
+        "logloss": 0.13764263689517975,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-tail-temperature.pt"
+    },
+    "50/2/tail/gated": {
+      "metrics": {
+        "auc": 0.9379335542701879,
+        "auprc": 0.5129558610438714,
+        "brier": 0.041269451379776,
+        "logloss": 0.1377483606338501,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-tail-gated.pt"
+    },
+    "50/2/tail/shrink": {
+      "metrics": {
+        "auc": 0.9372679991491872,
+        "auprc": 0.5092279865284701,
+        "brier": 0.04151409491896629,
+        "logloss": 0.13881343603134155,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-tail-shrink.pt"
+    },
+    "50/2/endpoint/logloss": {
+      "metrics": {
+        "auc": 0.9365321147499365,
+        "auprc": 0.5040644502512907,
+        "brier": 0.04172277823090553,
+        "logloss": 0.13880422711372375,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-endpoint-logloss.pt"
+    },
+    "50/2/endpoint/brier_joint": {
+      "metrics": {
+        "auc": 0.9365389761429365,
+        "auprc": 0.5047074351371907,
+        "brier": 0.041737787425518036,
+        "logloss": 0.1389017552137375,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-endpoint-brier_joint.pt"
+    },
+    "50/2/endpoint/rank_joint": {
+      "metrics": {
+        "auc": 0.9366093054211865,
+        "auprc": 0.504692118835449,
+        "brier": 0.04162682220339775,
+        "logloss": 0.13867321610450745,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-endpoint-rank_joint.pt"
+    },
+    "50/2/endpoint/temperature": {
+      "metrics": {
+        "auc": 0.9369506597229368,
+        "auprc": 0.5072401064081083,
+        "brier": 0.04157012328505516,
+        "logloss": 0.13850383460521698,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-endpoint-temperature.pt"
+    },
+    "50/2/endpoint/gated": {
+      "metrics": {
+        "auc": 0.9357996610471858,
+        "auprc": 0.5019838947874183,
+        "brier": 0.04194933548569679,
+        "logloss": 0.13963456451892853,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-endpoint-gated.pt"
+    },
+    "50/2/endpoint/shrink": {
+      "metrics": {
+        "auc": 0.9370690187521872,
+        "auprc": 0.5089740766231368,
+        "brier": 0.0415591299533844,
+        "logloss": 0.13893334567546844,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-endpoint-shrink.pt"
+    },
+    "50/2/context/logloss": {
+      "metrics": {
+        "auc": 0.9380913663091881,
+        "auprc": 0.5158242392622125,
+        "brier": 0.04112136363983154,
+        "logloss": 0.13741706311702728,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-context-logloss.pt"
+    },
+    "50/2/context/brier_joint": {
+      "metrics": {
+        "auc": 0.9379387003149379,
+        "auprc": 0.5155683369618663,
+        "brier": 0.04112241789698601,
+        "logloss": 0.1374492645263672,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-context-brier_joint.pt"
+    },
+    "50/2/context/rank_joint": {
+      "metrics": {
+        "auc": 0.9374875637251875,
+        "auprc": 0.5112580973865527,
+        "brier": 0.041253712028265,
+        "logloss": 0.1377527266740799,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-context-rank_joint.pt"
+    },
+    "50/2/context/temperature": {
+      "metrics": {
+        "auc": 0.938081074219688,
+        "auprc": 0.5159234488174675,
+        "brier": 0.041089978069067,
+        "logloss": 0.13733485341072083,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-context-temperature.pt"
+    },
+    "50/2/context/gated": {
+      "metrics": {
+        "auc": 0.938087935612688,
+        "auprc": 0.5147355101944883,
+        "brier": 0.041156135499477386,
+        "logloss": 0.1374395489692688,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-context-gated.pt"
+    },
+    "50/2/context/shrink": {
+      "metrics": {
+        "auc": 0.9381822797664382,
+        "auprc": 0.5134328690074611,
+        "brier": 0.041282158344984055,
+        "logloss": 0.13803790509700775,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-context-shrink.pt"
+    },
+    "50/2/competition/logloss": {
+      "metrics": {
+        "auc": 0.9375270167349375,
+        "auprc": 0.5104212273047662,
+        "brier": 0.041245609521865845,
+        "logloss": 0.13753415644168854,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-competition-logloss.pt"
+    },
+    "50/2/competition/brier_joint": {
+      "metrics": {
+        "auc": 0.9374498260636874,
+        "auprc": 0.5099589153787264,
+        "brier": 0.04123633727431297,
+        "logloss": 0.1375676542520523,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-competition-brier_joint.pt"
+    },
+    "50/2/competition/rank_joint": {
+      "metrics": {
+        "auc": 0.9374721255909374,
+        "auprc": 0.5098000680556783,
+        "brier": 0.04126396402716637,
+        "logloss": 0.13749338686466217,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-competition-rank_joint.pt"
+    },
+    "50/2/competition/temperature": {
+      "metrics": {
+        "auc": 0.9377191357389377,
+        "auprc": 0.5112363683070316,
+        "brier": 0.041169825941324234,
+        "logloss": 0.1373765915632248,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-competition-temperature.pt"
+    },
+    "50/2/competition/gated": {
+      "metrics": {
+        "auc": 0.9374438223448125,
+        "auprc": 0.5095992791252217,
+        "brier": 0.04128450155258179,
+        "logloss": 0.13771376013755798,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-competition-gated.pt"
+    },
+    "50/2/competition/shrink": {
+      "metrics": {
+        "auc": 0.9376916901669377,
+        "auprc": 0.511540920803354,
+        "brier": 0.041318465024232864,
+        "logloss": 0.13816706836223602,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-competition-shrink.pt"
+    },
+    "50/2/combined/logloss": {
+      "metrics": {
+        "auc": 0.9373348977309375,
+        "auprc": 0.503393248866089,
+        "brier": 0.04151768237352371,
+        "logloss": 0.13835494220256805,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-combined-logloss.pt"
+    },
+    "50/2/combined/brier_joint": {
+      "metrics": {
+        "auc": 0.9372920140246875,
+        "auprc": 0.5065745411801928,
+        "brier": 0.0415385365486145,
+        "logloss": 0.13839292526245117,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-combined-brier_joint.pt"
+    },
+    "50/2/combined/rank_joint": {
+      "metrics": {
+        "auc": 0.9377242817836877,
+        "auprc": 0.5072680294567066,
+        "brier": 0.041445691138505936,
+        "logloss": 0.1380234956741333,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-combined-rank_joint.pt"
+    },
+    "50/2/combined/temperature": {
+      "metrics": {
+        "auc": 0.9376076381026877,
+        "auprc": 0.5045433420573596,
+        "brier": 0.041490618139505386,
+        "logloss": 0.13822993636131287,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-combined-temperature.pt"
+    },
+    "50/2/combined/gated": {
+      "metrics": {
+        "auc": 0.9364291938549365,
+        "auprc": 0.5008639753650049,
+        "brier": 0.04180719330906868,
+        "logloss": 0.13923794031143188,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-combined-gated.pt"
+    },
+    "50/2/combined/shrink": {
+      "metrics": {
+        "auc": 0.9382354555621882,
+        "auprc": 0.5095565701510245,
+        "brier": 0.041296686977148056,
+        "logloss": 0.13792799413204193,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "seconds": 6.459782333397824,
+      "checkpoint": "50-2-combined-shrink.pt"
+    },
+    "25/4/basic/logloss": {
+      "metrics": {
+        "auc": 0.9366058747246867,
+        "auprc": 0.5077862047569507,
+        "brier": 0.0415135957300663,
+        "logloss": 0.13845732808113098,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-basic-logloss.pt"
+    },
+    "25/4/basic/brier_joint": {
+      "metrics": {
+        "auc": 0.9367293797986868,
+        "auprc": 0.5084515322861767,
+        "brier": 0.0414825975894928,
+        "logloss": 0.13832029700279236,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-basic-brier_joint.pt"
+    },
+    "25/4/basic/rank_joint": {
+      "metrics": {
+        "auc": 0.9365921519386866,
+        "auprc": 0.5091228357748803,
+        "brier": 0.04152635857462883,
+        "logloss": 0.13844646513462067,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-basic-rank_joint.pt"
+    },
+    "25/4/basic/temperature": {
+      "metrics": {
+        "auc": 0.936966097857187,
+        "auprc": 0.5096296243379468,
+        "brier": 0.04143410921096802,
+        "logloss": 0.1382075697183609,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-basic-temperature.pt"
+    },
+    "25/4/basic/gated": {
+      "metrics": {
+        "auc": 0.9366847807441867,
+        "auprc": 0.5068869383446033,
+        "brier": 0.04156067594885826,
+        "logloss": 0.13859647512435913,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-basic-gated.pt"
+    },
+    "25/4/basic/shrink": {
+      "metrics": {
+        "auc": 0.9367654021119368,
+        "auprc": 0.5065812281099359,
+        "brier": 0.04165157303214073,
+        "logloss": 0.13922105729579926,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-basic-shrink.pt"
+    },
+    "25/4/mean/logloss": {
+      "metrics": {
+        "auc": 0.9363520031836864,
+        "auprc": 0.5051806729361749,
+        "brier": 0.04167909175157547,
+        "logloss": 0.1387314349412918,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-mean-logloss.pt"
+    },
+    "25/4/mean/brier_joint": {
+      "metrics": {
+        "auc": 0.9364600701234365,
+        "auprc": 0.5054971075998614,
+        "brier": 0.04166585952043533,
+        "logloss": 0.1386156678199768,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-mean-brier_joint.pt"
+    },
+    "25/4/mean/rank_joint": {
+      "metrics": {
+        "auc": 0.9364875156954364,
+        "auprc": 0.5051851524061689,
+        "brier": 0.041662681847810745,
+        "logloss": 0.1385747641324997,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-mean-rank_joint.pt"
+    },
+    "25/4/mean/temperature": {
+      "metrics": {
+        "auc": 0.9366075900729366,
+        "auprc": 0.5058825518801678,
+        "brier": 0.04168849438428879,
+        "logloss": 0.1386568397283554,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-mean-temperature.pt"
+    },
+    "25/4/mean/gated": {
+      "metrics": {
+        "auc": 0.936902629971937,
+        "auprc": 0.5068502622603565,
+        "brier": 0.04159340262413025,
+        "logloss": 0.1385081261396408,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-mean-gated.pt"
+    },
+    "25/4/mean/shrink": {
+      "metrics": {
+        "auc": 0.9363622952731865,
+        "auprc": 0.5044309218231529,
+        "brier": 0.041765954345464706,
+        "logloss": 0.1395045965909958,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-mean-shrink.pt"
+    },
+    "25/4/occupancy/logloss": {
+      "metrics": {
+        "auc": 0.9377637347934378,
+        "auprc": 0.5128380482280166,
+        "brier": 0.04131225869059563,
+        "logloss": 0.13780425488948822,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-occupancy-logloss.pt"
+    },
+    "25/4/occupancy/brier_joint": {
+      "metrics": {
+        "auc": 0.9379215468324379,
+        "auprc": 0.5138433171067077,
+        "brier": 0.0412580668926239,
+        "logloss": 0.13755621016025543,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-occupancy-brier_joint.pt"
+    },
+    "25/4/occupancy/rank_joint": {
+      "metrics": {
+        "auc": 0.9379112547429378,
+        "auprc": 0.5125646709572972,
+        "brier": 0.04127212241292,
+        "logloss": 0.13762733340263367,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-occupancy-rank_joint.pt"
+    },
+    "25/4/occupancy/temperature": {
+      "metrics": {
+        "auc": 0.9379284082254379,
+        "auprc": 0.5133778564650031,
+        "brier": 0.04124528169631958,
+        "logloss": 0.13757967948913574,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-occupancy-temperature.pt"
+    },
+    "25/4/occupancy/gated": {
+      "metrics": {
+        "auc": 0.9376745366844378,
+        "auprc": 0.5099529571473203,
+        "brier": 0.04129737243056297,
+        "logloss": 0.13785192370414734,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-occupancy-gated.pt"
+    },
+    "25/4/occupancy/shrink": {
+      "metrics": {
+        "auc": 0.937005550866937,
+        "auprc": 0.5054930360611082,
+        "brier": 0.04161059483885765,
+        "logloss": 0.13909801840782166,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-occupancy-shrink.pt"
+    },
+    "25/4/agreement/logloss": {
+      "metrics": {
+        "auc": 0.9386179782219386,
+        "auprc": 0.5164338617611602,
+        "brier": 0.041157446801662445,
+        "logloss": 0.1369931548833847,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-agreement-logloss.pt"
+    },
+    "25/4/agreement/brier_joint": {
+      "metrics": {
+        "auc": 0.9388015204846888,
+        "auprc": 0.5169582133911913,
+        "brier": 0.041116923093795776,
+        "logloss": 0.1368267685174942,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-agreement-brier_joint.pt"
+    },
+    "25/4/agreement/rank_joint": {
+      "metrics": {
+        "auc": 0.9392217808059392,
+        "auprc": 0.5181577895459686,
+        "brier": 0.04106287658214569,
+        "logloss": 0.1367032378911972,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-agreement-rank_joint.pt"
+    },
+    "25/4/agreement/temperature": {
+      "metrics": {
+        "auc": 0.9387946590916889,
+        "auprc": 0.5162607114878436,
+        "brier": 0.04113277420401573,
+        "logloss": 0.13696768879890442,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-agreement-temperature.pt"
+    },
+    "25/4/agreement/gated": {
+      "metrics": {
+        "auc": 0.9386076861324386,
+        "auprc": 0.5130144412829108,
+        "brier": 0.04115357995033264,
+        "logloss": 0.13727091252803802,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-agreement-gated.pt"
+    },
+    "25/4/agreement/shrink": {
+      "metrics": {
+        "auc": 0.9376882594704377,
+        "auprc": 0.5110955979502013,
+        "brier": 0.04152461886405945,
+        "logloss": 0.1385769098997116,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-agreement-shrink.pt"
+    },
+    "25/4/weighted/logloss": {
+      "metrics": {
+        "auc": 0.9368100011664369,
+        "auprc": 0.5104396097972458,
+        "brier": 0.04147673770785332,
+        "logloss": 0.1383369117975235,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-weighted-logloss.pt"
+    },
+    "25/4/weighted/brier_joint": {
+      "metrics": {
+        "auc": 0.9368631769621869,
+        "auprc": 0.5103103689243478,
+        "brier": 0.041459109634160995,
+        "logloss": 0.13824939727783203,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-weighted-brier_joint.pt"
+    },
+    "25/4/weighted/rank_joint": {
+      "metrics": {
+        "auc": 0.9367568253706868,
+        "auprc": 0.5103001101306083,
+        "brier": 0.04147849977016449,
+        "logloss": 0.13831700384616852,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 451
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-weighted-rank_joint.pt"
+    },
+    "25/4/weighted/temperature": {
+      "metrics": {
+        "auc": 0.9370793108416872,
+        "auprc": 0.5118600450032675,
+        "brier": 0.041421160101890564,
+        "logloss": 0.13818763196468353,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-weighted-temperature.pt"
+    },
+    "25/4/weighted/gated": {
+      "metrics": {
+        "auc": 0.9365921519386866,
+        "auprc": 0.50494583008886,
+        "brier": 0.04156205430626869,
+        "logloss": 0.13866907358169556,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-weighted-gated.pt"
+    },
+    "25/4/weighted/shrink": {
+      "metrics": {
+        "auc": 0.936952375071187,
+        "auprc": 0.5085636174569643,
+        "brier": 0.041633207350969315,
+        "logloss": 0.1391569972038269,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-weighted-shrink.pt"
+    },
+    "25/4/tail/logloss": {
+      "metrics": {
+        "auc": 0.937882093822688,
+        "auprc": 0.5081990234474754,
+        "brier": 0.04138709977269173,
+        "logloss": 0.13775120675563812,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-tail-logloss.pt"
+    },
+    "25/4/tail/brier_joint": {
+      "metrics": {
+        "auc": 0.938062205388938,
+        "auprc": 0.5089922268094619,
+        "brier": 0.04136406630277634,
+        "logloss": 0.13761574029922485,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-tail-brier_joint.pt"
+    },
+    "25/4/tail/rank_joint": {
+      "metrics": {
+        "auc": 0.9379575691456881,
+        "auprc": 0.5086921481007106,
+        "brier": 0.04141198471188545,
+        "logloss": 0.13775067031383514,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-tail-rank_joint.pt"
+    },
+    "25/4/tail/temperature": {
+      "metrics": {
+        "auc": 0.9380347598169381,
+        "auprc": 0.5093253024314639,
+        "brier": 0.04136580228805542,
+        "logloss": 0.13779205083847046,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-tail-temperature.pt"
+    },
+    "25/4/tail/gated": {
+      "metrics": {
+        "auc": 0.9375578930034375,
+        "auprc": 0.5075373711810461,
+        "brier": 0.04145805165171623,
+        "logloss": 0.13811460137367249,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-tail-gated.pt"
+    },
+    "25/4/tail/shrink": {
+      "metrics": {
+        "auc": 0.9371530708164371,
+        "auprc": 0.5056867219846785,
+        "brier": 0.041620153933763504,
+        "logloss": 0.13903070986270905,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-tail-shrink.pt"
+    },
+    "25/4/endpoint/logloss": {
+      "metrics": {
+        "auc": 0.9375441702174374,
+        "auprc": 0.5072238922488104,
+        "brier": 0.04137001559138298,
+        "logloss": 0.1378057599067688,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-endpoint-logloss.pt"
+    },
+    "25/4/endpoint/brier_joint": {
+      "metrics": {
+        "auc": 0.9377448659626877,
+        "auprc": 0.5084743226152977,
+        "brier": 0.0413350872695446,
+        "logloss": 0.13761340081691742,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-endpoint-brier_joint.pt"
+    },
+    "25/4/endpoint/rank_joint": {
+      "metrics": {
+        "auc": 0.9371873777814372,
+        "auprc": 0.5077676986940274,
+        "brier": 0.041517678648233414,
+        "logloss": 0.13809384405612946,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-endpoint-rank_joint.pt"
+    },
+    "25/4/endpoint/temperature": {
+      "metrics": {
+        "auc": 0.9376282222816877,
+        "auprc": 0.5079782478110659,
+        "brier": 0.04140959307551384,
+        "logloss": 0.1379450410604477,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-endpoint-temperature.pt"
+    },
+    "25/4/endpoint/gated": {
+      "metrics": {
+        "auc": 0.9375047172076875,
+        "auprc": 0.5090833260953557,
+        "brier": 0.041337087750434875,
+        "logloss": 0.13805802166461945,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-endpoint-gated.pt"
+    },
+    "25/4/endpoint/shrink": {
+      "metrics": {
+        "auc": 0.9367242337539367,
+        "auprc": 0.5031403088712703,
+        "brier": 0.04173455387353897,
+        "logloss": 0.1393655687570572,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-endpoint-shrink.pt"
+    },
+    "25/4/context/logloss": {
+      "metrics": {
+        "auc": 0.9382766239201883,
+        "auprc": 0.513476519636775,
+        "brier": 0.04117278754711151,
+        "logloss": 0.1372816115617752,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-context-logloss.pt"
+    },
+    "25/4/context/brier_joint": {
+      "metrics": {
+        "auc": 0.9382663318306883,
+        "auprc": 0.5128130232325835,
+        "brier": 0.0411834754049778,
+        "logloss": 0.13730791211128235,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-context-brier_joint.pt"
+    },
+    "25/4/context/rank_joint": {
+      "metrics": {
+        "auc": 0.9381359653636882,
+        "auprc": 0.513339703685663,
+        "brier": 0.04121083766222,
+        "logloss": 0.137412890791893,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-context-rank_joint.pt"
+    },
+    "25/4/context/temperature": {
+      "metrics": {
+        "auc": 0.9383503838949384,
+        "auprc": 0.5138864916830898,
+        "brier": 0.04117919132113457,
+        "logloss": 0.13726724684238434,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-context-temperature.pt"
+    },
+    "25/4/context/gated": {
+      "metrics": {
+        "auc": 0.9380845049161881,
+        "auprc": 0.5123190480020686,
+        "brier": 0.04125576838850975,
+        "logloss": 0.13750475645065308,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-context-gated.pt"
+    },
+    "25/4/context/shrink": {
+      "metrics": {
+        "auc": 0.9382406016069383,
+        "auprc": 0.5080212480268437,
+        "brier": 0.0413522906601429,
+        "logloss": 0.1380569338798523,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-context-shrink.pt"
+    },
+    "25/4/competition/logloss": {
+      "metrics": {
+        "auc": 0.9362936813431861,
+        "auprc": 0.5099737430111138,
+        "brier": 0.04149586707353592,
+        "logloss": 0.1384652704000473,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-competition-logloss.pt"
+    },
+    "25/4/competition/brier_joint": {
+      "metrics": {
+        "auc": 0.9361598841796862,
+        "auprc": 0.5076928623190458,
+        "brier": 0.0415278822183609,
+        "logloss": 0.13856141269207,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-competition-brier_joint.pt"
+    },
+    "25/4/competition/rank_joint": {
+      "metrics": {
+        "auc": 0.9365046691779364,
+        "auprc": 0.5101796744182175,
+        "brier": 0.04150714352726936,
+        "logloss": 0.13841859996318817,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-competition-rank_joint.pt"
+    },
+    "25/4/competition/temperature": {
+      "metrics": {
+        "auc": 0.9367928476839368,
+        "auprc": 0.5108671707181253,
+        "brier": 0.04140772670507431,
+        "logloss": 0.13813509047031403,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-competition-temperature.pt"
+    },
+    "25/4/competition/gated": {
+      "metrics": {
+        "auc": 0.9366384663414368,
+        "auprc": 0.5032094444797583,
+        "brier": 0.04161881282925606,
+        "logloss": 0.13866862654685974,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-competition-gated.pt"
+    },
+    "25/4/competition/shrink": {
+      "metrics": {
+        "auc": 0.9368520271985619,
+        "auprc": 0.5059891644439246,
+        "brier": 0.04151851311326027,
+        "logloss": 0.13880088925361633,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-competition-shrink.pt"
+    },
+    "25/4/combined/logloss": {
+      "metrics": {
+        "auc": 0.9395048132671895,
+        "auprc": 0.5141174891922672,
+        "brier": 0.04112492874264717,
+        "logloss": 0.13665352761745453,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-combined-logloss.pt"
+    },
+    "25/4/combined/brier_joint": {
+      "metrics": {
+        "auc": 0.9396437564754395,
+        "auprc": 0.5141502927210246,
+        "brier": 0.04108525067567825,
+        "logloss": 0.13651292026042938,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-combined-brier_joint.pt"
+    },
+    "25/4/combined/rank_joint": {
+      "metrics": {
+        "auc": 0.9405082919934405,
+        "auprc": 0.5177643539891897,
+        "brier": 0.04097658768296242,
+        "logloss": 0.13601180911064148,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-combined-rank_joint.pt"
+    },
+    "25/4/combined/temperature": {
+      "metrics": {
+        "auc": 0.9394344839889395,
+        "auprc": 0.513224218765586,
+        "brier": 0.041156671941280365,
+        "logloss": 0.13680779933929443,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-combined-temperature.pt"
+    },
+    "25/4/combined/gated": {
+      "metrics": {
+        "auc": 0.9389576171754389,
+        "auprc": 0.5112867974607523,
+        "brier": 0.04125649109482765,
+        "logloss": 0.1371244192123413,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-combined-gated.pt"
+    },
+    "25/4/combined/shrink": {
+      "metrics": {
+        "auc": 0.9392183501094391,
+        "auprc": 0.5144180655230033,
+        "brier": 0.04118792712688446,
+        "logloss": 0.13721159100532532,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 6.751879866765295,
+      "checkpoint": "25-4-combined-shrink.pt"
+    },
+    "100/2/basic/logloss": {
+      "metrics": {
+        "auc": 0.9385802405604385,
+        "auprc": 0.5175713278101535,
+        "brier": 0.04102075845003128,
+        "logloss": 0.13675494492053986,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-basic-logloss.pt"
+    },
+    "100/2/basic/brier_joint": {
+      "metrics": {
+        "auc": 0.9386660079729386,
+        "auprc": 0.5189730636383181,
+        "brier": 0.04096638783812523,
+        "logloss": 0.13660550117492676,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-basic-brier_joint.pt"
+    },
+    "100/2/basic/rank_joint": {
+      "metrics": {
+        "auc": 0.9386076861324385,
+        "auprc": 0.5167024942709044,
+        "brier": 0.04103556275367737,
+        "logloss": 0.13677190244197845,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-basic-rank_joint.pt"
+    },
+    "100/2/basic/temperature": {
+      "metrics": {
+        "auc": 0.9386162628736886,
+        "auprc": 0.5198056574538212,
+        "brier": 0.04097099229693413,
+        "logloss": 0.13682277500629425,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-basic-temperature.pt"
+    },
+    "100/2/basic/gated": {
+      "metrics": {
+        "auc": 0.9383984136459383,
+        "auprc": 0.5190238927860339,
+        "brier": 0.04100671783089638,
+        "logloss": 0.13695994019508362,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-basic-gated.pt"
+    },
+    "100/2/basic/shrink": {
+      "metrics": {
+        "auc": 0.9377723115346878,
+        "auprc": 0.5111637027712775,
+        "brier": 0.04132525250315666,
+        "logloss": 0.1382460594177246,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-basic-shrink.pt"
+    },
+    "100/2/mean/logloss": {
+      "metrics": {
+        "auc": 0.9380467672546882,
+        "auprc": 0.5099316213946534,
+        "brier": 0.04134543612599373,
+        "logloss": 0.13733291625976562,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-mean-logloss.pt"
+    },
+    "100/2/mean/brier_joint": {
+      "metrics": {
+        "auc": 0.9382234481244383,
+        "auprc": 0.510738027576341,
+        "brier": 0.04131830111145973,
+        "logloss": 0.1371764987707138,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-mean-brier_joint.pt"
+    },
+    "100/2/mean/rank_joint": {
+      "metrics": {
+        "auc": 0.9383263690194383,
+        "auprc": 0.5113603320904453,
+        "brier": 0.04130316153168678,
+        "logloss": 0.1370856761932373,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-mean-rank_joint.pt"
+    },
+    "100/2/mean/temperature": {
+      "metrics": {
+        "auc": 0.9381170965329382,
+        "auprc": 0.5107733068279745,
+        "brier": 0.04137682914733887,
+        "logloss": 0.13745072484016418,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-mean-temperature.pt"
+    },
+    "100/2/mean/gated": {
+      "metrics": {
+        "auc": 0.937933554270188,
+        "auprc": 0.5094922049561367,
+        "brier": 0.04138760641217232,
+        "logloss": 0.13767153024673462,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-mean-gated.pt"
+    },
+    "100/2/mean/shrink": {
+      "metrics": {
+        "auc": 0.9369918280809371,
+        "auprc": 0.506925655089921,
+        "brier": 0.04165205359458923,
+        "logloss": 0.13907335698604584,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-mean-shrink.pt"
+    },
+    "100/2/occupancy/logloss": {
+      "metrics": {
+        "auc": 0.9386437084456888,
+        "auprc": 0.5189768908932179,
+        "brier": 0.040887024253606796,
+        "logloss": 0.13669249415397644,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-occupancy-logloss.pt"
+    },
+    "100/2/occupancy/brier_joint": {
+      "metrics": {
+        "auc": 0.9388203893154388,
+        "auprc": 0.5198787607111335,
+        "brier": 0.04082925617694855,
+        "logloss": 0.13646918535232544,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-occupancy-brier_joint.pt"
+    },
+    "100/2/occupancy/rank_joint": {
+      "metrics": {
+        "auc": 0.9388735651111889,
+        "auprc": 0.5199974100209465,
+        "brier": 0.040828313678503036,
+        "logloss": 0.13648949563503265,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-occupancy-rank_joint.pt"
+    },
+    "100/2/occupancy/temperature": {
+      "metrics": {
+        "auc": 0.9388444041909388,
+        "auprc": 0.5210998303347036,
+        "brier": 0.04083610698580742,
+        "logloss": 0.13663029670715332,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-occupancy-temperature.pt"
+    },
+    "100/2/occupancy/gated": {
+      "metrics": {
+        "auc": 0.9386934535449388,
+        "auprc": 0.5216028440464815,
+        "brier": 0.04084550216794014,
+        "logloss": 0.1367337852716446,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-occupancy-gated.pt"
+    },
+    "100/2/occupancy/shrink": {
+      "metrics": {
+        "auc": 0.9376608138984377,
+        "auprc": 0.5122865330382961,
+        "brier": 0.041317302733659744,
+        "logloss": 0.13836076855659485,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-occupancy-shrink.pt"
+    },
+    "100/2/agreement/logloss": {
+      "metrics": {
+        "auc": 0.9391703203584393,
+        "auprc": 0.5234640539123823,
+        "brier": 0.040724433958530426,
+        "logloss": 0.1360962688922882,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-agreement-logloss.pt"
+    },
+    "100/2/agreement/brier_joint": {
+      "metrics": {
+        "auc": 0.9392698105569393,
+        "auprc": 0.5239877690013949,
+        "brier": 0.04069233685731888,
+        "logloss": 0.1360023319721222,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-agreement-brier_joint.pt"
+    },
+    "100/2/agreement/rank_joint": {
+      "metrics": {
+        "auc": 0.9392869640394393,
+        "auprc": 0.5214009447329289,
+        "brier": 0.04070314019918442,
+        "logloss": 0.13600687682628632,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-agreement-rank_joint.pt"
+    },
+    "100/2/agreement/temperature": {
+      "metrics": {
+        "auc": 0.9393298477456893,
+        "auprc": 0.5241274017561349,
+        "brier": 0.04069863632321358,
+        "logloss": 0.13611158728599548,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-agreement-temperature.pt"
+    },
+    "100/2/agreement/gated": {
+      "metrics": {
+        "auc": 0.9382320248656881,
+        "auprc": 0.5214381206420124,
+        "brier": 0.04087980464100838,
+        "logloss": 0.13685612380504608,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-agreement-gated.pt"
+    },
+    "100/2/agreement/shrink": {
+      "metrics": {
+        "auc": 0.9382457476516883,
+        "auprc": 0.5211341089355966,
+        "brier": 0.041033778339624405,
+        "logloss": 0.1375332921743393,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-agreement-shrink.pt"
+    },
+    "100/2/weighted/logloss": {
+      "metrics": {
+        "auc": 0.9387123223756888,
+        "auprc": 0.5202259532607935,
+        "brier": 0.04094915837049484,
+        "logloss": 0.13663677871227264,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-weighted-logloss.pt"
+    },
+    "100/2/weighted/brier_joint": {
+      "metrics": {
+        "auc": 0.9386385624009387,
+        "auprc": 0.5200831955876924,
+        "brier": 0.04091373831033707,
+        "logloss": 0.136579230427742,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-weighted-brier_joint.pt"
+    },
+    "100/2/weighted/rank_joint": {
+      "metrics": {
+        "auc": 0.9387054609826888,
+        "auprc": 0.51880294556647,
+        "brier": 0.04093090444803238,
+        "logloss": 0.13653536140918732,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-weighted-rank_joint.pt"
+    },
+    "100/2/weighted/temperature": {
+      "metrics": {
+        "auc": 0.9385613717296885,
+        "auprc": 0.5204695115823926,
+        "brier": 0.040895383805036545,
+        "logloss": 0.13672594726085663,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-weighted-temperature.pt"
+    },
+    "100/2/weighted/gated": {
+      "metrics": {
+        "auc": 0.9383881215564384,
+        "auprc": 0.5186233627394697,
+        "brier": 0.04098375886678696,
+        "logloss": 0.13697601854801178,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-weighted-gated.pt"
+    },
+    "100/2/weighted/shrink": {
+      "metrics": {
+        "auc": 0.9381050890951881,
+        "auprc": 0.5151300434922098,
+        "brier": 0.0412571094930172,
+        "logloss": 0.13802838325500488,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-weighted-shrink.pt"
+    },
+    "100/2/tail/logloss": {
+      "metrics": {
+        "auc": 0.9387552060819386,
+        "auprc": 0.5176390402985371,
+        "brier": 0.04099394753575325,
+        "logloss": 0.13663561642169952,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-tail-logloss.pt"
+    },
+    "100/2/tail/brier_joint": {
+      "metrics": {
+        "auc": 0.9387517753854387,
+        "auprc": 0.5175266682497124,
+        "brier": 0.040964525192976,
+        "logloss": 0.13656768202781677,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-tail-brier_joint.pt"
+    },
+    "100/2/tail/rank_joint": {
+      "metrics": {
+        "auc": 0.9388615576734387,
+        "auprc": 0.5175086372832741,
+        "brier": 0.04100337252020836,
+        "logloss": 0.13659167289733887,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-tail-rank_joint.pt"
+    },
+    "100/2/tail/temperature": {
+      "metrics": {
+        "auc": 0.9386900228484387,
+        "auprc": 0.5199017881048498,
+        "brier": 0.04096841439604759,
+        "logloss": 0.13681435585021973,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-tail-temperature.pt"
+    },
+    "100/2/tail/gated": {
+      "metrics": {
+        "auc": 0.9384052750389383,
+        "auprc": 0.5198557249850796,
+        "brier": 0.040992751717567444,
+        "logloss": 0.13701188564300537,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-tail-gated.pt"
+    },
+    "100/2/tail/shrink": {
+      "metrics": {
+        "auc": 0.9380158909861881,
+        "auprc": 0.5130242156453341,
+        "brier": 0.04130958765745163,
+        "logloss": 0.13816337287425995,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-tail-shrink.pt"
+    },
+    "100/2/endpoint/logloss": {
+      "metrics": {
+        "auc": 0.93996624194644,
+        "auprc": 0.5190613408617717,
+        "brier": 0.04076868295669556,
+        "logloss": 0.13568121194839478,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-endpoint-logloss.pt"
+    },
+    "100/2/endpoint/brier_joint": {
+      "metrics": {
+        "auc": 0.9400279944834399,
+        "auprc": 0.5196169360770818,
+        "brier": 0.040735144168138504,
+        "logloss": 0.13564030826091766,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-endpoint-brier_joint.pt"
+    },
+    "100/2/endpoint/rank_joint": {
+      "metrics": {
+        "auc": 0.9400125563491901,
+        "auprc": 0.5210951818243498,
+        "brier": 0.040786996483802795,
+        "logloss": 0.13568370044231415,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-endpoint-rank_joint.pt"
+    },
+    "100/2/endpoint/temperature": {
+      "metrics": {
+        "auc": 0.9397964224696899,
+        "auprc": 0.5205592467643929,
+        "brier": 0.040756016969680786,
+        "logloss": 0.13594144582748413,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-endpoint-temperature.pt"
+    },
+    "100/2/endpoint/gated": {
+      "metrics": {
+        "auc": 0.9394413453819395,
+        "auprc": 0.5190322981375942,
+        "brier": 0.040871236473321915,
+        "logloss": 0.13635563850402832,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-endpoint-gated.pt"
+    },
+    "100/2/endpoint/shrink": {
+      "metrics": {
+        "auc": 0.9382526090446882,
+        "auprc": 0.5137775273181794,
+        "brier": 0.04123488813638687,
+        "logloss": 0.13782985508441925,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-endpoint-shrink.pt"
+    },
+    "100/2/context/logloss": {
+      "metrics": {
+        "auc": 0.9390776915529391,
+        "auprc": 0.5217167164647255,
+        "brier": 0.0408477820456028,
+        "logloss": 0.13638252019882202,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 411
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-context-logloss.pt"
+    },
+    "100/2/context/brier_joint": {
+      "metrics": {
+        "auc": 0.939002216229939,
+        "auprc": 0.5217946895420584,
+        "brier": 0.0408417284488678,
+        "logloss": 0.13639582693576813,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 414
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-context-brier_joint.pt"
+    },
+    "100/2/context/rank_joint": {
+      "metrics": {
+        "auc": 0.9387500600371886,
+        "auprc": 0.519851205295927,
+        "brier": 0.040921617299318314,
+        "logloss": 0.1365603506565094,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-context-rank_joint.pt"
+    },
+    "100/2/context/temperature": {
+      "metrics": {
+        "auc": 0.9390485306326891,
+        "auprc": 0.5224966532055373,
+        "brier": 0.04082963988184929,
+        "logloss": 0.13644394278526306,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-context-temperature.pt"
+    },
+    "100/2/context/gated": {
+      "metrics": {
+        "auc": 0.9387843670021887,
+        "auprc": 0.5216424307049877,
+        "brier": 0.04088307544589043,
+        "logloss": 0.13663959503173828,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-context-gated.pt"
+    },
+    "100/2/context/shrink": {
+      "metrics": {
+        "auc": 0.9387397679476888,
+        "auprc": 0.5162148707965186,
+        "brier": 0.041101135313510895,
+        "logloss": 0.1374272108078003,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-context-shrink.pt"
+    },
+    "100/2/competition/logloss": {
+      "metrics": {
+        "auc": 0.9383246536711883,
+        "auprc": 0.5128853727008391,
+        "brier": 0.04105587303638458,
+        "logloss": 0.13679517805576324,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-competition-logloss.pt"
+    },
+    "100/2/competition/brier_joint": {
+      "metrics": {
+        "auc": 0.9382028639454382,
+        "auprc": 0.5131160951263083,
+        "brier": 0.04105169326066971,
+        "logloss": 0.1368444412946701,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-competition-brier_joint.pt"
+    },
+    "100/2/competition/rank_joint": {
+      "metrics": {
+        "auc": 0.9384773196654386,
+        "auprc": 0.5144647005316606,
+        "brier": 0.04102758690714836,
+        "logloss": 0.1366254836320877,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-competition-rank_joint.pt"
+    },
+    "100/2/competition/temperature": {
+      "metrics": {
+        "auc": 0.9384550201381884,
+        "auprc": 0.5140841856712063,
+        "brier": 0.04097910225391388,
+        "logloss": 0.1367245614528656,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-competition-temperature.pt"
+    },
+    "100/2/competition/gated": {
+      "metrics": {
+        "auc": 0.9379541384491881,
+        "auprc": 0.5125874589357533,
+        "brier": 0.04111471772193909,
+        "logloss": 0.13720251619815826,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-competition-gated.pt"
+    },
+    "100/2/competition/shrink": {
+      "metrics": {
+        "auc": 0.9382663318306884,
+        "auprc": 0.5160606548259143,
+        "brier": 0.04111940413713455,
+        "logloss": 0.13755616545677185,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-competition-shrink.pt"
+    },
+    "100/2/combined/logloss": {
+      "metrics": {
+        "auc": 0.9399336503296898,
+        "auprc": 0.5194865246966641,
+        "brier": 0.04087889567017555,
+        "logloss": 0.13593430817127228,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-combined-logloss.pt"
+    },
+    "100/2/combined/brier_joint": {
+      "metrics": {
+        "auc": 0.9398993433646899,
+        "auprc": 0.5205673084766101,
+        "brier": 0.04081949591636658,
+        "logloss": 0.13587874174118042,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-combined-brier_joint.pt"
+    },
+    "100/2/combined/rank_joint": {
+      "metrics": {
+        "auc": 0.93999197217019,
+        "auprc": 0.5193988202075983,
+        "brier": 0.04082898050546646,
+        "logloss": 0.13584555685520172,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-combined-rank_joint.pt"
+    },
+    "100/2/combined/temperature": {
+      "metrics": {
+        "auc": 0.9398495982654398,
+        "auprc": 0.5201400012467499,
+        "brier": 0.04086732119321823,
+        "logloss": 0.13605159521102905,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-combined-temperature.pt"
+    },
+    "100/2/combined/gated": {
+      "metrics": {
+        "auc": 0.9395785732419395,
+        "auprc": 0.5187440550864567,
+        "brier": 0.04097774624824524,
+        "logloss": 0.13659264147281647,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-combined-gated.pt"
+    },
+    "100/2/combined/shrink": {
+      "metrics": {
+        "auc": 0.9391686050101891,
+        "auprc": 0.5226534050891675,
+        "brier": 0.04087943583726883,
+        "logloss": 0.1366996020078659,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "seconds": 11.925006688986388,
+      "checkpoint": "100-2-combined-shrink.pt"
+    },
+    "25/2/basic/logloss": {
+      "metrics": {
+        "auc": 0.9363297036564364,
+        "auprc": 0.5026503136357255,
+        "brier": 0.041661106050014496,
+        "logloss": 0.1388765275478363,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-basic-logloss.pt"
+    },
+    "25/2/basic/brier_joint": {
+      "metrics": {
+        "auc": 0.9364034636311864,
+        "auprc": 0.5031507702370555,
+        "brier": 0.04163895174860954,
+        "logloss": 0.13879962265491486,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-basic-brier_joint.pt"
+    },
+    "25/2/basic/rank_joint": {
+      "metrics": {
+        "auc": 0.9362370748509362,
+        "auprc": 0.5053972271509684,
+        "brier": 0.04166704788804054,
+        "logloss": 0.13887543976306915,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-basic-rank_joint.pt"
+    },
+    "25/2/basic/temperature": {
+      "metrics": {
+        "auc": 0.9366744886546867,
+        "auprc": 0.5067666786628213,
+        "brier": 0.041579581797122955,
+        "logloss": 0.13860979676246643,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-basic-temperature.pt"
+    },
+    "25/2/basic/gated": {
+      "metrics": {
+        "auc": 0.9361015623391862,
+        "auprc": 0.5008995154540263,
+        "brier": 0.04174124822020531,
+        "logloss": 0.13909786939620972,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-basic-gated.pt"
+    },
+    "25/2/basic/shrink": {
+      "metrics": {
+        "auc": 0.9365269687051866,
+        "auprc": 0.5012694520397698,
+        "brier": 0.04174230620265007,
+        "logloss": 0.13943040370941162,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-basic-shrink.pt"
+    },
+    "25/2/mean/logloss": {
+      "metrics": {
+        "auc": 0.9363811641039363,
+        "auprc": 0.503714000448026,
+        "brier": 0.041718803346157074,
+        "logloss": 0.13880643248558044,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-mean-logloss.pt"
+    },
+    "25/2/mean/brier_joint": {
+      "metrics": {
+        "auc": 0.9364823696506865,
+        "auprc": 0.5034288780885565,
+        "brier": 0.04170924797654152,
+        "logloss": 0.13871346414089203,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-mean-brier_joint.pt"
+    },
+    "25/2/mean/rank_joint": {
+      "metrics": {
+        "auc": 0.9365029538296864,
+        "auprc": 0.5040976168936951,
+        "brier": 0.04170815646648407,
+        "logloss": 0.13863779604434967,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-mean-rank_joint.pt"
+    },
+    "25/2/mean/temperature": {
+      "metrics": {
+        "auc": 0.9366504737791868,
+        "auprc": 0.5037388624033868,
+        "brier": 0.041726913303136826,
+        "logloss": 0.13870525360107422,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-mean-temperature.pt"
+    },
+    "25/2/mean/gated": {
+      "metrics": {
+        "auc": 0.9368408774349366,
+        "auprc": 0.5042483971930235,
+        "brier": 0.04162956774234772,
+        "logloss": 0.13854114711284637,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-mean-gated.pt"
+    },
+    "25/2/mean/shrink": {
+      "metrics": {
+        "auc": 0.9363931715416863,
+        "auprc": 0.5041230166736613,
+        "brier": 0.04176891967654228,
+        "logloss": 0.13950178027153015,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-mean-shrink.pt"
+    },
+    "25/2/occupancy/logloss": {
+      "metrics": {
+        "auc": 0.9369763899466869,
+        "auprc": 0.5046506526880998,
+        "brier": 0.04154956340789795,
+        "logloss": 0.13853558897972107,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-occupancy-logloss.pt"
+    },
+    "25/2/occupancy/brier_joint": {
+      "metrics": {
+        "auc": 0.9370810261899372,
+        "auprc": 0.5040985142631397,
+        "brier": 0.04151807352900505,
+        "logloss": 0.1383708268404007,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-occupancy-brier_joint.pt"
+    },
+    "25/2/occupancy/rank_joint": {
+      "metrics": {
+        "auc": 0.9371890931296871,
+        "auprc": 0.5068967831456233,
+        "brier": 0.04148806259036064,
+        "logloss": 0.13832314312458038,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-occupancy-rank_joint.pt"
+    },
+    "25/2/occupancy/temperature": {
+      "metrics": {
+        "auc": 0.9372800065869373,
+        "auprc": 0.5054170862781113,
+        "brier": 0.04146677628159523,
+        "logloss": 0.13821057975292206,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-occupancy-temperature.pt"
+    },
+    "25/2/occupancy/gated": {
+      "metrics": {
+        "auc": 0.9370484345731871,
+        "auprc": 0.5053736010871102,
+        "brier": 0.04153652489185333,
+        "logloss": 0.1384735256433487,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-occupancy-gated.pt"
+    },
+    "25/2/occupancy/shrink": {
+      "metrics": {
+        "auc": 0.9366298896001866,
+        "auprc": 0.5021969902739528,
+        "brier": 0.0417267344892025,
+        "logloss": 0.13940128684043884,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-occupancy-shrink.pt"
+    },
+    "25/2/agreement/logloss": {
+      "metrics": {
+        "auc": 0.9355783811229356,
+        "auprc": 0.4995395887903356,
+        "brier": 0.04186075180768967,
+        "logloss": 0.13939402997493744,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 454
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-agreement-logloss.pt"
+    },
+    "25/2/agreement/brier_joint": {
+      "metrics": {
+        "auc": 0.9357533466444357,
+        "auprc": 0.5007248703935586,
+        "brier": 0.041843343526124954,
+        "logloss": 0.13928085565567017,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-agreement-brier_joint.pt"
+    },
+    "25/2/agreement/rank_joint": {
+      "metrics": {
+        "auc": 0.9357499159479358,
+        "auprc": 0.5010715566947708,
+        "brier": 0.041863154619932175,
+        "logloss": 0.13934287428855896,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 461
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-agreement-rank_joint.pt"
+    },
+    "25/2/agreement/temperature": {
+      "metrics": {
+        "auc": 0.9362765278606863,
+        "auprc": 0.5020751562322623,
+        "brier": 0.04173959791660309,
+        "logloss": 0.1389807015657425,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-agreement-temperature.pt"
+    },
+    "25/2/agreement/gated": {
+      "metrics": {
+        "auc": 0.935065491996185,
+        "auprc": 0.4873428404970673,
+        "brier": 0.042431771755218506,
+        "logloss": 0.14066003262996674,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 453
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-agreement-gated.pt"
+    },
+    "25/2/agreement/shrink": {
+      "metrics": {
+        "auc": 0.935988349354686,
+        "auprc": 0.5020028169361908,
+        "brier": 0.04186345636844635,
+        "logloss": 0.13976459205150604,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-agreement-shrink.pt"
+    },
+    "25/2/weighted/logloss": {
+      "metrics": {
+        "auc": 0.9364532087304365,
+        "auprc": 0.5069450592728914,
+        "brier": 0.04164206609129906,
+        "logloss": 0.13881386816501617,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-weighted-logloss.pt"
+    },
+    "25/2/weighted/brier_joint": {
+      "metrics": {
+        "auc": 0.9364291938549365,
+        "auprc": 0.5066741013702866,
+        "brier": 0.04163682833313942,
+        "logloss": 0.13878101110458374,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-weighted-brier_joint.pt"
+    },
+    "25/2/weighted/rank_joint": {
+      "metrics": {
+        "auc": 0.9360586786329361,
+        "auprc": 0.5047367081462023,
+        "brier": 0.04171694070100784,
+        "logloss": 0.13905829191207886,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-weighted-rank_joint.pt"
+    },
+    "25/2/weighted/temperature": {
+      "metrics": {
+        "auc": 0.9366830653959367,
+        "auprc": 0.5079000962457028,
+        "brier": 0.041590362787246704,
+        "logloss": 0.13864444196224213,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-weighted-temperature.pt"
+    },
+    "25/2/weighted/gated": {
+      "metrics": {
+        "auc": 0.9356435643564357,
+        "auprc": 0.4984235157528048,
+        "brier": 0.04202641174197197,
+        "logloss": 0.13968190550804138,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-weighted-gated.pt"
+    },
+    "25/2/weighted/shrink": {
+      "metrics": {
+        "auc": 0.9367671174601868,
+        "auprc": 0.5067839232151901,
+        "brier": 0.04171610623598099,
+        "logloss": 0.13933028280735016,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-weighted-shrink.pt"
+    },
+    "25/2/tail/logloss": {
+      "metrics": {
+        "auc": 0.9367636867636866,
+        "auprc": 0.5033225888913614,
+        "brier": 0.04159041494131088,
+        "logloss": 0.1385972946882248,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-tail-logloss.pt"
+    },
+    "25/2/tail/brier_joint": {
+      "metrics": {
+        "auc": 0.9368889071859369,
+        "auprc": 0.5035538651877182,
+        "brier": 0.041556354612112045,
+        "logloss": 0.13847622275352478,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-tail-brier_joint.pt"
+    },
+    "25/2/tail/rank_joint": {
+      "metrics": {
+        "auc": 0.9367962783804369,
+        "auprc": 0.504012094425534,
+        "brier": 0.041622959077358246,
+        "logloss": 0.1385997235774994,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-tail-rank_joint.pt"
+    },
+    "25/2/tail/temperature": {
+      "metrics": {
+        "auc": 0.936902629971937,
+        "auprc": 0.5051079700411294,
+        "brier": 0.04157504066824913,
+        "logloss": 0.13858693838119507,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-tail-temperature.pt"
+    },
+    "25/2/tail/gated": {
+      "metrics": {
+        "auc": 0.9371650782541872,
+        "auprc": 0.5037567834779274,
+        "brier": 0.041658855974674225,
+        "logloss": 0.13859450817108154,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-tail-gated.pt"
+    },
+    "25/2/tail/shrink": {
+      "metrics": {
+        "auc": 0.9368151472111867,
+        "auprc": 0.5033182197231133,
+        "brier": 0.04171796515583992,
+        "logloss": 0.139296293258667,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-tail-shrink.pt"
+    },
+    "25/2/endpoint/logloss": {
+      "metrics": {
+        "auc": 0.935092937568185,
+        "auprc": 0.494394668479111,
+        "brier": 0.04215184226632118,
+        "logloss": 0.14013703167438507,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-endpoint-logloss.pt"
+    },
+    "25/2/endpoint/brier_joint": {
+      "metrics": {
+        "auc": 0.9351924277666852,
+        "auprc": 0.4940809353963037,
+        "brier": 0.04214577004313469,
+        "logloss": 0.1400832235813141,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-endpoint-brier_joint.pt"
+    },
+    "25/2/endpoint/rank_joint": {
+      "metrics": {
+        "auc": 0.9351289598814351,
+        "auprc": 0.4949568315387103,
+        "brier": 0.04217953607439995,
+        "logloss": 0.14019286632537842,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 453
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-endpoint-rank_joint.pt"
+    },
+    "25/2/endpoint/temperature": {
+      "metrics": {
+        "auc": 0.9352438882141852,
+        "auprc": 0.4959268584688082,
+        "brier": 0.04205801710486412,
+        "logloss": 0.13996191322803497,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-endpoint-temperature.pt"
+    },
+    "25/2/endpoint/gated": {
+      "metrics": {
+        "auc": 0.9356572871424357,
+        "auprc": 0.4958717011182045,
+        "brier": 0.042058203369379044,
+        "logloss": 0.13992667198181152,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-endpoint-gated.pt"
+    },
+    "25/2/endpoint/shrink": {
+      "metrics": {
+        "auc": 0.9360792628119361,
+        "auprc": 0.5007188695759691,
+        "brier": 0.04187862575054169,
+        "logloss": 0.13979464769363403,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-endpoint-shrink.pt"
+    },
+    "25/2/context/logloss": {
+      "metrics": {
+        "auc": 0.9375476009139375,
+        "auprc": 0.5097550986354171,
+        "brier": 0.04141218215227127,
+        "logloss": 0.13808970153331757,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 416
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-context-logloss.pt"
+    },
+    "25/2/context/brier_joint": {
+      "metrics": {
+        "auc": 0.9374275265364375,
+        "auprc": 0.5090313463346832,
+        "brier": 0.041427526623010635,
+        "logloss": 0.13815703988075256,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-context-brier_joint.pt"
+    },
+    "25/2/context/rank_joint": {
+      "metrics": {
+        "auc": 0.9371444940751871,
+        "auprc": 0.5076171584711608,
+        "brier": 0.041493646800518036,
+        "logloss": 0.13835157454013824,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-context-rank_joint.pt"
+    },
+    "25/2/context/temperature": {
+      "metrics": {
+        "auc": 0.9374807023321875,
+        "auprc": 0.5091188443042299,
+        "brier": 0.04141084849834442,
+        "logloss": 0.13805821537971497,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-context-temperature.pt"
+    },
+    "25/2/context/gated": {
+      "metrics": {
+        "auc": 0.9373915042231874,
+        "auprc": 0.5055543760081592,
+        "brier": 0.04152660071849823,
+        "logloss": 0.13829530775547028,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-context-gated.pt"
+    },
+    "25/2/context/shrink": {
+      "metrics": {
+        "auc": 0.9376024920579377,
+        "auprc": 0.504983374042008,
+        "brier": 0.04151095077395439,
+        "logloss": 0.1386067420244217,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-context-shrink.pt"
+    },
+    "25/2/competition/logloss": {
+      "metrics": {
+        "auc": 0.9363331343529363,
+        "auprc": 0.5065586179061199,
+        "brier": 0.04165088012814522,
+        "logloss": 0.13879404962062836,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-competition-logloss.pt"
+    },
+    "25/2/competition/brier_joint": {
+      "metrics": {
+        "auc": 0.9362096292789363,
+        "auprc": 0.5056513977786006,
+        "brier": 0.04164499044418335,
+        "logloss": 0.13883328437805176,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-competition-brier_joint.pt"
+    },
+    "25/2/competition/rank_joint": {
+      "metrics": {
+        "auc": 0.9363451417906864,
+        "auprc": 0.5052340005552513,
+        "brier": 0.04162554070353508,
+        "logloss": 0.13867990672588348,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-competition-rank_joint.pt"
+    },
+    "25/2/competition/temperature": {
+      "metrics": {
+        "auc": 0.9368957685789369,
+        "auprc": 0.5071225704817549,
+        "brier": 0.04154730588197708,
+        "logloss": 0.13840904831886292,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-competition-temperature.pt"
+    },
+    "25/2/competition/gated": {
+      "metrics": {
+        "auc": 0.9368468811538118,
+        "auprc": 0.5020466264834434,
+        "brier": 0.04168007895350456,
+        "logloss": 0.13867361843585968,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-competition-gated.pt"
+    },
+    "25/2/competition/shrink": {
+      "metrics": {
+        "auc": 0.9368477388279369,
+        "auprc": 0.5033103330411565,
+        "brier": 0.041628606617450714,
+        "logloss": 0.13902413845062256,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-competition-shrink.pt"
+    },
+    "25/2/combined/logloss": {
+      "metrics": {
+        "auc": 0.9357722154751859,
+        "auprc": 0.4970107073824549,
+        "brier": 0.04197152704000473,
+        "logloss": 0.13954925537109375,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-combined-logloss.pt"
+    },
+    "25/2/combined/brier_joint": {
+      "metrics": {
+        "auc": 0.9358133838331858,
+        "auprc": 0.49739359525624754,
+        "brier": 0.04199494048953056,
+        "logloss": 0.13960357010364532,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-combined-brier_joint.pt"
+    },
+    "25/2/combined/rank_joint": {
+      "metrics": {
+        "auc": 0.9355063364964354,
+        "auprc": 0.4969921531455762,
+        "brier": 0.042141206562519073,
+        "logloss": 0.13983756303787231,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 451
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-combined-rank_joint.pt"
+    },
+    "25/2/combined/temperature": {
+      "metrics": {
+        "auc": 0.9358974358974358,
+        "auprc": 0.4987102475244022,
+        "brier": 0.0419224351644516,
+        "logloss": 0.13949251174926758,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-combined-temperature.pt"
+    },
+    "25/2/combined/gated": {
+      "metrics": {
+        "auc": 0.935931742862436,
+        "auprc": 0.4947777516637294,
+        "brier": 0.0420951247215271,
+        "logloss": 0.13992540538311005,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-combined-gated.pt"
+    },
+    "25/2/combined/shrink": {
+      "metrics": {
+        "auc": 0.9374961404664375,
+        "auprc": 0.5040110199102247,
+        "brier": 0.04158031940460205,
+        "logloss": 0.1386222094297409,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "seconds": 3.7287091778643013,
+      "checkpoint": "25-2-combined-shrink.pt"
+    }
+  }
+}

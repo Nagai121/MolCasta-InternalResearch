@@ -1,0 +1,96 @@
+{
+  "rows": [
+    {
+      "protein": "1yu5_X",
+      "origin": 49,
+      "setup": 1.0275988000212237,
+      "pairs": 292,
+      "runs": [
+        {
+          "name": "simulation",
+          "seed": 1428,
+          "seconds": 5.531743000028655,
+          "context": 0.15960869996342808
+        },
+        {
+          "name": "integrator",
+          "seed": 1428,
+          "seconds": 5.2412527000997216,
+          "context": 0.14741760003380477
+        },
+        {
+          "name": "integrator",
+          "seed": 1431,
+          "seconds": 5.328295100014657,
+          "context": 0.13961459998972714
+        },
+        {
+          "name": "simulation",
+          "seed": 1431,
+          "seconds": 5.274289899971336,
+          "context": 0.1437704999698326
+        }
+      ],
+      "differences": [
+        {
+          "seed": 1428,
+          "max_abs_difference": 0.0,
+          "rms": 0.0,
+          "occupancy_agreement": 1.0
+        },
+        {
+          "seed": 1431,
+          "max_abs_difference": 0.0,
+          "rms": 0.0,
+          "occupancy_agreement": 1.0
+        }
+      ]
+    },
+    {
+      "protein": "3msw_A",
+      "origin": 49,
+      "setup": 1.6433354000328109,
+      "pairs": 851,
+      "runs": [
+        {
+          "name": "simulation",
+          "seed": 1428,
+          "seconds": 6.380592399975285,
+          "context": 0.155428999918513
+        },
+        {
+          "name": "integrator",
+          "seed": 1428,
+          "seconds": 6.474667600006796,
+          "context": 0.15950070007238537
+        },
+        {
+          "name": "integrator",
+          "seed": 1431,
+          "seconds": 6.345103200059384,
+          "context": 0.14798290003091097
+        },
+        {
+          "name": "simulation",
+          "seed": 1431,
+          "seconds": 6.354224900016561,
+          "context": 0.14417049998883158
+        }
+      ],
+      "differences": [
+        {
+          "seed": 1428,
+          "max_abs_difference": 0.0,
+          "rms": 0.0,
+          "occupancy_agreement": 1.0
+        },
+        {
+          "seed": 1431,
+          "max_abs_difference": 0.0,
+          "rms": 0.0,
+          "occupancy_agreement": 1.0
+        }
+      ]
+    }
+  ]
+}

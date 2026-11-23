@@ -1,0 +1,17 @@
+{
+  "selected": [
+    "kinetics/linear/logloss",
+    "histogram/monotone/shrink",
+    "basic/residual/logloss"
+  ],
+  "develop_t2i0001": {
+    "auc": 0.9386162628736886,
+    "auprc": 0.5198056574538212,
+    "brier": 0.04097098857164383,
+    "logloss": 0.13682277500629425,
+    "rows": 3088,
+    "positives": 202,
+    "r80": 423
+  },
+  "guard": 23
+}

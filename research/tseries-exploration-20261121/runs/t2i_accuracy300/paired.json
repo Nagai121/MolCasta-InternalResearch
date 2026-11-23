@@ -1,0 +1,44 @@
+{
+  "chosen": "kinetics/linear/logloss",
+  "comparison": {
+    "earlier3": {
+      "bootstrap": {
+        "T2I0001": [
+          -0.012262413316856347,
+          0.00812716147878989
+        ]
+      },
+      "same_review": {
+        "k": 755,
+        "reference": 319,
+        "proposed": 321
+      }
+    },
+    "earlier4": {
+      "bootstrap": {
+        "T2I0001": [
+          0.0004918763462463116,
+          0.016473090785054434
+        ]
+      },
+      "same_review": {
+        "k": 564,
+        "reference": 177,
+        "proposed": 171
+      }
+    },
+    "earlier2": {
+      "bootstrap": {
+        "T2I0001": [
+          -0.0014793037796809738,
+          0.002775172485938171
+        ]
+      },
+      "same_review": {
+        "k": 594,
+        "reference": 189,
+        "proposed": 189
+      }
+    }
+  }
+}

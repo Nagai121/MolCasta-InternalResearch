@@ -1,0 +1,19 @@
+{
+  "keys": [
+    "100/2/robust/gate",
+    "100/1/robust/temperature",
+    "10/2/context/gate",
+    "50/1/drift/temperature",
+    "25/1/robust/gate"
+  ],
+  "guarded": 0,
+  "baseline_development": {
+    "auc": 0.9386162628736886,
+    "auprc": 0.5198056574538212,
+    "brier": 0.04097098857164383,
+    "logloss": 0.13682277500629425,
+    "rows": 3088,
+    "positives": 202,
+    "r80": 423
+  }
+}

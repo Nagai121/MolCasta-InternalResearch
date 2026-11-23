@@ -1,0 +1,222 @@
+{
+  "new_native": {
+    "100/window_stability/gated": {
+      "reference": "100/basic/gated",
+      "score": {
+        "auc": 0.9421780999070432,
+        "auprc": 0.5702554075906416,
+        "brier": 0.04914017394185066,
+        "logloss": 0.15544261038303375,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 758
+      },
+      "reference_score": {
+        "auc": 0.9422985574639366,
+        "auprc": 0.5799823701276943,
+        "brier": 0.04886319488286972,
+        "logloss": 0.15496650338172913,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 768
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          -0.03236139080232037,
+          0.012493595067959551
+        ]
+      }
+    },
+    "100/agreement_gate/temperature": {
+      "reference": "100/basic/temperature",
+      "score": {
+        "auc": 0.9427207271090868,
+        "auprc": 0.5799739078167813,
+        "brier": 0.048797521740198135,
+        "logloss": 0.15457284450531006,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 759
+      },
+      "reference_score": {
+        "auc": 0.9428082292966415,
+        "auprc": 0.582006154729162,
+        "brier": 0.0487729012966156,
+        "logloss": 0.15457773208618164,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 755
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          -0.0030306997377348432,
+          0.006604073212124084
+        ]
+      }
+    },
+    "100/competition/temperature": {
+      "reference": "100/basic/temperature",
+      "score": {
+        "auc": 0.9422928755037058,
+        "auprc": 0.5847696684040834,
+        "brier": 0.048830583691596985,
+        "logloss": 0.15543870627880096,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 756
+      },
+      "reference_score": {
+        "auc": 0.9428082292966415,
+        "auprc": 0.582006154729162,
+        "brier": 0.0487729012966156,
+        "logloss": 0.15457773208618164,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 755
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          0.0019157150160091785,
+          0.007401042915419598
+        ]
+      }
+    },
+    "100/rod_control/temperature": {
+      "reference": "100/basic/temperature",
+      "score": {
+        "auc": 0.9429326642256965,
+        "auprc": 0.582871654722349,
+        "brier": 0.04866241663694382,
+        "logloss": 0.1542913317680359,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 760
+      },
+      "reference_score": {
+        "auc": 0.9428082292966415,
+        "auprc": 0.582006154729162,
+        "brier": 0.0487729012966156,
+        "logloss": 0.15457773208618164,
+        "rows": 4820,
+        "positives": 398,
+        "r80": 755
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          -0.0001360566587738088,
+          0.0020437742604339504
+        ]
+      }
+    }
+  },
+  "previous": {
+    "100/window_stability/gated": {
+      "reference": "100/basic/gated",
+      "score": {
+        "auc": 0.9341954294172283,
+        "auprc": 0.4640830255527917,
+        "brier": 0.039387866854667664,
+        "logloss": 0.1307428777217865,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 565
+      },
+      "reference_score": {
+        "auc": 0.9337657886763587,
+        "auprc": 0.46160319496279917,
+        "brier": 0.03955831006169319,
+        "logloss": 0.13106141984462738,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 558
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          -0.00455271143402014,
+          0.004721068635282488
+        ]
+      }
+    },
+    "100/agreement_gate/temperature": {
+      "reference": "100/basic/temperature",
+      "score": {
+        "auc": 0.9346648057179471,
+        "auprc": 0.469795620615986,
+        "brier": 0.039434995502233505,
+        "logloss": 0.13060499727725983,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 565
+      },
+      "reference_score": {
+        "auc": 0.9341184417700206,
+        "auprc": 0.46238840292853695,
+        "brier": 0.03953540325164795,
+        "logloss": 0.130970299243927,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 564
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          0.003014239824585485,
+          0.012799013214205512
+        ]
+      }
+    },
+    "100/competition/temperature": {
+      "reference": "100/basic/temperature",
+      "score": {
+        "auc": 0.9335745612945845,
+        "auprc": 0.4547313125705784,
+        "brier": 0.03961193561553955,
+        "logloss": 0.13139483332633972,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 604
+      },
+      "reference_score": {
+        "auc": 0.9341184417700206,
+        "auprc": 0.46238840292853695,
+        "brier": 0.03953540325164795,
+        "logloss": 0.130970299243927,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 564
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          -0.017866532452625095,
+          0.005345341761926303
+        ]
+      }
+    },
+    "100/rod_control/temperature": {
+      "reference": "100/basic/temperature",
+      "score": {
+        "auc": 0.9339197639707745,
+        "auprc": 0.4620982452617769,
+        "brier": 0.0395888015627861,
+        "logloss": 0.13112203776836395,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 568
+      },
+      "reference_score": {
+        "auc": 0.9341184417700206,
+        "auprc": 0.46238840292853695,
+        "brier": 0.03953540325164795,
+        "logloss": 0.130970299243927,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 564
+      },
+      "ap_delta_ci": {
+        "matched_basic": [
+          -0.0013441001040110923,
+          -5.890263307833932e-05
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model_id": "T2I0001",
+  "prior_experiment_key": "100/basic/temperature",
+  "base": "T1I2007",
+  "windows_ps": 100,
+  "seeds": 2,
+  "readout": "basic/temperature",
+  "checkpoint": "100-basic-temperature.pt",
+  "checkpoint_sha256": "d72e613f637c1a1092f078f9b3199835e5909b598970c70a8ab38e536e7a9a0c",
+  "evaluation": "frozen_comparison.json"
+}

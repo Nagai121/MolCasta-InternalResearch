@@ -1,0 +1,3613 @@
+{
+  "frozen": {
+    "auc": 0.9362696664676863,
+    "auprc": 0.5032690122539618,
+    "brier": 0.0418470647660531,
+    "logloss": 0.13994023553401594,
+    "rows": 3088,
+    "positives": 202,
+    "r80": 458
+  },
+  "trials": {
+    "basic/linear/logloss": {
+      "metrics": {
+        "auc": 0.9385562256849385,
+        "auprc": 0.5171597930500699,
+        "brier": 0.0410391129553318,
+        "logloss": 0.13696186244487762,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "basic-linear-logloss.pt"
+    },
+    "basic/linear/brier": {
+      "metrics": {
+        "auc": 0.9385442182471886,
+        "auprc": 0.5174378323190925,
+        "brier": 0.041027143597602844,
+        "logloss": 0.1369287371635437,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "basic-linear-brier.pt"
+    },
+    "basic/linear/ranking": {
+      "metrics": {
+        "auc": 0.9390039315781891,
+        "auprc": 0.5197237591184846,
+        "brier": 0.04098682850599289,
+        "logloss": 0.1367439329624176,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "basic-linear-ranking.pt"
+    },
+    "basic/linear/focus": {
+      "metrics": {
+        "auc": 0.9385545103366886,
+        "auprc": 0.5170056068472206,
+        "brier": 0.04101972281932831,
+        "logloss": 0.13692522048950195,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "basic-linear-focus.pt"
+    },
+    "basic/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9389267409069388,
+        "auprc": 0.5197811097609181,
+        "brier": 0.040985580533742905,
+        "logloss": 0.13674503564834595,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "basic-linear-probability_rank.pt"
+    },
+    "basic/linear/shrink": {
+      "metrics": {
+        "auc": 0.9376865441221875,
+        "auprc": 0.5126078183802762,
+        "brier": 0.041319213807582855,
+        "logloss": 0.13820910453796387,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "basic-linear-shrink.pt"
+    },
+    "basic/interaction/logloss": {
+      "metrics": {
+        "auc": 0.937981584021188,
+        "auprc": 0.510229048394898,
+        "brier": 0.041303601115942,
+        "logloss": 0.1373816877603531,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "basic-interaction-logloss.pt"
+    },
+    "basic/interaction/brier": {
+      "metrics": {
+        "auc": 0.9379747226281878,
+        "auprc": 0.5108533224755157,
+        "brier": 0.041317809373140335,
+        "logloss": 0.13747020065784454,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "basic-interaction-brier.pt"
+    },
+    "basic/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9379747226281878,
+        "auprc": 0.5119777715360624,
+        "brier": 0.04142674431204796,
+        "logloss": 0.13747794926166534,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "basic-interaction-ranking.pt"
+    },
+    "basic/interaction/focus": {
+      "metrics": {
+        "auc": 0.937921546832438,
+        "auprc": 0.5106854672163967,
+        "brier": 0.041311997920274734,
+        "logloss": 0.1374717652797699,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 413
+      },
+      "checkpoint": "basic-interaction-focus.pt"
+    },
+    "basic/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9377500120074377,
+        "auprc": 0.5099473794992748,
+        "brier": 0.041438598185777664,
+        "logloss": 0.13765548169612885,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "basic-interaction-probability_rank.pt"
+    },
+    "basic/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9379232621806879,
+        "auprc": 0.5140077158952355,
+        "brier": 0.041237618774175644,
+        "logloss": 0.13795408606529236,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "basic-interaction-shrink.pt"
+    },
+    "basic/residual/logloss": {
+      "metrics": {
+        "auc": 0.9387071763309388,
+        "auprc": 0.5206238452373435,
+        "brier": 0.04091588780283928,
+        "logloss": 0.13643042743206024,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "checkpoint": "basic-residual-logloss.pt"
+    },
+    "basic/residual/brier": {
+      "metrics": {
+        "auc": 0.9386763000624386,
+        "auprc": 0.5205887197685174,
+        "brier": 0.04091325402259827,
+        "logloss": 0.1364629864692688,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "basic-residual-brier.pt"
+    },
+    "basic/residual/ranking": {
+      "metrics": {
+        "auc": 0.9383057848404384,
+        "auprc": 0.5188389091275161,
+        "brier": 0.04100412502884865,
+        "logloss": 0.13671967387199402,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "basic-residual-ranking.pt"
+    },
+    "basic/residual/focus": {
+      "metrics": {
+        "auc": 0.9386162628736886,
+        "auprc": 0.5205125552532303,
+        "brier": 0.040915340185165405,
+        "logloss": 0.13648486137390137,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "basic-residual-focus.pt"
+    },
+    "basic/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9382217327761883,
+        "auprc": 0.5188008140821351,
+        "brier": 0.040992770344018936,
+        "logloss": 0.1367267668247223,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "basic-residual-probability_rank.pt"
+    },
+    "basic/residual/shrink": {
+      "metrics": {
+        "auc": 0.9384944731479387,
+        "auprc": 0.5205794044287613,
+        "brier": 0.04106258600950241,
+        "logloss": 0.13742820918560028,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "basic-residual-shrink.pt"
+    },
+    "basic/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9386111168289387,
+        "auprc": 0.5202859325850302,
+        "brier": 0.04090231657028198,
+        "logloss": 0.13654187321662903,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "basic-mixture-logloss.pt"
+    },
+    "basic/mixture/brier": {
+      "metrics": {
+        "auc": 0.9384738889689385,
+        "auprc": 0.5204862604816509,
+        "brier": 0.04090328514575958,
+        "logloss": 0.13657507300376892,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "basic-mixture-brier.pt"
+    },
+    "basic/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9384155671284383,
+        "auprc": 0.5198301611281724,
+        "brier": 0.040954284369945526,
+        "logloss": 0.1366896778345108,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "basic-mixture-ranking.pt"
+    },
+    "basic/mixture/focus": {
+      "metrics": {
+        "auc": 0.9384824657101885,
+        "auprc": 0.5203100290146615,
+        "brier": 0.040906425565481186,
+        "logloss": 0.13660146296024323,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "basic-mixture-focus.pt"
+    },
+    "basic/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9384773196654386,
+        "auprc": 0.5200774108511411,
+        "brier": 0.040932547301054,
+        "logloss": 0.13664013147354126,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "basic-mixture-probability_rank.pt"
+    },
+    "basic/mixture/shrink": {
+      "metrics": {
+        "auc": 0.938106804443438,
+        "auprc": 0.5168357192202917,
+        "brier": 0.04113888740539551,
+        "logloss": 0.1376792937517166,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "basic-mixture-shrink.pt"
+    },
+    "basic/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9393693007554395,
+        "auprc": 0.5125573227522011,
+        "brier": 0.04254675284028053,
+        "logloss": 0.14028999209403992,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "basic-monotone-logloss.pt"
+    },
+    "basic/monotone/brier": {
+      "metrics": {
+        "auc": 0.9393744468001894,
+        "auprc": 0.5125586620408416,
+        "brier": 0.04253505542874336,
+        "logloss": 0.14024406671524048,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "basic-monotone-brier.pt"
+    },
+    "basic/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9393470012281891,
+        "auprc": 0.5125902687799624,
+        "brier": 0.042581602931022644,
+        "logloss": 0.14036200940608978,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "basic-monotone-ranking.pt"
+    },
+    "basic/monotone/focus": {
+      "metrics": {
+        "auc": 0.9393590086659395,
+        "auprc": 0.5126363166452602,
+        "brier": 0.042524199932813644,
+        "logloss": 0.14022284746170044,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "basic-monotone-focus.pt"
+    },
+    "basic/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9393590086659394,
+        "auprc": 0.5121012336625393,
+        "brier": 0.042581524699926376,
+        "logloss": 0.14034533500671387,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "basic-monotone-probability_rank.pt"
+    },
+    "basic/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9391068524731891,
+        "auprc": 0.5099882797462454,
+        "brier": 0.04322710633277893,
+        "logloss": 0.1420740783214569,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "basic-monotone-shrink.pt"
+    },
+    "quantiles/linear/logloss": {
+      "metrics": {
+        "auc": 0.9385167726751886,
+        "auprc": 0.5162138062207257,
+        "brier": 0.04102981090545654,
+        "logloss": 0.13693174719810486,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "quantiles-linear-logloss.pt"
+    },
+    "quantiles/linear/brier": {
+      "metrics": {
+        "auc": 0.9385167726751885,
+        "auprc": 0.517108717753887,
+        "brier": 0.04102375730872154,
+        "logloss": 0.1369059979915619,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "quantiles-linear-brier.pt"
+    },
+    "quantiles/linear/ranking": {
+      "metrics": {
+        "auc": 0.9386968842414387,
+        "auprc": 0.5183185476814989,
+        "brier": 0.04106574133038521,
+        "logloss": 0.13697293400764465,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "quantiles-linear-ranking.pt"
+    },
+    "quantiles/linear/focus": {
+      "metrics": {
+        "auc": 0.9384876117549384,
+        "auprc": 0.5179570030956191,
+        "brier": 0.04103143885731697,
+        "logloss": 0.13695022463798523,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "quantiles-linear-focus.pt"
+    },
+    "quantiles/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9386076861324386,
+        "auprc": 0.517864151409754,
+        "brier": 0.041075512766838074,
+        "logloss": 0.13700123131275177,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "quantiles-linear-probability_rank.pt"
+    },
+    "quantiles/linear/shrink": {
+      "metrics": {
+        "auc": 0.9374343879294375,
+        "auprc": 0.5107559769677925,
+        "brier": 0.04138615354895592,
+        "logloss": 0.13837885856628418,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "quantiles-linear-shrink.pt"
+    },
+    "quantiles/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9378272026786878,
+        "auprc": 0.502492446532124,
+        "brier": 0.04148336127400398,
+        "logloss": 0.13802684843540192,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "quantiles-interaction-logloss.pt"
+    },
+    "quantiles/interaction/brier": {
+      "metrics": {
+        "auc": 0.9376934055151875,
+        "auprc": 0.5052205876104272,
+        "brier": 0.04148545488715172,
+        "logloss": 0.1380746215581894,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "quantiles-interaction-brier.pt"
+    },
+    "quantiles/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9374086577056874,
+        "auprc": 0.5040351026451295,
+        "brier": 0.04173751175403595,
+        "logloss": 0.13845159113407135,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "quantiles-interaction-ranking.pt"
+    },
+    "quantiles/interaction/focus": {
+      "metrics": {
+        "auc": 0.9378941012604379,
+        "auprc": 0.5035803122549913,
+        "brier": 0.04148324206471443,
+        "logloss": 0.13802313804626465,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "quantiles-interaction-focus.pt"
+    },
+    "quantiles/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9368700383551868,
+        "auprc": 0.4997626173265418,
+        "brier": 0.04177769646048546,
+        "logloss": 0.1388171762228012,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "checkpoint": "quantiles-interaction-probability_rank.pt"
+    },
+    "quantiles/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9386797307589386,
+        "auprc": 0.5199359557417429,
+        "brier": 0.04110407456755638,
+        "logloss": 0.13744410872459412,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "quantiles-interaction-shrink.pt"
+    },
+    "quantiles/residual/logloss": {
+      "metrics": {
+        "auc": 0.9392526570744393,
+        "auprc": 0.5197582047157465,
+        "brier": 0.04093083366751671,
+        "logloss": 0.13645382225513458,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "quantiles-residual-logloss.pt"
+    },
+    "quantiles/residual/brier": {
+      "metrics": {
+        "auc": 0.9391788970996892,
+        "auprc": 0.5203697164823288,
+        "brier": 0.040901921689510345,
+        "logloss": 0.13648885488510132,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "quantiles-residual-brier.pt"
+    },
+    "quantiles/residual/ranking": {
+      "metrics": {
+        "auc": 0.9381891411594381,
+        "auprc": 0.5167479018383372,
+        "brier": 0.041130371391773224,
+        "logloss": 0.13711903989315033,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 452
+      },
+      "checkpoint": "quantiles-residual-ranking.pt"
+    },
+    "quantiles/residual/focus": {
+      "metrics": {
+        "auc": 0.9390828375976891,
+        "auprc": 0.5197096384898864,
+        "brier": 0.040926914662122726,
+        "logloss": 0.13660123944282532,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "quantiles-residual-focus.pt"
+    },
+    "quantiles/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9381222425776881,
+        "auprc": 0.5166795578141741,
+        "brier": 0.041119545698165894,
+        "logloss": 0.13714203238487244,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "checkpoint": "quantiles-residual-probability_rank.pt"
+    },
+    "quantiles/residual/shrink": {
+      "metrics": {
+        "auc": 0.9385527949884386,
+        "auprc": 0.5193202449184389,
+        "brier": 0.04107724502682686,
+        "logloss": 0.13747449219226837,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "quantiles-residual-shrink.pt"
+    },
+    "quantiles/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9396043034656897,
+        "auprc": 0.5253944054813663,
+        "brier": 0.04073651134967804,
+        "logloss": 0.1361435204744339,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "quantiles-mixture-logloss.pt"
+    },
+    "quantiles/mixture/brier": {
+      "metrics": {
+        "auc": 0.9394361993371896,
+        "auprc": 0.5244334631184762,
+        "brier": 0.04071728512644768,
+        "logloss": 0.13617123663425446,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "quantiles-mixture-brier.pt"
+    },
+    "quantiles/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9396849248334397,
+        "auprc": 0.524891611299419,
+        "brier": 0.040698837488889694,
+        "logloss": 0.13594293594360352,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "quantiles-mixture-ranking.pt"
+    },
+    "quantiles/mixture/focus": {
+      "metrics": {
+        "auc": 0.9393109789149393,
+        "auprc": 0.5238427991262931,
+        "brier": 0.040752898901700974,
+        "logloss": 0.1362503468990326,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "quantiles-mixture-focus.pt"
+    },
+    "quantiles/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9394327686406894,
+        "auprc": 0.524078564595895,
+        "brier": 0.04070668667554855,
+        "logloss": 0.13605690002441406,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "quantiles-mixture-probability_rank.pt"
+    },
+    "quantiles/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9386162628736887,
+        "auprc": 0.5186989382640542,
+        "brier": 0.041089531034231186,
+        "logloss": 0.1375380903482437,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "quantiles-mixture-shrink.pt"
+    },
+    "quantiles/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9373074521589372,
+        "auprc": 0.5107268172208456,
+        "brier": 0.042521700263023376,
+        "logloss": 0.14109772443771362,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "quantiles-monotone-logloss.pt"
+    },
+    "quantiles/monotone/brier": {
+      "metrics": {
+        "auc": 0.9370673034039371,
+        "auprc": 0.5103648981731638,
+        "brier": 0.042522359639406204,
+        "logloss": 0.14123013615608215,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "quantiles-monotone-brier.pt"
+    },
+    "quantiles/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9376059227544377,
+        "auprc": 0.5106500162152758,
+        "brier": 0.04257146269083023,
+        "logloss": 0.14103682339191437,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "quantiles-monotone-ranking.pt"
+    },
+    "quantiles/monotone/focus": {
+      "metrics": {
+        "auc": 0.937002120170437,
+        "auprc": 0.5102519630129881,
+        "brier": 0.04253172129392624,
+        "logloss": 0.14128358662128448,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "quantiles-monotone-focus.pt"
+    },
+    "quantiles/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9374584028049374,
+        "auprc": 0.5104244702218361,
+        "brier": 0.04254015535116196,
+        "logloss": 0.14106018841266632,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "quantiles-monotone-probability_rank.pt"
+    },
+    "quantiles/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9380690667819382,
+        "auprc": 0.5101511896048136,
+        "brier": 0.042961485683918,
+        "logloss": 0.14193013310432434,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "quantiles-monotone-shrink.pt"
+    },
+    "consensus/linear/logloss": {
+      "metrics": {
+        "auc": 0.9383195076264383,
+        "auprc": 0.5158871816337105,
+        "brier": 0.04109683260321617,
+        "logloss": 0.13722261786460876,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "consensus-linear-logloss.pt"
+    },
+    "consensus/linear/brier": {
+      "metrics": {
+        "auc": 0.938132534667188,
+        "auprc": 0.5148211796178318,
+        "brier": 0.04111810401082039,
+        "logloss": 0.13732008635997772,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "checkpoint": "consensus-linear-brier.pt"
+    },
+    "consensus/linear/ranking": {
+      "metrics": {
+        "auc": 0.9379129700911879,
+        "auprc": 0.5150943227665422,
+        "brier": 0.041208527982234955,
+        "logloss": 0.13753442466259003,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "consensus-linear-ranking.pt"
+    },
+    "consensus/linear/focus": {
+      "metrics": {
+        "auc": 0.9382388862586882,
+        "auprc": 0.5160701263743634,
+        "brier": 0.04109787940979004,
+        "logloss": 0.13726158440113068,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "consensus-linear-focus.pt"
+    },
+    "consensus/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9379198314841879,
+        "auprc": 0.5147027747708525,
+        "brier": 0.04119804501533508,
+        "logloss": 0.13750167191028595,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "consensus-linear-probability_rank.pt"
+    },
+    "consensus/linear/shrink": {
+      "metrics": {
+        "auc": 0.9376831134256877,
+        "auprc": 0.5137037562153095,
+        "brier": 0.04133947193622589,
+        "logloss": 0.13824617862701416,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "consensus-linear-shrink.pt"
+    },
+    "consensus/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9388221046636889,
+        "auprc": 0.5068497379300936,
+        "brier": 0.04130062088370323,
+        "logloss": 0.13707108795642853,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "consensus-interaction-logloss.pt"
+    },
+    "consensus/interaction/brier": {
+      "metrics": {
+        "auc": 0.9383486685466883,
+        "auprc": 0.5054813818292028,
+        "brier": 0.041408225893974304,
+        "logloss": 0.13742022216320038,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "consensus-interaction-brier.pt"
+    },
+    "consensus/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9384979038444387,
+        "auprc": 0.5044546649429713,
+        "brier": 0.041434094309806824,
+        "logloss": 0.13752251863479614,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "consensus-interaction-ranking.pt"
+    },
+    "consensus/interaction/focus": {
+      "metrics": {
+        "auc": 0.937976437976438,
+        "auprc": 0.5036994419868126,
+        "brier": 0.041439078748226166,
+        "logloss": 0.13760174810886383,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "consensus-interaction-focus.pt"
+    },
+    "consensus/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9384567354864385,
+        "auprc": 0.5040589909066228,
+        "brier": 0.04140854254364967,
+        "logloss": 0.13743287324905396,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "consensus-interaction-probability_rank.pt"
+    },
+    "consensus/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9378392101164378,
+        "auprc": 0.5121912883454466,
+        "brier": 0.041407451033592224,
+        "logloss": 0.1382262408733368,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "consensus-interaction-shrink.pt"
+    },
+    "consensus/residual/logloss": {
+      "metrics": {
+        "auc": 0.9388306814049389,
+        "auprc": 0.5137716478748431,
+        "brier": 0.04110047221183777,
+        "logloss": 0.13668900728225708,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "consensus-residual-logloss.pt"
+    },
+    "consensus/residual/brier": {
+      "metrics": {
+        "auc": 0.9390965603836892,
+        "auprc": 0.5166457558492445,
+        "brier": 0.0410379059612751,
+        "logloss": 0.1364937275648117,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "consensus-residual-brier.pt"
+    },
+    "consensus/residual/ranking": {
+      "metrics": {
+        "auc": 0.9394687909539394,
+        "auprc": 0.5170924938545834,
+        "brier": 0.04102364182472229,
+        "logloss": 0.13626474142074585,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "consensus-residual-ranking.pt"
+    },
+    "consensus/residual/focus": {
+      "metrics": {
+        "auc": 0.9390228004089389,
+        "auprc": 0.513370243872806,
+        "brier": 0.04106023535132408,
+        "logloss": 0.1365533173084259,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "consensus-residual-focus.pt"
+    },
+    "consensus/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9394001770239395,
+        "auprc": 0.5173984060071477,
+        "brier": 0.041021253913640976,
+        "logloss": 0.13625389337539673,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "consensus-residual-probability_rank.pt"
+    },
+    "consensus/residual/shrink": {
+      "metrics": {
+        "auc": 0.938045051906438,
+        "auprc": 0.5180909489789078,
+        "brier": 0.04117615520954132,
+        "logloss": 0.1378055065870285,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "consensus-residual-shrink.pt"
+    },
+    "consensus/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9387020302861886,
+        "auprc": 0.5183257454468154,
+        "brier": 0.04094303026795387,
+        "logloss": 0.13662603497505188,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "checkpoint": "consensus-mixture-logloss.pt"
+    },
+    "consensus/mixture/brier": {
+      "metrics": {
+        "auc": 0.9387483446889388,
+        "auprc": 0.5177441527481722,
+        "brier": 0.04089951515197754,
+        "logloss": 0.13651441037654877,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "consensus-mixture-brier.pt"
+    },
+    "consensus/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9388272507084388,
+        "auprc": 0.5165890339556165,
+        "brier": 0.04102260619401932,
+        "logloss": 0.13661907613277435,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "consensus-mixture-ranking.pt"
+    },
+    "consensus/mixture/focus": {
+      "metrics": {
+        "auc": 0.9387466293406889,
+        "auprc": 0.518769086069956,
+        "brier": 0.040915489196777344,
+        "logloss": 0.13655942678451538,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "checkpoint": "consensus-mixture-focus.pt"
+    },
+    "consensus/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9387826516539389,
+        "auprc": 0.5186484805806529,
+        "brier": 0.04097383841872215,
+        "logloss": 0.1365792602300644,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "consensus-mixture-probability_rank.pt"
+    },
+    "consensus/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9374343879294373,
+        "auprc": 0.5108345307785586,
+        "brier": 0.04133503511548042,
+        "logloss": 0.1382179856300354,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "consensus-mixture-shrink.pt"
+    },
+    "consensus/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9372165387016873,
+        "auprc": 0.5127913070013521,
+        "brier": 0.041371408849954605,
+        "logloss": 0.13812117278575897,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "consensus-monotone-logloss.pt"
+    },
+    "consensus/monotone/brier": {
+      "metrics": {
+        "auc": 0.9371410633786872,
+        "auprc": 0.5131919220299291,
+        "brier": 0.04134374484419823,
+        "logloss": 0.13806574046611786,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "consensus-monotone-brier.pt"
+    },
+    "consensus/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9378735170814378,
+        "auprc": 0.5151664747069388,
+        "brier": 0.04148367792367935,
+        "logloss": 0.1381928026676178,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 447
+      },
+      "checkpoint": "consensus-monotone-ranking.pt"
+    },
+    "consensus/monotone/focus": {
+      "metrics": {
+        "auc": 0.9371599322094373,
+        "auprc": 0.5136989017289719,
+        "brier": 0.04133627191185951,
+        "logloss": 0.13805899024009705,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "checkpoint": "consensus-monotone-focus.pt"
+    },
+    "consensus/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9376728213361877,
+        "auprc": 0.5144477295854698,
+        "brier": 0.04142996296286583,
+        "logloss": 0.138122096657753,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "consensus-monotone-probability_rank.pt"
+    },
+    "consensus/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9350586306031851,
+        "auprc": 0.5078378214986077,
+        "brier": 0.041722655296325684,
+        "logloss": 0.13966809213161469,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "checkpoint": "consensus-monotone-shrink.pt"
+    },
+    "thresholds/linear/logloss": {
+      "metrics": {
+        "auc": 0.9383177922781883,
+        "auprc": 0.5118859610821943,
+        "brier": 0.041170451790094376,
+        "logloss": 0.1372426450252533,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "thresholds-linear-logloss.pt"
+    },
+    "thresholds/linear/brier": {
+      "metrics": {
+        "auc": 0.9384635968794385,
+        "auprc": 0.5143811685379815,
+        "brier": 0.04113214090466499,
+        "logloss": 0.13711856305599213,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "thresholds-linear-brier.pt"
+    },
+    "thresholds/linear/ranking": {
+      "metrics": {
+        "auc": 0.9385888173016886,
+        "auprc": 0.5141139745839894,
+        "brier": 0.04112054407596588,
+        "logloss": 0.13708224892616272,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "thresholds-linear-ranking.pt"
+    },
+    "thresholds/linear/focus": {
+      "metrics": {
+        "auc": 0.9381754183734382,
+        "auprc": 0.5112302908095337,
+        "brier": 0.04118146374821663,
+        "logloss": 0.13731949031352997,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "thresholds-linear-focus.pt"
+    },
+    "thresholds/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9385202033716886,
+        "auprc": 0.5145533288180404,
+        "brier": 0.04111582040786743,
+        "logloss": 0.137076735496521,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "thresholds-linear-probability_rank.pt"
+    },
+    "thresholds/linear/shrink": {
+      "metrics": {
+        "auc": 0.9376042074061877,
+        "auprc": 0.512099329769846,
+        "brier": 0.0413106307387352,
+        "logloss": 0.13814756274223328,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "thresholds-linear-shrink.pt"
+    },
+    "thresholds/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9382508936964382,
+        "auprc": 0.5066089472463012,
+        "brier": 0.04123695567250252,
+        "logloss": 0.1374082863330841,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "thresholds-interaction-logloss.pt"
+    },
+    "thresholds/interaction/brier": {
+      "metrics": {
+        "auc": 0.9387672135196887,
+        "auprc": 0.5111610966637442,
+        "brier": 0.041155096143484116,
+        "logloss": 0.13710032403469086,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "thresholds-interaction-brier.pt"
+    },
+    "thresholds/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9386797307589386,
+        "auprc": 0.5190199601947316,
+        "brier": 0.04114476591348648,
+        "logloss": 0.13693135976791382,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "thresholds-interaction-ranking.pt"
+    },
+    "thresholds/interaction/focus": {
+      "metrics": {
+        "auc": 0.9383177922781882,
+        "auprc": 0.5080235998597831,
+        "brier": 0.04124758020043373,
+        "logloss": 0.13741764426231384,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "thresholds-interaction-focus.pt"
+    },
+    "thresholds/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.938918164165689,
+        "auprc": 0.5224886318802674,
+        "brier": 0.04100365564227104,
+        "logloss": 0.13648006319999695,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "thresholds-interaction-probability_rank.pt"
+    },
+    "thresholds/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9384361513074384,
+        "auprc": 0.5155771452530286,
+        "brier": 0.041077420115470886,
+        "logloss": 0.1374765932559967,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "thresholds-interaction-shrink.pt"
+    },
+    "thresholds/residual/logloss": {
+      "metrics": {
+        "auc": 0.9385270647646886,
+        "auprc": 0.5123912810731174,
+        "brier": 0.041081566363573074,
+        "logloss": 0.13682948052883148,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "thresholds-residual-logloss.pt"
+    },
+    "thresholds/residual/brier": {
+      "metrics": {
+        "auc": 0.9383143615816882,
+        "auprc": 0.5129099748625401,
+        "brier": 0.04112653434276581,
+        "logloss": 0.1369939148426056,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "thresholds-residual-brier.pt"
+    },
+    "thresholds/residual/ranking": {
+      "metrics": {
+        "auc": 0.9384395820039385,
+        "auprc": 0.5148963310262602,
+        "brier": 0.0411146879196167,
+        "logloss": 0.13688135147094727,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "thresholds-residual-ranking.pt"
+    },
+    "thresholds/residual/focus": {
+      "metrics": {
+        "auc": 0.9383486685466883,
+        "auprc": 0.5122076511177585,
+        "brier": 0.0411096028983593,
+        "logloss": 0.13692720234394073,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 424
+      },
+      "checkpoint": "thresholds-residual-focus.pt"
+    },
+    "thresholds/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9383469531984384,
+        "auprc": 0.5152981562767813,
+        "brier": 0.04115079343318939,
+        "logloss": 0.13693958520889282,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "thresholds-residual-probability_rank.pt"
+    },
+    "thresholds/residual/shrink": {
+      "metrics": {
+        "auc": 0.9380244677274381,
+        "auprc": 0.5135708085153108,
+        "brier": 0.041196685284376144,
+        "logloss": 0.1377810686826706,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "thresholds-residual-shrink.pt"
+    },
+    "thresholds/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9381719876769382,
+        "auprc": 0.5106341078618023,
+        "brier": 0.04115628823637962,
+        "logloss": 0.1371922343969345,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "thresholds-mixture-logloss.pt"
+    },
+    "thresholds/mixture/brier": {
+      "metrics": {
+        "auc": 0.9381634109356881,
+        "auprc": 0.5110177832282918,
+        "brier": 0.04115854203701019,
+        "logloss": 0.13721895217895508,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "thresholds-mixture-brier.pt"
+    },
+    "thresholds/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9383195076264382,
+        "auprc": 0.5137575364503598,
+        "brier": 0.04113040864467621,
+        "logloss": 0.13711057603359222,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "thresholds-mixture-ranking.pt"
+    },
+    "thresholds/mixture/focus": {
+      "metrics": {
+        "auc": 0.937993591458938,
+        "auprc": 0.5099484100894633,
+        "brier": 0.041175726801157,
+        "logloss": 0.13731461763381958,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "thresholds-mixture-focus.pt"
+    },
+    "thresholds/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9381428267566881,
+        "auprc": 0.5135409783292793,
+        "brier": 0.041154563426971436,
+        "logloss": 0.13722309470176697,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "thresholds-mixture-probability_rank.pt"
+    },
+    "thresholds/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9377036976046877,
+        "auprc": 0.5147049166186639,
+        "brier": 0.04126207157969475,
+        "logloss": 0.13799329102039337,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "thresholds-mixture-shrink.pt"
+    },
+    "thresholds/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9400674474931902,
+        "auprc": 0.5221602253472801,
+        "brier": 0.040904100984334946,
+        "logloss": 0.13600392639636993,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 412
+      },
+      "checkpoint": "thresholds-monotone-logloss.pt"
+    },
+    "thresholds/monotone/brier": {
+      "metrics": {
+        "auc": 0.94008288562744,
+        "auprc": 0.5217359810957856,
+        "brier": 0.04090828076004982,
+        "logloss": 0.135989710688591,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 412
+      },
+      "checkpoint": "thresholds-monotone-brier.pt"
+    },
+    "thresholds/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9400314251799401,
+        "auprc": 0.5192713803804804,
+        "brier": 0.04092755168676376,
+        "logloss": 0.13607977330684662,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "checkpoint": "thresholds-monotone-ranking.pt"
+    },
+    "thresholds/monotone/focus": {
+      "metrics": {
+        "auc": 0.9400382865729401,
+        "auprc": 0.5211884892701294,
+        "brier": 0.04091096669435501,
+        "logloss": 0.1360018253326416,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 412
+      },
+      "checkpoint": "thresholds-monotone-focus.pt"
+    },
+    "thresholds/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.94004171726944,
+        "auprc": 0.5203661462012926,
+        "brier": 0.04092417284846306,
+        "logloss": 0.1360471099615097,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "checkpoint": "thresholds-monotone-probability_rank.pt"
+    },
+    "thresholds/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9397449620221898,
+        "auprc": 0.5224560631568187,
+        "brier": 0.04100745543837547,
+        "logloss": 0.13617517054080963,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 411
+      },
+      "checkpoint": "thresholds-monotone-shrink.pt"
+    },
+    "kinetics/linear/logloss": {
+      "metrics": {
+        "auc": 0.93985131361369,
+        "auprc": 0.5259297223267753,
+        "brier": 0.04086027666926384,
+        "logloss": 0.13608425855636597,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "kinetics-linear-logloss.pt"
+    },
+    "kinetics/linear/brier": {
+      "metrics": {
+        "auc": 0.9396969322711897,
+        "auprc": 0.5252051991610889,
+        "brier": 0.040897175669670105,
+        "logloss": 0.13614889979362488,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "kinetics-linear-brier.pt"
+    },
+    "kinetics/linear/ranking": {
+      "metrics": {
+        "auc": 0.9399610959016901,
+        "auprc": 0.5209322281039136,
+        "brier": 0.040906257927417755,
+        "logloss": 0.1361144632101059,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "kinetics-linear-ranking.pt"
+    },
+    "kinetics/linear/focus": {
+      "metrics": {
+        "auc": 0.9397020783159397,
+        "auprc": 0.52534173281971,
+        "brier": 0.04088301584124565,
+        "logloss": 0.1361599713563919,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 414
+      },
+      "checkpoint": "kinetics-linear-focus.pt"
+    },
+    "kinetics/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9398633210514399,
+        "auprc": 0.5211894961690706,
+        "brier": 0.04092967510223389,
+        "logloss": 0.13615800440311432,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "checkpoint": "kinetics-linear-probability_rank.pt"
+    },
+    "kinetics/linear/shrink": {
+      "metrics": {
+        "auc": 0.9382869160096883,
+        "auprc": 0.5216720607108473,
+        "brier": 0.04110795259475708,
+        "logloss": 0.1375356912612915,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "kinetics-linear-shrink.pt"
+    },
+    "kinetics/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9390914143389391,
+        "auprc": 0.502330777064908,
+        "brier": 0.04187736287713051,
+        "logloss": 0.13783742487430573,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "kinetics-interaction-logloss.pt"
+    },
+    "kinetics/interaction/brier": {
+      "metrics": {
+        "auc": 0.9374120884021875,
+        "auprc": 0.4955909206988284,
+        "brier": 0.04232402518391609,
+        "logloss": 0.13922478258609772,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "kinetics-interaction-brier.pt"
+    },
+    "kinetics/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9370844568864372,
+        "auprc": 0.49327792308402996,
+        "brier": 0.04243618994951248,
+        "logloss": 0.1395314633846283,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "kinetics-interaction-ranking.pt"
+    },
+    "kinetics/interaction/focus": {
+      "metrics": {
+        "auc": 0.9371976698709372,
+        "auprc": 0.4944942872205347,
+        "brier": 0.042398758232593536,
+        "logloss": 0.13950328528881073,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "kinetics-interaction-focus.pt"
+    },
+    "kinetics/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9378855245191879,
+        "auprc": 0.4951483635539684,
+        "brier": 0.042245566844940186,
+        "logloss": 0.13877058029174805,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 438
+      },
+      "checkpoint": "kinetics-interaction-probability_rank.pt"
+    },
+    "kinetics/interaction/shrink": {
+      "metrics": {
+        "auc": 0.937914685439438,
+        "auprc": 0.508582645571888,
+        "brier": 0.04138382524251938,
+        "logloss": 0.1380639672279358,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "kinetics-interaction-shrink.pt"
+    },
+    "kinetics/residual/logloss": {
+      "metrics": {
+        "auc": 0.9403281804271905,
+        "auprc": 0.5157934360197703,
+        "brier": 0.04115237668156624,
+        "logloss": 0.13598766922950745,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "kinetics-residual-logloss.pt"
+    },
+    "kinetics/residual/brier": {
+      "metrics": {
+        "auc": 0.9401909525671903,
+        "auprc": 0.5165312830249074,
+        "brier": 0.04116944223642349,
+        "logloss": 0.13608859479427338,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "kinetics-residual-brier.pt"
+    },
+    "kinetics/residual/ranking": {
+      "metrics": {
+        "auc": 0.9406386584604407,
+        "auprc": 0.5161165796850444,
+        "brier": 0.0410604290664196,
+        "logloss": 0.13578101992607117,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 414
+      },
+      "checkpoint": "kinetics-residual-ranking.pt"
+    },
+    "kinetics/residual/focus": {
+      "metrics": {
+        "auc": 0.9401737990846901,
+        "auprc": 0.516281019344379,
+        "brier": 0.04114033281803131,
+        "logloss": 0.1360522210597992,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "kinetics-residual-focus.pt"
+    },
+    "kinetics/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9395185360531895,
+        "auprc": 0.5148004316176625,
+        "brier": 0.04116227477788925,
+        "logloss": 0.1363966166973114,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "kinetics-residual-probability_rank.pt"
+    },
+    "kinetics/residual/shrink": {
+      "metrics": {
+        "auc": 0.9392938254324393,
+        "auprc": 0.5167439901882582,
+        "brier": 0.041107650846242905,
+        "logloss": 0.1370657980442047,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "kinetics-residual-shrink.pt"
+    },
+    "kinetics/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9396712020474398,
+        "auprc": 0.5173979379696879,
+        "brier": 0.041146714240312576,
+        "logloss": 0.13651029765605927,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "kinetics-mixture-logloss.pt"
+    },
+    "kinetics/mixture/brier": {
+      "metrics": {
+        "auc": 0.9391377287416892,
+        "auprc": 0.5162299219847125,
+        "brier": 0.041267745196819305,
+        "logloss": 0.13689327239990234,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "kinetics-mixture-brier.pt"
+    },
+    "kinetics/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9395751425454397,
+        "auprc": 0.5168564261856586,
+        "brier": 0.04114340618252754,
+        "logloss": 0.13650617003440857,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 416
+      },
+      "checkpoint": "kinetics-mixture-ranking.pt"
+    },
+    "kinetics/mixture/focus": {
+      "metrics": {
+        "auc": 0.9392063426716891,
+        "auprc": 0.516692918981262,
+        "brier": 0.04122514650225639,
+        "logloss": 0.13682891428470612,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "kinetics-mixture-focus.pt"
+    },
+    "kinetics/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9391205752591891,
+        "auprc": 0.5143756825011017,
+        "brier": 0.04126107692718506,
+        "logloss": 0.1368573009967804,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "kinetics-mixture-probability_rank.pt"
+    },
+    "kinetics/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9382663318306883,
+        "auprc": 0.516226911495601,
+        "brier": 0.04130548611283302,
+        "logloss": 0.13788367807865143,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "kinetics-mixture-shrink.pt"
+    },
+    "kinetics/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9402750046314403,
+        "auprc": 0.5213423010666343,
+        "brier": 0.04088851436972618,
+        "logloss": 0.13611146807670593,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 413
+      },
+      "checkpoint": "kinetics-monotone-logloss.pt"
+    },
+    "kinetics/monotone/brier": {
+      "metrics": {
+        "auc": 0.9402115367461902,
+        "auprc": 0.5205895948930487,
+        "brier": 0.040896616876125336,
+        "logloss": 0.13610559701919556,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 409
+      },
+      "checkpoint": "kinetics-monotone-brier.pt"
+    },
+    "kinetics/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9399456577674399,
+        "auprc": 0.5212590578456212,
+        "brier": 0.04086960479617119,
+        "logloss": 0.1361663043498993,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "kinetics-monotone-ranking.pt"
+    },
+    "kinetics/monotone/focus": {
+      "metrics": {
+        "auc": 0.9400760242344401,
+        "auprc": 0.5206488230071091,
+        "brier": 0.04090683162212372,
+        "logloss": 0.13619619607925415,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 414
+      },
+      "checkpoint": "kinetics-monotone-focus.pt"
+    },
+    "kinetics/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.93996452659819,
+        "auprc": 0.5212337913281616,
+        "brier": 0.040882084518671036,
+        "logloss": 0.1361430138349533,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "kinetics-monotone-probability_rank.pt"
+    },
+    "kinetics/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9393178403079392,
+        "auprc": 0.5194480607011164,
+        "brier": 0.0411040298640728,
+        "logloss": 0.13715137541294098,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "kinetics-monotone-shrink.pt"
+    },
+    "competition/linear/logloss": {
+      "metrics": {
+        "auc": 0.9387740749126888,
+        "auprc": 0.5194602484336308,
+        "brier": 0.04095880314707756,
+        "logloss": 0.13649268448352814,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 414
+      },
+      "checkpoint": "competition-linear-logloss.pt"
+    },
+    "competition/linear/brier": {
+      "metrics": {
+        "auc": 0.9386917381966887,
+        "auprc": 0.5184180103299754,
+        "brier": 0.04096456244587898,
+        "logloss": 0.1365472823381424,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "competition-linear-brier.pt"
+    },
+    "competition/linear/ranking": {
+      "metrics": {
+        "auc": 0.9390914143389391,
+        "auprc": 0.5180299219567225,
+        "brier": 0.04091029241681099,
+        "logloss": 0.1362489014863968,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "competition-linear-ranking.pt"
+    },
+    "competition/linear/focus": {
+      "metrics": {
+        "auc": 0.9385991093911885,
+        "auprc": 0.5183381777237612,
+        "brier": 0.04096337407827377,
+        "logloss": 0.13659238815307617,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "competition-linear-focus.pt"
+    },
+    "competition/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.938981632050939,
+        "auprc": 0.517625308515276,
+        "brier": 0.040916793048381805,
+        "logloss": 0.13630524277687073,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "competition-linear-probability_rank.pt"
+    },
+    "competition/linear/shrink": {
+      "metrics": {
+        "auc": 0.9379112547429379,
+        "auprc": 0.5145073176219654,
+        "brier": 0.04117128625512123,
+        "logloss": 0.13769251108169556,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "competition-linear-shrink.pt"
+    },
+    "competition/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9382920620544383,
+        "auprc": 0.5088195589351616,
+        "brier": 0.04134164750576019,
+        "logloss": 0.137270987033844,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "competition-interaction-logloss.pt"
+    },
+    "competition/interaction/brier": {
+      "metrics": {
+        "auc": 0.938232024865688,
+        "auprc": 0.5081104469922202,
+        "brier": 0.04135286808013916,
+        "logloss": 0.1372925341129303,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "competition-interaction-brier.pt"
+    },
+    "competition/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9374481107154373,
+        "auprc": 0.5048804614506319,
+        "brier": 0.04157787933945656,
+        "logloss": 0.13809578120708466,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "competition-interaction-ranking.pt"
+    },
+    "competition/interaction/focus": {
+      "metrics": {
+        "auc": 0.9382937774026883,
+        "auprc": 0.5084450403874736,
+        "brier": 0.04131496697664261,
+        "logloss": 0.13720162212848663,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "competition-interaction-focus.pt"
+    },
+    "competition/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9375476009139375,
+        "auprc": 0.5053349023575867,
+        "brier": 0.041547954082489014,
+        "logloss": 0.1379840075969696,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "competition-interaction-probability_rank.pt"
+    },
+    "competition/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9377088436494376,
+        "auprc": 0.5090964993274285,
+        "brier": 0.04139648377895355,
+        "logloss": 0.13824602961540222,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 449
+      },
+      "checkpoint": "competition-interaction-shrink.pt"
+    },
+    "competition/residual/logloss": {
+      "metrics": {
+        "auc": 0.9388821418524389,
+        "auprc": 0.5160850094536137,
+        "brier": 0.04115677252411842,
+        "logloss": 0.13657738268375397,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "competition-residual-logloss.pt"
+    },
+    "competition/residual/brier": {
+      "metrics": {
+        "auc": 0.9386522851869388,
+        "auprc": 0.5149048417782901,
+        "brier": 0.04119772091507912,
+        "logloss": 0.13678409159183502,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "competition-residual-brier.pt"
+    },
+    "competition/residual/ranking": {
+      "metrics": {
+        "auc": 0.9390039315781891,
+        "auprc": 0.5127282819330502,
+        "brier": 0.04123475030064583,
+        "logloss": 0.1366238296031952,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "competition-residual-ranking.pt"
+    },
+    "competition/residual/focus": {
+      "metrics": {
+        "auc": 0.9384927577996884,
+        "auprc": 0.5149600834146619,
+        "brier": 0.041179873049259186,
+        "logloss": 0.13681930303573608,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "competition-residual-focus.pt"
+    },
+    "competition/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9387380525994388,
+        "auprc": 0.5128290326410115,
+        "brier": 0.041261620819568634,
+        "logloss": 0.13678129017353058,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "competition-residual-probability_rank.pt"
+    },
+    "competition/residual/shrink": {
+      "metrics": {
+        "auc": 0.9383383764571883,
+        "auprc": 0.5149634115214204,
+        "brier": 0.04113228619098663,
+        "logloss": 0.1374925971031189,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "competition-residual-shrink.pt"
+    },
+    "competition/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9386368470526886,
+        "auprc": 0.5171911880489533,
+        "brier": 0.04107457399368286,
+        "logloss": 0.13669854402542114,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "competition-mixture-logloss.pt"
+    },
+    "competition/mixture/brier": {
+      "metrics": {
+        "auc": 0.9382800546166883,
+        "auprc": 0.5151875693453243,
+        "brier": 0.041127413511276245,
+        "logloss": 0.1369083821773529,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "competition-mixture-brier.pt"
+    },
+    "competition/mixture/ranking": {
+      "metrics": {
+        "auc": 0.938021037030938,
+        "auprc": 0.515863414697736,
+        "brier": 0.04111181199550629,
+        "logloss": 0.13695484399795532,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "competition-mixture-ranking.pt"
+    },
+    "competition/mixture/focus": {
+      "metrics": {
+        "auc": 0.9383469531984383,
+        "auprc": 0.5162164043898367,
+        "brier": 0.04110845550894737,
+        "logloss": 0.1368734985589981,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "competition-mixture-focus.pt"
+    },
+    "competition/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9378855245191879,
+        "auprc": 0.5158183642127016,
+        "brier": 0.04113173484802246,
+        "logloss": 0.13707397878170013,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "competition-mixture-probability_rank.pt"
+    },
+    "competition/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9384738889689385,
+        "auprc": 0.5167564522009127,
+        "brier": 0.041084207594394684,
+        "logloss": 0.1374090164899826,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "competition-mixture-shrink.pt"
+    },
+    "competition/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9395991574209397,
+        "auprc": 0.5155572254271892,
+        "brier": 0.04115898907184601,
+        "logloss": 0.13603104650974274,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "competition-monotone-logloss.pt"
+    },
+    "competition/monotone/brier": {
+      "metrics": {
+        "auc": 0.9396077341621897,
+        "auprc": 0.5154955150229973,
+        "brier": 0.04116780683398247,
+        "logloss": 0.13604581356048584,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "competition-monotone-brier.pt"
+    },
+    "competition/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9402938734621903,
+        "auprc": 0.517684111371451,
+        "brier": 0.04107563570141792,
+        "logloss": 0.13578887283802032,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 416
+      },
+      "checkpoint": "competition-monotone-ranking.pt"
+    },
+    "competition/monotone/focus": {
+      "metrics": {
+        "auc": 0.9396883555299398,
+        "auprc": 0.5157944093936799,
+        "brier": 0.04116014763712883,
+        "logloss": 0.13601844012737274,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "competition-monotone-focus.pt"
+    },
+    "competition/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9401635069951901,
+        "auprc": 0.5172283735856478,
+        "brier": 0.04109318554401398,
+        "logloss": 0.13582424819469452,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 416
+      },
+      "checkpoint": "competition-monotone-probability_rank.pt"
+    },
+    "competition/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9396866401816896,
+        "auprc": 0.517401166385053,
+        "brier": 0.0411260649561882,
+        "logloss": 0.13594529032707214,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "competition-monotone-shrink.pt"
+    },
+    "timebands/linear/logloss": {
+      "metrics": {
+        "auc": 0.9382045792936882,
+        "auprc": 0.5133834457373262,
+        "brier": 0.04132669046521187,
+        "logloss": 0.1374693512916565,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "timebands-linear-logloss.pt"
+    },
+    "timebands/linear/brier": {
+      "metrics": {
+        "auc": 0.9380296137721881,
+        "auprc": 0.5121853683613682,
+        "brier": 0.04135148227214813,
+        "logloss": 0.13754525780677795,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "timebands-linear-brier.pt"
+    },
+    "timebands/linear/ranking": {
+      "metrics": {
+        "auc": 0.9382285941691882,
+        "auprc": 0.51553063472457,
+        "brier": 0.04121481627225876,
+        "logloss": 0.1372118592262268,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "timebands-linear-ranking.pt"
+    },
+    "timebands/linear/focus": {
+      "metrics": {
+        "auc": 0.937955853797438,
+        "auprc": 0.5119439117570499,
+        "brier": 0.04136529937386513,
+        "logloss": 0.13761189579963684,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "timebands-linear-focus.pt"
+    },
+    "timebands/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9381445421049381,
+        "auprc": 0.5146042674314503,
+        "brier": 0.0412360280752182,
+        "logloss": 0.13724477589130402,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "timebands-linear-probability_rank.pt"
+    },
+    "timebands/linear/shrink": {
+      "metrics": {
+        "auc": 0.9367774095496868,
+        "auprc": 0.5046463622596187,
+        "brier": 0.04162842407822609,
+        "logloss": 0.13895608484745026,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 455
+      },
+      "checkpoint": "timebands-linear-shrink.pt"
+    },
+    "timebands/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9352027198561853,
+        "auprc": 0.49955123401733276,
+        "brier": 0.04212518408894539,
+        "logloss": 0.13982397317886353,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "timebands-interaction-logloss.pt"
+    },
+    "timebands/interaction/brier": {
+      "metrics": {
+        "auc": 0.935008885503935,
+        "auprc": 0.4977262196735957,
+        "brier": 0.042229972779750824,
+        "logloss": 0.14010941982269287,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "timebands-interaction-brier.pt"
+    },
+    "timebands/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9359265968176858,
+        "auprc": 0.508283895474118,
+        "brier": 0.041859645396471024,
+        "logloss": 0.13903358578681946,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "timebands-interaction-ranking.pt"
+    },
+    "timebands/interaction/focus": {
+      "metrics": {
+        "auc": 0.9347258530426846,
+        "auprc": 0.4958498073528034,
+        "brier": 0.0423281230032444,
+        "logloss": 0.14035475254058838,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "timebands-interaction-focus.pt"
+    },
+    "timebands/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9350431924689351,
+        "auprc": 0.5044558692251756,
+        "brier": 0.04206755757331848,
+        "logloss": 0.13984106481075287,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 451
+      },
+      "checkpoint": "timebands-interaction-probability_rank.pt"
+    },
+    "timebands/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9364532087304364,
+        "auprc": 0.5114101356181343,
+        "brier": 0.04149185121059418,
+        "logloss": 0.13881321251392365,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "timebands-interaction-shrink.pt"
+    },
+    "timebands/residual/logloss": {
+      "metrics": {
+        "auc": 0.9374498260636873,
+        "auprc": 0.5062895475046316,
+        "brier": 0.04181442782282829,
+        "logloss": 0.1382303535938263,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "timebands-residual-logloss.pt"
+    },
+    "timebands/residual/brier": {
+      "metrics": {
+        "auc": 0.936890622534187,
+        "auprc": 0.503212816026204,
+        "brier": 0.04192056879401207,
+        "logloss": 0.13864655792713165,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "timebands-residual-brier.pt"
+    },
+    "timebands/residual/ranking": {
+      "metrics": {
+        "auc": 0.9371890931296872,
+        "auprc": 0.5107904137842739,
+        "brier": 0.04172632098197937,
+        "logloss": 0.13812655210494995,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "timebands-residual-ranking.pt"
+    },
+    "timebands/residual/focus": {
+      "metrics": {
+        "auc": 0.9368580309174369,
+        "auprc": 0.5037386731158932,
+        "brier": 0.041886620223522186,
+        "logloss": 0.13861478865146637,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "timebands-residual-focus.pt"
+    },
+    "timebands/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.9368031397734367,
+        "auprc": 0.5106959254512448,
+        "brier": 0.041784677654504776,
+        "logloss": 0.13838303089141846,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "timebands-residual-probability_rank.pt"
+    },
+    "timebands/residual/shrink": {
+      "metrics": {
+        "auc": 0.9377997571066877,
+        "auprc": 0.5153501333035876,
+        "brier": 0.041316088289022446,
+        "logloss": 0.1379874050617218,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "timebands-residual-shrink.pt"
+    },
+    "timebands/mixture/logloss": {
+      "metrics": {
+        "auc": 0.938072497478438,
+        "auprc": 0.5099798324270227,
+        "brier": 0.04141990467905998,
+        "logloss": 0.13746225833892822,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "timebands-mixture-logloss.pt"
+    },
+    "timebands/mixture/brier": {
+      "metrics": {
+        "auc": 0.9377448659626877,
+        "auprc": 0.5092537158757078,
+        "brier": 0.04149957373738289,
+        "logloss": 0.137724369764328,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "timebands-mixture-brier.pt"
+    },
+    "timebands/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9376179301921876,
+        "auprc": 0.5108360844064813,
+        "brier": 0.041463546454906464,
+        "logloss": 0.13779017329216003,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "timebands-mixture-ranking.pt"
+    },
+    "timebands/mixture/focus": {
+      "metrics": {
+        "auc": 0.9378357794199378,
+        "auprc": 0.5092356600933846,
+        "brier": 0.04148104786872864,
+        "logloss": 0.13768701255321503,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 420
+      },
+      "checkpoint": "timebands-mixture-focus.pt"
+    },
+    "timebands/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9375012865111876,
+        "auprc": 0.5104016732368614,
+        "brier": 0.04148828238248825,
+        "logloss": 0.1378534585237503,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "timebands-mixture-probability_rank.pt"
+    },
+    "timebands/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9371582168611872,
+        "auprc": 0.5075570771507028,
+        "brier": 0.04152272269129753,
+        "logloss": 0.13853979110717773,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "timebands-mixture-shrink.pt"
+    },
+    "timebands/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9392011966269391,
+        "auprc": 0.5085312459999857,
+        "brier": 0.041553083807229996,
+        "logloss": 0.1376260221004486,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "timebands-monotone-logloss.pt"
+    },
+    "timebands/monotone/brier": {
+      "metrics": {
+        "auc": 0.9391291520004392,
+        "auprc": 0.5082468649297448,
+        "brier": 0.04158170893788338,
+        "logloss": 0.13767209649085999,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "timebands-monotone-brier.pt"
+    },
+    "timebands/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9391788970996892,
+        "auprc": 0.5125431449450876,
+        "brier": 0.04159821942448616,
+        "logloss": 0.13776399195194244,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "timebands-monotone-ranking.pt"
+    },
+    "timebands/monotone/focus": {
+      "metrics": {
+        "auc": 0.9390588227221889,
+        "auprc": 0.5081214838713389,
+        "brier": 0.04157033562660217,
+        "logloss": 0.13768048584461212,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "timebands-monotone-focus.pt"
+    },
+    "timebands/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9391977659304391,
+        "auprc": 0.5120131717330698,
+        "brier": 0.04161233827471733,
+        "logloss": 0.1377677172422409,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "timebands-monotone-probability_rank.pt"
+    },
+    "timebands/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9349145413501849,
+        "auprc": 0.4928469308026392,
+        "brier": 0.042202677577733994,
+        "logloss": 0.14043276011943817,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 450
+      },
+      "checkpoint": "timebands-monotone-shrink.pt"
+    },
+    "static_context/linear/logloss": {
+      "metrics": {
+        "auc": 0.9384790350136886,
+        "auprc": 0.5198777109135396,
+        "brier": 0.04097734019160271,
+        "logloss": 0.1369040459394455,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 412
+      },
+      "checkpoint": "static_context-linear-logloss.pt"
+    },
+    "static_context/linear/brier": {
+      "metrics": {
+        "auc": 0.9384258592179384,
+        "auprc": 0.5200575531254763,
+        "brier": 0.04098246991634369,
+        "logloss": 0.13693317770957947,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "checkpoint": "static_context-linear-brier.pt"
+    },
+    "static_context/linear/ranking": {
+      "metrics": {
+        "auc": 0.937995306807188,
+        "auprc": 0.5144224722592975,
+        "brier": 0.04107818752527237,
+        "logloss": 0.13713975250720978,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "checkpoint": "static_context-linear-ranking.pt"
+    },
+    "static_context/linear/focus": {
+      "metrics": {
+        "auc": 0.9385236340681885,
+        "auprc": 0.5202160302203713,
+        "brier": 0.040958013385534286,
+        "logloss": 0.136869415640831,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "static_context-linear-focus.pt"
+    },
+    "static_context/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.938010744941438,
+        "auprc": 0.5153021466799773,
+        "brier": 0.041065674275159836,
+        "logloss": 0.13712026178836823,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 416
+      },
+      "checkpoint": "static_context-linear-probability_rank.pt"
+    },
+    "static_context/linear/shrink": {
+      "metrics": {
+        "auc": 0.9384104210836884,
+        "auprc": 0.5148352062720952,
+        "brier": 0.04115225374698639,
+        "logloss": 0.1376599222421646,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "checkpoint": "static_context-linear-shrink.pt"
+    },
+    "static_context/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9343450457311844,
+        "auprc": 0.49481651887803135,
+        "brier": 0.04241929203271866,
+        "logloss": 0.14081892371177673,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "static_context-interaction-logloss.pt"
+    },
+    "static_context/interaction/brier": {
+      "metrics": {
+        "auc": 0.9348819497334349,
+        "auprc": 0.49990979391673124,
+        "brier": 0.04223187640309334,
+        "logloss": 0.14030256867408752,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 448
+      },
+      "checkpoint": "static_context-interaction-brier.pt"
+    },
+    "static_context/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9367739788531868,
+        "auprc": 0.5034634422502705,
+        "brier": 0.04216158390045166,
+        "logloss": 0.1395265907049179,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 443
+      },
+      "checkpoint": "static_context-interaction-ranking.pt"
+    },
+    "static_context/interaction/focus": {
+      "metrics": {
+        "auc": 0.9340054067776841,
+        "auprc": 0.49769303573507123,
+        "brier": 0.042344920337200165,
+        "logloss": 0.14090944826602936,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 451
+      },
+      "checkpoint": "static_context-interaction-focus.pt"
+    },
+    "static_context/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9367756942014367,
+        "auprc": 0.5024565351566401,
+        "brier": 0.042321011424064636,
+        "logloss": 0.13976778090000153,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "static_context-interaction-probability_rank.pt"
+    },
+    "static_context/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9383795448151884,
+        "auprc": 0.5193581386510855,
+        "brier": 0.04122346639633179,
+        "logloss": 0.1377899944782257,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "static_context-interaction-shrink.pt"
+    },
+    "static_context/residual/logloss": {
+      "metrics": {
+        "auc": 0.9377774575794378,
+        "auprc": 0.5119858541987745,
+        "brier": 0.04153433442115784,
+        "logloss": 0.1380334049463272,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "static_context-residual-logloss.pt"
+    },
+    "static_context/residual/brier": {
+      "metrics": {
+        "auc": 0.9366710579581866,
+        "auprc": 0.509885912534182,
+        "brier": 0.04172379523515701,
+        "logloss": 0.1387956291437149,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "static_context-residual-brier.pt"
+    },
+    "static_context/residual/ranking": {
+      "metrics": {
+        "auc": 0.936900914623687,
+        "auprc": 0.5156015190181984,
+        "brier": 0.04142126813530922,
+        "logloss": 0.13840734958648682,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "static_context-residual-ranking.pt"
+    },
+    "static_context/residual/focus": {
+      "metrics": {
+        "auc": 0.9375030018594375,
+        "auprc": 0.5115713453422631,
+        "brier": 0.041572969406843185,
+        "logloss": 0.13820035755634308,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "static_context-residual-focus.pt"
+    },
+    "static_context/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.936943798329937,
+        "auprc": 0.51670278731963,
+        "brier": 0.04138292744755745,
+        "logloss": 0.13825733959674835,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "static_context-residual-probability_rank.pt"
+    },
+    "static_context/residual/shrink": {
+      "metrics": {
+        "auc": 0.9383057848404384,
+        "auprc": 0.5166926935988222,
+        "brier": 0.041157763451337814,
+        "logloss": 0.1377296894788742,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 433
+      },
+      "checkpoint": "static_context-residual-shrink.pt"
+    },
+    "static_context/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9371170485031871,
+        "auprc": 0.5187971540515851,
+        "brier": 0.04131481796503067,
+        "logloss": 0.13808965682983398,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "static_context-mixture-logloss.pt"
+    },
+    "static_context/mixture/brier": {
+      "metrics": {
+        "auc": 0.9364823696506864,
+        "auprc": 0.5156072943592914,
+        "brier": 0.04138587787747383,
+        "logloss": 0.13839183747768402,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "checkpoint": "static_context-mixture-brier.pt"
+    },
+    "static_context/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9374824176804375,
+        "auprc": 0.51725978653216,
+        "brier": 0.041217140853405,
+        "logloss": 0.13791167736053467,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "static_context-mixture-ranking.pt"
+    },
+    "static_context/mixture/focus": {
+      "metrics": {
+        "auc": 0.9368546002209368,
+        "auprc": 0.5180340533924194,
+        "brier": 0.041288118809461594,
+        "logloss": 0.13811060786247253,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "static_context-mixture-focus.pt"
+    },
+    "static_context/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.937170224298937,
+        "auprc": 0.5178639298280154,
+        "brier": 0.041226763278245926,
+        "logloss": 0.1379813849925995,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "static_context-mixture-probability_rank.pt"
+    },
+    "static_context/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9382097253384382,
+        "auprc": 0.5150003499839212,
+        "brier": 0.041210584342479706,
+        "logloss": 0.13785547018051147,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "static_context-mixture-shrink.pt"
+    },
+    "static_context/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9400554400554402,
+        "auprc": 0.5225972453274358,
+        "brier": 0.04085782915353775,
+        "logloss": 0.1362551897764206,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 413
+      },
+      "checkpoint": "static_context-monotone-logloss.pt"
+    },
+    "static_context/monotone/brier": {
+      "metrics": {
+        "auc": 0.9390811222494392,
+        "auprc": 0.5165466564794502,
+        "brier": 0.041146170347929,
+        "logloss": 0.13704459369182587,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "static_context-monotone-brier.pt"
+    },
+    "static_context/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9374858483769375,
+        "auprc": 0.5079032285929124,
+        "brier": 0.041629523038864136,
+        "logloss": 0.13870519399642944,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "static_context-monotone-ranking.pt"
+    },
+    "static_context/monotone/focus": {
+      "metrics": {
+        "auc": 0.9396214569481895,
+        "auprc": 0.5216676341086466,
+        "brier": 0.040995191782712936,
+        "logloss": 0.13660156726837158,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 411
+      },
+      "checkpoint": "static_context-monotone-focus.pt"
+    },
+    "static_context/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9374240958399375,
+        "auprc": 0.5082055983021431,
+        "brier": 0.04165101796388626,
+        "logloss": 0.13877633213996887,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "static_context-monotone-probability_rank.pt"
+    },
+    "static_context/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9408496462951909,
+        "auprc": 0.5212480642912761,
+        "brier": 0.04101354628801346,
+        "logloss": 0.13671915233135223,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 414
+      },
+      "checkpoint": "static_context-monotone-shrink.pt"
+    },
+    "histogram/linear/logloss": {
+      "metrics": {
+        "auc": 0.9381805644181881,
+        "auprc": 0.5089052757822544,
+        "brier": 0.04137296602129936,
+        "logloss": 0.13764852285385132,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "histogram-linear-logloss.pt"
+    },
+    "histogram/linear/brier": {
+      "metrics": {
+        "auc": 0.9379404156631879,
+        "auprc": 0.5074308796250984,
+        "brier": 0.04144109785556793,
+        "logloss": 0.13785454630851746,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "histogram-linear-brier.pt"
+    },
+    "histogram/linear/ranking": {
+      "metrics": {
+        "auc": 0.9375012865111875,
+        "auprc": 0.5048958661920869,
+        "brier": 0.041669707745313644,
+        "logloss": 0.13848966360092163,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 419
+      },
+      "checkpoint": "histogram-linear-ranking.pt"
+    },
+    "histogram/linear/focus": {
+      "metrics": {
+        "auc": 0.9380381905134381,
+        "auprc": 0.5071664752548658,
+        "brier": 0.041414808481931686,
+        "logloss": 0.13778261840343475,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "histogram-linear-focus.pt"
+    },
+    "histogram/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9374772716356874,
+        "auprc": 0.5050971957329548,
+        "brier": 0.04164158180356026,
+        "logloss": 0.13841916620731354,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "checkpoint": "histogram-linear-probability_rank.pt"
+    },
+    "histogram/linear/shrink": {
+      "metrics": {
+        "auc": 0.9383263690194383,
+        "auprc": 0.5110892499960955,
+        "brier": 0.04126952588558197,
+        "logloss": 0.1378675401210785,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 408
+      },
+      "checkpoint": "histogram-linear-shrink.pt"
+    },
+    "histogram/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9370038355186869,
+        "auprc": 0.49583015688716386,
+        "brier": 0.04172274097800255,
+        "logloss": 0.1385849267244339,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "histogram-interaction-logloss.pt"
+    },
+    "histogram/interaction/brier": {
+      "metrics": {
+        "auc": 0.9370844568864372,
+        "auprc": 0.49961457935109255,
+        "brier": 0.0416414737701416,
+        "logloss": 0.13844034075737,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "histogram-interaction-brier.pt"
+    },
+    "histogram/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9365698524114365,
+        "auprc": 0.49950929990129656,
+        "brier": 0.04193001240491867,
+        "logloss": 0.13907842338085175,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "histogram-interaction-ranking.pt"
+    },
+    "histogram/interaction/focus": {
+      "metrics": {
+        "auc": 0.9368906225341869,
+        "auprc": 0.497188215756403,
+        "brier": 0.04171999916434288,
+        "logloss": 0.13871213793754578,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "checkpoint": "histogram-interaction-focus.pt"
+    },
+    "histogram/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9366401816896867,
+        "auprc": 0.5017170382383102,
+        "brier": 0.04172355681657791,
+        "logloss": 0.13877148926258087,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 422
+      },
+      "checkpoint": "histogram-interaction-probability_rank.pt"
+    },
+    "histogram/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9377414352661877,
+        "auprc": 0.5057156737928132,
+        "brier": 0.04139508306980133,
+        "logloss": 0.13832983374595642,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "histogram-interaction-shrink.pt"
+    },
+    "histogram/residual/logloss": {
+      "metrics": {
+        "auc": 0.9373023061141873,
+        "auprc": 0.5095577103042694,
+        "brier": 0.04145417734980583,
+        "logloss": 0.13780070841312408,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "histogram-residual-logloss.pt"
+    },
+    "histogram/residual/brier": {
+      "metrics": {
+        "auc": 0.9373469051686872,
+        "auprc": 0.5113006502891085,
+        "brier": 0.04153948277235031,
+        "logloss": 0.13797897100448608,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "histogram-residual-brier.pt"
+    },
+    "histogram/residual/ranking": {
+      "metrics": {
+        "auc": 0.9373537665616873,
+        "auprc": 0.5100308296008758,
+        "brier": 0.04142708703875542,
+        "logloss": 0.13778844475746155,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "histogram-residual-ranking.pt"
+    },
+    "histogram/residual/focus": {
+      "metrics": {
+        "auc": 0.9366487584309366,
+        "auprc": 0.5071410967255793,
+        "brier": 0.04161706194281578,
+        "logloss": 0.13839367032051086,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "histogram-residual-focus.pt"
+    },
+    "histogram/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.937032996438937,
+        "auprc": 0.5085374988761077,
+        "brier": 0.04151599109172821,
+        "logloss": 0.13805517554283142,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "histogram-residual-probability_rank.pt"
+    },
+    "histogram/residual/shrink": {
+      "metrics": {
+        "auc": 0.9379335542701879,
+        "auprc": 0.5124378443167812,
+        "brier": 0.04130428284406662,
+        "logloss": 0.13802683353424072,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 410
+      },
+      "checkpoint": "histogram-residual-shrink.pt"
+    },
+    "histogram/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9382783392684382,
+        "auprc": 0.5101616795123516,
+        "brier": 0.04118938744068146,
+        "logloss": 0.13724137842655182,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "histogram-mixture-logloss.pt"
+    },
+    "histogram/mixture/brier": {
+      "metrics": {
+        "auc": 0.9379935914589381,
+        "auprc": 0.5071250244213505,
+        "brier": 0.041325315833091736,
+        "logloss": 0.13759611546993256,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "histogram-mixture-brier.pt"
+    },
+    "histogram/mixture/ranking": {
+      "metrics": {
+        "auc": 0.9382131560349383,
+        "auprc": 0.5074253639106729,
+        "brier": 0.041329097002744675,
+        "logloss": 0.13751178979873657,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "checkpoint": "histogram-mixture-ranking.pt"
+    },
+    "histogram/mixture/focus": {
+      "metrics": {
+        "auc": 0.937962715190438,
+        "auprc": 0.50661470656029,
+        "brier": 0.041293881833553314,
+        "logloss": 0.13756932318210602,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "histogram-mixture-focus.pt"
+    },
+    "histogram/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9382629011341882,
+        "auprc": 0.5090170518186743,
+        "brier": 0.041294608265161514,
+        "logloss": 0.1374409943819046,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 416
+      },
+      "checkpoint": "histogram-mixture-probability_rank.pt"
+    },
+    "histogram/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9385030498891885,
+        "auprc": 0.5114018660602729,
+        "brier": 0.04117705300450325,
+        "logloss": 0.13772383332252502,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 417
+      },
+      "checkpoint": "histogram-mixture-shrink.pt"
+    },
+    "histogram/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9397535387634398,
+        "auprc": 0.5177034989950186,
+        "brier": 0.04108153283596039,
+        "logloss": 0.13633130490779877,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 405
+      },
+      "checkpoint": "histogram-monotone-logloss.pt"
+    },
+    "histogram/monotone/brier": {
+      "metrics": {
+        "auc": 0.9397861303801899,
+        "auprc": 0.5180980823118799,
+        "brier": 0.04107683524489403,
+        "logloss": 0.13630777597427368,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 409
+      },
+      "checkpoint": "histogram-monotone-brier.pt"
+    },
+    "histogram/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9396231722964395,
+        "auprc": 0.5134722155032742,
+        "brier": 0.04120110720396042,
+        "logloss": 0.13660860061645508,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 421
+      },
+      "checkpoint": "histogram-monotone-ranking.pt"
+    },
+    "histogram/monotone/focus": {
+      "metrics": {
+        "auc": 0.9397706922459398,
+        "auprc": 0.5176768433058951,
+        "brier": 0.041092466562986374,
+        "logloss": 0.13635386526584625,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 406
+      },
+      "checkpoint": "histogram-monotone-focus.pt"
+    },
+    "histogram/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9396437564754396,
+        "auprc": 0.5136163487033591,
+        "brier": 0.04117737337946892,
+        "logloss": 0.1365312933921814,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 415
+      },
+      "checkpoint": "histogram-monotone-probability_rank.pt"
+    },
+    "histogram/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9394156151581895,
+        "auprc": 0.5172250700647615,
+        "brier": 0.04122721403837204,
+        "logloss": 0.136782705783844,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 403
+      },
+      "checkpoint": "histogram-monotone-shrink.pt"
+    },
+    "full/linear/logloss": {
+      "metrics": {
+        "auc": 0.9392355035919392,
+        "auprc": 0.5205131744002125,
+        "brier": 0.041104756295681,
+        "logloss": 0.13660182058811188,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 425
+      },
+      "checkpoint": "full-linear-logloss.pt"
+    },
+    "full/linear/brier": {
+      "metrics": {
+        "auc": 0.9390176543641889,
+        "auprc": 0.5219171540411671,
+        "brier": 0.041127149015665054,
+        "logloss": 0.13675358891487122,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "full-linear-brier.pt"
+    },
+    "full/linear/ranking": {
+      "metrics": {
+        "auc": 0.9392869640394392,
+        "auprc": 0.524214877912654,
+        "brier": 0.04094958305358887,
+        "logloss": 0.13636311888694763,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "full-linear-ranking.pt"
+    },
+    "full/linear/focus": {
+      "metrics": {
+        "auc": 0.9391497361794392,
+        "auprc": 0.5215470448648041,
+        "brier": 0.041110143065452576,
+        "logloss": 0.13667920231819153,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 426
+      },
+      "checkpoint": "full-linear-focus.pt"
+    },
+    "full/linear/probability_rank": {
+      "metrics": {
+        "auc": 0.9389387483446888,
+        "auprc": 0.5232503155459788,
+        "brier": 0.04100072383880615,
+        "logloss": 0.1365596055984497,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "full-linear-probability_rank.pt"
+    },
+    "full/linear/shrink": {
+      "metrics": {
+        "auc": 0.9386059707841885,
+        "auprc": 0.5155355843135113,
+        "brier": 0.04114718735218048,
+        "logloss": 0.13738606870174408,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "full-linear-shrink.pt"
+    },
+    "full/interaction/logloss": {
+      "metrics": {
+        "auc": 0.9336091613319336,
+        "auprc": 0.4756515971684038,
+        "brier": 0.043123744428157806,
+        "logloss": 0.1421690136194229,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "full-interaction-logloss.pt"
+    },
+    "full/interaction/brier": {
+      "metrics": {
+        "auc": 0.9347309990874347,
+        "auprc": 0.49105699571591754,
+        "brier": 0.04239937290549278,
+        "logloss": 0.1405324637889862,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "full-interaction-brier.pt"
+    },
+    "full/interaction/ranking": {
+      "metrics": {
+        "auc": 0.9346795386399347,
+        "auprc": 0.4921083469037529,
+        "brier": 0.04245723783969879,
+        "logloss": 0.14061979949474335,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 446
+      },
+      "checkpoint": "full-interaction-ranking.pt"
+    },
+    "full/interaction/focus": {
+      "metrics": {
+        "auc": 0.9357207550276857,
+        "auprc": 0.5016823412088649,
+        "brier": 0.042049817740917206,
+        "logloss": 0.1395241618156433,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 437
+      },
+      "checkpoint": "full-interaction-focus.pt"
+    },
+    "full/interaction/probability_rank": {
+      "metrics": {
+        "auc": 0.9348802343851849,
+        "auprc": 0.48907697532192557,
+        "brier": 0.04238365963101387,
+        "logloss": 0.14048892259597778,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 456
+      },
+      "checkpoint": "full-interaction-probability_rank.pt"
+    },
+    "full/interaction/shrink": {
+      "metrics": {
+        "auc": 0.9383263690194383,
+        "auprc": 0.51160567450674,
+        "brier": 0.04137539863586426,
+        "logloss": 0.13793841004371643,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 423
+      },
+      "checkpoint": "full-interaction-shrink.pt"
+    },
+    "full/residual/logloss": {
+      "metrics": {
+        "auc": 0.9387431986441886,
+        "auprc": 0.513567126518,
+        "brier": 0.041551586240530014,
+        "logloss": 0.1374632567167282,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 435
+      },
+      "checkpoint": "full-residual-logloss.pt"
+    },
+    "full/residual/brier": {
+      "metrics": {
+        "auc": 0.9387586367784387,
+        "auprc": 0.5160590936075395,
+        "brier": 0.04138793423771858,
+        "logloss": 0.13724415004253387,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 428
+      },
+      "checkpoint": "full-residual-brier.pt"
+    },
+    "full/residual/ranking": {
+      "metrics": {
+        "auc": 0.9371908084779371,
+        "auprc": 0.5108569916644466,
+        "brier": 0.04151428863406181,
+        "logloss": 0.13812655210494995,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 445
+      },
+      "checkpoint": "full-residual-ranking.pt"
+    },
+    "full/residual/focus": {
+      "metrics": {
+        "auc": 0.9386728693659386,
+        "auprc": 0.5127733831810386,
+        "brier": 0.0414668470621109,
+        "logloss": 0.13732783496379852,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "full-residual-focus.pt"
+    },
+    "full/residual/probability_rank": {
+      "metrics": {
+        "auc": 0.936885476489437,
+        "auprc": 0.5089593223670748,
+        "brier": 0.041654642671346664,
+        "logloss": 0.13855908811092377,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 440
+      },
+      "checkpoint": "full-residual-probability_rank.pt"
+    },
+    "full/residual/shrink": {
+      "metrics": {
+        "auc": 0.938009029593188,
+        "auprc": 0.5158575361922595,
+        "brier": 0.041331082582473755,
+        "logloss": 0.13785448670387268,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 434
+      },
+      "checkpoint": "full-residual-shrink.pt"
+    },
+    "full/mixture/logloss": {
+      "metrics": {
+        "auc": 0.9376470911124377,
+        "auprc": 0.511933288463573,
+        "brier": 0.041486918926239014,
+        "logloss": 0.13784003257751465,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 436
+      },
+      "checkpoint": "full-mixture-logloss.pt"
+    },
+    "full/mixture/brier": {
+      "metrics": {
+        "auc": 0.937998737503688,
+        "auprc": 0.5151488652503778,
+        "brier": 0.041396841406822205,
+        "logloss": 0.13759662210941315,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 444
+      },
+      "checkpoint": "full-mixture-brier.pt"
+    },
+    "full/mixture/ranking": {
+      "metrics": {
+        "auc": 0.938158264890938,
+        "auprc": 0.5137645285014175,
+        "brier": 0.04136517271399498,
+        "logloss": 0.13740044832229614,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 441
+      },
+      "checkpoint": "full-mixture-ranking.pt"
+    },
+    "full/mixture/focus": {
+      "metrics": {
+        "auc": 0.9368923378824369,
+        "auprc": 0.5101817471242107,
+        "brier": 0.0416550450026989,
+        "logloss": 0.13851097226142883,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 432
+      },
+      "checkpoint": "full-mixture-focus.pt"
+    },
+    "full/mixture/probability_rank": {
+      "metrics": {
+        "auc": 0.9377963264101877,
+        "auprc": 0.5162802028756599,
+        "brier": 0.041315462440252304,
+        "logloss": 0.1374782919883728,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 442
+      },
+      "checkpoint": "full-mixture-probability_rank.pt"
+    },
+    "full/mixture/shrink": {
+      "metrics": {
+        "auc": 0.9387260451616887,
+        "auprc": 0.517678333065809,
+        "brier": 0.041238121688365936,
+        "logloss": 0.13757027685642242,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 418
+      },
+      "checkpoint": "full-mixture-shrink.pt"
+    },
+    "full/monotone/logloss": {
+      "metrics": {
+        "auc": 0.9394121844616894,
+        "auprc": 0.5202328872503064,
+        "brier": 0.04109809920191765,
+        "logloss": 0.1365831345319748,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 429
+      },
+      "checkpoint": "full-monotone-logloss.pt"
+    },
+    "full/monotone/brier": {
+      "metrics": {
+        "auc": 0.9394550681679394,
+        "auprc": 0.5203609127499245,
+        "brier": 0.04106452316045761,
+        "logloss": 0.136522576212883,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 430
+      },
+      "checkpoint": "full-monotone-brier.pt"
+    },
+    "full/monotone/ranking": {
+      "metrics": {
+        "auc": 0.9390022162299391,
+        "auprc": 0.5209492318469068,
+        "brier": 0.04104739800095558,
+        "logloss": 0.13663889467716217,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "full-monotone-ranking.pt"
+    },
+    "full/monotone/focus": {
+      "metrics": {
+        "auc": 0.9393847388896895,
+        "auprc": 0.5212388632729317,
+        "brier": 0.041072968393564224,
+        "logloss": 0.13656683266162872,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 431
+      },
+      "checkpoint": "full-monotone-focus.pt"
+    },
+    "full/monotone/probability_rank": {
+      "metrics": {
+        "auc": 0.9391960505821891,
+        "auprc": 0.521990461962996,
+        "brier": 0.04100747033953667,
+        "logloss": 0.13651998341083527,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 439
+      },
+      "checkpoint": "full-monotone-probability_rank.pt"
+    },
+    "full/monotone/shrink": {
+      "metrics": {
+        "auc": 0.9386248396149386,
+        "auprc": 0.5168483350438509,
+        "brier": 0.041216712445020676,
+        "logloss": 0.13761569559574127,
+        "rows": 3088,
+        "positives": 202,
+        "r80": 427
+      },
+      "checkpoint": "full-monotone-shrink.pt"
+    }
+  }
+}

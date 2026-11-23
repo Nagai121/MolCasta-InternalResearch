@@ -1,0 +1,206 @@
+{
+  "earlier3": {
+    "100/1/basic/temperature": {
+      "metrics": {
+        "auc": 0.9416455611390285,
+        "auprc": 0.5854243645490118,
+        "brier": 0.05067494511604309,
+        "logloss": 0.1596650779247284,
+        "rows": 4355,
+        "positives": 375,
+        "r80": 709
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.004530967219727899,
+          0.002801361747216513
+        ]
+      },
+      "same_work": {
+        "candidates": 696,
+        "current_positives": 300,
+        "candidate_positives": 297
+      }
+    },
+    "50/2/basic/temperature": {
+      "metrics": {
+        "auc": 0.9420113902847571,
+        "auprc": 0.5855655701535433,
+        "brier": 0.05047469213604927,
+        "logloss": 0.1591033935546875,
+        "rows": 4355,
+        "positives": 375,
+        "r80": 702
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.007320485562531953,
+          -0.000509476756390459
+        ]
+      },
+      "same_work": {
+        "candidates": 696,
+        "current_positives": 300,
+        "candidate_positives": 298
+      }
+    },
+    "25/4/basic/temperature": {
+      "metrics": {
+        "auc": 0.9416603015075377,
+        "auprc": 0.5841961706263397,
+        "brier": 0.05046212300658226,
+        "logloss": 0.15923534333705902,
+        "rows": 4355,
+        "positives": 375,
+        "r80": 701
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.024191631455098006,
+          -0.0011800851352985475
+        ]
+      },
+      "same_work": {
+        "candidates": 696,
+        "current_positives": 300,
+        "candidate_positives": 298
+      }
+    }
+  },
+  "earlier4": {
+    "100/1/basic/temperature": {
+      "metrics": {
+        "auc": 0.9336205055356602,
+        "auprc": 0.45904439612806236,
+        "brier": 0.03960594907402992,
+        "logloss": 0.13123850524425507,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 577
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.007389001948813145,
+          -0.00042643038169560947
+        ]
+      },
+      "same_work": {
+        "candidates": 564,
+        "current_positives": 177,
+        "candidate_positives": 176
+      }
+    },
+    "50/2/basic/temperature": {
+      "metrics": {
+        "auc": 0.9332777863319609,
+        "auprc": 0.457332075006771,
+        "brier": 0.03973357751965523,
+        "logloss": 0.13156463205814362,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 581
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.009316335083934375,
+          0.003935466722640779
+        ]
+      },
+      "same_work": {
+        "candidates": 564,
+        "current_positives": 177,
+        "candidate_positives": 176
+      }
+    },
+    "25/4/basic/temperature": {
+      "metrics": {
+        "auc": 0.9325997983420338,
+        "auprc": 0.46122035485296853,
+        "brier": 0.03975999727845192,
+        "logloss": 0.13180534541606903,
+        "rows": 3865,
+        "positives": 221,
+        "r80": 588
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.0060616777011352485,
+          0.0010477977522184156
+        ]
+      },
+      "same_work": {
+        "candidates": 564,
+        "current_positives": 177,
+        "candidate_positives": 170
+      }
+    }
+  },
+  "earlier2": {
+    "100/1/basic/temperature": {
+      "metrics": {
+        "auc": 0.9330999418452747,
+        "auprc": 0.49488496917039415,
+        "brier": 0.03719256818294525,
+        "logloss": 0.12671279907226562,
+        "rows": 4258,
+        "positives": 236,
+        "r80": 622
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.005573160148494627,
+          -0.0024599295514349806
+        ]
+      },
+      "same_work": {
+        "candidates": 594,
+        "current_positives": 189,
+        "candidate_positives": 188
+      }
+    },
+    "50/2/basic/temperature": {
+      "metrics": {
+        "auc": 0.9327670271135872,
+        "auprc": 0.4950346014028548,
+        "brier": 0.03724413737654686,
+        "logloss": 0.12699277698993683,
+        "rows": 4258,
+        "positives": 236,
+        "r80": 587
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.006666110141354986,
+          -0.003936968787317197
+        ]
+      },
+      "same_work": {
+        "candidates": 594,
+        "current_positives": 189,
+        "candidate_positives": 189
+      }
+    },
+    "25/4/basic/temperature": {
+      "metrics": {
+        "auc": 0.9328555234346687,
+        "auprc": 0.49566731884029164,
+        "brier": 0.037081651389598846,
+        "logloss": 0.12665288150310516,
+        "rows": 4258,
+        "positives": 236,
+        "r80": 598
+      },
+      "ci95_ap_delta": {
+        "T2I0001": [
+          -0.009775951296079832,
+          -0.0030972180685995276
+        ]
+      },
+      "same_work": {
+        "candidates": 594,
+        "current_positives": 189,
+        "candidate_positives": 187
+      }
+    }
+  }
+}

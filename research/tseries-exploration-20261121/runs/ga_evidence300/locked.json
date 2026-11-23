@@ -1,0 +1,11 @@
+{
+  "selection": [
+    "100/window_stability/gated",
+    "100/basic/temperature",
+    "100/rod_control/temperature",
+    "100/competition/temperature",
+    "100/agreement_gate/temperature",
+    "25/rod_control/rank_joint"
+  ],
+  "guarded_count": 175
+}
