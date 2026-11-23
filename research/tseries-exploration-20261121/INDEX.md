@@ -24,3 +24,16 @@
 ATLASの入力軌道と再生成できるMiniTopolキャッシュは、既存の再現手順と各実験の配列分割を参照してください。
 
 - [ATLAS入力データの取得・検証台帳](ATLAS_INPUTS.md)
+
+## GC・G2I・GAおよびT2I0001
+
+- [T2I初期100モデルの実測](runs/t2i/RESULTS.md)
+- [GC01〜GC23の補佐実験](runs/gc/README.md)
+- [G2Iの静的前段](runs/g2i/README.md) · [共有前段50モデル](runs/g2i/shared50/README.md)
+- [GAの静的生成300条件](runs/ga300/README.md) · [暗黙溶媒・距離版ROD](runs/ga_hybrid300/README.md) · [OpenMMの300条件](runs/ga_native240/README.md)
+- [T2I0001の登録台帳](runs/ga_evidence300/T2I0001.json) · [凍結T1I2007との対応比較](runs/ga_evidence300/frozen_comparison.json)
+- [T2I0001の短縮探索](runs/t2i0001_speed300/README.md) · [同一積分予算の比較](runs/t2i_budget300/README.md)
+- [最新の精度優先探索](runs/t2i_accuracy300/README.md) · [全300条件](runs/t2i_accuracy300/development.json) · [42組のアンサンブル](runs/t2i_accuracy300/ensembles.json)
+- [追加成果物のSHA-256](T2I_ARTIFACTS.json)
+
+最新の精度優先探索では、100 ps・2シードの標準暗黙溶媒MDを共有し、終端距離、距離変化、ばらつき、閾値通過頻度を加えた kinetics/linear/logloss が最良候補になった。確認3群でT2I0001よりAUC・AUPRC・Brier・Log Lossが改善した。識別子の追加は行っていない。水素結合形成の1 ns先予測で、確認には過去のGAでも使用した配列を使っている。各実験のREADMEに再現手順を収録した。
