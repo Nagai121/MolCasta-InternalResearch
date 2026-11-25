@@ -15,7 +15,7 @@ from .frontends import data
 from .explore import record, score
 
 
-def build(protein,replica):
+def build(protein,replica, *, force_files=("amber14-all.xml","implicit/obc2.xml"), platform="OpenCL", friction=1., ca_restraint=0., temperature=300., solvent_dielectric=78.5, sasa_method="ACE", cutoff_nm=1.6, hydrogen_mass=3., forcefield_class=app.ForceField):
     plan=source_plans(protein)[f"R{replica}"]
     reg=registry(ROOT,protein)
     tid=trajectory(protein,replica)
@@ -25,7 +25,7 @@ def build(protein,replica):
     raw=mda.Universe(str(plan["topology"]),str(plan["xtc"]))
     if len(list(pdb.topology.atoms()))!=len(raw.atoms):
         raise ValueError("OpenMM and trajectory topology differ")
-    field=app.ForceField("amber14-all.xml","implicit/obc2.xml")
+    field=forcefield_class(*force_files)
     model=app.Modeller(pdb.topology,pdb.positions)
     heavy=np.array([a.index for a in pdb.topology.atoms() if a.element != app.element.hydrogen])
     mapped=np.searchsorted(heavy,src)
@@ -36,11 +36,26 @@ def build(protein,replica):
     model.delete([a for a in model.topology.atoms() if a.element==app.element.hydrogen])
     heavy_topology=model.topology
     model.addHydrogens(field,platform=cpu)
-    system=field.createSystem(model.topology,nonbondedMethod=app.CutoffNonPeriodic,
-                              nonbondedCutoff=1.6*unit.nanometers,constraints=app.HBonds,hydrogenMass=3*unit.amu)
+    nonbonded = app.NoCutoff if cutoff_nm is None else app.CutoffNonPeriodic
+    cutoff = {} if cutoff_nm is None else {"nonbondedCutoff": cutoff_nm*unit.nanometers}
+    mass = {} if hydrogen_mass is None else {"hydrogenMass": hydrogen_mass*unit.amu}
+    system=field.createSystem(model.topology,nonbondedMethod=nonbonded,
+                              constraints=app.HBonds,
+                              solventDielectric=solvent_dielectric,sasaMethod=sasa_method,**cutoff,**mass)
+    if ca_restraint:
+        restraint = mm.CustomExternalForce("0.5 * ga_k * ((x-x0)^2 + (y-y0)^2 + (z-z0)^2)")
+        restraint.setName("ga_origin_ca_position")
+        restraint.addGlobalParameter("ga_k", ca_restraint)
+        for parameter in ("x0", "y0", "z0"):
+            restraint.addPerParticleParameter(parameter)
+        positions = model.positions.value_in_unit(unit.nanometer)
+        for atom in model.topology.atoms():
+            if atom.name == "CA" and atom.element == app.element.carbon:
+                restraint.addParticle(atom.index, positions[atom.index])
+        system.addForce(restraint)
     read_indices=np.array([a.index for a in model.topology.atoms() if a.element!=app.element.hydrogen])[mapped]
-    integ=mm.LangevinMiddleIntegrator(300*unit.kelvin,1/unit.picosecond,.004*unit.picoseconds)
-    sim=app.Simulation(model.topology,system,integ,mm.Platform.getPlatformByName("OpenCL"))
+    integ=mm.LangevinMiddleIntegrator(temperature*unit.kelvin,friction/unit.picosecond,.004*unit.picoseconds)
+    sim=app.Simulation(model.topology,system,integ,mm.Platform.getPlatformByName(platform))
     return raw,heavy,src,heavy_topology,read_indices,field,sim,reg,tid
 
 
@@ -132,3 +147,7 @@ def main():
 
 if __name__=="__main__":
     main()
+
+
+
+
