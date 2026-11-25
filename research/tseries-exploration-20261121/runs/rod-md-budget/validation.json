@@ -1,0 +1,150 @@
+[
+  {
+    "id": "M01",
+    "ps": 2,
+    "seeds_per_field": 1,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9472762727987196,
+      "auprc": 0.586408443227179,
+      "brier": 0.04320394620299339,
+      "log_loss": 0.1400119811296463,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.5611554000061005,
+    "cuda_peak_bytes": 36381696
+  },
+  {
+    "id": "M02",
+    "ps": 5,
+    "seeds_per_field": 1,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9476912383322567,
+      "auprc": 0.589616224339016,
+      "brier": 0.04311250522732735,
+      "log_loss": 0.13956540822982788,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3403337000636384,
+    "cuda_peak_bytes": 36838912
+  },
+  {
+    "id": "M03",
+    "ps": 10,
+    "seeds_per_field": 1,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9481461337063206,
+      "auprc": 0.5928661405627716,
+      "brier": 0.042965784668922424,
+      "log_loss": 0.1391105055809021,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.36642209999263287,
+    "cuda_peak_bytes": 38046720
+  },
+  {
+    "id": "M04",
+    "ps": 10,
+    "seeds_per_field": 1,
+    "fields": [
+      1
+    ],
+    "validation": {
+      "auc": 0.9480583185379559,
+      "auprc": 0.587017325463057,
+      "brier": 0.043186843395233154,
+      "log_loss": 0.1394023299217224,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.35739399993326515,
+    "cuda_peak_bytes": 38046720
+  },
+  {
+    "id": "M05",
+    "ps": 10,
+    "seeds_per_field": 1,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9487865351944661,
+      "auprc": 0.5953142315800813,
+      "brier": 0.04279943183064461,
+      "log_loss": 0.1384178251028061,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.35480219998862594,
+    "cuda_peak_bytes": 59278336
+  },
+  {
+    "id": "M06",
+    "ps": 10,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9490704333125333,
+      "auprc": 0.5948699072711136,
+      "brier": 0.04278724640607834,
+      "log_loss": 0.13816046714782715,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3624481000006199,
+    "cuda_peak_bytes": 59278336
+  },
+  {
+    "id": "M07",
+    "ps": 25,
+    "seeds_per_field": 1,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9501142176323836,
+      "auprc": 0.5996966531091358,
+      "brier": 0.042494092136621475,
+      "log_loss": 0.13721461594104767,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.35926779999863356,
+    "cuda_peak_bytes": 63476736
+  },
+  {
+    "id": "M08",
+    "ps": 25,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9499170068932925,
+      "auprc": 0.5995050969934661,
+      "brier": 0.042516447603702545,
+      "log_loss": 0.13735869526863098,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.38910019991453737,
+    "cuda_peak_bytes": 63476736
+  }
+]

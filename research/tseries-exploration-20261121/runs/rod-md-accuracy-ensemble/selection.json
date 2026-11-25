@@ -1,0 +1,112 @@
+{
+  "baseline": {
+    "id": "P01",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 500,
+    "validation": {
+      "auc": 0.9494474197763784,
+      "auprc": 0.5986881305385987,
+      "brier": 0.04262390732765198,
+      "log_loss": 0.13774359226226807,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.7134599999990314,
+    "cuda_peak_bytes": 61915136
+  },
+  "winner": {
+    "id": "P01",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 500,
+    "validation": {
+      "auc": 0.9494474197763784,
+      "auprc": 0.5986881305385987,
+      "brier": 0.04262390732765198,
+      "log_loss": 0.13774359226226807,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.7134599999990314,
+    "cuda_peak_bytes": 61915136
+  },
+  "ap": {
+    "id": "P08",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 507,
+    "validation": {
+      "auc": 0.9492942233042498,
+      "auprc": 0.5987656480519237,
+      "brier": 0.042623475193977356,
+      "log_loss": 0.13777171075344086,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.37704099994152784,
+    "cuda_peak_bytes": 61915136
+  },
+  "ensemble": {
+    "id": "ensemble",
+    "members": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13"
+    ],
+    "validation": {
+      "auc": 0.9494019424312895,
+      "auprc": 0.598632134657501,
+      "brier": 0.04262059926986694,
+      "log_loss": 0.13776952028274536,
+      "pairs": 15437,
+      "positives": 1148
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "id": "P01",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "validation": {
+      "auc": 0.9494474197763784,
+      "auprc": 0.5986881305385987,
+      "brier": 0.04262390732765198,
+      "log_loss": 0.13774359226226807,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.8162529000546783,
+    "cuda_peak_bytes": 61915136
+  },
+  "winner": {
+    "id": "P05",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 16,
+    "epochs": 2,
+    "bound": 2.5,
+    "brier_weight": 0.75,
+    "protein_weighted": false,
+    "validation": {
+      "auc": 0.9500770920249318,
+      "auprc": 0.5976577705874903,
+      "brier": 0.04259481653571129,
+      "log_loss": 0.137418732047081,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.11479830008465797,
+    "cuda_peak_bytes": 61882368
+  },
+  "ap": {
+    "id": "P23",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 6,
+    "bound": 1.5,
+    "brier_weight": 0.75,
+    "protein_weighted": false,
+    "validation": {
+      "auc": 0.9496477395564874,
+      "auprc": 0.5988782776765661,
+      "brier": 0.04258505254983902,
+      "log_loss": 0.13762803375720978,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.30000679998192936,
+    "cuda_peak_bytes": 61915136
+  }
+}

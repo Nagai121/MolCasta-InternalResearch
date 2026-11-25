@@ -1,0 +1,21 @@
+{
+  "protein": "2e6x_A",
+  "origin": 49,
+  "candidates": 291,
+  "rod_seconds": 0.6167637000326067,
+  "frozen_cpu_seconds": 6.139461099985056,
+  "frozen_scope": "all cached-feature origins for 3 replicas; actual CPU readout",
+  "openmm_platform": "OpenCL",
+  "models": {
+    "M06": {
+      "fresh_md_seconds": 51.05219149996992,
+      "feature_and_readout_seconds": 0.0208020000718534,
+      "pipeline_seconds": 57.82921830005944
+    },
+    "M08": {
+      "fresh_md_seconds": 55.11589640006423,
+      "feature_and_readout_seconds": 0.00903640000615269,
+      "pipeline_seconds": 61.881157600088045
+    }
+  }
+}

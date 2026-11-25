@@ -1,0 +1,183 @@
+{
+  "best": {
+    "id": "S50",
+    "view": "combined",
+    "objective": "multiwindow",
+    "architecture": "residual",
+    "scores": {
+      "auc": 0.9394416678598783,
+      "auprc": 0.5753598646224246,
+      "brier": 0.04908241331577301,
+      "log_loss": 0.15593525767326355,
+      "pairs": 4820,
+      "positives": 398
+    },
+    "fit_seconds": 2.1210766999283805,
+    "cpu_seconds": 0.004975600051693618,
+    "cuda_peak_bytes": 549276672
+  },
+  "best_static": {
+    "id": "S16",
+    "view": "static",
+    "objective": "mean",
+    "architecture": "residual",
+    "scores": {
+      "auc": 0.9208116566550528,
+      "auprc": 0.49005618630552894,
+      "brier": 0.0536048598587513,
+      "log_loss": 0.17461195588111877,
+      "pairs": 4820,
+      "positives": 398
+    },
+    "fit_seconds": 1.505199300008826,
+    "cpu_seconds": 0.001839500037021935,
+    "cuda_peak_bytes": 145738752
+  },
+  "validation_names": [
+    "3mx7_A",
+    "3t92_A",
+    "4wrp_A"
+  ],
+  "training_names": [
+    "1bgf_A",
+    "1cpq_A",
+    "1fk5_A",
+    "1gqv_A",
+    "1i4m_A",
+    "1ijt_A",
+    "1ikt_A",
+    "1krn_A",
+    "1lr0_A",
+    "1m9z_A",
+    "1msc_A",
+    "1n8u_A",
+    "1o4k_A",
+    "1ok0_A",
+    "1qw2_A",
+    "1u84_A",
+    "1yu5_X",
+    "2b0a_A",
+    "2bo1_A",
+    "2cg7_A",
+    "2dlb_A",
+    "2end_A",
+    "2fe5_A",
+    "2fhz_A",
+    "2gc4_B",
+    "2hng_A",
+    "2i9x_A",
+    "2igp_A",
+    "2j6a_A",
+    "2o4t_A",
+    "2oxo_A",
+    "2oy9_B",
+    "2p9x_D",
+    "2pyq_B",
+    "2qev_A",
+    "2rff_A",
+    "2vm5_A",
+    "2w9y_A",
+    "2y1y_A",
+    "2y7b_A",
+    "3a39_A",
+    "3b4q_B",
+    "3bwu_D",
+    "3c9p_A",
+    "3cw3_A",
+    "3cyi_A",
+    "3dso_A",
+    "3ehg_A",
+    "3ic3_B",
+    "3klr_A",
+    "3lyy_A",
+    "3mhs_B",
+    "3mwz_A",
+    "3p4h_A",
+    "3po8_A",
+    "3qfl_A",
+    "3v0r_A",
+    "4b6i_D",
+    "4goq_B",
+    "4hwx_A",
+    "4obi_A",
+    "4oe9_B",
+    "4ykd_A",
+    "5cyz_C",
+    "5h6x_A",
+    "5pal_A",
+    "5v0m_A",
+    "5x1e_D",
+    "5ydn_A",
+    "6fub_B",
+    "6pxz_B",
+    "6vjg_A",
+    "7fd1_A",
+    "7s86_A"
+  ],
+  "training_pairs": 124363,
+  "training_positives": 8287,
+  "horizon_ps": 1000,
+  "epochs": 12,
+  "validation_rod": {
+    "expanded": 3630150,
+    "chemistry_orientations": 249525,
+    "eligible": 247144,
+    "eligible_positives": 435,
+    "retained": 4820,
+    "retained_positives": 398
+  },
+  "comparison": {
+    "ga841-fresh-panel": {
+      "rod": {
+        "expanded": 2908573,
+        "chemistry_orientations": 201999,
+        "eligible": 200149,
+        "eligible_positives": 282,
+        "retained": 3864,
+        "retained_positives": 263
+      },
+      "S50": {
+        "auc": 0.9407494538378123,
+        "auprc": 0.5513264220089568,
+        "brier": 0.04184747487306595,
+        "log_loss": 0.13827508687973022,
+        "pairs": 3864,
+        "positives": 263
+      },
+      "S16": {
+        "auc": 0.9200633959937196,
+        "auprc": 0.46532980661317547,
+        "brier": 0.04671082645654678,
+        "log_loss": 0.15575385093688965,
+        "pairs": 3864,
+        "positives": 263
+      }
+    },
+    "ga1145-prospective": {
+      "rod": {
+        "expanded": 2768318,
+        "chemistry_orientations": 179073,
+        "eligible": 177240,
+        "eligible_positives": 286,
+        "retained": 3715,
+        "retained_positives": 276
+      },
+      "S50": {
+        "auc": 0.9377789296686347,
+        "auprc": 0.5319988771459846,
+        "brier": 0.04624764248728752,
+        "log_loss": 0.14866715669631958,
+        "pairs": 3715,
+        "positives": 276
+      },
+      "S16": {
+        "auc": 0.927740622273917,
+        "auprc": 0.47485917396536115,
+        "brier": 0.04901867359876633,
+        "log_loss": 0.15896032750606537,
+        "pairs": 3715,
+        "positives": 276
+      }
+    }
+  }
+}

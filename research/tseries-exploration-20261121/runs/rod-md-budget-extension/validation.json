@@ -1,0 +1,188 @@
+[
+  {
+    "id": "M01",
+    "ps": 2,
+    "seeds_per_field": 2,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9471711750199893,
+      "auprc": 0.582983944547019,
+      "brier": 0.04332646727561951,
+      "log_loss": 0.14017754793167114,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.6130927000194788,
+    "cuda_peak_bytes": 36381696
+  },
+  {
+    "id": "M02",
+    "ps": 5,
+    "seeds_per_field": 2,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9479612981697138,
+      "auprc": 0.5851979166854089,
+      "brier": 0.04316495358943939,
+      "log_loss": 0.13942950963974,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.43038140004500747,
+    "cuda_peak_bytes": 36838912
+  },
+  {
+    "id": "M03",
+    "ps": 10,
+    "seeds_per_field": 2,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9484221372986651,
+      "auprc": 0.5904015538600715,
+      "brier": 0.04299080744385719,
+      "log_loss": 0.13891220092773438,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.45227420004084706,
+    "cuda_peak_bytes": 38046720
+  },
+  {
+    "id": "M04",
+    "ps": 15,
+    "seeds_per_field": 2,
+    "fields": [
+      0
+    ],
+    "validation": {
+      "auc": 0.9483788240899714,
+      "auprc": 0.5914982539256907,
+      "brier": 0.04303981736302376,
+      "log_loss": 0.13893449306488037,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3668710000347346,
+    "cuda_peak_bytes": 38046720
+  },
+  {
+    "id": "M05",
+    "ps": 2,
+    "seeds_per_field": 1,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9475844336290458,
+      "auprc": 0.5886669691533547,
+      "brier": 0.04318925365805626,
+      "log_loss": 0.13971112668514252,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.350468699936755,
+    "cuda_peak_bytes": 56941568
+  },
+  {
+    "id": "M06",
+    "ps": 5,
+    "seeds_per_field": 1,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9483254522191604,
+      "auprc": 0.5902957980309494,
+      "brier": 0.04299677535891533,
+      "log_loss": 0.13897831737995148,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.4011445000069216,
+    "cuda_peak_bytes": 57790464
+  },
+  {
+    "id": "M07",
+    "ps": 5,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9486458053672046,
+      "auprc": 0.5900603769294046,
+      "brier": 0.042996570467948914,
+      "log_loss": 0.1387336105108261,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3389107999391854,
+    "cuda_peak_bytes": 57790464
+  },
+  {
+    "id": "M08",
+    "ps": 15,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9493208025568755,
+      "auprc": 0.5960136086885851,
+      "brier": 0.042719531804323196,
+      "log_loss": 0.1379719078540802,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3810959999682382,
+    "cuda_peak_bytes": 61142016
+  },
+  {
+    "id": "M09",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9494474197763784,
+      "auprc": 0.5986881305385987,
+      "brier": 0.04262390732765198,
+      "log_loss": 0.13774359226226807,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.34682199999224395,
+    "cuda_peak_bytes": 61889536
+  },
+  {
+    "id": "M10",
+    "ps": 25,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "validation": {
+      "auc": 0.9499170068932925,
+      "auprc": 0.5995050969934661,
+      "brier": 0.042516447603702545,
+      "log_loss": 0.13735869526863098,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.36076329997740686,
+    "cuda_peak_bytes": 63476736
+  }
+]

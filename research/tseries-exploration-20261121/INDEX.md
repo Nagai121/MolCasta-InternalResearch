@@ -37,3 +37,12 @@ ATLASの入力軌道と再生成できるMiniTopolキャッシュは、既存の
 - [追加成果物のSHA-256](T2I_ARTIFACTS.json)
 
 最新の精度優先探索では、100 ps・2シードの標準暗黙溶媒MDを共有し、終端距離、距離変化、ばらつき、閾値通過頻度を加えた kinetics/linear/logloss が最良候補になった。確認3群でT2I0001よりAUC・AUPRC・Brier・Log Lossが改善した。識別子の追加は行っていない。水素結合形成の1 ns先予測で、確認には過去のGAでも使用した配列を使っている。各実験のREADMEに再現手順を収録した。
+
+## ROD共通候補と短時間MD補正の追加探索
+
+- [RODでの50構成比較](runs/rod-scratch50-10protein/README.md) · [追加300構成と配列単位の比較](runs/rod-scratch240/README.md)
+- [短時間MDの予算比較](runs/rod-md-budget/README.md) · [20 ps版M09の追加探索](runs/rod-md-budget-extension/README.md) · [1 nsまでの試行](runs/rod-md-nanosecond/README.md)
+- [M09の精度改善探索105件](runs/rod-md-accuracy/README.md) · [3段試作実装](T2I_COMPONENTS.md) · [試作の実測精度](runs/t2i-components/accuracy.json)
+- [追加ファイルのSHA-256とサイズ](T2I_FOLLOWUP_ARTIFACTS.json)
+
+比較24配列の3パネル平均で20 ps版M09はAUC 0.94178、AUPRC 0.57302、Brier 0.04348、Log Loss 0.14214。後続105件から同条件での総合改善は得られなかった。3段構成は保守性を目的とした試作で、精度比較は1配列・1起点。M09はこの実験内の識別子。収録したキャッシュは実験で使用した派生データで、再実行にはMiniTopolと元のATLAS入力も必要。

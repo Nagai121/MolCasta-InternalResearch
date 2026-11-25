@@ -1,0 +1,366 @@
+[
+  {
+    "id": "P01",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 500,
+    "validation": {
+      "auc": 0.9494474197763784,
+      "auprc": 0.5986881305385987,
+      "brier": 0.04262390732765198,
+      "log_loss": 0.13774359226226807,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.7134599999990314,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P02",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 501,
+    "validation": {
+      "auc": 0.9492229896879816,
+      "auprc": 0.5987146648808169,
+      "brier": 0.04263502359390259,
+      "log_loss": 0.13787111639976501,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.46582559996750206,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P03",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 502,
+    "validation": {
+      "auc": 0.9494260832203715,
+      "auprc": 0.5972588072471844,
+      "brier": 0.04266127943992615,
+      "log_loss": 0.13774526119232178,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.42602539993822575,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P04",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 503,
+    "validation": {
+      "auc": 0.9491938195678409,
+      "auprc": 0.5985981914413288,
+      "brier": 0.04268462210893631,
+      "log_loss": 0.13808228075504303,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.4723725999938324,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P05",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 504,
+    "validation": {
+      "auc": 0.9491655333907346,
+      "auprc": 0.5966735468366254,
+      "brier": 0.04273441806435585,
+      "log_loss": 0.1380975991487503,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3550156999845058,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P06",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 505,
+    "validation": {
+      "auc": 0.9494437011194743,
+      "auprc": 0.5978020115494735,
+      "brier": 0.04265424609184265,
+      "log_loss": 0.13777601718902588,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.456909199943766,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P07",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 506,
+    "validation": {
+      "auc": 0.9491740680131372,
+      "auprc": 0.5983022063125849,
+      "brier": 0.04267657920718193,
+      "log_loss": 0.1379970908164978,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.4340883999830112,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P08",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 507,
+    "validation": {
+      "auc": 0.9492942233042498,
+      "auprc": 0.5987656480519237,
+      "brier": 0.042623475193977356,
+      "log_loss": 0.13777171075344086,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.37704099994152784,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P09",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 508,
+    "validation": {
+      "auc": 0.9494546132438321,
+      "auprc": 0.5984593817030726,
+      "brier": 0.042624473571777344,
+      "log_loss": 0.13776862621307373,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.384022600017488,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P10",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 509,
+    "validation": {
+      "auc": 0.9493192175555719,
+      "auprc": 0.5980046524905898,
+      "brier": 0.04266893118619919,
+      "log_loss": 0.13782748579978943,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.36045629996806383,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P11",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 510,
+    "validation": {
+      "auc": 0.9493917008844064,
+      "auprc": 0.5986585631443021,
+      "brier": 0.04260934889316559,
+      "log_loss": 0.13780313730239868,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.35274369991384447,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P12",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 511,
+    "validation": {
+      "auc": 0.9492618831815024,
+      "auprc": 0.59805250527879,
+      "brier": 0.042660944163799286,
+      "log_loss": 0.1379310041666031,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.3372834000037983,
+    "cuda_peak_bytes": 61915136
+  },
+  {
+    "id": "P13",
+    "ps": 20,
+    "seeds_per_field": 2,
+    "fields": [
+      0,
+      1
+    ],
+    "width": 32,
+    "epochs": 8,
+    "bound": 1.5,
+    "brier_weight": 0.0,
+    "protein_weighted": false,
+    "scales_ps": [
+      20
+    ],
+    "seed": 512,
+    "validation": {
+      "auc": 0.9491544993431998,
+      "auprc": 0.5977009496290165,
+      "brier": 0.04271896183490753,
+      "log_loss": 0.13809025287628174,
+      "pairs": 15437,
+      "positives": 1148
+    },
+    "fit_seconds": 0.36387140001170337,
+    "cuda_peak_bytes": 61915136
+  }
+]
