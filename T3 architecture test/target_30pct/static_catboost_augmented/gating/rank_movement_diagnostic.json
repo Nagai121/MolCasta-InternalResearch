@@ -1,0 +1,22 @@
+{
+  "panel": "reused exploratory panel, 10 PDB",
+  "positive_shift": 2069,
+  "negative_shift": 2377,
+  "metric": "within-PDB percentile rank of mean predicted early vs late probability",
+  "comparison": {
+    "top_upward_decile": {
+      "n": 728,
+      "mean_rank_shift": 0.004448761100390142,
+      "early_actual_rate": 0.04107142857142857,
+      "late_actual_rate": 0.04532967032967033,
+      "actual_delta": 0.004258241758241757
+    },
+    "top_downward_decile": {
+      "n": 728,
+      "mean_rank_shift": -0.0039301182410190596,
+      "early_actual_rate": 0.034340659340659344,
+      "late_actual_rate": 0.03708791208791209,
+      "actual_delta": 0.0027472527472527444
+    }
+  }
+}

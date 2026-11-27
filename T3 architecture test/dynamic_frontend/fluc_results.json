@@ -1,0 +1,205 @@
+{
+  "cohort": "FLuc d4-110",
+  "source": "https://zenodo.org/records/20836784",
+  "replicas": [
+    {
+      "filename": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+      "topology": "004_em_protein.pdb",
+      "candidates": 844,
+      "origin_ns": 1
+    },
+    {
+      "filename": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+      "topology": "004_em_protein.pdb",
+      "candidates": 847,
+      "origin_ns": 1
+    },
+    {
+      "filename": "006_110_r2_all_1000ns_filtered_skip10_protein.xtc",
+      "reason": "non-monotone timestamps"
+    }
+  ],
+  "horizons": {
+    "100": {
+      "trajectories": 2,
+      "candidates": 1691,
+      "formation_fraction": 0.0892962743938498,
+      "metrics": {
+        "origin_distance": {
+          "auprc": 0.28448119468322075
+        },
+        "T3_static": {
+          "auprc": 0.4223415304873519,
+          "brier": 0.06500761629947122,
+          "log_loss": 0.2315453423467015
+        },
+        "T3_15ns_frozen": {
+          "auprc": 0.42224642500903126,
+          "brier": 0.06497874984897528,
+          "log_loss": 0.2299428839697872
+        },
+        "T3_propagated": {
+          "auprc": 0.4223415304873519,
+          "brier": 0.06500761629947122,
+          "log_loss": 0.2315453423467015
+        },
+        "T3_varying_propagated": {
+          "auprc": 0.4206766791287865,
+          "brier": 0.065092463987877,
+          "log_loss": 0.2300451926638456
+        }
+      }
+    },
+    "200": {
+      "trajectories": 2,
+      "candidates": 1691,
+      "formation_fraction": 0.08397397989355411,
+      "metrics": {
+        "origin_distance": {
+          "auprc": 0.3130633891145532
+        },
+        "T3_static": {
+          "auprc": 0.4132211938174218,
+          "brier": 0.060521199607888744,
+          "log_loss": 0.21918096994444697
+        },
+        "T3_15ns_frozen": {
+          "auprc": 0.41358646225805235,
+          "brier": 0.060496613624727975,
+          "log_loss": 0.21737813717203971
+        },
+        "T3_propagated": {
+          "auprc": 0.4132211938174218,
+          "brier": 0.060521199607888744,
+          "log_loss": 0.21918096994444697
+        },
+        "T3_varying_propagated": {
+          "auprc": 0.4106926351511613,
+          "brier": 0.06068168773628788,
+          "log_loss": 0.21700510122977243
+        }
+      }
+    },
+    "300": {
+      "trajectories": 1,
+      "candidates": 844,
+      "formation_fraction": 0.08175355450236967,
+      "metrics": {
+        "origin_distance": {
+          "auprc": 0.2691756334139621
+        },
+        "T3_static": {
+          "auprc": 0.5044804275890886,
+          "brier": 0.05580208070059673,
+          "log_loss": 0.20320256425418645
+        },
+        "T3_15ns_frozen": {
+          "auprc": 0.5029239685233212,
+          "brier": 0.05582507047364149,
+          "log_loss": 0.20130068787539193
+        },
+        "T3_propagated": {
+          "auprc": 0.5044804275890886,
+          "brier": 0.05580208070059673,
+          "log_loss": 0.20320256425418648
+        },
+        "T3_varying_propagated": {
+          "auprc": 0.490201631975244,
+          "brier": 0.05620994321295342,
+          "log_loss": 0.20095905783838902
+        }
+      }
+    },
+    "500": {
+      "trajectories": 2,
+      "candidates": 1691,
+      "formation_fraction": 0.10053222945002957,
+      "metrics": {
+        "origin_distance": {
+          "auprc": 0.28592482696289917
+        },
+        "T3_static": {
+          "auprc": 0.4310532887153137,
+          "brier": 0.07262010334399803,
+          "log_loss": 0.26025777919431226
+        },
+        "T3_15ns_frozen": {
+          "auprc": 0.43203810719119085,
+          "brier": 0.07251731841592475,
+          "log_loss": 0.2579144088420257
+        },
+        "T3_propagated": {
+          "auprc": 0.4310532887153137,
+          "brier": 0.07262010334399803,
+          "log_loss": 0.26025777919431226
+        },
+        "T3_varying_propagated": {
+          "auprc": 0.41562152267829394,
+          "brier": 0.07321099574288763,
+          "log_loss": 0.2593071761534696
+        }
+      }
+    },
+    "750": {
+      "trajectories": 2,
+      "candidates": 1691,
+      "formation_fraction": 0.1017149615612064,
+      "metrics": {
+        "origin_distance": {
+          "auprc": 0.34125013958289685
+        },
+        "T3_static": {
+          "auprc": 0.46456306176266593,
+          "brier": 0.07152461874567177,
+          "log_loss": 0.25053598191551907
+        },
+        "T3_15ns_frozen": {
+          "auprc": 0.46387770278424945,
+          "brier": 0.07149731930485664,
+          "log_loss": 0.2490989757813533
+        },
+        "T3_propagated": {
+          "auprc": 0.46456306176266593,
+          "brier": 0.07152461874567177,
+          "log_loss": 0.25053598191551907
+        },
+        "T3_varying_propagated": {
+          "auprc": 0.43670638942169604,
+          "brier": 0.07249884914440159,
+          "log_loss": 0.2535844578872114
+        }
+      }
+    },
+    "990": {
+      "trajectories": 2,
+      "candidates": 1691,
+      "formation_fraction": 0.09639266706091071,
+      "metrics": {
+        "origin_distance": {
+          "auprc": 0.29261847864735313
+        },
+        "T3_static": {
+          "auprc": 0.3757215647573581,
+          "brier": 0.07240612117394124,
+          "log_loss": 0.25457641013525334
+        },
+        "T3_15ns_frozen": {
+          "auprc": 0.37550560591230137,
+          "brier": 0.07235415933473906,
+          "log_loss": 0.25316420796755523
+        },
+        "T3_propagated": {
+          "auprc": 0.3757215647573581,
+          "brier": 0.07240612117394124,
+          "log_loss": 0.25457641013525334
+        },
+        "T3_varying_propagated": {
+          "auprc": 0.3534276502376951,
+          "brier": 0.0736928041910779,
+          "log_loss": 0.26146571022597986
+        }
+      }
+    }
+  },
+  "phase": "frozen T3 from a single origin; no fit on FLuc labels"
+}

@@ -1,0 +1,493 @@
+{
+  "selected": "constant",
+  "parameters": [
+    0.14730676442618876,
+    0.0,
+    1.0
+  ],
+  "parameter_names": [
+    "shared_all_times",
+    "shared_until_reset",
+    "reset_time_ns"
+  ],
+  "all_candidate_parameters": {
+    "independent": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "constant": [
+      0.14730676442618876,
+      0.0,
+      1.0
+    ],
+    "reset": [
+      0.0,
+      0.20302903286802945,
+      108.78168528656153
+    ],
+    "mixture": [
+      0.1469196162322977,
+      0.42747596553693307,
+      0.9744881272174178
+    ]
+  },
+  "atlas_validation": {
+    "independent": {
+      "joint_log_loss": 0.3351849953802166,
+      "rows": 96150,
+      "greater_than_90ns": null
+    },
+    "constant": {
+      "joint_log_loss": 0.3321896910625186,
+      "rows": 96150,
+      "greater_than_90ns": null
+    },
+    "reset": {
+      "joint_log_loss": 0.3323544009293041,
+      "rows": 96150,
+      "greater_than_90ns": null
+    },
+    "mixture": {
+      "joint_log_loss": 0.33219215466039975,
+      "rows": 96150,
+      "greater_than_90ns": null
+    }
+  },
+  "atlas_test": {
+    "independent": {
+      "joint_log_loss": 0.3361542384573138,
+      "rows": 109245,
+      "greater_than_90ns": null
+    },
+    "constant": {
+      "joint_log_loss": 0.3325934465428828,
+      "rows": 109245,
+      "greater_than_90ns": null
+    },
+    "reset": {
+      "joint_log_loss": 0.3325192716456645,
+      "rows": 109245,
+      "greater_than_90ns": null
+    },
+    "mixture": {
+      "joint_log_loss": 0.33258846464331865,
+      "rows": 109245,
+      "greater_than_90ns": null
+    }
+  },
+  "external": {
+    "80": {
+      "independent": {
+        "joint_log_loss": 0.45585378588268666,
+        "rows": 81040,
+        "greater_than_90ns": 0.45585378588268666
+      },
+      "coherent": {
+        "joint_log_loss": 0.4380356872420355,
+        "rows": 81040,
+        "greater_than_90ns": 0.4380356872420355
+      }
+    },
+    "110": {
+      "independent": {
+        "joint_log_loss": 0.4535075507947762,
+        "rows": 58480,
+        "greater_than_90ns": 0.4535075507947762
+      },
+      "coherent": {
+        "joint_log_loss": 0.4378501963437717,
+        "rows": 58480,
+        "greater_than_90ns": 0.4378501963437717
+      }
+    },
+    "150": {
+      "independent": {
+        "joint_log_loss": 0.4685193253425028,
+        "rows": 53140,
+        "greater_than_90ns": 0.4685193253425028
+      },
+      "coherent": {
+        "joint_log_loss": 0.4512787227681059,
+        "rows": 53140,
+        "greater_than_90ns": 0.4512787227681059
+      }
+    },
+    "fs": {
+      "independent": {
+        "joint_log_loss": 0.7879087171707624,
+        "rows": 14630,
+        "greater_than_90ns": 0.7888052628707357
+      },
+      "coherent": {
+        "joint_log_loss": 0.7648422131823952,
+        "rows": 14630,
+        "greater_than_90ns": 0.7662144614641571
+      }
+    },
+    "bpti": {
+      "independent": {
+        "joint_log_loss": 0.30939950472772254,
+        "rows": 13650,
+        "greater_than_90ns": 0.3103287159404307
+      },
+      "coherent": {
+        "joint_log_loss": 0.29742250021844113,
+        "rows": 13650,
+        "greater_than_90ns": 0.2983678033315402
+      }
+    }
+  },
+  "frozen_comparison_by_gap": {
+    "80": {
+      "all": {
+        "independent": {
+          "joint_log_loss": 0.45585378588268666,
+          "rows": 81040,
+          "greater_than_90ns": 0.45585378588268666
+        },
+        "constant": {
+          "joint_log_loss": 0.4380356872420355,
+          "rows": 81040,
+          "greater_than_90ns": 0.4380356872420355
+        },
+        "reset": {
+          "joint_log_loss": 0.451150280058398,
+          "rows": 81040,
+          "greater_than_90ns": 0.451150280058398
+        },
+        "mixture": {
+          "joint_log_loss": 0.43805024927292735,
+          "rows": 81040,
+          "greater_than_90ns": 0.43805024927292735
+        }
+      },
+      "gap_100_to_250ns": {
+        "independent": {
+          "joint_log_loss": 0.45843163277629234,
+          "rows": 32416,
+          "greater_than_90ns": 0.45843163277629234
+        },
+        "constant": {
+          "joint_log_loss": 0.43625062489904576,
+          "rows": 32416,
+          "greater_than_90ns": 0.43625062489904576
+        },
+        "reset": {
+          "joint_log_loss": 0.4483690392838677,
+          "rows": 32416,
+          "greater_than_90ns": 0.4483690392838677
+        },
+        "mixture": {
+          "joint_log_loss": 0.4362724054908748,
+          "rows": 32416,
+          "greater_than_90ns": 0.4362724054908748
+        }
+      },
+      "gap_251ns_or_more": {
+        "independent": {
+          "joint_log_loss": 0.4541352212869495,
+          "rows": 48624,
+          "greater_than_90ns": 0.4541352212869495
+        },
+        "constant": {
+          "joint_log_loss": 0.4392257288040286,
+          "rows": 48624,
+          "greater_than_90ns": 0.4392257288040286
+        },
+        "reset": {
+          "joint_log_loss": 0.4530044405747517,
+          "rows": 48624,
+          "greater_than_90ns": 0.4530044405747517
+        },
+        "mixture": {
+          "joint_log_loss": 0.43923547846096245,
+          "rows": 48624,
+          "greater_than_90ns": 0.43923547846096245
+        }
+      }
+    },
+    "110": {
+      "all": {
+        "independent": {
+          "joint_log_loss": 0.4535075507947762,
+          "rows": 58480,
+          "greater_than_90ns": 0.4535075507947762
+        },
+        "constant": {
+          "joint_log_loss": 0.4378501963437717,
+          "rows": 58480,
+          "greater_than_90ns": 0.4378501963437717
+        },
+        "reset": {
+          "joint_log_loss": 0.44850414161086627,
+          "rows": 58480,
+          "greater_than_90ns": 0.44850414161086627
+        },
+        "mixture": {
+          "joint_log_loss": 0.4378590304189448,
+          "rows": 58480,
+          "greater_than_90ns": 0.4378590304189448
+        }
+      },
+      "gap_100_to_250ns": {
+        "independent": {
+          "joint_log_loss": 0.45559344446218286,
+          "rows": 21986,
+          "greater_than_90ns": 0.45559344446218286
+        },
+        "constant": {
+          "joint_log_loss": 0.43352631585379353,
+          "rows": 21986,
+          "greater_than_90ns": 0.43352631585379353
+        },
+        "reset": {
+          "joint_log_loss": 0.444266825931855,
+          "rows": 21986,
+          "greater_than_90ns": 0.444266825931855
+        },
+        "mixture": {
+          "joint_log_loss": 0.43354395321910644,
+          "rows": 21986,
+          "greater_than_90ns": 0.43354395321910644
+        }
+      },
+      "gap_251ns_or_more": {
+        "independent": {
+          "joint_log_loss": 0.4522508933121323,
+          "rows": 36494,
+          "greater_than_90ns": 0.4522508933121323
+        },
+        "constant": {
+          "joint_log_loss": 0.44045514062098595,
+          "rows": 36494,
+          "greater_than_90ns": 0.44045514062098595
+        },
+        "reset": {
+          "joint_log_loss": 0.45105693446773976,
+          "rows": 36494,
+          "greater_than_90ns": 0.45105693446773976
+        },
+        "mixture": {
+          "joint_log_loss": 0.44045867110825393,
+          "rows": 36494,
+          "greater_than_90ns": 0.44045867110825393
+        }
+      }
+    },
+    "150": {
+      "all": {
+        "independent": {
+          "joint_log_loss": 0.4685193253425028,
+          "rows": 53140,
+          "greater_than_90ns": 0.4685193253425028
+        },
+        "constant": {
+          "joint_log_loss": 0.4512787227681059,
+          "rows": 53140,
+          "greater_than_90ns": 0.4512787227681059
+        },
+        "reset": {
+          "joint_log_loss": 0.4630083196982662,
+          "rows": 53140,
+          "greater_than_90ns": 0.4630083196982662
+        },
+        "mixture": {
+          "joint_log_loss": 0.451290892159942,
+          "rows": 53140,
+          "greater_than_90ns": 0.451290892159942
+        }
+      },
+      "gap_100_to_250ns": {
+        "independent": {
+          "joint_log_loss": 0.4700119908203459,
+          "rows": 21256,
+          "greater_than_90ns": 0.4700119908203459
+        },
+        "constant": {
+          "joint_log_loss": 0.44475566585027027,
+          "rows": 21256,
+          "greater_than_90ns": 0.44475566585027027
+        },
+        "reset": {
+          "joint_log_loss": 0.4578863542331086,
+          "rows": 21256,
+          "greater_than_90ns": 0.4578863542331086
+        },
+        "mixture": {
+          "joint_log_loss": 0.44478010073009505,
+          "rows": 21256,
+          "greater_than_90ns": 0.44478010073009505
+        }
+      },
+      "gap_251ns_or_more": {
+        "independent": {
+          "joint_log_loss": 0.4675242150239407,
+          "rows": 31884,
+          "greater_than_90ns": 0.4675242150239407
+        },
+        "constant": {
+          "joint_log_loss": 0.4556274273799963,
+          "rows": 31884,
+          "greater_than_90ns": 0.4556274273799963
+        },
+        "reset": {
+          "joint_log_loss": 0.46642296334170463,
+          "rows": 31884,
+          "greater_than_90ns": 0.46642296334170463
+        },
+        "mixture": {
+          "joint_log_loss": 0.45563141977984006,
+          "rows": 31884,
+          "greater_than_90ns": 0.45563141977984006
+        }
+      }
+    },
+    "fs": {
+      "all": {
+        "independent": {
+          "joint_log_loss": 0.7879087171707624,
+          "rows": 14630,
+          "greater_than_90ns": 0.7888052628707357
+        },
+        "constant": {
+          "joint_log_loss": 0.7648422131823952,
+          "rows": 14630,
+          "greater_than_90ns": 0.7662144614641571
+        },
+        "reset": {
+          "joint_log_loss": 0.7744695964781579,
+          "rows": 14630,
+          "greater_than_90ns": 0.7764250266959773
+        },
+        "mixture": {
+          "joint_log_loss": 0.7648541667473012,
+          "rows": 14630,
+          "greater_than_90ns": 0.7662258929893887
+        }
+      },
+      "gap_100_to_250ns": {
+        "independent": {
+          "joint_log_loss": 0.8007413155330932,
+          "rows": 8778,
+          "greater_than_90ns": 0.8007413155330932
+        },
+        "constant": {
+          "joint_log_loss": 0.774829863436159,
+          "rows": 8778,
+          "greater_than_90ns": 0.774829863436159
+        },
+        "reset": {
+          "joint_log_loss": 0.7842094553739006,
+          "rows": 8778,
+          "greater_than_90ns": 0.7842094553739006
+        },
+        "mixture": {
+          "joint_log_loss": 0.77484776090351,
+          "rows": 8778,
+          "greater_than_90ns": 0.77484776090351
+        }
+      },
+      "gap_251ns_or_more": {
+        "independent": {
+          "joint_log_loss": 0.7649331575460206,
+          "rows": 4389,
+          "greater_than_90ns": 0.7649331575460206
+        },
+        "constant": {
+          "joint_log_loss": 0.7489836575201535,
+          "rows": 4389,
+          "greater_than_90ns": 0.7489836575201535
+        },
+        "reset": {
+          "joint_log_loss": 0.7608561693401307,
+          "rows": 4389,
+          "greater_than_90ns": 0.7608561693401307
+        },
+        "mixture": {
+          "joint_log_loss": 0.7489821571611457,
+          "rows": 4389,
+          "greater_than_90ns": 0.7489821571611457
+        }
+      }
+    },
+    "bpti": {
+      "all": {
+        "independent": {
+          "joint_log_loss": 0.30939950472772254,
+          "rows": 13650,
+          "greater_than_90ns": 0.3103287159404307
+        },
+        "constant": {
+          "joint_log_loss": 0.29742250021844113,
+          "rows": 13650,
+          "greater_than_90ns": 0.2983678033315402
+        },
+        "reset": {
+          "joint_log_loss": 0.30253702311663105,
+          "rows": 13650,
+          "greater_than_90ns": 0.3038703281958825
+        },
+        "mixture": {
+          "joint_log_loss": 0.29743057284901947,
+          "rows": 13650,
+          "greater_than_90ns": 0.29837602901831045
+        }
+      },
+      "gap_100_to_250ns": {
+        "independent": {
+          "joint_log_loss": 0.3132945618620278,
+          "rows": 8190,
+          "greater_than_90ns": 0.3132945618620278
+        },
+        "constant": {
+          "joint_log_loss": 0.3010993324514123,
+          "rows": 8190,
+          "greater_than_90ns": 0.3010993324514123
+        },
+        "reset": {
+          "joint_log_loss": 0.30520169264702457,
+          "rows": 8190,
+          "greater_than_90ns": 0.30520169264702457
+        },
+        "mixture": {
+          "joint_log_loss": 0.3011078072503312,
+          "rows": 8190,
+          "greater_than_90ns": 0.3011078072503312
+        }
+      },
+      "gap_251ns_or_more": {
+        "independent": {
+          "joint_log_loss": 0.3043970240972364,
+          "rows": 4095,
+          "greater_than_90ns": 0.3043970240972364
+        },
+        "constant": {
+          "joint_log_loss": 0.29290474509179615,
+          "rows": 4095,
+          "greater_than_90ns": 0.29290474509179615
+        },
+        "reset": {
+          "joint_log_loss": 0.30120759929359836,
+          "rows": 4095,
+          "greater_than_90ns": 0.30120759929359836
+        },
+        "mixture": {
+          "joint_log_loss": 0.29291247255426883,
+          "rows": 4095,
+          "greater_than_90ns": 0.29291247255426883
+        }
+      }
+    }
+  },
+  "trajectory_sampling_smoke_check": {
+    "outputs": 4,
+    "samples": 160000,
+    "marginals": [
+      0.200575,
+      0.49880625,
+      0.35060625,
+      0.39989375
+    ]
+  }
+}

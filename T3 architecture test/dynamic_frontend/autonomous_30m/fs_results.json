@@ -1,0 +1,1928 @@
+{
+  "source": "https://figshare.com/articles/1030363",
+  "origins_ns": [
+    1,
+    11,
+    31,
+    61
+  ],
+  "horizons_ns": [
+    100,
+    200,
+    300,
+    400,
+    490
+  ],
+  "results": {
+    "1": {
+      "100": {
+        "tracks": 28,
+        "candidate_rows": 1463,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.44381978543479395,
+            "brier": 0.12358000438820096,
+            "log_loss": 0.38796209532929193
+          },
+          "original_static": {
+            "auprc": 0.44448755979785387,
+            "brier": 0.12182476091994396,
+            "log_loss": 0.37830265563845433
+          },
+          "selected_static": {
+            "auprc": 0.4442198647302873,
+            "brier": 0.12174195847885232,
+            "log_loss": 0.3779656032517613
+          },
+          "original_history": {
+            "auprc": 0.4663962508611607,
+            "brier": 0.12011992465375902,
+            "log_loss": 0.37285134203540266
+          },
+          "selected_history": {
+            "auprc": 0.46047774439936184,
+            "brier": 0.12031937369267817,
+            "log_loss": 0.3737505342960431
+          },
+          "competition": {
+            "auprc": 0.458714515349199,
+            "brier": 0.1216214227483811,
+            "log_loss": 0.37889266109777
+          }
+        }
+      },
+      "200": {
+        "tracks": 28,
+        "candidate_rows": 1463,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4704896944959999,
+            "brier": 0.12990174842406016,
+            "log_loss": 0.40969997423742727
+          },
+          "original_static": {
+            "auprc": 0.47082557610987735,
+            "brier": 0.12784545730775787,
+            "log_loss": 0.3978093173089328
+          },
+          "selected_static": {
+            "auprc": 0.4707294023873761,
+            "brier": 0.1278174706617392,
+            "log_loss": 0.3976252315338815
+          },
+          "original_history": {
+            "auprc": 0.4658461917562702,
+            "brier": 0.1288610740088502,
+            "log_loss": 0.40280661801252426
+          },
+          "selected_history": {
+            "auprc": 0.4697097206021843,
+            "brier": 0.1288116399217088,
+            "log_loss": 0.4029532148800648
+          },
+          "competition": {
+            "auprc": 0.4657662466904406,
+            "brier": 0.12915167636626282,
+            "log_loss": 0.406160575975674
+          }
+        }
+      },
+      "300": {
+        "tracks": 28,
+        "candidate_rows": 1463,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.3681246936916326,
+            "brier": 0.1311991996226186,
+            "log_loss": 0.41911695504195146
+          },
+          "original_static": {
+            "auprc": 0.3685130515959758,
+            "brier": 0.13038062652343457,
+            "log_loss": 0.4094609937992139
+          },
+          "selected_static": {
+            "auprc": 0.3685503998048132,
+            "brier": 0.13012766953085037,
+            "log_loss": 0.4086118448137886
+          },
+          "original_history": {
+            "auprc": 0.37087620092514473,
+            "brier": 0.13194639792229212,
+            "log_loss": 0.4146521980230131
+          },
+          "selected_history": {
+            "auprc": 0.3717335507719064,
+            "brier": 0.13140865348239497,
+            "log_loss": 0.4132282378797964
+          },
+          "competition": {
+            "auprc": 0.36933207354339753,
+            "brier": 0.1314617376482652,
+            "log_loss": 0.4162042866899277
+          }
+        }
+      },
+      "400": {
+        "tracks": 28,
+        "candidate_rows": 1463,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.3345895788611758,
+            "brier": 0.13026832563161073,
+            "log_loss": 0.4201334440478411
+          },
+          "original_static": {
+            "auprc": 0.33558962861329844,
+            "brier": 0.13008606166838715,
+            "log_loss": 0.41189749881887233
+          },
+          "selected_static": {
+            "auprc": 0.3350921450663772,
+            "brier": 0.12971472162723793,
+            "log_loss": 0.4106155126887299
+          },
+          "original_history": {
+            "auprc": 0.34103700244250285,
+            "brier": 0.13050311941653095,
+            "log_loss": 0.4146516962885805
+          },
+          "selected_history": {
+            "auprc": 0.3366208018402893,
+            "brier": 0.1302352202484882,
+            "log_loss": 0.41533442257609166
+          },
+          "competition": {
+            "auprc": 0.3347817295780097,
+            "brier": 0.13104248055920986,
+            "log_loss": 0.4198200390753415
+          }
+        }
+      },
+      "490": {
+        "tracks": 28,
+        "candidate_rows": 1463,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.41032294161059885,
+            "brier": 0.11494834298788277,
+            "log_loss": 0.3589678304997071
+          },
+          "original_static": {
+            "auprc": 0.41167303426847035,
+            "brier": 0.11418858335042595,
+            "log_loss": 0.3530574875877621
+          },
+          "selected_static": {
+            "auprc": 0.41081669812129645,
+            "brier": 0.11389840600852073,
+            "log_loss": 0.3522202676058002
+          },
+          "original_history": {
+            "auprc": 0.4084082645559862,
+            "brier": 0.11675815123145174,
+            "log_loss": 0.36338603063135966
+          },
+          "selected_history": {
+            "auprc": 0.40472118433240906,
+            "brier": 0.1167734685303508,
+            "log_loss": 0.36450538329490967
+          },
+          "competition": {
+            "auprc": 0.4067697511270071,
+            "brier": 0.11680430114194812,
+            "log_loss": 0.3661834167421852
+          }
+        }
+      }
+    },
+    "11": {
+      "100": {
+        "tracks": 28,
+        "candidate_rows": 1677,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4901409810258233,
+            "brier": 0.11022334269393957,
+            "log_loss": 0.3588324420539504
+          },
+          "original_static": {
+            "auprc": 0.4902702343884363,
+            "brier": 0.10867099990298622,
+            "log_loss": 0.349661193783927
+          },
+          "selected_static": {
+            "auprc": 0.49047586862015363,
+            "brier": 0.10866759785706577,
+            "log_loss": 0.3493691940366676
+          },
+          "original_history": {
+            "auprc": 0.4966918936357149,
+            "brier": 0.10833200394019664,
+            "log_loss": 0.3495465639793152
+          },
+          "selected_history": {
+            "auprc": 0.4949718086218463,
+            "brier": 0.10813280811476238,
+            "log_loss": 0.34929046476438264
+          },
+          "competition": {
+            "auprc": 0.4950123165580758,
+            "brier": 0.10937154776313458,
+            "log_loss": 0.3542612549052194
+          }
+        }
+      },
+      "200": {
+        "tracks": 28,
+        "candidate_rows": 1677,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.40914198321223505,
+            "brier": 0.10608296475892522,
+            "log_loss": 0.352577103472595
+          },
+          "original_static": {
+            "auprc": 0.41134152252649986,
+            "brier": 0.10556565186391682,
+            "log_loss": 0.34591797057421686
+          },
+          "selected_static": {
+            "auprc": 0.40964566474872954,
+            "brier": 0.10547543995368426,
+            "log_loss": 0.34540225051647416
+          },
+          "original_history": {
+            "auprc": 0.40067373535112055,
+            "brier": 0.10689589179408515,
+            "log_loss": 0.347806781573748
+          },
+          "selected_history": {
+            "auprc": 0.39770421117232646,
+            "brier": 0.10676693583397835,
+            "log_loss": 0.3466820341773902
+          },
+          "competition": {
+            "auprc": 0.40373172273114005,
+            "brier": 0.10661133022806171,
+            "log_loss": 0.3474118804559656
+          }
+        }
+      },
+      "300": {
+        "tracks": 28,
+        "candidate_rows": 1677,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.41313290965801863,
+            "brier": 0.11027216462651128,
+            "log_loss": 0.35648596157438517
+          },
+          "original_static": {
+            "auprc": 0.41259340975391434,
+            "brier": 0.10921354082020922,
+            "log_loss": 0.3490274334418589
+          },
+          "selected_static": {
+            "auprc": 0.4141420355267805,
+            "brier": 0.109063629565251,
+            "log_loss": 0.34834181457891883
+          },
+          "original_history": {
+            "auprc": 0.42776948739826876,
+            "brier": 0.10837039046497493,
+            "log_loss": 0.3473557432097516
+          },
+          "selected_history": {
+            "auprc": 0.42645019722110733,
+            "brier": 0.10814907833933794,
+            "log_loss": 0.3469686696645446
+          },
+          "competition": {
+            "auprc": 0.422860997298595,
+            "brier": 0.10879486104460195,
+            "log_loss": 0.34970175892339883
+          }
+        }
+      },
+      "400": {
+        "tracks": 28,
+        "candidate_rows": 1677,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4639338288657444,
+            "brier": 0.10490118320746758,
+            "log_loss": 0.3447396631786531
+          },
+          "original_static": {
+            "auprc": 0.4645764044396659,
+            "brier": 0.10381830429564985,
+            "log_loss": 0.3375751288326383
+          },
+          "selected_static": {
+            "auprc": 0.4641238782778628,
+            "brier": 0.1037451522131144,
+            "log_loss": 0.3370443457135002
+          },
+          "original_history": {
+            "auprc": 0.4537783727799386,
+            "brier": 0.1043191605842567,
+            "log_loss": 0.33860164290414724
+          },
+          "selected_history": {
+            "auprc": 0.44901107316418476,
+            "brier": 0.1043670488036924,
+            "log_loss": 0.3383233386135311
+          },
+          "competition": {
+            "auprc": 0.45188913914274415,
+            "brier": 0.10535100249356263,
+            "log_loss": 0.3412947400822803
+          }
+        }
+      }
+    },
+    "31": {
+      "100": {
+        "tracks": 28,
+        "candidate_rows": 1667,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4720880968588839,
+            "brier": 0.1016164367766792,
+            "log_loss": 0.3325830679812422
+          },
+          "original_static": {
+            "auprc": 0.4722855606995914,
+            "brier": 0.10075891677123396,
+            "log_loss": 0.3256891589796361
+          },
+          "selected_static": {
+            "auprc": 0.47154017541955,
+            "brier": 0.10069698621642577,
+            "log_loss": 0.3252231897656576
+          },
+          "original_history": {
+            "auprc": 0.46568624354244853,
+            "brier": 0.10047774829243256,
+            "log_loss": 0.3239815197425739
+          },
+          "selected_history": {
+            "auprc": 0.4656198526723474,
+            "brier": 0.10025014776292322,
+            "log_loss": 0.3235776333895817
+          },
+          "competition": {
+            "auprc": 0.46870052289999237,
+            "brier": 0.10013380770838799,
+            "log_loss": 0.3244657913528445
+          }
+        }
+      },
+      "200": {
+        "tracks": 28,
+        "candidate_rows": 1667,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.40233209356306776,
+            "brier": 0.11931667321020166,
+            "log_loss": 0.3954892942784341
+          },
+          "original_static": {
+            "auprc": 0.4038228739255477,
+            "brier": 0.11778297377415978,
+            "log_loss": 0.38493167195719336
+          },
+          "selected_static": {
+            "auprc": 0.40264999057359124,
+            "brier": 0.11772811793009456,
+            "log_loss": 0.38401116259220786
+          },
+          "original_history": {
+            "auprc": 0.3992358900883414,
+            "brier": 0.11831102644189477,
+            "log_loss": 0.38473861066929455
+          },
+          "selected_history": {
+            "auprc": 0.3960378168017918,
+            "brier": 0.11816904432066716,
+            "log_loss": 0.38401816885300477
+          },
+          "competition": {
+            "auprc": 0.40265077206475364,
+            "brier": 0.11807510024222222,
+            "log_loss": 0.3855496491975925
+          }
+        }
+      },
+      "300": {
+        "tracks": 28,
+        "candidate_rows": 1667,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4077717716136754,
+            "brier": 0.11854470845005421,
+            "log_loss": 0.3908334922017308
+          },
+          "original_static": {
+            "auprc": 0.40989528098808853,
+            "brier": 0.11679741534433322,
+            "log_loss": 0.37995812300318826
+          },
+          "selected_static": {
+            "auprc": 0.40827258612763406,
+            "brier": 0.11687236023911493,
+            "log_loss": 0.3793624482840316
+          },
+          "original_history": {
+            "auprc": 0.42123522148156417,
+            "brier": 0.11626685348567514,
+            "log_loss": 0.3783856466849428
+          },
+          "selected_history": {
+            "auprc": 0.416533795262265,
+            "brier": 0.11637852234908005,
+            "log_loss": 0.3785542610507107
+          },
+          "competition": {
+            "auprc": 0.4308701545208037,
+            "brier": 0.11497627329503457,
+            "log_loss": 0.37575860111897613
+          }
+        }
+      },
+      "400": {
+        "tracks": 28,
+        "candidate_rows": 1667,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4042931318894186,
+            "brier": 0.1134067294179643,
+            "log_loss": 0.36779985988217345
+          },
+          "original_static": {
+            "auprc": 0.4062745177251701,
+            "brier": 0.11196641562323176,
+            "log_loss": 0.3586014459253151
+          },
+          "selected_static": {
+            "auprc": 0.40470156656315287,
+            "brier": 0.11193633479728049,
+            "log_loss": 0.35810461663217596
+          },
+          "original_history": {
+            "auprc": 0.41693972267927293,
+            "brier": 0.11031180182413847,
+            "log_loss": 0.3531748846860621
+          },
+          "selected_history": {
+            "auprc": 0.4187783273374085,
+            "brier": 0.10968575718128568,
+            "log_loss": 0.35104882454743186
+          },
+          "competition": {
+            "auprc": 0.42203704039442747,
+            "brier": 0.10969689653839024,
+            "log_loss": 0.35147453810206186
+          }
+        }
+      }
+    },
+    "61": {
+      "100": {
+        "tracks": 28,
+        "candidate_rows": 1669,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4442232575642232,
+            "brier": 0.10830161211821279,
+            "log_loss": 0.34980991436752695
+          },
+          "original_static": {
+            "auprc": 0.4444935043745736,
+            "brier": 0.10749694541445155,
+            "log_loss": 0.34304185194440534
+          },
+          "selected_static": {
+            "auprc": 0.44425834991542834,
+            "brier": 0.10732256834482956,
+            "log_loss": 0.34238873715889473
+          },
+          "original_history": {
+            "auprc": 0.4524233636874001,
+            "brier": 0.10649845123119293,
+            "log_loss": 0.33916133084185035
+          },
+          "selected_history": {
+            "auprc": 0.4515276418597841,
+            "brier": 0.10585740650416454,
+            "log_loss": 0.3367222406570548
+          },
+          "competition": {
+            "auprc": 0.44901081027506856,
+            "brier": 0.10623842445964735,
+            "log_loss": 0.3380076236246469
+          }
+        }
+      },
+      "200": {
+        "tracks": 28,
+        "candidate_rows": 1669,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.45183873848499556,
+            "brier": 0.11548126193033882,
+            "log_loss": 0.3788239052952751
+          },
+          "original_static": {
+            "auprc": 0.4530538292262053,
+            "brier": 0.1141596103498241,
+            "log_loss": 0.36974457433261954
+          },
+          "selected_static": {
+            "auprc": 0.4522607728561152,
+            "brier": 0.11412966942413626,
+            "log_loss": 0.369125326614809
+          },
+          "original_history": {
+            "auprc": 0.4813552632942043,
+            "brier": 0.11044746230753201,
+            "log_loss": 0.3583428604157654
+          },
+          "selected_history": {
+            "auprc": 0.47887084723600304,
+            "brier": 0.11027899774988059,
+            "log_loss": 0.35580133840482997
+          },
+          "competition": {
+            "auprc": 0.46534413430404986,
+            "brier": 0.11188053265823898,
+            "log_loss": 0.3622747434891228
+          }
+        }
+      },
+      "300": {
+        "tracks": 28,
+        "candidate_rows": 1669,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.41450004329699947,
+            "brier": 0.1135826546056597,
+            "log_loss": 0.36224855771811487
+          },
+          "original_static": {
+            "auprc": 0.41483474813530063,
+            "brier": 0.11259431275984069,
+            "log_loss": 0.35503773105273795
+          },
+          "selected_static": {
+            "auprc": 0.4144614598617081,
+            "brier": 0.11235925092878087,
+            "log_loss": 0.35409293014338394
+          },
+          "original_history": {
+            "auprc": 0.4323807768036562,
+            "brier": 0.11033356464408707,
+            "log_loss": 0.34907977338008334
+          },
+          "selected_history": {
+            "auprc": 0.4281567916818364,
+            "brier": 0.10983116939858119,
+            "log_loss": 0.3476668844522122
+          },
+          "competition": {
+            "auprc": 0.4201795234256599,
+            "brier": 0.11136719546906225,
+            "log_loss": 0.3524334916906995
+          }
+        }
+      },
+      "400": {
+        "tracks": 28,
+        "candidate_rows": 1669,
+        "metrics": {
+          "frozen_T3": {
+            "auprc": 0.4172316338277537,
+            "brier": 0.11862156261299556,
+            "log_loss": 0.37631072546027017
+          },
+          "original_static": {
+            "auprc": 0.4179655041893632,
+            "brier": 0.11746339089365297,
+            "log_loss": 0.3678522825365889
+          },
+          "selected_static": {
+            "auprc": 0.4175104964656101,
+            "brier": 0.1172802483664099,
+            "log_loss": 0.36700333665558077
+          },
+          "original_history": {
+            "auprc": 0.42949613064419345,
+            "brier": 0.11744836795163888,
+            "log_loss": 0.36887242012012805
+          },
+          "selected_history": {
+            "auprc": 0.42560691930410566,
+            "brier": 0.1167324468849103,
+            "log_loss": 0.36818956582046214
+          },
+          "competition": {
+            "auprc": 0.42717641093708175,
+            "brier": 0.11693677647970337,
+            "log_loss": 0.3704826967957325
+          }
+        }
+      }
+    }
+  },
+  "tracks": [
+    {
+      "track": "trajectory-1.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 46,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 62,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 59,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 65,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-2.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 60,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 65,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 57,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-3.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 49,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 81,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 73,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 62,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-4.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 47,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 60,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-5.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 31,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 57,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-6.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 59,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 48,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-7.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 71,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 66,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 68,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-8.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 41,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 49,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-9.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 50,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 59,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-10.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-11.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 41,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 58,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 60,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-12.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 69,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 52,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-13.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 49,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 74,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 60,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 62,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-14.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 50,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 52,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 59,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-15.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 58,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 44,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 58,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 58,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-16.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 71,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 82,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 82,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-17.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 60,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-18.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 59,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 60,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-19.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 43,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 62,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-20.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 54,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 54,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 63,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 61,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-21.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 55,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 47,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 66,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-22.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 52,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-23.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 54,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 66,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 67,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 58,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-24.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 64,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 65,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 51,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-25.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 52,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 57,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 62,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 53,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-26.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 68,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 72,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 54,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 66,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-27.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 50,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 57,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 45,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 56,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "track": "trajectory-28.xtc",
+      "origins": [
+        {
+          "origin_ns": 1,
+          "candidates": 48,
+          "targets": [
+            100,
+            200,
+            300,
+            400,
+            490
+          ]
+        },
+        {
+          "origin_ns": 11,
+          "candidates": 79,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 31,
+          "candidates": 78,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        },
+        {
+          "origin_ns": 61,
+          "candidates": 78,
+          "targets": [
+            100,
+            200,
+            300,
+            400
+          ]
+        }
+      ]
+    }
+  ]
+}

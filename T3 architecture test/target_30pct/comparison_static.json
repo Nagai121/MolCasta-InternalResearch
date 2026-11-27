@@ -1,0 +1,212 @@
+{
+  "baseline": {
+    "auprc": 0.49466521826139326,
+    "brier": 0.052300150692462924,
+    "review_at_80": 1458.4333333333334
+  },
+  "target_auprc": 0.6430647837398112,
+  "known_panel_disjoint_baseline": {
+    "auprc": 0.48729283075659585,
+    "brier": 0.052098281929890314,
+    "review_at_80": 1276.8333333333333
+  },
+  "excluded_by_conservative_t2_panel_overlap": [
+    "6in7_A",
+    "6j56_A"
+  ],
+  "pdb_bootstrap_draws": 250,
+  "test": {
+    "boosted": {
+      "metrics": {
+        "auprc": 0.47493004525781835,
+        "brier": 0.05334352677067121,
+        "review_at_80": 1513.9333333333334,
+        "joint_log_loss": 0.35879640484837655,
+        "persistence_brier": 0.24704115795611126
+      },
+      "relative_ap": -0.03989601911559171,
+      "relative_review_reduction": -0.038054533403423685,
+      "known_panel_disjoint": {
+        "auprc": 0.46881293253588735,
+        "brier": 0.053053268045186994,
+        "review_at_80": 1320.5,
+        "joint_log_loss": 0.356238436048455,
+        "persistence_brier": 0.24718494168699975
+      }
+    },
+    "static_ranking": {
+      "metrics": {
+        "auprc": 0.4958318259213321,
+        "brier": 0.053973521026030924,
+        "review_at_80": 1455.4,
+        "joint_log_loss": 0.4506274856787712,
+        "persistence_brier": 0.2427522210363188
+      },
+      "relative_ap": 0.00235837818563267,
+      "relative_review_reduction": 0.0020798573812080834,
+      "known_panel_disjoint": {
+        "auprc": 0.48793940698742283,
+        "brier": 0.05374334911384479,
+        "review_at_80": 1273.6333333333334,
+        "joint_log_loss": 0.44944310927583503,
+        "persistence_brier": 0.24341340471866307
+      }
+    },
+    "dense_static": {
+      "metrics": {
+        "auprc": 0.48273765588954193,
+        "brier": 0.05291847375531991,
+        "review_at_80": 1463.2666666666667,
+        "joint_log_loss": 0.33588949399912643,
+        "persistence_brier": 0.2363612463464719
+      },
+      "relative_ap": -0.02411239345627192,
+      "relative_review_reduction": -0.0033140584645623417,
+      "known_panel_disjoint": {
+        "auprc": 0.4752408763390263,
+        "brier": 0.05271704817811648,
+        "review_at_80": 1279.1666666666667,
+        "joint_log_loss": 0.3339525557671359,
+        "persistence_brier": 0.23612692728872045
+      }
+    },
+    "dense_blend": {
+      "metrics": {
+        "auprc": 0.49623339302782177,
+        "brier": 0.05225401942928632,
+        "review_at_80": 1450.9,
+        "joint_log_loss": 0.36658094193843926,
+        "persistence_brier": 0.25068826698155766
+      },
+      "relative_ap": 0.003170173904565532,
+      "relative_review_reduction": 0.0051653600895937846,
+      "known_panel_disjoint": {
+        "auprc": 0.48856345846565385,
+        "brier": 0.05205076945324739,
+        "review_at_80": 1269.9,
+        "joint_log_loss": 0.363940390123043,
+        "persistence_brier": 0.2504539779023114
+      }
+    },
+    "static_graph_blend": {
+      "metrics": {
+        "auprc": 0.4956664948501816,
+        "brier": 0.05228273992737134,
+        "review_at_80": 1447.4666666666667,
+        "joint_log_loss": 0.3226296130953164,
+        "persistence_brier": 0.223957729236833
+      },
+      "relative_ap": 0.0020241499742139624,
+      "relative_review_reduction": 0.007519484378214036,
+      "known_panel_disjoint": {
+        "auprc": 0.4884825619997832,
+        "brier": 0.05209447455902894,
+        "review_at_80": 1267.8666666666666,
+        "joint_log_loss": 0.3217414617538452,
+        "persistence_brier": 0.2245113001815204
+      }
+    },
+    "backbone_blend": {
+      "metrics": {
+        "auprc": 0.49808975379446385,
+        "brier": 0.05218083436290423,
+        "review_at_80": 1443.6,
+        "joint_log_loss": 0.35780503202708414,
+        "persistence_brier": 0.24853499857863376
+      },
+      "relative_ap": 0.006922935768774785,
+      "relative_review_reduction": 0.01017073114986411,
+      "known_panel_disjoint": {
+        "auprc": 0.4904695522132218,
+        "brier": 0.05198328954478105,
+        "review_at_80": 1262.2,
+        "joint_log_loss": 0.35477718596001556,
+        "persistence_brier": 0.24831194413502902
+      },
+      "relative_ap_pdb_bootstrap_95_interval": [
+        0.0014835343437455523,
+        0.012481039651646115
+      ]
+    },
+    "pdb_balanced": {
+      "metrics": {
+        "auprc": 0.49800513820531095,
+        "brier": 0.05219786949455738,
+        "review_at_80": 1446.7,
+        "joint_log_loss": 0.34989000788064256,
+        "persistence_brier": 0.24552702529366816
+      },
+      "relative_ap": 0.006751879494694579,
+      "relative_review_reduction": 0.008045162617420498,
+      "known_panel_disjoint": {
+        "auprc": 0.4900375428430345,
+        "brier": 0.05200268849730492,
+        "review_at_80": 1262.4666666666667,
+        "joint_log_loss": 0.34683852136898374,
+        "persistence_brier": 0.2452497450935655
+      }
+    },
+    "local_packing": {
+      "metrics": {
+        "auprc": 0.49190471867135505,
+        "brier": 0.05260140771667163,
+        "review_at_80": 1450.2333333333333,
+        "joint_log_loss": 0.34798397778094364,
+        "persistence_brier": 0.2447990185512616
+      },
+      "relative_ap": -0.005580541117769622,
+      "relative_review_reduction": 0.005622471601947288,
+      "known_panel_disjoint": {
+        "auprc": 0.48482932164791603,
+        "brier": 0.052390021706620854,
+        "review_at_80": 1266.4333333333334,
+        "joint_log_loss": 0.3449420167376768,
+        "persistence_brier": 0.24449461134290407
+      }
+    },
+    "local_packing_blend": {
+      "metrics": {
+        "auprc": 0.4989354349945071,
+        "brier": 0.05216089002788067,
+        "review_at_80": 1441.3333333333333,
+        "joint_log_loss": 0.35926266312545035,
+        "persistence_brier": 0.2497616799295424
+      },
+      "relative_ap": 0.008632538887861196,
+      "relative_review_reduction": 0.011724910291865842,
+      "known_panel_disjoint": {
+        "auprc": 0.49153837811015383,
+        "brier": 0.05196365043520927,
+        "review_at_80": 1259.4,
+        "joint_log_loss": 0.3561750492212752,
+        "persistence_brier": 0.24944433719010994
+      },
+      "relative_ap_pdb_bootstrap_95_interval": [
+        2.3926470763741043e-05,
+        0.013651346779684461
+      ]
+    },
+    "dense_origin_rank": {
+      "metrics": {
+        "auprc": 0.4989354349945071,
+        "brier": 0.05216088977952798,
+        "review_at_80": 1441.3333333333333,
+        "joint_log_loss": 0.3592626640135339,
+        "persistence_brier": 0.24976168008240027
+      },
+      "relative_ap": 0.008632538887861196,
+      "relative_review_reduction": 0.011724910291865842,
+      "known_panel_disjoint": {
+        "auprc": 0.49153837811015383,
+        "brier": 0.051963650186856586,
+        "review_at_80": 1259.4,
+        "joint_log_loss": 0.3561750501017674,
+        "persistence_brier": 0.24944433730373858
+      },
+      "relative_ap_pdb_bootstrap_95_interval": [
+        2.3926470763741043e-05,
+        0.013651346779684461
+      ]
+    }
+  }
+}

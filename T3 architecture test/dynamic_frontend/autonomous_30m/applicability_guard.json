@@ -1,0 +1,350 @@
+{
+  "selected": "history_control",
+  "validation": {
+    "history_control": {
+      "auprc": 0.5279782726520268,
+      "brier": 0.0508093856746196,
+      "log_loss": 0.1675924976901083
+    },
+    "static_control": {
+      "auprc": 0.5000525197863055,
+      "brier": 0.05249765448407841,
+      "log_loss": 0.17321427236941606
+    },
+    "count_floor": {
+      "auprc": 0.5279782726520268,
+      "brier": 0.0508093856746196,
+      "log_loss": 0.1675924976901083
+    },
+    "mahalanobis_0": {
+      "auprc": 0.5273248961885548,
+      "brier": 0.050854462733087566,
+      "log_loss": 0.16779046426854488
+    },
+    "mahalanobis_1": {
+      "auprc": 0.5281938925497459,
+      "brier": 0.050812132582891766,
+      "log_loss": 0.16761782847858192
+    },
+    "mahalanobis_2": {
+      "auprc": 0.5280054809792735,
+      "brier": 0.0508176065114003,
+      "log_loss": 0.16761902552092003
+    },
+    "both_0": {
+      "auprc": 0.5273248961885548,
+      "brier": 0.050854462733087566,
+      "log_loss": 0.16779046426854488
+    },
+    "both_1": {
+      "auprc": 0.5281938925497459,
+      "brier": 0.050812132582891766,
+      "log_loss": 0.16761782847858192
+    },
+    "both_2": {
+      "auprc": 0.5280054809792735,
+      "brier": 0.0508176065114003,
+      "log_loss": 0.16761902552092003
+    }
+  },
+  "atlas_test": {
+    "static_control": {
+      "auprc": 0.49013561333805566,
+      "brier": 0.052745001841836336,
+      "log_loss": 0.17326105722271773
+    },
+    "history_control": {
+      "auprc": 0.5139904995819645,
+      "brier": 0.05126283399986233,
+      "log_loss": 0.16807711922865687
+    }
+  },
+  "calibrator_min_atlas_candidates": 158,
+  "distance_thresholds": [
+    8.874934737944164,
+    11.63432306104707,
+    14.464232110689812
+  ],
+  "external": {
+    "80": {
+      "ns": 990,
+      "models": {
+        "count_floor": {
+          "scores": {
+            "auprc": 0.4148229006437426,
+            "brier": 0.07439997844259663,
+            "log_loss": 0.2542781542623293
+          },
+          "weights": {
+            "002_80_r3_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "007_80_r2_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "008_80_r1_all_1000ns_filtered_skip10_protein.xtc": 1.0
+          }
+        },
+        "history_control": {
+          "scores": {
+            "auprc": 0.4148229006437426,
+            "brier": 0.07439997844259663,
+            "log_loss": 0.2542781542623293
+          },
+          "weights": {
+            "002_80_r3_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "007_80_r2_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "008_80_r1_all_1000ns_filtered_skip10_protein.xtc": 1.0
+          }
+        },
+        "static_control": {
+          "scores": {
+            "auprc": 0.38359656194180086,
+            "brier": 0.07659504455997519,
+            "log_loss": 0.27018872991825343
+          },
+          "weights": {
+            "002_80_r3_all_1000ns_filtered_skip10_protein.xtc": 0.0,
+            "007_80_r2_all_1000ns_filtered_skip10_protein.xtc": 0.0,
+            "008_80_r1_all_1000ns_filtered_skip10_protein.xtc": 0.0
+          }
+        }
+      }
+    },
+    "110": {
+      "ns": 990,
+      "models": {
+        "count_floor": {
+          "scores": {
+            "auprc": 0.3889105029442356,
+            "brier": 0.07063933241091158,
+            "log_loss": 0.24281530670028983
+          },
+          "weights": {
+            "003_110_r3_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "005_110_r1_all_1000ns_filtered_skip10_protein.xtc": 1.0
+          }
+        },
+        "history_control": {
+          "scores": {
+            "auprc": 0.3889105029442356,
+            "brier": 0.07063933241091158,
+            "log_loss": 0.24281530670028983
+          },
+          "weights": {
+            "003_110_r3_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "005_110_r1_all_1000ns_filtered_skip10_protein.xtc": 1.0
+          }
+        },
+        "static_control": {
+          "scores": {
+            "auprc": 0.37556555593746305,
+            "brier": 0.07183113171486398,
+            "log_loss": 0.24875980533288833
+          },
+          "weights": {
+            "003_110_r3_all_1000ns_filtered_skip10_protein.xtc": 0.0,
+            "005_110_r1_all_1000ns_filtered_skip10_protein.xtc": 0.0
+          }
+        }
+      }
+    },
+    "150": {
+      "ns": 990,
+      "models": {
+        "count_floor": {
+          "scores": {
+            "auprc": 0.2693248460546708,
+            "brier": 0.07438173855163661,
+            "log_loss": 0.25858333840244474
+          },
+          "weights": {
+            "001_150_r2_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "007_150_r3_all_1000ns_filtered_skip10_protein.xtc": 1.0
+          }
+        },
+        "history_control": {
+          "scores": {
+            "auprc": 0.2693248460546708,
+            "brier": 0.07438173855163661,
+            "log_loss": 0.25858333840244474
+          },
+          "weights": {
+            "001_150_r2_all_1000ns_filtered_skip10_protein.xtc": 1.0,
+            "007_150_r3_all_1000ns_filtered_skip10_protein.xtc": 1.0
+          }
+        },
+        "static_control": {
+          "scores": {
+            "auprc": 0.24668669139560037,
+            "brier": 0.07503192945822744,
+            "log_loss": 0.26294924737915387
+          },
+          "weights": {
+            "001_150_r2_all_1000ns_filtered_skip10_protein.xtc": 0.0,
+            "007_150_r3_all_1000ns_filtered_skip10_protein.xtc": 0.0
+          }
+        }
+      }
+    },
+    "fs": {
+      "ns": 490,
+      "models": {
+        "count_floor": {
+          "scores": {
+            "auprc": 0.41081669812129645,
+            "brier": 0.11389840600852072,
+            "log_loss": 0.35222026760580016
+          },
+          "weights": {
+            "trajectory-1.xtc": 0.0,
+            "trajectory-10.xtc": 0.0,
+            "trajectory-11.xtc": 0.0,
+            "trajectory-12.xtc": 0.0,
+            "trajectory-13.xtc": 0.0,
+            "trajectory-14.xtc": 0.0,
+            "trajectory-15.xtc": 0.0,
+            "trajectory-16.xtc": 0.0,
+            "trajectory-17.xtc": 0.0,
+            "trajectory-18.xtc": 0.0,
+            "trajectory-19.xtc": 0.0,
+            "trajectory-2.xtc": 0.0,
+            "trajectory-20.xtc": 0.0,
+            "trajectory-21.xtc": 0.0,
+            "trajectory-22.xtc": 0.0,
+            "trajectory-23.xtc": 0.0,
+            "trajectory-24.xtc": 0.0,
+            "trajectory-25.xtc": 0.0,
+            "trajectory-26.xtc": 0.0,
+            "trajectory-27.xtc": 0.0,
+            "trajectory-28.xtc": 0.0,
+            "trajectory-3.xtc": 0.0,
+            "trajectory-4.xtc": 0.0,
+            "trajectory-5.xtc": 0.0,
+            "trajectory-6.xtc": 0.0,
+            "trajectory-7.xtc": 0.0,
+            "trajectory-8.xtc": 0.0,
+            "trajectory-9.xtc": 0.0
+          }
+        },
+        "history_control": {
+          "scores": {
+            "auprc": 0.40472118433240906,
+            "brier": 0.1167734685303508,
+            "log_loss": 0.36450538329490967
+          },
+          "weights": {
+            "trajectory-1.xtc": 1.0,
+            "trajectory-10.xtc": 1.0,
+            "trajectory-11.xtc": 1.0,
+            "trajectory-12.xtc": 1.0,
+            "trajectory-13.xtc": 1.0,
+            "trajectory-14.xtc": 1.0,
+            "trajectory-15.xtc": 1.0,
+            "trajectory-16.xtc": 1.0,
+            "trajectory-17.xtc": 1.0,
+            "trajectory-18.xtc": 1.0,
+            "trajectory-19.xtc": 1.0,
+            "trajectory-2.xtc": 1.0,
+            "trajectory-20.xtc": 1.0,
+            "trajectory-21.xtc": 1.0,
+            "trajectory-22.xtc": 1.0,
+            "trajectory-23.xtc": 1.0,
+            "trajectory-24.xtc": 1.0,
+            "trajectory-25.xtc": 1.0,
+            "trajectory-26.xtc": 1.0,
+            "trajectory-27.xtc": 1.0,
+            "trajectory-28.xtc": 1.0,
+            "trajectory-3.xtc": 1.0,
+            "trajectory-4.xtc": 1.0,
+            "trajectory-5.xtc": 1.0,
+            "trajectory-6.xtc": 1.0,
+            "trajectory-7.xtc": 1.0,
+            "trajectory-8.xtc": 1.0,
+            "trajectory-9.xtc": 1.0
+          }
+        },
+        "static_control": {
+          "scores": {
+            "auprc": 0.41081669812129645,
+            "brier": 0.11389840600852072,
+            "log_loss": 0.35222026760580016
+          },
+          "weights": {
+            "trajectory-1.xtc": 0.0,
+            "trajectory-10.xtc": 0.0,
+            "trajectory-11.xtc": 0.0,
+            "trajectory-12.xtc": 0.0,
+            "trajectory-13.xtc": 0.0,
+            "trajectory-14.xtc": 0.0,
+            "trajectory-15.xtc": 0.0,
+            "trajectory-16.xtc": 0.0,
+            "trajectory-17.xtc": 0.0,
+            "trajectory-18.xtc": 0.0,
+            "trajectory-19.xtc": 0.0,
+            "trajectory-2.xtc": 0.0,
+            "trajectory-20.xtc": 0.0,
+            "trajectory-21.xtc": 0.0,
+            "trajectory-22.xtc": 0.0,
+            "trajectory-23.xtc": 0.0,
+            "trajectory-24.xtc": 0.0,
+            "trajectory-25.xtc": 0.0,
+            "trajectory-26.xtc": 0.0,
+            "trajectory-27.xtc": 0.0,
+            "trajectory-28.xtc": 0.0,
+            "trajectory-3.xtc": 0.0,
+            "trajectory-4.xtc": 0.0,
+            "trajectory-5.xtc": 0.0,
+            "trajectory-6.xtc": 0.0,
+            "trajectory-7.xtc": 0.0,
+            "trajectory-8.xtc": 0.0,
+            "trajectory-9.xtc": 0.0
+          }
+        }
+      }
+    },
+    "bpti": {
+      "ns": 490,
+      "models": {
+        "count_floor": {
+          "scores": {
+            "auprc": 0.464708768933509,
+            "brier": 0.039762339853551806,
+            "log_loss": 0.14735189416500533
+          },
+          "weights": {
+            "run1.xtc": 1.0,
+            "run2.xtc": 1.0,
+            "run3.xtc": 1.0,
+            "run4.xtc": 1.0,
+            "run5.xtc": 1.0
+          }
+        },
+        "history_control": {
+          "scores": {
+            "auprc": 0.464708768933509,
+            "brier": 0.039762339853551806,
+            "log_loss": 0.14735189416500533
+          },
+          "weights": {
+            "run1.xtc": 1.0,
+            "run2.xtc": 1.0,
+            "run3.xtc": 1.0,
+            "run4.xtc": 1.0,
+            "run5.xtc": 1.0
+          }
+        },
+        "static_control": {
+          "scores": {
+            "auprc": 0.3693509522073876,
+            "brier": 0.043194784215138685,
+            "log_loss": 0.1607986767795986
+          },
+          "weights": {
+            "run1.xtc": 0.0,
+            "run2.xtc": 0.0,
+            "run3.xtc": 0.0,
+            "run4.xtc": 0.0,
+            "run5.xtc": 0.0
+          }
+        }
+      }
+    }
+  }
+}

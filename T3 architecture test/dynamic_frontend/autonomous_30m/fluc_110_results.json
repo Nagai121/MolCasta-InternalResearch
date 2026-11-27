@@ -1,0 +1,238 @@
+{
+  "construct": "110",
+  "tracks": [
+    {
+      "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+      "candidates": 844,
+      "horizons": [
+        100,
+        200,
+        300,
+        500,
+        750,
+        990
+      ]
+    },
+    {
+      "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+      "candidates": 847,
+      "horizons": [
+        100,
+        200,
+        500,
+        750,
+        990
+      ]
+    },
+    {
+      "track": "006_110_r2_all_1000ns_filtered_skip10_protein.xtc",
+      "omitted": "non-monotone timestamps"
+    }
+  ],
+  "frozen_selection": {
+    "static": {
+      "selected": "0_core_logistic_0.03",
+      "lookback_steps": 0,
+      "summary": "core"
+    },
+    "history": {
+      "selected": "10_extended_logistic_0.03",
+      "lookback_steps": 10,
+      "summary": "extended"
+    }
+  },
+  "horizons": {
+    "100": {
+      "candidate_rows": 1691,
+      "trajectories": 2,
+      "formation_fraction": 0.0892962743938498,
+      "metrics": {
+        "frozen_T3": {
+          "auprc": 0.4223415304873519,
+          "brier": 0.06500761629947122,
+          "log_loss": 0.2315453423467015
+        },
+        "original_static": {
+          "auprc": 0.4208735330913831,
+          "brier": 0.06478997681190912,
+          "log_loss": 0.22818592930401033
+        },
+        "selected_static": {
+          "auprc": 0.42201298548727306,
+          "brier": 0.0646966091918366,
+          "log_loss": 0.22735598345805744
+        },
+        "original_history": {
+          "auprc": 0.4522128931774998,
+          "brier": 0.06252207548404756,
+          "log_loss": 0.21759385805069342
+        },
+        "selected_history": {
+          "auprc": 0.4598859142129153,
+          "brier": 0.06219661862653742,
+          "log_loss": 0.21608789749870808
+        }
+      }
+    },
+    "200": {
+      "candidate_rows": 1691,
+      "trajectories": 2,
+      "formation_fraction": 0.08397397989355411,
+      "metrics": {
+        "frozen_T3": {
+          "auprc": 0.4132211938174218,
+          "brier": 0.060521199607888744,
+          "log_loss": 0.21918096994444697
+        },
+        "original_static": {
+          "auprc": 0.41284099519537004,
+          "brier": 0.06046862155231285,
+          "log_loss": 0.21706948857703795
+        },
+        "selected_static": {
+          "auprc": 0.4130263976443439,
+          "brier": 0.06038767086116496,
+          "log_loss": 0.21612997595085046
+        },
+        "original_history": {
+          "auprc": 0.4522150782911131,
+          "brier": 0.05858002766001579,
+          "log_loss": 0.2101007747014834
+        },
+        "selected_history": {
+          "auprc": 0.458288296955102,
+          "brier": 0.05835697619628273,
+          "log_loss": 0.20924170057873956
+        }
+      }
+    },
+    "300": {
+      "candidate_rows": 844,
+      "trajectories": 1,
+      "formation_fraction": 0.08175355450236967,
+      "metrics": {
+        "frozen_T3": {
+          "auprc": 0.5044804275890886,
+          "brier": 0.05580208070059673,
+          "log_loss": 0.20320256425418645
+        },
+        "original_static": {
+          "auprc": 0.5047279991727663,
+          "brier": 0.05534365454184556,
+          "log_loss": 0.20051571311711738
+        },
+        "selected_static": {
+          "auprc": 0.504545476890721,
+          "brier": 0.05543182679941837,
+          "log_loss": 0.20026537656171461
+        },
+        "original_history": {
+          "auprc": 0.5331748308543995,
+          "brier": 0.05412364557411549,
+          "log_loss": 0.19616167908703452
+        },
+        "selected_history": {
+          "auprc": 0.5351961049481857,
+          "brier": 0.054482483403532844,
+          "log_loss": 0.1959896002357264
+        }
+      }
+    },
+    "500": {
+      "candidate_rows": 1691,
+      "trajectories": 2,
+      "formation_fraction": 0.10053222945002957,
+      "metrics": {
+        "frozen_T3": {
+          "auprc": 0.4310532887153137,
+          "brier": 0.07262010334399803,
+          "log_loss": 0.26025777919431226
+        },
+        "original_static": {
+          "auprc": 0.4320650536880503,
+          "brier": 0.07180561347722166,
+          "log_loss": 0.2544200041011077
+        },
+        "selected_static": {
+          "auprc": 0.43145536348220165,
+          "brier": 0.07184230633225619,
+          "log_loss": 0.25363004209467294
+        },
+        "original_history": {
+          "auprc": 0.43619385151425144,
+          "brier": 0.0707391682771648,
+          "log_loss": 0.2488692623027503
+        },
+        "selected_history": {
+          "auprc": 0.4347252909501883,
+          "brier": 0.07095544125307149,
+          "log_loss": 0.2484080773071101
+        }
+      }
+    },
+    "750": {
+      "candidate_rows": 1691,
+      "trajectories": 2,
+      "formation_fraction": 0.1017149615612064,
+      "metrics": {
+        "frozen_T3": {
+          "auprc": 0.46456306176266593,
+          "brier": 0.07152461874567177,
+          "log_loss": 0.25053598191551907
+        },
+        "original_static": {
+          "auprc": 0.463434558444132,
+          "brier": 0.07074734567877614,
+          "log_loss": 0.2450233593853504
+        },
+        "selected_static": {
+          "auprc": 0.4645202808456969,
+          "brier": 0.07068779198209413,
+          "log_loss": 0.24421637894612944
+        },
+        "original_history": {
+          "auprc": 0.4815892837355384,
+          "brier": 0.0690628240303792,
+          "log_loss": 0.23765652368422843
+        },
+        "selected_history": {
+          "auprc": 0.4856002016342586,
+          "brier": 0.06845440433469689,
+          "log_loss": 0.235226737208136
+        }
+      }
+    },
+    "990": {
+      "candidate_rows": 1691,
+      "trajectories": 2,
+      "formation_fraction": 0.09639266706091071,
+      "metrics": {
+        "frozen_T3": {
+          "auprc": 0.3757215647573581,
+          "brier": 0.07240612117394124,
+          "log_loss": 0.25457641013525334
+        },
+        "original_static": {
+          "auprc": 0.3751414514498428,
+          "brier": 0.07197147736391377,
+          "log_loss": 0.2498718512100491
+        },
+        "selected_static": {
+          "auprc": 0.37556555593746305,
+          "brier": 0.07183113171486398,
+          "log_loss": 0.24875980533288833
+        },
+        "original_history": {
+          "auprc": 0.384886898866784,
+          "brier": 0.07118264728798065,
+          "log_loss": 0.24492324666056545
+        },
+        "selected_history": {
+          "auprc": 0.3889105029442356,
+          "brier": 0.07063933241091158,
+          "log_loss": 0.24281530670028983
+        }
+      }
+    }
+  }
+}

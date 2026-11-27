@@ -1,0 +1,121 @@
+{
+  "selected": {
+    "baseline": {
+      "selected": "baseline_0.03",
+      "mode": "baseline",
+      "fixed_atlas_test": {
+        "auprc": 0.5139904995819645,
+        "brier": 0.05126283399986233,
+        "log_loss": 0.1680771192286569
+      }
+    },
+    "relation": {
+      "selected": "relation_time_0.03",
+      "mode": "relation_time",
+      "fixed_atlas_test": {
+        "auprc": 0.5145300784589787,
+        "brier": 0.05130513984055066,
+        "log_loss": 0.1680376075388395
+      }
+    }
+  },
+  "validation": {
+    "baseline_0.003": {
+      "auprc": 0.527079542934851,
+      "brier": 0.05091810788183347,
+      "log_loss": 0.1686922495106617
+    },
+    "baseline_0.03": {
+      "auprc": 0.5279782726520268,
+      "brier": 0.0508093856746196,
+      "log_loss": 0.16759249769010828
+    },
+    "baseline_0.3": {
+      "auprc": 0.5267517895627681,
+      "brier": 0.05086390834890713,
+      "log_loss": 0.16773042684164677
+    },
+    "relation_0.003": {
+      "auprc": 0.5271855052246284,
+      "brier": 0.05093409325210815,
+      "log_loss": 0.16859135579866505
+    },
+    "relation_0.03": {
+      "auprc": 0.528177815970907,
+      "brier": 0.050809330941676834,
+      "log_loss": 0.16744253726091438
+    },
+    "relation_0.3": {
+      "auprc": 0.5270300599228591,
+      "brier": 0.05086762325106522,
+      "log_loss": 0.16758026961497538
+    },
+    "relation_time_0.003": {
+      "auprc": 0.5273085248965097,
+      "brier": 0.050909460868060176,
+      "log_loss": 0.1684561539696506
+    },
+    "relation_time_0.03": {
+      "auprc": 0.5272471347747602,
+      "brier": 0.05080733632086571,
+      "log_loss": 0.16741334298304156
+    },
+    "relation_time_0.3": {
+      "auprc": 0.5268709209539826,
+      "brier": 0.050844458881452365,
+      "log_loss": 0.16751371180651467
+    }
+  },
+  "split": {
+    "train": [
+      "7rm7_A",
+      "6pce_B",
+      "6vjg_A",
+      "6ono_C",
+      "6ndw_B",
+      "7a66_B",
+      "6p5h_A",
+      "6ro6_A",
+      "7s86_A",
+      "7jrq_A",
+      "6y2x_A",
+      "6xb3_H",
+      "6q9c_A",
+      "6ypi_A",
+      "6odd_B",
+      "6tly_A",
+      "7lp1_A",
+      "6l34_A",
+      "7jfl_C",
+      "7la6_A",
+      "6rrv_A",
+      "6ovk_R",
+      "6tgk_C",
+      "6lus_A",
+      "6okd_C"
+    ],
+    "validation": [
+      "6q10_A",
+      "7n0j_E",
+      "7e2s_A",
+      "6rwt_A",
+      "6pxz_B",
+      "6l4p_B",
+      "7k7p_B",
+      "7bwf_B",
+      "6yhu_B"
+    ],
+    "test": [
+      "6d7y_A",
+      "6e7e_A",
+      "6gus_A",
+      "6h49_A",
+      "6iah_A",
+      "6in7_A",
+      "6j56_A",
+      "6jpt_A",
+      "6jv8_A",
+      "6kty_A"
+    ]
+  }
+}

@@ -1,0 +1,840 @@
+{
+  "boundary": "Tracks are resampled within each system; FLuc constructs are related and no interval represents across-protein generalization.",
+  "cohorts": {
+    "80": {
+      "rows": 1984,
+      "track_clusters": 2,
+      "draws": 400,
+      "paired_auprc_delta": 0.031226338701941747,
+      "paired_log_loss_delta": -0.015910575655924117,
+      "auprc_delta_resampling_interval": [
+        0.0266826225190831,
+        0.040544557101118706
+      ],
+      "log_loss_delta_resampling_interval": [
+        -0.01700242887780248,
+        -0.014816518895757408
+      ],
+      "bins": {
+        "static": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 892,
+            "mean_prediction": 0.0025960176835625247,
+            "formation_fraction": 0.011210762331838564
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 314,
+            "mean_prediction": 0.019008878032102234,
+            "formation_fraction": 0.06687898089171974
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 143,
+            "mean_prediction": 0.03886364624298864,
+            "formation_fraction": 0.11888111888111888
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 210,
+            "mean_prediction": 0.0719138481143908,
+            "formation_fraction": 0.11428571428571428
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 149,
+            "mean_prediction": 0.13953613399517864,
+            "formation_fraction": 0.18120805369127516
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 130,
+            "mean_prediction": 0.2784712827204863,
+            "formation_fraction": 0.3076923076923077
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 111,
+            "mean_prediction": 0.4420229108039556,
+            "formation_fraction": 0.3783783783783784
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 35,
+            "mean_prediction": 0.6685216178061898,
+            "formation_fraction": 0.6285714285714286
+          }
+        ],
+        "history": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 879,
+            "mean_prediction": 0.003084765381383475,
+            "formation_fraction": 0.009101251422070534
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 345,
+            "mean_prediction": 0.018509660445721634,
+            "formation_fraction": 0.04927536231884058
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 139,
+            "mean_prediction": 0.03889047525514914,
+            "formation_fraction": 0.09352517985611511
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 177,
+            "mean_prediction": 0.07023868050226488,
+            "formation_fraction": 0.11864406779661017
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 153,
+            "mean_prediction": 0.1413267589287605,
+            "formation_fraction": 0.20261437908496732
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 142,
+            "mean_prediction": 0.27095029831537737,
+            "formation_fraction": 0.31690140845070425
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 104,
+            "mean_prediction": 0.45107187392097914,
+            "formation_fraction": 0.38461538461538464
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 45,
+            "mean_prediction": 0.6877801745304224,
+            "formation_fraction": 0.6222222222222222
+          }
+        ]
+      }
+    },
+    "110": {
+      "rows": 1691,
+      "track_clusters": 2,
+      "draws": 400,
+      "paired_auprc_delta": 0.013344947006772578,
+      "paired_log_loss_delta": -0.005944498632598454,
+      "auprc_delta_resampling_interval": [
+        0.010706150628565336,
+        0.013393797427560195
+      ],
+      "log_loss_delta_resampling_interval": [
+        -0.008148532211071514,
+        -0.0037482715485001503
+      ],
+      "bins": {
+        "static": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 762,
+            "mean_prediction": 0.002665064320224444,
+            "formation_fraction": 0.007874015748031496
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 269,
+            "mean_prediction": 0.01909785347158968,
+            "formation_fraction": 0.055762081784386616
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 134,
+            "mean_prediction": 0.03903301560199498,
+            "formation_fraction": 0.08955223880597014
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 170,
+            "mean_prediction": 0.07103416520472491,
+            "formation_fraction": 0.11764705882352941
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 129,
+            "mean_prediction": 0.14072806376772856,
+            "formation_fraction": 0.18604651162790697
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 115,
+            "mean_prediction": 0.2726104620636785,
+            "formation_fraction": 0.26956521739130435
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 86,
+            "mean_prediction": 0.44734571966067327,
+            "formation_fraction": 0.5
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 26,
+            "mean_prediction": 0.6762807517027698,
+            "formation_fraction": 0.46153846153846156
+          }
+        ],
+        "history": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 770,
+            "mean_prediction": 0.0031469284168691163,
+            "formation_fraction": 0.01038961038961039
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 292,
+            "mean_prediction": 0.01872724346327656,
+            "formation_fraction": 0.04794520547945205
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 127,
+            "mean_prediction": 0.038789606716922165,
+            "formation_fraction": 0.09448818897637795
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 147,
+            "mean_prediction": 0.06985847575078485,
+            "formation_fraction": 0.08843537414965986
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 119,
+            "mean_prediction": 0.14073316094879357,
+            "formation_fraction": 0.226890756302521
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 109,
+            "mean_prediction": 0.2749022499282089,
+            "formation_fraction": 0.26605504587155965
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 94,
+            "mean_prediction": 0.45552059793023164,
+            "formation_fraction": 0.43617021276595747
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 33,
+            "mean_prediction": 0.6865389514972916,
+            "formation_fraction": 0.5757575757575758
+          }
+        ]
+      }
+    },
+    "150": {
+      "rows": 1245,
+      "track_clusters": 2,
+      "draws": 400,
+      "paired_auprc_delta": 0.022638154659070403,
+      "paired_log_loss_delta": -0.00436590897670909,
+      "auprc_delta_resampling_interval": [
+        0.022638154659070403,
+        0.028086534697164156
+      ],
+      "log_loss_delta_resampling_interval": [
+        -0.006154507511625853,
+        -0.0026254977240325597
+      ],
+      "bins": {
+        "static": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 546,
+            "mean_prediction": 0.0026595185124908094,
+            "formation_fraction": 0.01282051282051282
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 185,
+            "mean_prediction": 0.01842645000068076,
+            "formation_fraction": 0.04864864864864865
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 119,
+            "mean_prediction": 0.039275174250904515,
+            "formation_fraction": 0.09243697478991597
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 125,
+            "mean_prediction": 0.07017995230211117,
+            "formation_fraction": 0.152
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 97,
+            "mean_prediction": 0.13955973394953267,
+            "formation_fraction": 0.15463917525773196
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 84,
+            "mean_prediction": 0.27416734651779195,
+            "formation_fraction": 0.2261904761904762
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 68,
+            "mean_prediction": 0.44023332577100155,
+            "formation_fraction": 0.3235294117647059
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 21,
+            "mean_prediction": 0.6733611441800497,
+            "formation_fraction": 0.23809523809523808
+          }
+        ],
+        "history": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 559,
+            "mean_prediction": 0.00329835779253848,
+            "formation_fraction": 0.012522361359570662
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 204,
+            "mean_prediction": 0.018625803451232003,
+            "formation_fraction": 0.0392156862745098
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 102,
+            "mean_prediction": 0.039319228901772564,
+            "formation_fraction": 0.11764705882352941
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 119,
+            "mean_prediction": 0.07120586554577568,
+            "formation_fraction": 0.12605042016806722
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 94,
+            "mean_prediction": 0.14930376599919434,
+            "formation_fraction": 0.2127659574468085
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 76,
+            "mean_prediction": 0.2717524453076522,
+            "formation_fraction": 0.19736842105263158
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 69,
+            "mean_prediction": 0.47519956223980164,
+            "formation_fraction": 0.3333333333333333
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 22,
+            "mean_prediction": 0.6937898349082099,
+            "formation_fraction": 0.3181818181818182
+          }
+        ]
+      }
+    },
+    "fs": {
+      "rows": 1463,
+      "track_clusters": 28,
+      "draws": 400,
+      "paired_auprc_delta": -0.006095513788887397,
+      "paired_log_loss_delta": 0.012285115689109442,
+      "auprc_delta_resampling_interval": [
+        -0.024623867247268515,
+        0.015006328796571591
+      ],
+      "log_loss_delta_resampling_interval": [
+        0.004042338952509173,
+        0.018963582023204435
+      ],
+      "bins": {
+        "static": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 438,
+            "mean_prediction": 0.0028254513850488766,
+            "formation_fraction": 0.00684931506849315
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 195,
+            "mean_prediction": 0.018533298901730853,
+            "formation_fraction": 0.035897435897435895
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 109,
+            "mean_prediction": 0.03875949753376338,
+            "formation_fraction": 0.09174311926605505
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 166,
+            "mean_prediction": 0.07376169711183285,
+            "formation_fraction": 0.13253012048192772
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 153,
+            "mean_prediction": 0.1403833801611132,
+            "formation_fraction": 0.20915032679738563
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 184,
+            "mean_prediction": 0.2798921258638594,
+            "formation_fraction": 0.3858695652173913
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 161,
+            "mean_prediction": 0.4537335486689026,
+            "formation_fraction": 0.42857142857142855
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 57,
+            "mean_prediction": 0.6584472480983028,
+            "formation_fraction": 0.40350877192982454
+          }
+        ],
+        "history": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 471,
+            "mean_prediction": 0.003151863235926693,
+            "formation_fraction": 0.008492569002123142
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 220,
+            "mean_prediction": 0.018217809757042333,
+            "formation_fraction": 0.05909090909090909
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 102,
+            "mean_prediction": 0.03884738864446294,
+            "formation_fraction": 0.058823529411764705
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 124,
+            "mean_prediction": 0.07165727459382844,
+            "formation_fraction": 0.20161290322580644
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 141,
+            "mean_prediction": 0.14371863629069215,
+            "formation_fraction": 0.2198581560283688
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 158,
+            "mean_prediction": 0.2686868738327171,
+            "formation_fraction": 0.36075949367088606
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 176,
+            "mean_prediction": 0.46564027131964597,
+            "formation_fraction": 0.39204545454545453
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 71,
+            "mean_prediction": 0.6645714375619305,
+            "formation_fraction": 0.4507042253521127
+          }
+        ]
+      }
+    },
+    "bpti": {
+      "rows": 1365,
+      "track_clusters": 5,
+      "draws": 400,
+      "paired_auprc_delta": 0.09535781672612137,
+      "paired_log_loss_delta": -0.013446782614593308,
+      "auprc_delta_resampling_interval": [
+        0.05048984349043972,
+        0.14543012582740922
+      ],
+      "log_loss_delta_resampling_interval": [
+        -0.019844643638331633,
+        -0.00581527277081809
+      ],
+      "bins": {
+        "static": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 599,
+            "mean_prediction": 0.002690550843170859,
+            "formation_fraction": 0.00667779632721202
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 235,
+            "mean_prediction": 0.01872949680409444,
+            "formation_fraction": 0.029787234042553193
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 131,
+            "mean_prediction": 0.039207623590197714,
+            "formation_fraction": 0.015267175572519083
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 119,
+            "mean_prediction": 0.07097204948285839,
+            "formation_fraction": 0.04201680672268908
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 128,
+            "mean_prediction": 0.1402699365077979,
+            "formation_fraction": 0.1015625
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 80,
+            "mean_prediction": 0.26463182680164987,
+            "formation_fraction": 0.175
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 66,
+            "mean_prediction": 0.44832595076816995,
+            "formation_fraction": 0.42424242424242425
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 7,
+            "mean_prediction": 0.6588402851559776,
+            "formation_fraction": 0.5714285714285714
+          }
+        ],
+        "history": [
+          {
+            "interval": [
+              0,
+              0.01
+            ],
+            "rows": 587,
+            "mean_prediction": 0.003176940727111583,
+            "formation_fraction": 0.0068143100511073255
+          },
+          {
+            "interval": [
+              0.01,
+              0.03
+            ],
+            "rows": 281,
+            "mean_prediction": 0.018199113645969173,
+            "formation_fraction": 0.010676156583629894
+          },
+          {
+            "interval": [
+              0.03,
+              0.05
+            ],
+            "rows": 120,
+            "mean_prediction": 0.03823032087309823,
+            "formation_fraction": 0.025
+          },
+          {
+            "interval": [
+              0.05,
+              0.1
+            ],
+            "rows": 125,
+            "mean_prediction": 0.07287497291363916,
+            "formation_fraction": 0.064
+          },
+          {
+            "interval": [
+              0.1,
+              0.2
+            ],
+            "rows": 113,
+            "mean_prediction": 0.14426681076201142,
+            "formation_fraction": 0.10619469026548672
+          },
+          {
+            "interval": [
+              0.2,
+              0.35
+            ],
+            "rows": 76,
+            "mean_prediction": 0.27217683351410593,
+            "formation_fraction": 0.19736842105263158
+          },
+          {
+            "interval": [
+              0.35,
+              0.6
+            ],
+            "rows": 49,
+            "mean_prediction": 0.4706025889380992,
+            "formation_fraction": 0.42857142857142855
+          },
+          {
+            "interval": [
+              0.6,
+              1
+            ],
+            "rows": 14,
+            "mean_prediction": 0.6646302409084445,
+            "formation_fraction": 0.7857142857142857
+          }
+        ]
+      }
+    }
+  },
+  "latency_ms": {
+    "single_990": {
+      "candidates": 7283,
+      "median": 6.468200066592544
+    },
+    "30_queries": {
+      "candidates": 7283,
+      "median": 23.008149990346283
+    }
+  }
+}

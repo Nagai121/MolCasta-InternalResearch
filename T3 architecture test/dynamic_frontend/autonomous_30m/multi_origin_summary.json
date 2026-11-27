@@ -1,0 +1,5340 @@
+{
+  "contract": {
+    "origins_ns": [
+      1,
+      31,
+      61,
+      91
+    ],
+    "horizons_ns": [
+      100,
+      300,
+      500,
+      750,
+      900
+    ],
+    "origin_groups_share_trajectories": true,
+    "algorithms_held_fixed": true
+  },
+  "constructs": {
+    "80": {
+      "traces": [
+        {
+          "track": "002_80_r3_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 979,
+              "targets": [
+                100
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 1041,
+              "targets": [
+                100
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 1040,
+              "targets": [
+                100
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "omitted": "no target timestamp"
+            }
+          ]
+        },
+        {
+          "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 991,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 1003,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 1031,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "candidates": 1060,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            }
+          ]
+        },
+        {
+          "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 993,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 999,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 995,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "candidates": 1032,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "100": {
+          "candidates": 11164,
+          "trajectory_origin_groups": 11,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.37891809927113573,
+              "brier": 0.06330115923347497,
+              "log_loss": 0.2200418870698509
+            },
+            "original_static": {
+              "auprc": 0.3786511488791523,
+              "brier": 0.06315488225102339,
+              "log_loss": 0.21731024692451575
+            },
+            "selected_static": {
+              "auprc": 0.37880633670767266,
+              "brier": 0.06304531685053902,
+              "log_loss": 0.2166295222485873
+            },
+            "original_history": {
+              "auprc": 0.41749253930585667,
+              "brier": 0.061234325924052105,
+              "log_loss": 0.20962291517788786
+            },
+            "selected_history": {
+              "auprc": 0.4185819467132665,
+              "brier": 0.06104200340411746,
+              "log_loss": 0.20857978986297296
+            },
+            "competition": {
+              "auprc": 0.412486558007056,
+              "brier": 0.061438598156478515,
+              "log_loss": 0.2096144167023433
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "002_80_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 979,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.39222426279638345,
+                  "brier": 0.056468469570978834,
+                  "log_loss": 0.21353846910680438
+                },
+                "original_static": {
+                  "auprc": 0.3939431427138527,
+                  "brier": 0.05675023751373662,
+                  "log_loss": 0.2118470141987183
+                },
+                "selected_static": {
+                  "auprc": 0.3929039621305477,
+                  "brier": 0.056733697568454304,
+                  "log_loss": 0.2111937923836021
+                },
+                "original_history": {
+                  "auprc": 0.4455365504977876,
+                  "brier": 0.05561487716835434,
+                  "log_loss": 0.20002286400869296
+                },
+                "selected_history": {
+                  "auprc": 0.43870243198713277,
+                  "brier": 0.055502764752302015,
+                  "log_loss": 0.19701603602295414
+                },
+                "competition": {
+                  "auprc": 0.4252774545557666,
+                  "brier": 0.056066250588870256,
+                  "log_loss": 0.19855134645489725
+                }
+              }
+            },
+            {
+              "track": "002_80_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 1041,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.48085459630628447,
+                  "brier": 0.06529221329758766,
+                  "log_loss": 0.21234996532746328
+                },
+                "original_static": {
+                  "auprc": 0.4807337738354973,
+                  "brier": 0.06441495797022594,
+                  "log_loss": 0.208687154807207
+                },
+                "selected_static": {
+                  "auprc": 0.48118918278585404,
+                  "brier": 0.06437610472866051,
+                  "log_loss": 0.20854184943558912
+                },
+                "original_history": {
+                  "auprc": 0.548584046635997,
+                  "brier": 0.060589420302279116,
+                  "log_loss": 0.1986583691866186
+                },
+                "selected_history": {
+                  "auprc": 0.5512114847944779,
+                  "brier": 0.06052411090276184,
+                  "log_loss": 0.19841451680487904
+                },
+                "competition": {
+                  "auprc": 0.5433310834246501,
+                  "brier": 0.06085844184485966,
+                  "log_loss": 0.19954095563984597
+                }
+              }
+            },
+            {
+              "track": "002_80_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 1040,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.41125872027092963,
+                  "brier": 0.06514965402514597,
+                  "log_loss": 0.22334149534423017
+                },
+                "original_static": {
+                  "auprc": 0.4113451300079522,
+                  "brier": 0.0644839434696121,
+                  "log_loss": 0.2192196884983673
+                },
+                "selected_static": {
+                  "auprc": 0.41184258152686104,
+                  "brier": 0.0644601907860176,
+                  "log_loss": 0.21870933180137164
+                },
+                "original_history": {
+                  "auprc": 0.41946622697957836,
+                  "brier": 0.06398050633261336,
+                  "log_loss": 0.2161402092742004
+                },
+                "selected_history": {
+                  "auprc": 0.4190546875335879,
+                  "brier": 0.06376560551660218,
+                  "log_loss": 0.21449021509559582
+                },
+                "competition": {
+                  "auprc": 0.42564625305633197,
+                  "brier": 0.06389853787191235,
+                  "log_loss": 0.2146390180809928
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 991,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.29779083793834754,
+                  "brier": 0.06150305981449123,
+                  "log_loss": 0.20547463635282967
+                },
+                "original_static": {
+                  "auprc": 0.29719474057544953,
+                  "brier": 0.06241665953335218,
+                  "log_loss": 0.20588268264212206
+                },
+                "selected_static": {
+                  "auprc": 0.29780542700339285,
+                  "brier": 0.062045642764222676,
+                  "log_loss": 0.20473153170705974
+                },
+                "original_history": {
+                  "auprc": 0.33734432658256797,
+                  "brier": 0.06203080405337789,
+                  "log_loss": 0.20116543845843116
+                },
+                "selected_history": {
+                  "auprc": 0.3380307175406146,
+                  "brier": 0.06162591371149082,
+                  "log_loss": 0.20027695320046057
+                },
+                "competition": {
+                  "auprc": 0.3303692752727317,
+                  "brier": 0.061836378560967714,
+                  "log_loss": 0.20154923158892776
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 1003,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3146010377631475,
+                  "brier": 0.05958759291400251,
+                  "log_loss": 0.20831249972030935
+                },
+                "original_static": {
+                  "auprc": 0.313697971065384,
+                  "brier": 0.05990957330022085,
+                  "log_loss": 0.20678175171740737
+                },
+                "selected_static": {
+                  "auprc": 0.31441256800192346,
+                  "brier": 0.05966089877552476,
+                  "log_loss": 0.20596783017553413
+                },
+                "original_history": {
+                  "auprc": 0.4009293274346231,
+                  "brier": 0.05625138152276466,
+                  "log_loss": 0.19462820327232927
+                },
+                "selected_history": {
+                  "auprc": 0.40984013294043403,
+                  "brier": 0.055875117962543935,
+                  "log_loss": 0.19314765479129586
+                },
+                "competition": {
+                  "auprc": 0.407479296453231,
+                  "brier": 0.05644199285055999,
+                  "log_loss": 0.1948607252835932
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 1031,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.43274518126593864,
+                  "brier": 0.058982671744325484,
+                  "log_loss": 0.20402893024521335
+                },
+                "original_static": {
+                  "auprc": 0.43043889432514526,
+                  "brier": 0.058647796341842896,
+                  "log_loss": 0.20186772353635396
+                },
+                "selected_static": {
+                  "auprc": 0.43162414961613427,
+                  "brier": 0.058615973904928814,
+                  "log_loss": 0.2013596644331162
+                },
+                "original_history": {
+                  "auprc": 0.4388835451742281,
+                  "brier": 0.05887695353416919,
+                  "log_loss": 0.20219457725213627
+                },
+                "selected_history": {
+                  "auprc": 0.442743222548398,
+                  "brier": 0.05874748015506121,
+                  "log_loss": 0.20168692492440388
+                },
+                "competition": {
+                  "auprc": 0.4296686928570145,
+                  "brier": 0.05909335805341288,
+                  "log_loss": 0.20286871478561427
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1060,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.38529105115147594,
+                  "brier": 0.06314679439384828,
+                  "log_loss": 0.22099265293576606
+                },
+                "original_static": {
+                  "auprc": 0.3853683566829459,
+                  "brier": 0.06300699314016096,
+                  "log_loss": 0.21766761860454711
+                },
+                "selected_static": {
+                  "auprc": 0.3853015392294262,
+                  "brier": 0.06291825822127829,
+                  "log_loss": 0.21714368010269705
+                },
+                "original_history": {
+                  "auprc": 0.4419556412705405,
+                  "brier": 0.05965421105913292,
+                  "log_loss": 0.20930091559288422
+                },
+                "selected_history": {
+                  "auprc": 0.44397109624291714,
+                  "brier": 0.05959622177284833,
+                  "log_loss": 0.20935271993695864
+                },
+                "competition": {
+                  "auprc": 0.4345392351690168,
+                  "brier": 0.05986398712623536,
+                  "log_loss": 0.20996135432853302
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 993,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.31616715154499003,
+                  "brier": 0.06676421729595279,
+                  "log_loss": 0.23870536120654975
+                },
+                "original_static": {
+                  "auprc": 0.3164223151469584,
+                  "brier": 0.06714633071315951,
+                  "log_loss": 0.23657896472058274
+                },
+                "selected_static": {
+                  "auprc": 0.31651580394178025,
+                  "brier": 0.06695382770521793,
+                  "log_loss": 0.2353223113659306
+                },
+                "original_history": {
+                  "auprc": 0.32117213858488386,
+                  "brier": 0.06732774815001591,
+                  "log_loss": 0.23411674081803632
+                },
+                "selected_history": {
+                  "auprc": 0.3183715161263646,
+                  "brier": 0.06735101787664742,
+                  "log_loss": 0.23415162164351142
+                },
+                "competition": {
+                  "auprc": 0.3068034507664293,
+                  "brier": 0.06819413532697871,
+                  "log_loss": 0.23745385287081242
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 999,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4203776483316854,
+                  "brier": 0.0640756226422948,
+                  "log_loss": 0.2207774124497571
+                },
+                "original_static": {
+                  "auprc": 0.4191910607809575,
+                  "brier": 0.06361128232680847,
+                  "log_loss": 0.21729232020016703
+                },
+                "selected_static": {
+                  "auprc": 0.4205527232354296,
+                  "brier": 0.06343752929835757,
+                  "log_loss": 0.2163928259298402
+                },
+                "original_history": {
+                  "auprc": 0.4532131360754589,
+                  "brier": 0.06057948488357821,
+                  "log_loss": 0.20752812397372425
+                },
+                "selected_history": {
+                  "auprc": 0.4555942318573729,
+                  "brier": 0.06053331368536881,
+                  "log_loss": 0.2068444474208159
+                },
+                "competition": {
+                  "auprc": 0.45176422549615813,
+                  "brier": 0.060995997362717665,
+                  "log_loss": 0.20664473183163412
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 995,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4019283684157939,
+                  "brier": 0.07198154376311877,
+                  "log_loss": 0.25599771163736434
+                },
+                "original_static": {
+                  "auprc": 0.40300891183759646,
+                  "brier": 0.07134182375028117,
+                  "log_loss": 0.25059207646167214
+                },
+                "selected_static": {
+                  "auprc": 0.4022973587495755,
+                  "brier": 0.07137523998704759,
+                  "log_loss": 0.24993999886357476
+                },
+                "original_history": {
+                  "auprc": 0.45188598421880294,
+                  "brier": 0.06885849282708947,
+                  "log_loss": 0.23946622265724357
+                },
+                "selected_history": {
+                  "auprc": 0.4542958769672243,
+                  "brier": 0.06848147312967268,
+                  "log_loss": 0.23722935623422928
+                },
+                "competition": {
+                  "auprc": 0.4487099331655217,
+                  "brier": 0.06844255726587448,
+                  "log_loss": 0.2360939738385826
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1032,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4215647529680295,
+                  "brier": 0.06326938014531466,
+                  "log_loss": 0.21771741675767903
+                },
+                "original_static": {
+                  "auprc": 0.420526989797373,
+                  "brier": 0.06296197288780266,
+                  "log_loss": 0.21492187547245287
+                },
+                "selected_static": {
+                  "auprc": 0.4215268461713233,
+                  "brier": 0.06289763685147408,
+                  "log_loss": 0.21448925350495407
+                },
+                "original_history": {
+                  "auprc": 0.4652571847818279,
+                  "brier": 0.05992433311284312,
+                  "log_loss": 0.2033552646483645
+                },
+                "selected_history": {
+                  "auprc": 0.46467475713411477,
+                  "brier": 0.05956183363681912,
+                  "log_loss": 0.20236308647716736
+                },
+                "competition": {
+                  "auprc": 0.46336649395193363,
+                  "brier": 0.060251126386274785,
+                  "log_loss": 0.2042309329400291
+                }
+              }
+            }
+          ]
+        },
+        "300": {
+          "candidates": 8104,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.35579472280841185,
+              "brier": 0.06469751963617304,
+              "log_loss": 0.2268064319862711
+            },
+            "original_static": {
+              "auprc": 0.35513564166039546,
+              "brier": 0.06470364735936569,
+              "log_loss": 0.22388549778789033
+            },
+            "selected_static": {
+              "auprc": 0.35559703451454194,
+              "brier": 0.06456761752060652,
+              "log_loss": 0.22316327423929977
+            },
+            "original_history": {
+              "auprc": 0.380222454506701,
+              "brier": 0.06308521524868309,
+              "log_loss": 0.21810643156177814
+            },
+            "selected_history": {
+              "auprc": 0.3804467924592819,
+              "brier": 0.06293503289892291,
+              "log_loss": 0.21727755472825658
+            },
+            "competition": {
+              "auprc": 0.38323625257191724,
+              "brier": 0.06299232194441332,
+              "log_loss": 0.2180139253914531
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 991,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3619694914510537,
+                  "brier": 0.06236472351495848,
+                  "log_loss": 0.22307978843741086
+                },
+                "original_static": {
+                  "auprc": 0.35993683634922824,
+                  "brier": 0.0632297974998235,
+                  "log_loss": 0.22226887450103122
+                },
+                "selected_static": {
+                  "auprc": 0.3612571993815013,
+                  "brier": 0.06294969043545495,
+                  "log_loss": 0.22106515934369197
+                },
+                "original_history": {
+                  "auprc": 0.3572797667469592,
+                  "brier": 0.06399117788831103,
+                  "log_loss": 0.22068796301878088
+                },
+                "selected_history": {
+                  "auprc": 0.3672271948618327,
+                  "brier": 0.06352550697350563,
+                  "log_loss": 0.21898306911226034
+                },
+                "competition": {
+                  "auprc": 0.36385739170992015,
+                  "brier": 0.06353609368828193,
+                  "log_loss": 0.21982750551728467
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 1003,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4093530751086179,
+                  "brier": 0.06824944150163366,
+                  "log_loss": 0.24420069978788064
+                },
+                "original_static": {
+                  "auprc": 0.40917106955811183,
+                  "brier": 0.06771676828717925,
+                  "log_loss": 0.23892474077247147
+                },
+                "selected_static": {
+                  "auprc": 0.4093614934299326,
+                  "brier": 0.06769004881981097,
+                  "log_loss": 0.23840535920836442
+                },
+                "original_history": {
+                  "auprc": 0.43920292515664294,
+                  "brier": 0.06663409977625544,
+                  "log_loss": 0.23619868555906248
+                },
+                "selected_history": {
+                  "auprc": 0.43912235754896534,
+                  "brier": 0.06673741412026862,
+                  "log_loss": 0.236300490750522
+                },
+                "competition": {
+                  "auprc": 0.43746462969273225,
+                  "brier": 0.06695352325315852,
+                  "log_loss": 0.23693447431189116
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 1031,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4205737541910168,
+                  "brier": 0.061843159594294754,
+                  "log_loss": 0.20856891906528513
+                },
+                "original_static": {
+                  "auprc": 0.41751668777350176,
+                  "brier": 0.061522497344827655,
+                  "log_loss": 0.20558909898534064
+                },
+                "selected_static": {
+                  "auprc": 0.4197632204290538,
+                  "brier": 0.061428788907382285,
+                  "log_loss": 0.20530616969075374
+                },
+                "original_history": {
+                  "auprc": 0.48286831686079923,
+                  "brier": 0.05854364422484064,
+                  "log_loss": 0.19956097997622815
+                },
+                "selected_history": {
+                  "auprc": 0.4779162645293265,
+                  "brier": 0.058669183777567885,
+                  "log_loss": 0.20061291831089686
+                },
+                "competition": {
+                  "auprc": 0.47145390256347997,
+                  "brier": 0.05927676477948064,
+                  "log_loss": 0.2034992342308315
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1060,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2905523143613319,
+                  "brier": 0.06578675603484428,
+                  "log_loss": 0.2299854055784835
+                },
+                "original_static": {
+                  "auprc": 0.2909339587366862,
+                  "brier": 0.06620092595765686,
+                  "log_loss": 0.22694652877226312
+                },
+                "selected_static": {
+                  "auprc": 0.29110929891999476,
+                  "brier": 0.06601304009331316,
+                  "log_loss": 0.2263591229844916
+                },
+                "original_history": {
+                  "auprc": 0.3062026405949285,
+                  "brier": 0.06500699705988887,
+                  "log_loss": 0.22395751377954673
+                },
+                "selected_history": {
+                  "auprc": 0.30335113216261195,
+                  "brier": 0.06470790149812011,
+                  "log_loss": 0.22266482796444834
+                },
+                "competition": {
+                  "auprc": 0.31112678099439806,
+                  "brier": 0.0648011410702048,
+                  "log_loss": 0.2235940328269661
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 993,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3406553569137699,
+                  "brier": 0.06741637826762793,
+                  "log_loss": 0.24183487072181487
+                },
+                "original_static": {
+                  "auprc": 0.3392972664680432,
+                  "brier": 0.06760830329426706,
+                  "log_loss": 0.2388759826576971
+                },
+                "selected_static": {
+                  "auprc": 0.3400533104692841,
+                  "brier": 0.0674644172255225,
+                  "log_loss": 0.23788968744369954
+                },
+                "original_history": {
+                  "auprc": 0.3678589217136027,
+                  "brier": 0.06573396905433972,
+                  "log_loss": 0.2276755893975621
+                },
+                "selected_history": {
+                  "auprc": 0.37186769733265157,
+                  "brier": 0.06526243572603513,
+                  "log_loss": 0.2247281015676855
+                },
+                "competition": {
+                  "auprc": 0.3720469124448469,
+                  "brier": 0.06551131862121436,
+                  "log_loss": 0.22715417088642806
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 999,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36583491320060846,
+                  "brier": 0.05972960803779169,
+                  "log_loss": 0.2098837593836701
+                },
+                "original_static": {
+                  "auprc": 0.3667490095127498,
+                  "brier": 0.05929181903104512,
+                  "log_loss": 0.20731424857203526
+                },
+                "selected_static": {
+                  "auprc": 0.36643450842730235,
+                  "brier": 0.05926156493950007,
+                  "log_loss": 0.20669318457818783
+                },
+                "original_history": {
+                  "auprc": 0.3862214728133832,
+                  "brier": 0.0579006274461671,
+                  "log_loss": 0.20066580320477212
+                },
+                "selected_history": {
+                  "auprc": 0.38759243124902915,
+                  "brier": 0.05793292438101766,
+                  "log_loss": 0.1998239296668324
+                },
+                "competition": {
+                  "auprc": 0.39423694441850893,
+                  "brier": 0.057263845783630585,
+                  "log_loss": 0.19838773200163481
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 995,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3777634293920796,
+                  "brier": 0.07295465193937561,
+                  "log_loss": 0.25542263958549766
+                },
+                "original_static": {
+                  "auprc": 0.37796242092547927,
+                  "brier": 0.07248873116370766,
+                  "log_loss": 0.2505923696457978
+                },
+                "selected_static": {
+                  "auprc": 0.37803159583939433,
+                  "brier": 0.07236674730254147,
+                  "log_loss": 0.24955042026792396
+                },
+                "original_history": {
+                  "auprc": 0.40600880294956576,
+                  "brier": 0.0702312508219797,
+                  "log_loss": 0.24303460005028427
+                },
+                "selected_history": {
+                  "auprc": 0.4077778590372216,
+                  "brier": 0.07014580410382532,
+                  "log_loss": 0.24196882454350202
+                },
+                "competition": {
+                  "auprc": 0.40642621602287027,
+                  "brier": 0.07005326908098072,
+                  "log_loss": 0.24152211276795651
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1032,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36881494486787864,
+                  "brier": 0.05945018278511995,
+                  "log_loss": 0.20276495976734696
+                },
+                "original_static": {
+                  "auprc": 0.36730864202409136,
+                  "brier": 0.05976857957092025,
+                  "log_loss": 0.2018238662743623
+                },
+                "selected_static": {
+                  "auprc": 0.3686451699167951,
+                  "brier": 0.05956727043724106,
+                  "log_loss": 0.20125394935385796
+                },
+                "original_history": {
+                  "auprc": 0.4073437804719305,
+                  "brier": 0.0569096494918453,
+                  "log_loss": 0.19420223713576412
+                },
+                "selected_history": {
+                  "auprc": 0.40819404116031205,
+                  "brier": 0.056763695310971175,
+                  "log_loss": 0.19418697903997684
+                },
+                "competition": {
+                  "auprc": 0.4138629500043903,
+                  "brier": 0.05678802934415683,
+                  "log_loss": 0.1941910777299763
+                }
+              }
+            }
+          ]
+        },
+        "500": {
+          "candidates": 8104,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.3335794185633059,
+              "brier": 0.0678513421577432,
+              "log_loss": 0.24478628667475927
+            },
+            "original_static": {
+              "auprc": 0.3330935520567685,
+              "brier": 0.06797955503443391,
+              "log_loss": 0.24164409431665596
+            },
+            "selected_static": {
+              "auprc": 0.33364370830753814,
+              "brier": 0.06781692811922727,
+              "log_loss": 0.2403772450198416
+            },
+            "original_history": {
+              "auprc": 0.34992360054518,
+              "brier": 0.06703187193397503,
+              "log_loss": 0.23578306334982524
+            },
+            "selected_history": {
+              "auprc": 0.3508762540192354,
+              "brier": 0.0668240665007336,
+              "log_loss": 0.23470344730890538
+            },
+            "competition": {
+              "auprc": 0.34586487865685883,
+              "brier": 0.06704983399163617,
+              "log_loss": 0.2351979395452331
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 991,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36942339388960455,
+                  "brier": 0.07050076151103385,
+                  "log_loss": 0.25968836905060305
+                },
+                "original_static": {
+                  "auprc": 0.36883753076328296,
+                  "brier": 0.07066254341962712,
+                  "log_loss": 0.2563579331254957
+                },
+                "selected_static": {
+                  "auprc": 0.3691992314396997,
+                  "brier": 0.07052015068766039,
+                  "log_loss": 0.2548405082294825
+                },
+                "original_history": {
+                  "auprc": 0.3551580370337189,
+                  "brier": 0.07287586141531878,
+                  "log_loss": 0.2560305859947582
+                },
+                "selected_history": {
+                  "auprc": 0.36407734246041096,
+                  "brier": 0.07271879344692429,
+                  "log_loss": 0.2539210794342126
+                },
+                "competition": {
+                  "auprc": 0.3536386209364596,
+                  "brier": 0.07262705098559023,
+                  "log_loss": 0.25195570180233007
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 1003,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3436740569707646,
+                  "brier": 0.06730805590916673,
+                  "log_loss": 0.23733162642130262
+                },
+                "original_static": {
+                  "auprc": 0.34478876554780113,
+                  "brier": 0.06727872711625477,
+                  "log_loss": 0.23371699237637458
+                },
+                "selected_static": {
+                  "auprc": 0.34434851016535895,
+                  "brier": 0.0671234504282235,
+                  "log_loss": 0.2327474046652245
+                },
+                "original_history": {
+                  "auprc": 0.36905940683623045,
+                  "brier": 0.06691411865968128,
+                  "log_loss": 0.2315140239052616
+                },
+                "selected_history": {
+                  "auprc": 0.37005977662425404,
+                  "brier": 0.06666365653607276,
+                  "log_loss": 0.23016675231123068
+                },
+                "competition": {
+                  "auprc": 0.36781824884284614,
+                  "brier": 0.06700380353935802,
+                  "log_loss": 0.23211960469757495
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 1031,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.34760679109543874,
+                  "brier": 0.06554000316136183,
+                  "log_loss": 0.2350577239013092
+                },
+                "original_static": {
+                  "auprc": 0.34393636122611204,
+                  "brier": 0.06588224003240833,
+                  "log_loss": 0.23287103204770676
+                },
+                "selected_static": {
+                  "auprc": 0.34672820506366603,
+                  "brier": 0.0656283022446639,
+                  "log_loss": 0.23135028270996727
+                },
+                "original_history": {
+                  "auprc": 0.37208012170909127,
+                  "brier": 0.06474465123683741,
+                  "log_loss": 0.22970300925613157
+                },
+                "selected_history": {
+                  "auprc": 0.3704422954589388,
+                  "brier": 0.06466366682995933,
+                  "log_loss": 0.22934817380744327
+                },
+                "competition": {
+                  "auprc": 0.36825836933486183,
+                  "brier": 0.06477859333602075,
+                  "log_loss": 0.2306103395999512
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1060,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2826897336561461,
+                  "brier": 0.06863715220678415,
+                  "log_loss": 0.24779617547513672
+                },
+                "original_static": {
+                  "auprc": 0.28214556311962474,
+                  "brier": 0.06912095160193482,
+                  "log_loss": 0.24476295483274207
+                },
+                "selected_static": {
+                  "auprc": 0.28258181460068305,
+                  "brier": 0.06886909148669468,
+                  "log_loss": 0.24334273896779707
+                },
+                "original_history": {
+                  "auprc": 0.2990151409215163,
+                  "brier": 0.06844675321235552,
+                  "log_loss": 0.24035104759742842
+                },
+                "selected_history": {
+                  "auprc": 0.30137629396395776,
+                  "brier": 0.06813320621573328,
+                  "log_loss": 0.23885833421784852
+                },
+                "competition": {
+                  "auprc": 0.2927729399150431,
+                  "brier": 0.068850086271646,
+                  "log_loss": 0.24140418986680298
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 993,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.40054011990787464,
+                  "brier": 0.06718598094662594,
+                  "log_loss": 0.24439707337054528
+                },
+                "original_static": {
+                  "auprc": 0.400494465354964,
+                  "brier": 0.0667491782245024,
+                  "log_loss": 0.2403547600680461
+                },
+                "selected_static": {
+                  "auprc": 0.40074718595141173,
+                  "brier": 0.06678788434326292,
+                  "log_loss": 0.2396114293007096
+                },
+                "original_history": {
+                  "auprc": 0.4215282539639783,
+                  "brier": 0.06545252796273084,
+                  "log_loss": 0.23087652750687537
+                },
+                "selected_history": {
+                  "auprc": 0.4179829602513876,
+                  "brier": 0.06554325073284191,
+                  "log_loss": 0.22998073234052033
+                },
+                "competition": {
+                  "auprc": 0.4146238112020965,
+                  "brier": 0.06565502364603182,
+                  "log_loss": 0.2295293848075835
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 999,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2713649003363174,
+                  "brier": 0.06879894361863444,
+                  "log_loss": 0.25207065283881525
+                },
+                "original_static": {
+                  "auprc": 0.272030010703426,
+                  "brier": 0.06914143688326298,
+                  "log_loss": 0.24867626089016737
+                },
+                "selected_static": {
+                  "auprc": 0.27187862214524994,
+                  "brier": 0.0689593482918215,
+                  "log_loss": 0.2472616450963137
+                },
+                "original_history": {
+                  "auprc": 0.28868029664368866,
+                  "brier": 0.06665373721059474,
+                  "log_loss": 0.2388097960777545
+                },
+                "selected_history": {
+                  "auprc": 0.29239850217660424,
+                  "brier": 0.06632126136107232,
+                  "log_loss": 0.23634601849618483
+                },
+                "competition": {
+                  "auprc": 0.290581459159137,
+                  "brier": 0.06585293256185537,
+                  "log_loss": 0.23474165545142145
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 995,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36279589549038566,
+                  "brier": 0.07112083977388432,
+                  "log_loss": 0.2529816195183161
+                },
+                "original_static": {
+                  "auprc": 0.36198464875678293,
+                  "brier": 0.0708038740470059,
+                  "log_loss": 0.24906739498680883
+                },
+                "selected_static": {
+                  "auprc": 0.3625005342236519,
+                  "brier": 0.0706658918598708,
+                  "log_loss": 0.24767415699272927
+                },
+                "original_history": {
+                  "auprc": 0.37581600596892134,
+                  "brier": 0.0702219400056788,
+                  "log_loss": 0.24348385307063275
+                },
+                "selected_history": {
+                  "auprc": 0.37463107695644826,
+                  "brier": 0.07011609749543377,
+                  "log_loss": 0.24416134428597486
+                },
+                "competition": {
+                  "auprc": 0.3709592257249062,
+                  "brier": 0.07050351402555094,
+                  "log_loss": 0.24477997060659373
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1032,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.35164159058728706,
+                  "brier": 0.06390780831728352,
+                  "log_loss": 0.22977056722188718
+                },
+                "original_static": {
+                  "auprc": 0.3496934808898266,
+                  "brier": 0.0643433022297025,
+                  "log_loss": 0.22805639506656603
+                },
+                "selected_static": {
+                  "auprc": 0.3511486110504375,
+                  "brier": 0.06413833166679463,
+                  "log_loss": 0.22691360404237415
+                },
+                "original_history": {
+                  "auprc": 0.4153241029047916,
+                  "brier": 0.06117624282789715,
+                  "log_loss": 0.2162377362321431
+                },
+                "selected_history": {
+                  "auprc": 0.4219894549321615,
+                  "brier": 0.06067821602191549,
+                  "log_loss": 0.21557637207474462
+                },
+                "competition": {
+                  "auprc": 0.4043833024692188,
+                  "brier": 0.06132974462104169,
+                  "log_loss": 0.21696383045249065
+                }
+              }
+            }
+          ]
+        },
+        "750": {
+          "candidates": 8104,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.35440245102174944,
+              "brier": 0.07111619548731163,
+              "log_loss": 0.25492553254260725
+            },
+            "original_static": {
+              "auprc": 0.35430879926607994,
+              "brier": 0.07093524444080086,
+              "log_loss": 0.2505470167805543
+            },
+            "selected_static": {
+              "auprc": 0.35453458066531646,
+              "brier": 0.07080714405749026,
+              "log_loss": 0.2494060143988632
+            },
+            "original_history": {
+              "auprc": 0.3816215099970964,
+              "brier": 0.06936157502832427,
+              "log_loss": 0.24364472832891257
+            },
+            "selected_history": {
+              "auprc": 0.3819944711491662,
+              "brier": 0.06913644167498277,
+              "log_loss": 0.24211106436129087
+            },
+            "competition": {
+              "auprc": 0.3782718386729476,
+              "brier": 0.06940849151536789,
+              "log_loss": 0.24279347467588736
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 991,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.28555534764528967,
+                  "brier": 0.07629622068011419,
+                  "log_loss": 0.2817849532654144
+                },
+                "original_static": {
+                  "auprc": 0.2841440885476256,
+                  "brier": 0.07700598275358848,
+                  "log_loss": 0.2787440761435001
+                },
+                "selected_static": {
+                  "auprc": 0.2856859868862898,
+                  "brier": 0.07666081685402483,
+                  "log_loss": 0.2764127795635014
+                },
+                "original_history": {
+                  "auprc": 0.30634348173625825,
+                  "brier": 0.07619826216045886,
+                  "log_loss": 0.26967434697411424
+                },
+                "selected_history": {
+                  "auprc": 0.3168929354499318,
+                  "brier": 0.07525224023983597,
+                  "log_loss": 0.26576420272172446
+                },
+                "competition": {
+                  "auprc": 0.30985471432836004,
+                  "brier": 0.07545830252691557,
+                  "log_loss": 0.265332690037886
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 1003,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3049940436501704,
+                  "brier": 0.06218611159320873,
+                  "log_loss": 0.2213141712463019
+                },
+                "original_static": {
+                  "auprc": 0.3053002478471652,
+                  "brier": 0.06273488361637095,
+                  "log_loss": 0.21952736754343455
+                },
+                "selected_static": {
+                  "auprc": 0.30554321323471106,
+                  "brier": 0.06250416444272386,
+                  "log_loss": 0.21849292151657146
+                },
+                "original_history": {
+                  "auprc": 0.33897628146005826,
+                  "brier": 0.06231407115388465,
+                  "log_loss": 0.21933377636709112
+                },
+                "selected_history": {
+                  "auprc": 0.3417573225221308,
+                  "brier": 0.06203742619718959,
+                  "log_loss": 0.2182448348033209
+                },
+                "competition": {
+                  "auprc": 0.3455227275889647,
+                  "brier": 0.061857134625736464,
+                  "log_loss": 0.21826444582394766
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 1031,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.34973090073589796,
+                  "brier": 0.07639806903299043,
+                  "log_loss": 0.2750713148764418
+                },
+                "original_static": {
+                  "auprc": 0.34684610750814726,
+                  "brier": 0.07625160525231085,
+                  "log_loss": 0.27014548362683344
+                },
+                "selected_static": {
+                  "auprc": 0.34902178649565435,
+                  "brier": 0.07601836770573846,
+                  "log_loss": 0.26832737623535424
+                },
+                "original_history": {
+                  "auprc": 0.37361607131580504,
+                  "brier": 0.07582209885732674,
+                  "log_loss": 0.2685723486224486
+                },
+                "selected_history": {
+                  "auprc": 0.37395864392666844,
+                  "brier": 0.07556768169629362,
+                  "log_loss": 0.26743501441845086
+                },
+                "competition": {
+                  "auprc": 0.3598851240291706,
+                  "brier": 0.07652811515096462,
+                  "log_loss": 0.2709827741348185
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1060,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.332156236701367,
+                  "brier": 0.07423355755605789,
+                  "log_loss": 0.2834197294645981
+                },
+                "original_static": {
+                  "auprc": 0.331843893413297,
+                  "brier": 0.07421898170185821,
+                  "log_loss": 0.2779106408435657
+                },
+                "selected_static": {
+                  "auprc": 0.331984793669027,
+                  "brier": 0.07409508548479882,
+                  "log_loss": 0.27630873582757287
+                },
+                "original_history": {
+                  "auprc": 0.3543729778172637,
+                  "brier": 0.07322387918390057,
+                  "log_loss": 0.27268116134112136
+                },
+                "selected_history": {
+                  "auprc": 0.35096859368420164,
+                  "brier": 0.07302123428702728,
+                  "log_loss": 0.2711742084399109
+                },
+                "competition": {
+                  "auprc": 0.35462209165500447,
+                  "brier": 0.0733465449264118,
+                  "log_loss": 0.2720491486189748
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 993,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.35193913170838603,
+                  "brier": 0.07881819729660901,
+                  "log_loss": 0.27904963859115073
+                },
+                "original_static": {
+                  "auprc": 0.35209582397481515,
+                  "brier": 0.07834313072791865,
+                  "log_loss": 0.2727376708992619
+                },
+                "selected_static": {
+                  "auprc": 0.35180450722126894,
+                  "brier": 0.07828520550678345,
+                  "log_loss": 0.27186297463199727
+                },
+                "original_history": {
+                  "auprc": 0.39629736553935246,
+                  "brier": 0.07521305092979405,
+                  "log_loss": 0.2585860194566758
+                },
+                "selected_history": {
+                  "auprc": 0.397517737501516,
+                  "brier": 0.0748489851341459,
+                  "log_loss": 0.25540024075349066
+                },
+                "competition": {
+                  "auprc": 0.39627577022981336,
+                  "brier": 0.07514662491410251,
+                  "log_loss": 0.2563438936973648
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 999,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.40912436579675804,
+                  "brier": 0.06414512561133093,
+                  "log_loss": 0.2283025596298963
+                },
+                "original_static": {
+                  "auprc": 0.41020360042775844,
+                  "brier": 0.06360293126278552,
+                  "log_loss": 0.2243314416133728
+                },
+                "selected_static": {
+                  "auprc": 0.4099306598039806,
+                  "brier": 0.06357385110567333,
+                  "log_loss": 0.22361745676592143
+                },
+                "original_history": {
+                  "auprc": 0.4512722976971746,
+                  "brier": 0.06050717489414684,
+                  "log_loss": 0.2149937145954866
+                },
+                "selected_history": {
+                  "auprc": 0.44633625235723806,
+                  "brier": 0.060594440324514075,
+                  "log_loss": 0.21347497395416742
+                },
+                "competition": {
+                  "auprc": 0.44133092288615616,
+                  "brier": 0.06045797858516207,
+                  "log_loss": 0.2127447459837569
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 995,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.43186005761734364,
+                  "brier": 0.064561937920527,
+                  "log_loss": 0.2242209885979661
+                },
+                "original_static": {
+                  "auprc": 0.43218029398953617,
+                  "brier": 0.06426875649934381,
+                  "log_loss": 0.22081852423555406
+                },
+                "selected_static": {
+                  "auprc": 0.4319353593512013,
+                  "brier": 0.06420538032174475,
+                  "log_loss": 0.22032227814698505
+                },
+                "original_history": {
+                  "auprc": 0.44771700855848084,
+                  "brier": 0.06298266714818863,
+                  "log_loss": 0.21360004011538833
+                },
+                "selected_history": {
+                  "auprc": 0.4470581818858381,
+                  "brier": 0.0629579863604319,
+                  "log_loss": 0.21343513283699966
+                },
+                "competition": {
+                  "auprc": 0.4391531334797177,
+                  "brier": 0.06326704930938737,
+                  "log_loss": 0.21381357801027093
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1032,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.47871195040543485,
+                  "brier": 0.0719988999928108,
+                  "log_loss": 0.24456942108806365
+                },
+                "original_static": {
+                  "auprc": 0.47992300227874196,
+                  "brier": 0.07078896152318663,
+                  "log_loss": 0.2386205164561926
+                },
+                "selected_static": {
+                  "auprc": 0.47887386504590085,
+                  "brier": 0.07084397436246878,
+                  "log_loss": 0.2383775689040502
+                },
+                "original_history": {
+                  "auprc": 0.5167397484166676,
+                  "brier": 0.06831573246061481,
+                  "log_loss": 0.2298750215721447
+                },
+                "selected_history": {
+                  "auprc": 0.5100971231079594,
+                  "brier": 0.06847707563609301,
+                  "log_loss": 0.23002336758330297
+                },
+                "competition": {
+                  "auprc": 0.5045400349791332,
+                  "brier": 0.0688448390067754,
+                  "log_loss": 0.23076845767038717
+                }
+              }
+            }
+          ]
+        },
+        "900": {
+          "candidates": 8104,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.36727345665945826,
+              "brier": 0.06850097082110877,
+              "log_loss": 0.24613706704032143
+            },
+            "original_static": {
+              "auprc": 0.3668354490764805,
+              "brier": 0.06837521540348546,
+              "log_loss": 0.2422758667248314
+            },
+            "selected_static": {
+              "auprc": 0.36720718732225655,
+              "brier": 0.06825540328164363,
+              "log_loss": 0.241221970549416
+            },
+            "original_history": {
+              "auprc": 0.3830126562403205,
+              "brier": 0.06721870583685775,
+              "log_loss": 0.23641550195337308
+            },
+            "selected_history": {
+              "auprc": 0.38383609487700204,
+              "brier": 0.06697365031075882,
+              "log_loss": 0.23501836831437684
+            },
+            "competition": {
+              "auprc": 0.38413765113999654,
+              "brier": 0.06709172877064,
+              "log_loss": 0.23527450193170377
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 991,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.34064018286298986,
+                  "brier": 0.06923476506774347,
+                  "log_loss": 0.2546036497781953
+                },
+                "original_static": {
+                  "auprc": 0.33909318324687665,
+                  "brier": 0.06957759464361647,
+                  "log_loss": 0.2521937375642463
+                },
+                "selected_static": {
+                  "auprc": 0.34070828041051543,
+                  "brier": 0.06931625055617346,
+                  "log_loss": 0.25040447723142617
+                },
+                "original_history": {
+                  "auprc": 0.3323038664149468,
+                  "brier": 0.07154351481233473,
+                  "log_loss": 0.24873456799988342
+                },
+                "selected_history": {
+                  "auprc": 0.34343322458224895,
+                  "brier": 0.07049199711874113,
+                  "log_loss": 0.2433993355514763
+                },
+                "competition": {
+                  "auprc": 0.3426747332533038,
+                  "brier": 0.07050022917678973,
+                  "log_loss": 0.24287295805062414
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 1003,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4116790165932355,
+                  "brier": 0.06430520375487009,
+                  "log_loss": 0.23147675385514824
+                },
+                "original_static": {
+                  "auprc": 0.41188705098950446,
+                  "brier": 0.0642665052394284,
+                  "log_loss": 0.22762670856953723
+                },
+                "selected_static": {
+                  "auprc": 0.4121166435867711,
+                  "brier": 0.0641960354562729,
+                  "log_loss": 0.22700491229531622
+                },
+                "original_history": {
+                  "auprc": 0.44735760745330877,
+                  "brier": 0.061826470944560584,
+                  "log_loss": 0.22284127123683894
+                },
+                "selected_history": {
+                  "auprc": 0.4482383289889192,
+                  "brier": 0.061698203786947625,
+                  "log_loss": 0.2221838406930071
+                },
+                "competition": {
+                  "auprc": 0.44259319970443295,
+                  "brier": 0.061971046076607396,
+                  "log_loss": 0.22381099190171339
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 1031,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.37060178072815797,
+                  "brier": 0.0629496030842876,
+                  "log_loss": 0.2168333848617397
+                },
+                "original_static": {
+                  "auprc": 0.3700709868109933,
+                  "brier": 0.06277344961946002,
+                  "log_loss": 0.21448435998520682
+                },
+                "selected_static": {
+                  "auprc": 0.37031850642953174,
+                  "brier": 0.0626581979229561,
+                  "log_loss": 0.2136420229012434
+                },
+                "original_history": {
+                  "auprc": 0.3989722688574607,
+                  "brier": 0.06170300096223546,
+                  "log_loss": 0.21119927242199585
+                },
+                "selected_history": {
+                  "auprc": 0.390264132221437,
+                  "brier": 0.06186448100664958,
+                  "log_loss": 0.21149702457914415
+                },
+                "competition": {
+                  "auprc": 0.3910830310624579,
+                  "brier": 0.06223143942312482,
+                  "log_loss": 0.2139457943184977
+                }
+              }
+            },
+            {
+              "track": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1060,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3093614382169131,
+                  "brier": 0.07131134646162683,
+                  "log_loss": 0.26574971716301043
+                },
+                "original_static": {
+                  "auprc": 0.3088687810822196,
+                  "brier": 0.07158689242114244,
+                  "log_loss": 0.2614927467388912
+                },
+                "selected_static": {
+                  "auprc": 0.30949291327812284,
+                  "brier": 0.07140755375357863,
+                  "log_loss": 0.2600368015218799
+                },
+                "original_history": {
+                  "auprc": 0.3289333365226601,
+                  "brier": 0.07030736513271595,
+                  "log_loss": 0.2555707192675241
+                },
+                "selected_history": {
+                  "auprc": 0.32620978209451096,
+                  "brier": 0.06995953403181593,
+                  "log_loss": 0.25433450640451083
+                },
+                "competition": {
+                  "auprc": 0.3259557359591171,
+                  "brier": 0.07034138777295525,
+                  "log_loss": 0.2554757014117291
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 993,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3940838456000917,
+                  "brier": 0.07051334276318727,
+                  "log_loss": 0.2502059867754841
+                },
+                "original_static": {
+                  "auprc": 0.39391303760268304,
+                  "brier": 0.07040588017044312,
+                  "log_loss": 0.2461049586202573
+                },
+                "selected_static": {
+                  "auprc": 0.3936723474886679,
+                  "brier": 0.07027882127519199,
+                  "log_loss": 0.24514940747255592
+                },
+                "original_history": {
+                  "auprc": 0.4012559012891763,
+                  "brier": 0.06893595562034642,
+                  "log_loss": 0.23563126531813558
+                },
+                "selected_history": {
+                  "auprc": 0.40534653863225145,
+                  "brier": 0.06831949644762524,
+                  "log_loss": 0.23333269577409144
+                },
+                "competition": {
+                  "auprc": 0.4009465782267512,
+                  "brier": 0.06842612328087032,
+                  "log_loss": 0.23352613946218184
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 999,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.34757565864216494,
+                  "brier": 0.07054422952890367,
+                  "log_loss": 0.2590657330037511
+                },
+                "original_static": {
+                  "auprc": 0.34751555924134603,
+                  "brier": 0.07025619083187412,
+                  "log_loss": 0.25417647768026363
+                },
+                "selected_static": {
+                  "auprc": 0.3479116430529474,
+                  "brier": 0.07014602483942937,
+                  "log_loss": 0.2528667912460945
+                },
+                "original_history": {
+                  "auprc": 0.3824288571866373,
+                  "brier": 0.06776433875972748,
+                  "log_loss": 0.2440242524774383
+                },
+                "selected_history": {
+                  "auprc": 0.37888250354020486,
+                  "brier": 0.06769890079477284,
+                  "log_loss": 0.24221419419333992
+                },
+                "competition": {
+                  "auprc": 0.39520294743130424,
+                  "brier": 0.06727414970259833,
+                  "log_loss": 0.2400757400148901
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 995,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3836696577325574,
+                  "brier": 0.06208666418759211,
+                  "log_loss": 0.22697999238885588
+                },
+                "original_static": {
+                  "auprc": 0.3839120929494658,
+                  "brier": 0.06213485428555566,
+                  "log_loss": 0.22467737610595473
+                },
+                "selected_static": {
+                  "auprc": 0.3835862106254514,
+                  "brier": 0.06207352549056308,
+                  "log_loss": 0.22376113152145424
+                },
+                "original_history": {
+                  "auprc": 0.3930625928661394,
+                  "brier": 0.06114548926503711,
+                  "log_loss": 0.2192290475653007
+                },
+                "selected_history": {
+                  "auprc": 0.3913170059585769,
+                  "brier": 0.061354041888575156,
+                  "log_loss": 0.2196979769812384
+                },
+                "competition": {
+                  "auprc": 0.3928123396181982,
+                  "brier": 0.061188391536648644,
+                  "log_loss": 0.21853836027218576
+                }
+              }
+            },
+            {
+              "track": "008_80_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 1032,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4400712929666997,
+                  "brier": 0.07680364576249808,
+                  "log_loss": 0.2634255481559109
+                },
+                "original_static": {
+                  "auprc": 0.4396678407580382,
+                  "brier": 0.07575325425812127,
+                  "log_loss": 0.2567789150103905
+                },
+                "selected_static": {
+                  "auprc": 0.4401405852663935,
+                  "brier": 0.07571922973769704,
+                  "log_loss": 0.25623307965174763
+                },
+                "original_history": {
+                  "auprc": 0.4636911681580823,
+                  "brier": 0.07431926100973839,
+                  "log_loss": 0.253254928864055
+                },
+                "selected_history": {
+                  "auprc": 0.466205246290595,
+                  "brier": 0.07418069286649775,
+                  "log_loss": 0.25252992242643413
+                },
+                "competition": {
+                  "auprc": 0.4541322543485091,
+                  "brier": 0.0745443149165612,
+                  "log_loss": 0.2528487312776063
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "110": {
+      "traces": [
+        {
+          "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 844,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 967,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 964,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "candidates": 964,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            }
+          ]
+        },
+        {
+          "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 847,
+              "targets": [
+                100,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 863,
+              "targets": [
+                100,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 901,
+              "targets": [
+                100,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "candidates": 904,
+              "targets": [
+                100,
+                500,
+                750,
+                900
+              ]
+            }
+          ]
+        },
+        {
+          "track": "006_110_r2_all_1000ns_filtered_skip10_protein.xtc",
+          "omitted": "non-monotone timestamps"
+        }
+      ],
+      "scores": {
+        "100": {
+          "candidates": 7254,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.38183314581404115,
+              "brier": 0.06266367314974451,
+              "log_loss": 0.22184403528354563
+            },
+            "original_static": {
+              "auprc": 0.3814492755950858,
+              "brier": 0.06242493974089027,
+              "log_loss": 0.21851521107955033
+            },
+            "selected_static": {
+              "auprc": 0.3816412453725363,
+              "brier": 0.0623584373621158,
+              "log_loss": 0.21785325073550005
+            },
+            "original_history": {
+              "auprc": 0.41080511191257074,
+              "brier": 0.060787193094792295,
+              "log_loss": 0.2120427289725881
+            },
+            "selected_history": {
+              "auprc": 0.41265922718672915,
+              "brier": 0.06065048220411809,
+              "log_loss": 0.21144506230682655
+            },
+            "competition": {
+              "auprc": 0.4107469925611056,
+              "brier": 0.060630195945966234,
+              "log_loss": 0.21026541335561236
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 844,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.477406258636707,
+                  "brier": 0.06369779937945991,
+                  "log_loss": 0.23911477136852965
+                },
+                "original_static": {
+                  "auprc": 0.47710432947856724,
+                  "brier": 0.06318641539417932,
+                  "log_loss": 0.2349041635118376
+                },
+                "selected_static": {
+                  "auprc": 0.47715959358440885,
+                  "brier": 0.06321985986885983,
+                  "log_loss": 0.23401178241487855
+                },
+                "original_history": {
+                  "auprc": 0.49935330781660825,
+                  "brier": 0.0608975897235018,
+                  "log_loss": 0.2224069741890857
+                },
+                "selected_history": {
+                  "auprc": 0.5087409334511741,
+                  "brier": 0.06061732483456556,
+                  "log_loss": 0.22072702618380458
+                },
+                "competition": {
+                  "auprc": 0.504203758333216,
+                  "brier": 0.06118750066773648,
+                  "log_loss": 0.2199011497655851
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 967,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36025204486234136,
+                  "brier": 0.07110263416221782,
+                  "log_loss": 0.24801740634771174
+                },
+                "original_static": {
+                  "auprc": 0.35806123032603654,
+                  "brier": 0.07073269255974282,
+                  "log_loss": 0.24331260909838304
+                },
+                "selected_static": {
+                  "auprc": 0.35981326740226033,
+                  "brier": 0.07062961936701899,
+                  "log_loss": 0.24247437397839564
+                },
+                "original_history": {
+                  "auprc": 0.37295513032770294,
+                  "brier": 0.0703927796597497,
+                  "log_loss": 0.24847948906689862
+                },
+                "selected_history": {
+                  "auprc": 0.36503002738609197,
+                  "brier": 0.07019068721874962,
+                  "log_loss": 0.24860911871624458
+                },
+                "competition": {
+                  "auprc": 0.3731869105036457,
+                  "brier": 0.07021620930699503,
+                  "log_loss": 0.2445047560827473
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36893720906588223,
+                  "brier": 0.06000292564631501,
+                  "log_loss": 0.2180022577343663
+                },
+                "original_static": {
+                  "auprc": 0.36663580762776754,
+                  "brier": 0.05957909134501229,
+                  "log_loss": 0.21423899996208495
+                },
+                "selected_static": {
+                  "auprc": 0.36808903311555285,
+                  "brier": 0.05955221049354368,
+                  "log_loss": 0.21343000195925727
+                },
+                "original_history": {
+                  "auprc": 0.3921230416807341,
+                  "brier": 0.058163832496356066,
+                  "log_loss": 0.20770432910731296
+                },
+                "selected_history": {
+                  "auprc": 0.39007803375124317,
+                  "brier": 0.05821650589757768,
+                  "log_loss": 0.208374458403556
+                },
+                "competition": {
+                  "auprc": 0.3815276622086588,
+                  "brier": 0.05851455022827047,
+                  "log_loss": 0.20895363973917913
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.44271139435481344,
+                  "brier": 0.053723241507389954,
+                  "log_loss": 0.17952882551798838
+                },
+                "original_static": {
+                  "auprc": 0.4443757202819164,
+                  "brier": 0.05303698859558373,
+                  "log_loss": 0.17672723181921915
+                },
+                "selected_static": {
+                  "auprc": 0.4438462989816833,
+                  "brier": 0.05304642197535935,
+                  "log_loss": 0.17664948815156167
+                },
+                "original_history": {
+                  "auprc": 0.49827070807129364,
+                  "brier": 0.04954425982206003,
+                  "log_loss": 0.1665293689300981
+                },
+                "selected_history": {
+                  "auprc": 0.49574411850130884,
+                  "brier": 0.0497195267684336,
+                  "log_loss": 0.16701953425743074
+                },
+                "competition": {
+                  "auprc": 0.5135928612902216,
+                  "brier": 0.04931537693750806,
+                  "log_loss": 0.165231019598702
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 847,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3998739987789319,
+                  "brier": 0.06631279396238687,
+                  "log_loss": 0.22400272358114898
+                },
+                "original_static": {
+                  "auprc": 0.3971788051484288,
+                  "brier": 0.06638785855519595,
+                  "log_loss": 0.22149149049479402
+                },
+                "selected_static": {
+                  "auprc": 0.39922124314676394,
+                  "brier": 0.0661681279977308,
+                  "log_loss": 0.220723758759643
+                },
+                "original_history": {
+                  "auprc": 0.4297765798059477,
+                  "brier": 0.06414080745795622,
+                  "log_loss": 0.212797789549155
+                },
+                "selected_history": {
+                  "auprc": 0.4381761665681114,
+                  "brier": 0.06377031869787654,
+                  "log_loss": 0.2114652002021066
+                },
+                "competition": {
+                  "auprc": 0.44660465177532616,
+                  "brier": 0.0630918835921439,
+                  "log_loss": 0.20970388018014788
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 863,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3997052624696563,
+                  "brier": 0.07422444783455262,
+                  "log_loss": 0.2660127424334571
+                },
+                "original_static": {
+                  "auprc": 0.3994448930345147,
+                  "brier": 0.07394162030887538,
+                  "log_loss": 0.2610974889619428
+                },
+                "selected_static": {
+                  "auprc": 0.39977620592809604,
+                  "brier": 0.07396318604030587,
+                  "log_loss": 0.26045700422195117
+                },
+                "original_history": {
+                  "auprc": 0.42219787096037314,
+                  "brier": 0.07274771070431112,
+                  "log_loss": 0.2510530808024798
+                },
+                "selected_history": {
+                  "auprc": 0.435611715745025,
+                  "brier": 0.07252013152998195,
+                  "log_loss": 0.24791925454293182
+                },
+                "competition": {
+                  "auprc": 0.4180970080503763,
+                  "brier": 0.07269042564404816,
+                  "log_loss": 0.2483535803998499
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 901,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3129788355833871,
+                  "brier": 0.05305644195542929,
+                  "log_loss": 0.19199384986441942
+                },
+                "original_static": {
+                  "auprc": 0.31160424820124355,
+                  "brier": 0.05351502771415896,
+                  "log_loss": 0.1909370015057206
+                },
+                "selected_static": {
+                  "auprc": 0.31347103132986875,
+                  "brier": 0.0533699695050643,
+                  "log_loss": 0.1903631113731141
+                },
+                "original_history": {
+                  "auprc": 0.32955369690683917,
+                  "brier": 0.05175592573086357,
+                  "log_loss": 0.18328733461904653
+                },
+                "selected_history": {
+                  "auprc": 0.3388186527599208,
+                  "brier": 0.05140807614088907,
+                  "log_loss": 0.1822670276460605
+                },
+                "competition": {
+                  "auprc": 0.33885756334594136,
+                  "brier": 0.05144013793000238,
+                  "log_loss": 0.1816382919260458
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 904,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.39041397895726543,
+                  "brier": 0.060162146915645996,
+                  "log_loss": 0.21250575928887735
+                },
+                "original_static": {
+                  "auprc": 0.3893057206062259,
+                  "brier": 0.06004600556024025,
+                  "log_loss": 0.20985710503523483
+                },
+                "selected_static": {
+                  "auprc": 0.39013437135235757,
+                  "brier": 0.059939870328114535,
+                  "log_loss": 0.20912345875341232
+                },
+                "original_history": {
+                  "auprc": 0.4168766294423311,
+                  "brier": 0.059636821591636226,
+                  "log_loss": 0.20726227206125558
+                },
+                "selected_history": {
+                  "auprc": 0.4129831825100212,
+                  "brier": 0.05968565892402279,
+                  "log_loss": 0.20791605309729425
+                },
+                "competition": {
+                  "auprc": 0.40729857531848096,
+                  "brier": 0.05951752171737078,
+                  "log_loss": 0.20676349548971393
+                }
+              }
+            }
+          ]
+        },
+        "300": {
+          "candidates": 3739,
+          "trajectory_origin_groups": 4,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.3937787949178001,
+              "brier": 0.05960481925907543,
+              "log_loss": 0.21201972315134163
+            },
+            "original_static": {
+              "auprc": 0.3936110022403719,
+              "brier": 0.059244216990698685,
+              "log_loss": 0.20856960226298857
+            },
+            "selected_static": {
+              "auprc": 0.39355830300422784,
+              "brier": 0.05923877225120318,
+              "log_loss": 0.20817412895953813
+            },
+            "original_history": {
+              "auprc": 0.41714679905481744,
+              "brier": 0.05822041099185637,
+              "log_loss": 0.20646822112899668
+            },
+            "selected_history": {
+              "auprc": 0.41589988680966483,
+              "brier": 0.05819171340518394,
+              "log_loss": 0.20590619789928327
+            },
+            "competition": {
+              "auprc": 0.408527934981702,
+              "brier": 0.05855186364240845,
+              "log_loss": 0.20495947023397118
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 844,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.5044804275890886,
+                  "brier": 0.05580208070059673,
+                  "log_loss": 0.20320256425418645
+                },
+                "original_static": {
+                  "auprc": 0.5047279991727663,
+                  "brier": 0.05534365454184556,
+                  "log_loss": 0.20051571311711738
+                },
+                "selected_static": {
+                  "auprc": 0.504545476890721,
+                  "brier": 0.05543182679941837,
+                  "log_loss": 0.20026537656171461
+                },
+                "original_history": {
+                  "auprc": 0.5331748308543995,
+                  "brier": 0.05412364557411549,
+                  "log_loss": 0.19616167908703452
+                },
+                "selected_history": {
+                  "auprc": 0.5351961049481857,
+                  "brier": 0.054482483403532844,
+                  "log_loss": 0.1959896002357264
+                },
+                "competition": {
+                  "auprc": 0.5303259294446034,
+                  "brier": 0.05507717103089569,
+                  "log_loss": 0.1953069862800883
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 967,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3436420776750373,
+                  "brier": 0.07456948368448979,
+                  "log_loss": 0.26379737164053296
+                },
+                "original_static": {
+                  "auprc": 0.34441405094988864,
+                  "brier": 0.0741848872659454,
+                  "log_loss": 0.2581097057612174
+                },
+                "selected_static": {
+                  "auprc": 0.3438019959597914,
+                  "brier": 0.07412426389335469,
+                  "log_loss": 0.2573275357320479
+                },
+                "original_history": {
+                  "auprc": 0.3516108594841181,
+                  "brier": 0.07451597472892232,
+                  "log_loss": 0.2646554825991091
+                },
+                "selected_history": {
+                  "auprc": 0.3489903932315489,
+                  "brier": 0.07414338696896637,
+                  "log_loss": 0.2640839086483822
+                },
+                "competition": {
+                  "auprc": 0.35368903638417715,
+                  "brier": 0.07426058192004582,
+                  "log_loss": 0.2611769369156306
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.44237990132853106,
+                  "brier": 0.04742043206804736,
+                  "log_loss": 0.16448658998936186
+                },
+                "original_static": {
+                  "auprc": 0.4372539761791279,
+                  "brier": 0.04719897424218441,
+                  "log_loss": 0.1630706323031977
+                },
+                "selected_static": {
+                  "auprc": 0.43962856480912216,
+                  "brier": 0.047202901634490035,
+                  "log_loss": 0.16317065289730875
+                },
+                "original_history": {
+                  "auprc": 0.5001814779009465,
+                  "brier": 0.04484549496033664,
+                  "log_loss": 0.15701614251861312
+                },
+                "selected_history": {
+                  "auprc": 0.49771585620390063,
+                  "brier": 0.044912547794268995,
+                  "log_loss": 0.15692173905636406
+                },
+                "competition": {
+                  "auprc": 0.4936203947518323,
+                  "brier": 0.04514023273806651,
+                  "log_loss": 0.1578616820998038
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3615006935548066,
+                  "brier": 0.060107340105684734,
+                  "log_loss": 0.21533366131347798
+                },
+                "original_static": {
+                  "auprc": 0.36122085008918847,
+                  "brier": 0.05971730885816365,
+                  "log_loss": 0.21142562860901185
+                },
+                "selected_static": {
+                  "auprc": 0.36088746770558683,
+                  "brier": 0.05967587890873155,
+                  "log_loss": 0.21079549161382785
+                },
+                "original_history": {
+                  "auprc": 0.38921862786306793,
+                  "brier": 0.058835845569880786,
+                  "log_loss": 0.20657552758358924
+                },
+                "selected_history": {
+                  "auprc": 0.38932552839347173,
+                  "brier": 0.05871706344059674,
+                  "log_loss": 0.2052140614451727
+                },
+                "competition": {
+                  "auprc": 0.37767820191305707,
+                  "brier": 0.05924804847791369,
+                  "log_loss": 0.2041157709987532
+                }
+              }
+            }
+          ]
+        },
+        "500": {
+          "candidates": 7254,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.36491327474707486,
+              "brier": 0.06929452025388781,
+              "log_loss": 0.2506713826727493
+            },
+            "original_static": {
+              "auprc": 0.3657068908897507,
+              "brier": 0.06891379129305163,
+              "log_loss": 0.24568298755861784
+            },
+            "selected_static": {
+              "auprc": 0.36518332983034324,
+              "brier": 0.06887250427206146,
+              "log_loss": 0.24479752227495108
+            },
+            "original_history": {
+              "auprc": 0.3833856007361335,
+              "brier": 0.06770315754111675,
+              "log_loss": 0.23941716698046203
+            },
+            "selected_history": {
+              "auprc": 0.3836892075403776,
+              "brier": 0.06755152449488913,
+              "log_loss": 0.2381210831888298
+            },
+            "competition": {
+              "auprc": 0.381593761026331,
+              "brier": 0.06769070761446931,
+              "log_loss": 0.23796029321031353
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 844,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4666524826196272,
+                  "brier": 0.06495049594620916,
+                  "log_loss": 0.23908876605210466
+                },
+                "original_static": {
+                  "auprc": 0.4682274346115453,
+                  "brier": 0.06427245576699171,
+                  "log_loss": 0.23449520802430973
+                },
+                "selected_static": {
+                  "auprc": 0.4669273527650259,
+                  "brier": 0.06433189269839075,
+                  "log_loss": 0.23378760719738495
+                },
+                "original_history": {
+                  "auprc": 0.4909814265500061,
+                  "brier": 0.06210033532009788,
+                  "log_loss": 0.22681125403439173
+                },
+                "selected_history": {
+                  "auprc": 0.49071481410828555,
+                  "brier": 0.062179750867209935,
+                  "log_loss": 0.22616901650513288
+                },
+                "competition": {
+                  "auprc": 0.4972642938791773,
+                  "brier": 0.06225052955663956,
+                  "log_loss": 0.22528815039850572
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 967,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3171510852764754,
+                  "brier": 0.07550613168355379,
+                  "log_loss": 0.26865843948197893
+                },
+                "original_static": {
+                  "auprc": 0.3172135083569961,
+                  "brier": 0.07504215855308963,
+                  "log_loss": 0.26292658367368654
+                },
+                "selected_static": {
+                  "auprc": 0.3170536982025068,
+                  "brier": 0.07496690777289142,
+                  "log_loss": 0.26202544448611353
+                },
+                "original_history": {
+                  "auprc": 0.3600895618052781,
+                  "brier": 0.07253010204615523,
+                  "log_loss": 0.2566422046382591
+                },
+                "selected_history": {
+                  "auprc": 0.3577051096803594,
+                  "brier": 0.07218268498610786,
+                  "log_loss": 0.2552299500326939
+                },
+                "competition": {
+                  "auprc": 0.3520828108762836,
+                  "brier": 0.07287797978865565,
+                  "log_loss": 0.25522607610129955
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2876989074465556,
+                  "brier": 0.061082128370877696,
+                  "log_loss": 0.22366809944622806
+                },
+                "original_static": {
+                  "auprc": 0.2896448777692228,
+                  "brier": 0.06127793246287967,
+                  "log_loss": 0.22038625955669303
+                },
+                "selected_static": {
+                  "auprc": 0.28752345719693656,
+                  "brier": 0.06115129048234558,
+                  "log_loss": 0.21944338321335272
+                },
+                "original_history": {
+                  "auprc": 0.36019120514822545,
+                  "brier": 0.05764683114063555,
+                  "log_loss": 0.20791219692336224
+                },
+                "selected_history": {
+                  "auprc": 0.36678354275288394,
+                  "brier": 0.05744337388963522,
+                  "log_loss": 0.2062784731997691
+                },
+                "competition": {
+                  "auprc": 0.36287315728859226,
+                  "brier": 0.05720977926839434,
+                  "log_loss": 0.20490224155727782
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2578998846795284,
+                  "brier": 0.0601388927664651,
+                  "log_loss": 0.22559703755997962
+                },
+                "original_static": {
+                  "auprc": 0.2592436239018153,
+                  "brier": 0.06053000810237487,
+                  "log_loss": 0.22278551073661826
+                },
+                "selected_static": {
+                  "auprc": 0.25792872358467606,
+                  "brier": 0.060411484939850935,
+                  "log_loss": 0.22167299061822618
+                },
+                "original_history": {
+                  "auprc": 0.2666696893012455,
+                  "brier": 0.06202931654512827,
+                  "log_loss": 0.21937930278112186
+                },
+                "selected_history": {
+                  "auprc": 0.2728701673477828,
+                  "brier": 0.06140122561799313,
+                  "log_loss": 0.21583173555928847
+                },
+                "competition": {
+                  "auprc": 0.27424024319677126,
+                  "brier": 0.06136826345752539,
+                  "log_loss": 0.2151753687493434
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 847,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.422376053906194,
+                  "brier": 0.08026254566245589,
+                  "log_loss": 0.2813518135414471
+                },
+                "original_static": {
+                  "auprc": 0.423950420341092,
+                  "brier": 0.07931208940099273,
+                  "log_loss": 0.27427422829097475
+                },
+                "selected_static": {
+                  "auprc": 0.42332341079663455,
+                  "brier": 0.07932611873719411,
+                  "log_loss": 0.2734021968211323
+                },
+                "original_history": {
+                  "auprc": 0.4191860017883085,
+                  "brier": 0.07934740324264823,
+                  "log_loss": 0.27084914303296836
+                },
+                "selected_history": {
+                  "auprc": 0.4149615533027947,
+                  "brier": 0.07970004891029363,
+                  "log_loss": 0.27056836929869066
+                },
+                "competition": {
+                  "auprc": 0.4125857153527786,
+                  "brier": 0.07978745604824021,
+                  "log_loss": 0.27123301272193107
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 863,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4565736986181518,
+                  "brier": 0.07692497797279485,
+                  "log_loss": 0.27538079212678795
+                },
+                "original_static": {
+                  "auprc": 0.4551566614940643,
+                  "brier": 0.07596030517670406,
+                  "log_loss": 0.26918928698794187
+                },
+                "selected_static": {
+                  "auprc": 0.45729705659247954,
+                  "brier": 0.07599620759580067,
+                  "log_loss": 0.26839461574663614
+                },
+                "original_history": {
+                  "auprc": 0.46679830294381,
+                  "brier": 0.07450574784132556,
+                  "log_loss": 0.26067092081260684
+                },
+                "selected_history": {
+                  "auprc": 0.478157298753445,
+                  "brier": 0.0742650073596196,
+                  "log_loss": 0.2583219293833236
+                },
+                "competition": {
+                  "auprc": 0.4675416069040977,
+                  "brier": 0.07445464143168776,
+                  "log_loss": 0.2589639687926304
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 901,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4067887533819539,
+                  "brier": 0.07559600579097614,
+                  "log_loss": 0.2673734835574681
+                },
+                "original_static": {
+                  "auprc": 0.4085724608770219,
+                  "brier": 0.07432975430501118,
+                  "log_loss": 0.2594271150200704
+                },
+                "selected_static": {
+                  "auprc": 0.407376705450564,
+                  "brier": 0.07441238312084757,
+                  "log_loss": 0.25878590575923693
+                },
+                "original_history": {
+                  "auprc": 0.4229227792372038,
+                  "brier": 0.07326647046177784,
+                  "log_loss": 0.25480549320615736
+                },
+                "selected_history": {
+                  "auprc": 0.4198129332759683,
+                  "brier": 0.0732971976508744,
+                  "log_loss": 0.2544715235789833
+                },
+                "competition": {
+                  "auprc": 0.4179062106905513,
+                  "brier": 0.07360441823903317,
+                  "log_loss": 0.2556628809371148
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 904,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.38557758052040175,
+                  "brier": 0.06138507106683088,
+                  "log_loss": 0.2287974225075072
+                },
+                "original_static": {
+                  "auprc": 0.3838482782227757,
+                  "brier": 0.0619069420661073,
+                  "log_loss": 0.2261486576729608
+                },
+                "selected_static": {
+                  "auprc": 0.3845865196561247,
+                  "brier": 0.06173230786642196,
+                  "log_loss": 0.22507453731224558
+                },
+                "original_history": {
+                  "auprc": 0.37468660614261184,
+                  "brier": 0.061596024254138335,
+                  "log_loss": 0.22264760517917487
+                },
+                "selected_history": {
+                  "auprc": 0.3714990473327652,
+                  "brier": 0.061432279629726014,
+                  "log_loss": 0.22272124778498836
+                },
+                "competition": {
+                  "auprc": 0.3717445226648366,
+                  "brier": 0.06145441900925349,
+                  "log_loss": 0.22200200610384943
+                }
+              }
+            }
+          ]
+        },
+        "750": {
+          "candidates": 7254,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.41890048437284905,
+              "brier": 0.06826814047620672,
+              "log_loss": 0.2445998316022504
+            },
+            "original_static": {
+              "auprc": 0.41905510683853914,
+              "brier": 0.06761926504731254,
+              "log_loss": 0.23938115947723101
+            },
+            "selected_static": {
+              "auprc": 0.4190911906046687,
+              "brier": 0.06760802186652828,
+              "log_loss": 0.2386432924068036
+            },
+            "original_history": {
+              "auprc": 0.4350128875552155,
+              "brier": 0.06633172147016517,
+              "log_loss": 0.23359215661663957
+            },
+            "selected_history": {
+              "auprc": 0.4383871257453481,
+              "brier": 0.0661809266919586,
+              "log_loss": 0.23283164112187066
+            },
+            "competition": {
+              "auprc": 0.43816582353080774,
+              "brier": 0.06630403813771073,
+              "log_loss": 0.2318743003814136
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 844,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3663819213001826,
+                  "brier": 0.06511988422877202,
+                  "log_loss": 0.2363790427349557
+                },
+                "original_static": {
+                  "auprc": 0.3655072909921299,
+                  "brier": 0.0650065237621989,
+                  "log_loss": 0.23319313095186478
+                },
+                "selected_static": {
+                  "auprc": 0.36633400399991217,
+                  "brier": 0.06484996317998233,
+                  "log_loss": 0.2320087053490842
+                },
+                "original_history": {
+                  "auprc": 0.4101786580077894,
+                  "brier": 0.062013139684678364,
+                  "log_loss": 0.22212816125960033
+                },
+                "selected_history": {
+                  "auprc": 0.41744634492433935,
+                  "brier": 0.06116906583349542,
+                  "log_loss": 0.2190696917990815
+                },
+                "competition": {
+                  "auprc": 0.41188965454553345,
+                  "brier": 0.0617762088498925,
+                  "log_loss": 0.21943713783074362
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 967,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.33860756627138716,
+                  "brier": 0.07838939276452907,
+                  "log_loss": 0.27738678117811694
+                },
+                "original_static": {
+                  "auprc": 0.33839763936380396,
+                  "brier": 0.0776513287502077,
+                  "log_loss": 0.2710821078188172
+                },
+                "selected_static": {
+                  "auprc": 0.33825306743843403,
+                  "brier": 0.07750395384485628,
+                  "log_loss": 0.2698595638762429
+                },
+                "original_history": {
+                  "auprc": 0.3552199785847171,
+                  "brier": 0.0772175965026974,
+                  "log_loss": 0.27466033874287427
+                },
+                "selected_history": {
+                  "auprc": 0.3505760094055838,
+                  "brier": 0.07738942938285492,
+                  "log_loss": 0.27637769769299236
+                },
+                "competition": {
+                  "auprc": 0.3505284186731709,
+                  "brier": 0.07749116492287597,
+                  "log_loss": 0.27334167220113276
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2762239478584171,
+                  "brier": 0.06886789403815045,
+                  "log_loss": 0.2591939623935845
+                },
+                "original_static": {
+                  "auprc": 0.2746135081700534,
+                  "brier": 0.06882367260866998,
+                  "log_loss": 0.2535029907971151
+                },
+                "selected_static": {
+                  "auprc": 0.27660080831730477,
+                  "brier": 0.06876634695163687,
+                  "log_loss": 0.25263341824067365
+                },
+                "original_history": {
+                  "auprc": 0.2996310904723543,
+                  "brier": 0.06778985686395389,
+                  "log_loss": 0.24705702881516362
+                },
+                "selected_history": {
+                  "auprc": 0.29961995634108507,
+                  "brier": 0.06771840314288374,
+                  "log_loss": 0.24615302377990617
+                },
+                "competition": {
+                  "auprc": 0.30332765512621,
+                  "brier": 0.06746965424048902,
+                  "log_loss": 0.24318545279795614
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.43687779833152557,
+                  "brier": 0.05632229099928627,
+                  "log_loss": 0.20312181572297047
+                },
+                "original_static": {
+                  "auprc": 0.43902871092411605,
+                  "brier": 0.0557245006877584,
+                  "log_loss": 0.19961344807883008
+                },
+                "selected_static": {
+                  "auprc": 0.4387385131789783,
+                  "brier": 0.055734476778845285,
+                  "log_loss": 0.19907767027066378
+                },
+                "original_history": {
+                  "auprc": 0.49068987407383857,
+                  "brier": 0.05316556431181451,
+                  "log_loss": 0.19024350814474156
+                },
+                "selected_history": {
+                  "auprc": 0.49126716471952125,
+                  "brier": 0.05323908969533264,
+                  "log_loss": 0.18986793624290435
+                },
+                "competition": {
+                  "auprc": 0.5060375472595358,
+                  "brier": 0.05319242967132363,
+                  "log_loss": 0.18912900076097747
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 847,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.5448708699093177,
+                  "brier": 0.07790666825247625,
+                  "log_loss": 0.2646427784543567
+                },
+                "original_static": {
+                  "auprc": 0.543978134581796,
+                  "brier": 0.07646783410568428,
+                  "log_loss": 0.25681168618329825
+                },
+                "selected_static": {
+                  "auprc": 0.5452964044943459,
+                  "brier": 0.07650494370462348,
+                  "log_loss": 0.2563808140298439
+                },
+                "original_history": {
+                  "auprc": 0.5430832046270397,
+                  "brier": 0.07608753901003859,
+                  "log_loss": 0.25312988600581776
+                },
+                "selected_history": {
+                  "auprc": 0.5453188169865629,
+                  "brier": 0.07571393880342657,
+                  "log_loss": 0.25132655577394714
+                },
+                "competition": {
+                  "auprc": 0.5404373893117045,
+                  "brier": 0.0763459839250998,
+                  "log_loss": 0.25215851433832853
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 863,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.5143019967504764,
+                  "brier": 0.06864658833909781,
+                  "log_loss": 0.23147980435150614
+                },
+                "original_static": {
+                  "auprc": 0.5141456245270228,
+                  "brier": 0.06751595591059412,
+                  "log_loss": 0.22668779612914908
+                },
+                "selected_static": {
+                  "auprc": 0.5144313138253233,
+                  "brier": 0.06759943604533444,
+                  "log_loss": 0.22660044728680132
+                },
+                "original_history": {
+                  "auprc": 0.5561768591544122,
+                  "brier": 0.0659499378279167,
+                  "log_loss": 0.22047512849875894
+                },
+                "selected_history": {
+                  "auprc": 0.5562984491625692,
+                  "brier": 0.06582211676813671,
+                  "log_loss": 0.21965660022222216
+                },
+                "competition": {
+                  "auprc": 0.5596768284340504,
+                  "brier": 0.06570310848221819,
+                  "log_loss": 0.2186530339082392
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 901,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4180897216771094,
+                  "brier": 0.062043428827946646,
+                  "log_loss": 0.229718429518841
+                },
+                "original_static": {
+                  "auprc": 0.4182261106141045,
+                  "brier": 0.061579065649542075,
+                  "log_loss": 0.22528059301023265
+                },
+                "selected_static": {
+                  "auprc": 0.4186270249249075,
+                  "brier": 0.06166116785231967,
+                  "log_loss": 0.22462678581279952
+                },
+                "original_history": {
+                  "auprc": 0.43407062713930133,
+                  "brier": 0.06034949497777203,
+                  "log_loss": 0.21822407921479894
+                },
+                "selected_history": {
+                  "auprc": 0.4347787766392972,
+                  "brier": 0.0602685146435463,
+                  "log_loss": 0.2172561141317393
+                },
+                "competition": {
+                  "auprc": 0.4451736960916857,
+                  "brier": 0.06074737125434405,
+                  "log_loss": 0.21811736790771408
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 904,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4720857597920699,
+                  "brier": 0.06929197392197196,
+                  "log_loss": 0.2544491475311485
+                },
+                "original_static": {
+                  "auprc": 0.4722528023850296,
+                  "brier": 0.06855542594038364,
+                  "log_loss": 0.24843628587203967
+                },
+                "selected_static": {
+                  "auprc": 0.4719642578575458,
+                  "brier": 0.06862322056620626,
+                  "log_loss": 0.247566303873839
+                },
+                "original_history": {
+                  "auprc": 0.46898910414199246,
+                  "brier": 0.06839041920043488,
+                  "log_loss": 0.24176562620177247
+                },
+                "selected_history": {
+                  "auprc": 0.4738644428609685,
+                  "brier": 0.06833520433572646,
+                  "log_loss": 0.24148171252600004
+                },
+                "competition": {
+                  "auprc": 0.4743466828765488,
+                  "brier": 0.06800658684221023,
+                  "log_loss": 0.23997690486293607
+                }
+              }
+            }
+          ]
+        },
+        "900": {
+          "candidates": 7254,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.3568485910230471,
+              "brier": 0.07017842103272523,
+              "log_loss": 0.25055124150456826
+            },
+            "original_static": {
+              "auprc": 0.35726146394647657,
+              "brier": 0.06974166306618428,
+              "log_loss": 0.24554512841358533
+            },
+            "selected_static": {
+              "auprc": 0.35698249536610427,
+              "brier": 0.06967518422949673,
+              "log_loss": 0.24461495430943817
+            },
+            "original_history": {
+              "auprc": 0.3736673615576112,
+              "brier": 0.06897427512156151,
+              "log_loss": 0.24085598460081872
+            },
+            "selected_history": {
+              "auprc": 0.376299751202244,
+              "brier": 0.06869523497298445,
+              "log_loss": 0.23965707823659127
+            },
+            "competition": {
+              "auprc": 0.3758978823668953,
+              "brier": 0.06874665066566539,
+              "log_loss": 0.23883058076938052
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 844,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4292633953065974,
+                  "brier": 0.07132465773101965,
+                  "log_loss": 0.2509974651533048
+                },
+                "original_static": {
+                  "auprc": 0.43222231148573986,
+                  "brier": 0.07019657212164868,
+                  "log_loss": 0.2443991148200736
+                },
+                "selected_static": {
+                  "auprc": 0.43030406361964046,
+                  "brier": 0.07035075784944514,
+                  "log_loss": 0.24421969151447948
+                },
+                "original_history": {
+                  "auprc": 0.45780321958289855,
+                  "brier": 0.06760651732262557,
+                  "log_loss": 0.2312740940719219
+                },
+                "selected_history": {
+                  "auprc": 0.46479622365873247,
+                  "brier": 0.0674724837375521,
+                  "log_loss": 0.22932880143777307
+                },
+                "competition": {
+                  "auprc": 0.45596055228415133,
+                  "brier": 0.06753759147958446,
+                  "log_loss": 0.2271094148214042
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 967,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3139187778071836,
+                  "brier": 0.0747764476636726,
+                  "log_loss": 0.2647899578320357
+                },
+                "original_static": {
+                  "auprc": 0.3149075832159105,
+                  "brier": 0.07432094517489883,
+                  "log_loss": 0.2594446481719884
+                },
+                "selected_static": {
+                  "auprc": 0.31385565513169367,
+                  "brier": 0.07426166511486283,
+                  "log_loss": 0.25846546724485264
+                },
+                "original_history": {
+                  "auprc": 0.3365667733117183,
+                  "brier": 0.07342994875864994,
+                  "log_loss": 0.26035450747849137
+                },
+                "selected_history": {
+                  "auprc": 0.3365366957788283,
+                  "brier": 0.07316912852265511,
+                  "log_loss": 0.2599797843962286
+                },
+                "competition": {
+                  "auprc": 0.348095332732409,
+                  "brier": 0.07244667638699032,
+                  "log_loss": 0.25516272866717754
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.39714359181323294,
+                  "brier": 0.06166309831403504,
+                  "log_loss": 0.23649497434179562
+                },
+                "original_static": {
+                  "auprc": 0.3947250111056221,
+                  "brier": 0.061392128962671266,
+                  "log_loss": 0.23202707690832391
+                },
+                "selected_static": {
+                  "auprc": 0.3987569989400369,
+                  "brier": 0.061375797637255744,
+                  "log_loss": 0.230992678874032
+                },
+                "original_history": {
+                  "auprc": 0.4007241161844332,
+                  "brier": 0.060552031219128555,
+                  "log_loss": 0.22743605569071243
+                },
+                "selected_history": {
+                  "auprc": 0.4013105461015295,
+                  "brier": 0.06062827463003039,
+                  "log_loss": 0.22793351460007943
+                },
+                "competition": {
+                  "auprc": 0.39085739366341854,
+                  "brier": 0.061185842195656766,
+                  "log_loss": 0.22806830376630735
+                }
+              }
+            },
+            {
+              "track": "003_110_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 964,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3495314059784903,
+                  "brier": 0.06179052518333672,
+                  "log_loss": 0.22172300681633977
+                },
+                "original_static": {
+                  "auprc": 0.34974505416900364,
+                  "brier": 0.06148993472928177,
+                  "log_loss": 0.21798261048650688
+                },
+                "selected_static": {
+                  "auprc": 0.34951559417067124,
+                  "brier": 0.061361342300739016,
+                  "log_loss": 0.21695970464599698
+                },
+                "original_history": {
+                  "auprc": 0.3479367092175409,
+                  "brier": 0.06188489771606982,
+                  "log_loss": 0.21472075210194355
+                },
+                "selected_history": {
+                  "auprc": 0.3499687776980769,
+                  "brier": 0.061574009416816296,
+                  "log_loss": 0.21315942847951425
+                },
+                "competition": {
+                  "auprc": 0.36119964183365405,
+                  "brier": 0.06125848421122511,
+                  "log_loss": 0.2122543335412049
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 847,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.359510924865476,
+                  "brier": 0.07550509537668249,
+                  "log_loss": 0.2572159780111093
+                },
+                "original_static": {
+                  "auprc": 0.3589011768226697,
+                  "brier": 0.07514372337473671,
+                  "log_loss": 0.25254869901754556
+                },
+                "selected_static": {
+                  "auprc": 0.35887689491919794,
+                  "brier": 0.07498775900006768,
+                  "log_loss": 0.2515854693811203
+                },
+                "original_history": {
+                  "auprc": 0.3822429501130333,
+                  "brier": 0.07352639333550758,
+                  "log_loss": 0.24527966092120526
+                },
+                "selected_history": {
+                  "auprc": 0.38382399408482903,
+                  "brier": 0.07317049352077416,
+                  "log_loss": 0.24329014947162725
+                },
+                "competition": {
+                  "auprc": 0.38140237661378446,
+                  "brier": 0.07331843937315972,
+                  "log_loss": 0.24453719128792376
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 863,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.34377632819088355,
+                  "brier": 0.0733421068253104,
+                  "log_loss": 0.2521242977407333
+                },
+                "original_static": {
+                  "auprc": 0.3415110021306107,
+                  "brier": 0.0733720624069205,
+                  "log_loss": 0.24913799860562222
+                },
+                "selected_static": {
+                  "auprc": 0.3432576253906815,
+                  "brier": 0.07306031869150244,
+                  "log_loss": 0.24790188635876897
+                },
+                "original_history": {
+                  "auprc": 0.38348606110087596,
+                  "brier": 0.07305917550851702,
+                  "log_loss": 0.24455603395637668
+                },
+                "selected_history": {
+                  "auprc": 0.3788932216257459,
+                  "brier": 0.07253466928501383,
+                  "log_loss": 0.24234675746052486
+                },
+                "competition": {
+                  "auprc": 0.3821250452520333,
+                  "brier": 0.07271708370757984,
+                  "log_loss": 0.24193593069381536
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 901,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.38242437838012033,
+                  "brier": 0.07201206153866559,
+                  "log_loss": 0.25742317459414393
+                },
+                "original_static": {
+                  "auprc": 0.3840346787756787,
+                  "brier": 0.07129774674491197,
+                  "log_loss": 0.2507479877169177
+                },
+                "selected_static": {
+                  "auprc": 0.38276427906000393,
+                  "brier": 0.07133817231881488,
+                  "log_loss": 0.2500864915989912
+                },
+                "original_history": {
+                  "auprc": 0.4173466124471385,
+                  "brier": 0.0698733764840885,
+                  "log_loss": 0.2452573943554352
+                },
+                "selected_history": {
+                  "auprc": 0.4222464324319628,
+                  "brier": 0.06943659937560315,
+                  "log_loss": 0.24327903350058416
+                },
+                "competition": {
+                  "auprc": 0.40420317226343366,
+                  "brier": 0.06996322096241614,
+                  "log_loss": 0.2445530035759968
+                }
+              }
+            },
+            {
+              "track": "005_110_r1_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 904,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.40268451566273356,
+                  "brier": 0.07237634478267678,
+                  "log_loss": 0.2660390924665285
+                },
+                "original_static": {
+                  "auprc": 0.40219146657980126,
+                  "brier": 0.07204354010566305,
+                  "log_loss": 0.26037656789338526
+                },
+                "selected_static": {
+                  "auprc": 0.4018546108352133,
+                  "brier": 0.07198753710891824,
+                  "log_loss": 0.25906316920270545
+                },
+                "original_history": {
+                  "auprc": 0.3892789957375538,
+                  "brier": 0.07296537094820423,
+                  "log_loss": 0.2590612422953035
+                },
+                "selected_history": {
+                  "auprc": 0.3894100549832387,
+                  "brier": 0.07265011667531683,
+                  "log_loss": 0.2587372466813536
+                },
+                "competition": {
+                  "auprc": 0.3887066188056174,
+                  "brier": 0.07267896739122687,
+                  "log_loss": 0.2581054650161629
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "150": {
+      "traces": [
+        {
+          "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 614,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 644,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 692,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "candidates": 702,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            }
+          ]
+        },
+        {
+          "track": "004_150_r1_all_1000ns_filtered_skip10_protein.xtc",
+          "omitted": "non-monotone timestamps"
+        },
+        {
+          "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+          "origins": [
+            {
+              "origin_ns": 1,
+              "candidates": 631,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 31,
+              "candidates": 693,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 61,
+              "candidates": 654,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            },
+            {
+              "origin_ns": 91,
+              "candidates": 684,
+              "targets": [
+                100,
+                300,
+                500,
+                750,
+                900
+              ]
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "100": {
+          "candidates": 5314,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.38787208404207063,
+              "brier": 0.06453928715503744,
+              "log_loss": 0.22544364486583404
+            },
+            "original_static": {
+              "auprc": 0.38722215507090446,
+              "brier": 0.06413728448278092,
+              "log_loss": 0.22184898310757376
+            },
+            "selected_static": {
+              "auprc": 0.387646226433726,
+              "brier": 0.06410435007715336,
+              "log_loss": 0.22142541796088927
+            },
+            "original_history": {
+              "auprc": 0.3988319406680745,
+              "brier": 0.06321847399648349,
+              "log_loss": 0.217508212526319
+            },
+            "selected_history": {
+              "auprc": 0.39968654509543167,
+              "brier": 0.06301899232330115,
+              "log_loss": 0.21695096134740183
+            },
+            "competition": {
+              "auprc": 0.3983145540954702,
+              "brier": 0.06306757225411093,
+              "log_loss": 0.21770928664373865
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 614,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.34249988802292325,
+                  "brier": 0.06840169162064047,
+                  "log_loss": 0.25741566458575654
+                },
+                "original_static": {
+                  "auprc": 0.3385491755995017,
+                  "brier": 0.06858562347696064,
+                  "log_loss": 0.2542480915708448
+                },
+                "selected_static": {
+                  "auprc": 0.3415231440118102,
+                  "brier": 0.06834650092625343,
+                  "log_loss": 0.25266809390370076
+                },
+                "original_history": {
+                  "auprc": 0.3639206322691537,
+                  "brier": 0.06623207513381525,
+                  "log_loss": 0.23855330592086457
+                },
+                "selected_history": {
+                  "auprc": 0.38041456035920423,
+                  "brier": 0.06459446259076676,
+                  "log_loss": 0.23382285849481171
+                },
+                "competition": {
+                  "auprc": 0.38911317060406425,
+                  "brier": 0.06351126136066411,
+                  "log_loss": 0.23291786941215273
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 644,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.5167362312482803,
+                  "brier": 0.06670955282088968,
+                  "log_loss": 0.2295519161797191
+                },
+                "original_static": {
+                  "auprc": 0.5133873381158558,
+                  "brier": 0.06593264380395118,
+                  "log_loss": 0.22521003346339188
+                },
+                "selected_static": {
+                  "auprc": 0.5154083186154093,
+                  "brier": 0.06595884283129937,
+                  "log_loss": 0.2250418149030226
+                },
+                "original_history": {
+                  "auprc": 0.5629151180079873,
+                  "brier": 0.06175246512487699,
+                  "log_loss": 0.21379548459662986
+                },
+                "selected_history": {
+                  "auprc": 0.5724354512077815,
+                  "brier": 0.06140694572441525,
+                  "log_loss": 0.21311917078997014
+                },
+                "competition": {
+                  "auprc": 0.5585957233787047,
+                  "brier": 0.062360488113319824,
+                  "log_loss": 0.21642192499132948
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 692,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.400753024936405,
+                  "brier": 0.04761912385598547,
+                  "log_loss": 0.17028812945649785
+                },
+                "original_static": {
+                  "auprc": 0.39154356199596174,
+                  "brier": 0.04766592037763599,
+                  "log_loss": 0.1701668630953114
+                },
+                "selected_static": {
+                  "auprc": 0.3931243755591718,
+                  "brier": 0.04761354749686504,
+                  "log_loss": 0.16996728710488726
+                },
+                "original_history": {
+                  "auprc": 0.3961459054314913,
+                  "brier": 0.046682334415972034,
+                  "log_loss": 0.1652551254096097
+                },
+                "selected_history": {
+                  "auprc": 0.39834980542314347,
+                  "brier": 0.04669846633234785,
+                  "log_loss": 0.16547550986568937
+                },
+                "competition": {
+                  "auprc": 0.40265658081213085,
+                  "brier": 0.04675070794903461,
+                  "log_loss": 0.16588879451420083
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 702,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.35703617407909954,
+                  "brier": 0.054986785620351884,
+                  "log_loss": 0.18918469056310708
+                },
+                "original_static": {
+                  "auprc": 0.3577680289318826,
+                  "brier": 0.05470285772526848,
+                  "log_loss": 0.18800155855665848
+                },
+                "selected_static": {
+                  "auprc": 0.35611883385369364,
+                  "brier": 0.05473023335699238,
+                  "log_loss": 0.1880523797153472
+                },
+                "original_history": {
+                  "auprc": 0.40551786183968597,
+                  "brier": 0.05225852780513111,
+                  "log_loss": 0.18209511405352707
+                },
+                "selected_history": {
+                  "auprc": 0.3997506048729619,
+                  "brier": 0.052317640879631054,
+                  "log_loss": 0.18255900938908468
+                },
+                "competition": {
+                  "auprc": 0.4027681761799927,
+                  "brier": 0.05225593064757413,
+                  "log_loss": 0.1823462968511635
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 631,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.41336483824344195,
+                  "brier": 0.06807811211149184,
+                  "log_loss": 0.24825717840274023
+                },
+                "original_static": {
+                  "auprc": 0.4108143186949078,
+                  "brier": 0.06827999391414998,
+                  "log_loss": 0.2448291316323775
+                },
+                "selected_static": {
+                  "auprc": 0.4130143288761069,
+                  "brier": 0.06827550821465025,
+                  "log_loss": 0.2440014639178499
+                },
+                "original_history": {
+                  "auprc": 0.39929965904518516,
+                  "brier": 0.06737355234984779,
+                  "log_loss": 0.23865541504160623
+                },
+                "selected_history": {
+                  "auprc": 0.39119417203080004,
+                  "brier": 0.06806378800250454,
+                  "log_loss": 0.24010877486712934
+                },
+                "competition": {
+                  "auprc": 0.3781944582354131,
+                  "brier": 0.06866506898940908,
+                  "log_loss": 0.24047859572760877
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 693,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3937175910784396,
+                  "brier": 0.07316425789292591,
+                  "log_loss": 0.239380075997676
+                },
+                "original_static": {
+                  "auprc": 0.3929987596868891,
+                  "brier": 0.07190854672505856,
+                  "log_loss": 0.23263729106715383
+                },
+                "selected_static": {
+                  "auprc": 0.3934461878475397,
+                  "brier": 0.07188937763294113,
+                  "log_loss": 0.2325799404316345
+                },
+                "original_history": {
+                  "auprc": 0.3690544318571302,
+                  "brier": 0.07520090802896648,
+                  "log_loss": 0.24090179877763057
+                },
+                "selected_history": {
+                  "auprc": 0.3661091759463395,
+                  "brier": 0.07482056464414547,
+                  "log_loss": 0.24061409709965775
+                },
+                "competition": {
+                  "auprc": 0.3614888803565844,
+                  "brier": 0.07549049821284509,
+                  "log_loss": 0.2434898273353625
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 654,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4028001666299756,
+                  "brier": 0.077341468730385,
+                  "log_loss": 0.2692225345805783
+                },
+                "original_static": {
+                  "auprc": 0.40131850109261613,
+                  "brier": 0.07655652209993456,
+                  "log_loss": 0.26303089406353597
+                },
+                "selected_static": {
+                  "auprc": 0.4023440955305475,
+                  "brier": 0.07656953039757562,
+                  "log_loss": 0.26229622029918986
+                },
+                "original_history": {
+                  "auprc": 0.39587263092990976,
+                  "brier": 0.07732211050540129,
+                  "log_loss": 0.26303907217325767
+                },
+                "selected_history": {
+                  "auprc": 0.39797242038702235,
+                  "brier": 0.07733814912801244,
+                  "log_loss": 0.2624332122487833
+                },
+                "competition": {
+                  "auprc": 0.4099082866957946,
+                  "brier": 0.0767131229745715,
+                  "log_loss": 0.2629877026687465
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 684,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4183676108870788,
+                  "brier": 0.061706994217094975,
+                  "log_loss": 0.20886495398864646
+                },
+                "original_static": {
+                  "auprc": 0.4135547547025587,
+                  "brier": 0.06123077017366289,
+                  "log_loss": 0.20512034152466932
+                },
+                "selected_static": {
+                  "auprc": 0.4162152937129274,
+                  "brier": 0.06120089767600924,
+                  "log_loss": 0.20508018834215622
+                },
+                "original_history": {
+                  "auprc": 0.4512488876249107,
+                  "brier": 0.06041319611449561,
+                  "log_loss": 0.20457783034317364
+                },
+                "selected_history": {
+                  "auprc": 0.45541115003800436,
+                  "brier": 0.06031502700524716,
+                  "log_loss": 0.20396260677692682
+                },
+                "competition": {
+                  "auprc": 0.45232730640630286,
+                  "brier": 0.06014166769503247,
+                  "log_loss": 0.20357209024140038
+                }
+              }
+            }
+          ]
+        },
+        "300": {
+          "candidates": 5314,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.3065390623705024,
+              "brier": 0.06604292865526443,
+              "log_loss": 0.23745690401189604
+            },
+            "original_static": {
+              "auprc": 0.30552750763546166,
+              "brier": 0.06624869314258362,
+              "log_loss": 0.2347800672340946
+            },
+            "selected_static": {
+              "auprc": 0.30617862497608284,
+              "brier": 0.06607012865399373,
+              "log_loss": 0.23369552592970727
+            },
+            "original_history": {
+              "auprc": 0.3240456003461833,
+              "brier": 0.06565448150115456,
+              "log_loss": 0.23109908041223656
+            },
+            "selected_history": {
+              "auprc": 0.3252045834361661,
+              "brier": 0.06541710516435455,
+              "log_loss": 0.23036340242647735
+            },
+            "competition": {
+              "auprc": 0.32435585625757024,
+              "brier": 0.0656066780066859,
+              "log_loss": 0.2306994018398535
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 614,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2549250104835242,
+                  "brier": 0.06698280019949467,
+                  "log_loss": 0.22764721288075665
+                },
+                "original_static": {
+                  "auprc": 0.2543899195709537,
+                  "brier": 0.06740194255683368,
+                  "log_loss": 0.22572484160799922
+                },
+                "selected_static": {
+                  "auprc": 0.25540904961838773,
+                  "brier": 0.06715112240429354,
+                  "log_loss": 0.22490328413675556
+                },
+                "original_history": {
+                  "auprc": 0.27900482438786656,
+                  "brier": 0.06612902790596768,
+                  "log_loss": 0.22014810481188232
+                },
+                "selected_history": {
+                  "auprc": 0.2817345131135774,
+                  "brier": 0.0656040325640792,
+                  "log_loss": 0.21867895301544624
+                },
+                "competition": {
+                  "auprc": 0.2923803308720073,
+                  "brier": 0.06494665374165529,
+                  "log_loss": 0.216657358296282
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 644,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3780283138274248,
+                  "brier": 0.07300621311725361,
+                  "log_loss": 0.2517859858889468
+                },
+                "original_static": {
+                  "auprc": 0.3757833529249001,
+                  "brier": 0.07272623988363494,
+                  "log_loss": 0.24747192785138072
+                },
+                "selected_static": {
+                  "auprc": 0.37706834746519213,
+                  "brier": 0.07258490499542086,
+                  "log_loss": 0.24671111026906734
+                },
+                "original_history": {
+                  "auprc": 0.4010925498538696,
+                  "brier": 0.07271299105205237,
+                  "log_loss": 0.2471628251183839
+                },
+                "selected_history": {
+                  "auprc": 0.4014106931658088,
+                  "brier": 0.07245461577992135,
+                  "log_loss": 0.24680015690559975
+                },
+                "competition": {
+                  "auprc": 0.41125637277654375,
+                  "brier": 0.07242606685078995,
+                  "log_loss": 0.24659912309147386
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 692,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2823679876099783,
+                  "brier": 0.061538535340085895,
+                  "log_loss": 0.2161195860322937
+                },
+                "original_static": {
+                  "auprc": 0.2830804357500449,
+                  "brier": 0.061406230584622794,
+                  "log_loss": 0.21370410647753987
+                },
+                "selected_static": {
+                  "auprc": 0.284281853366668,
+                  "brier": 0.06127425802912404,
+                  "log_loss": 0.21286087611278906
+                },
+                "original_history": {
+                  "auprc": 0.28766652753697475,
+                  "brier": 0.06248582577392775,
+                  "log_loss": 0.2164301374782704
+                },
+                "selected_history": {
+                  "auprc": 0.28177545343599303,
+                  "brier": 0.06267498885291112,
+                  "log_loss": 0.21699380563746878
+                },
+                "competition": {
+                  "auprc": 0.2866331258580493,
+                  "brier": 0.0624313308125466,
+                  "log_loss": 0.21785736136912986
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 702,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.31177332519461465,
+                  "brier": 0.060404416185230896,
+                  "log_loss": 0.2228151280115078
+                },
+                "original_static": {
+                  "auprc": 0.31063787735661574,
+                  "brier": 0.060491603161095954,
+                  "log_loss": 0.22097847816633653
+                },
+                "selected_static": {
+                  "auprc": 0.31066621418647256,
+                  "brier": 0.06040583464341566,
+                  "log_loss": 0.22024261982654178
+                },
+                "original_history": {
+                  "auprc": 0.3857582986570594,
+                  "brier": 0.05739482159315835,
+                  "log_loss": 0.21248022927772128
+                },
+                "selected_history": {
+                  "auprc": 0.3890394584907618,
+                  "brier": 0.05710850238152416,
+                  "log_loss": 0.21168184653477148
+                },
+                "competition": {
+                  "auprc": 0.3943883499677011,
+                  "brier": 0.056660156386133906,
+                  "log_loss": 0.20924774809180144
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 631,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2927552709121597,
+                  "brier": 0.06418184880683848,
+                  "log_loss": 0.23223438821515935
+                },
+                "original_static": {
+                  "auprc": 0.29248918646891103,
+                  "brier": 0.0654268108500119,
+                  "log_loss": 0.2322476248220514
+                },
+                "selected_static": {
+                  "auprc": 0.29318002909093127,
+                  "brier": 0.06504907358012946,
+                  "log_loss": 0.23064543289585995
+                },
+                "original_history": {
+                  "auprc": 0.3148774911359662,
+                  "brier": 0.06294071092989609,
+                  "log_loss": 0.22403947604040256
+                },
+                "selected_history": {
+                  "auprc": 0.3113746812717514,
+                  "brier": 0.06316411220088669,
+                  "log_loss": 0.22501351658488092
+                },
+                "competition": {
+                  "auprc": 0.28469855061375415,
+                  "brier": 0.06502433718398495,
+                  "log_loss": 0.23042375924923522
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 693,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4234735665317976,
+                  "brier": 0.0726831223736017,
+                  "log_loss": 0.2633940621101577
+                },
+                "original_static": {
+                  "auprc": 0.42057818047700124,
+                  "brier": 0.07216273022343431,
+                  "log_loss": 0.25734838756732065
+                },
+                "selected_static": {
+                  "auprc": 0.422350162054623,
+                  "brier": 0.07202284381073377,
+                  "log_loss": 0.25605474687053614
+                },
+                "original_history": {
+                  "auprc": 0.39954731371375857,
+                  "brier": 0.07360834509733748,
+                  "log_loss": 0.25798633300827856
+                },
+                "selected_history": {
+                  "auprc": 0.4022557193015479,
+                  "brier": 0.07305757253856862,
+                  "log_loss": 0.2576288268345146
+                },
+                "competition": {
+                  "auprc": 0.3928799141690757,
+                  "brier": 0.0743749769175768,
+                  "log_loss": 0.2600759120433437
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 654,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.28694363470122314,
+                  "brier": 0.06358551557235635,
+                  "log_loss": 0.23660488442376915
+                },
+                "original_static": {
+                  "auprc": 0.2872088066504337,
+                  "brier": 0.06422735271489442,
+                  "log_loss": 0.235177256714838
+                },
+                "selected_static": {
+                  "auprc": 0.2870520931491377,
+                  "brier": 0.06407945467329246,
+                  "log_loss": 0.23410460984471917
+                },
+                "original_history": {
+                  "auprc": 0.3053261789285889,
+                  "brier": 0.0641250301052462,
+                  "log_loss": 0.22921619757801925
+                },
+                "selected_history": {
+                  "auprc": 0.3028386973610633,
+                  "brier": 0.06372037274429804,
+                  "log_loss": 0.2260292646747384
+                },
+                "competition": {
+                  "auprc": 0.3190296022276474,
+                  "brier": 0.06363350994404707,
+                  "log_loss": 0.22660653425477403
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 684,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3303445757132945,
+                  "brier": 0.06632607909409421,
+                  "log_loss": 0.248739579649523
+                },
+                "original_static": {
+                  "auprc": 0.3301450646464146,
+                  "brier": 0.06662144560576881,
+                  "log_loss": 0.24553736828184286
+                },
+                "selected_static": {
+                  "auprc": 0.33000095059676193,
+                  "brier": 0.06644554630405018,
+                  "log_loss": 0.2439879902805838
+                },
+                "original_history": {
+                  "auprc": 0.3426809473685385,
+                  "brier": 0.06617284750488885,
+                  "log_loss": 0.24082618438554243
+                },
+                "selected_history": {
+                  "auprc": 0.3447685066359336,
+                  "brier": 0.06588451898532627,
+                  "log_loss": 0.2395308881117178
+                },
+                "competition": {
+                  "auprc": 0.3397933765951974,
+                  "brier": 0.06571317617326547,
+                  "log_loss": 0.2377474888148332
+                }
+              }
+            }
+          ]
+        },
+        "500": {
+          "candidates": 5314,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.29330279538326237,
+              "brier": 0.0687489081630622,
+              "log_loss": 0.24983299827932726
+            },
+            "original_static": {
+              "auprc": 0.2923656747284524,
+              "brier": 0.0688832582822513,
+              "log_loss": 0.24658888624983002
+            },
+            "selected_static": {
+              "auprc": 0.29304177049084573,
+              "brier": 0.06868913630533167,
+              "log_loss": 0.2453016955221362
+            },
+            "original_history": {
+              "auprc": 0.2972587013321323,
+              "brier": 0.06914853556727671,
+              "log_loss": 0.2431905468549869
+            },
+            "selected_history": {
+              "auprc": 0.298258698923823,
+              "brier": 0.0688305554446163,
+              "log_loss": 0.24217124422215253
+            },
+            "competition": {
+              "auprc": 0.2928592733529805,
+              "brier": 0.06939274114796637,
+              "log_loss": 0.24336199838942657
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 614,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.26197486410106446,
+                  "brier": 0.06868145705080463,
+                  "log_loss": 0.2483344438228047
+                },
+                "original_static": {
+                  "auprc": 0.26057651966667705,
+                  "brier": 0.06918332560966874,
+                  "log_loss": 0.24658444979038893
+                },
+                "selected_static": {
+                  "auprc": 0.26097490620449243,
+                  "brier": 0.06884472023889779,
+                  "log_loss": 0.24476109316762262
+                },
+                "original_history": {
+                  "auprc": 0.2762538061045191,
+                  "brier": 0.06879845251185761,
+                  "log_loss": 0.2387656378152933
+                },
+                "selected_history": {
+                  "auprc": 0.2806449653268567,
+                  "brier": 0.06810358925572198,
+                  "log_loss": 0.2359904633185666
+                },
+                "competition": {
+                  "auprc": 0.2876958994357566,
+                  "brier": 0.06755307373295139,
+                  "log_loss": 0.2344916581754152
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 644,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.35002053134309746,
+                  "brier": 0.07817419499819946,
+                  "log_loss": 0.2882560687984629
+                },
+                "original_static": {
+                  "auprc": 0.3501993518076057,
+                  "brier": 0.07765989482599406,
+                  "log_loss": 0.28285341372186773
+                },
+                "selected_static": {
+                  "auprc": 0.3505207907068514,
+                  "brier": 0.07761583201774098,
+                  "log_loss": 0.28139299833417575
+                },
+                "original_history": {
+                  "auprc": 0.3757794560614773,
+                  "brier": 0.07612606214227527,
+                  "log_loss": 0.2768738756390631
+                },
+                "selected_history": {
+                  "auprc": 0.3707811005044429,
+                  "brier": 0.07599579885529352,
+                  "log_loss": 0.27767748440420387
+                },
+                "competition": {
+                  "auprc": 0.35424889158212775,
+                  "brier": 0.07755730060641552,
+                  "log_loss": 0.28153613423693546
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 692,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2930263509216341,
+                  "brier": 0.06019989421215699,
+                  "log_loss": 0.22113737438923092
+                },
+                "original_static": {
+                  "auprc": 0.2935914296202746,
+                  "brier": 0.06020029277579856,
+                  "log_loss": 0.2182752165627916
+                },
+                "selected_static": {
+                  "auprc": 0.2927143867174275,
+                  "brier": 0.060122865650293685,
+                  "log_loss": 0.21769986980246323
+                },
+                "original_history": {
+                  "auprc": 0.29591211852741317,
+                  "brier": 0.05988673998528182,
+                  "log_loss": 0.2162013152365399
+                },
+                "selected_history": {
+                  "auprc": 0.3014286204480391,
+                  "brier": 0.059849401313290446,
+                  "log_loss": 0.21712280809336423
+                },
+                "competition": {
+                  "auprc": 0.2939651262079459,
+                  "brier": 0.06022398802663426,
+                  "log_loss": 0.21754671383079766
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 702,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2925737716975406,
+                  "brier": 0.06709457831794957,
+                  "log_loss": 0.2586290832378795
+                },
+                "original_static": {
+                  "auprc": 0.2918332584321925,
+                  "brier": 0.06740867962309721,
+                  "log_loss": 0.25492670946175106
+                },
+                "selected_static": {
+                  "auprc": 0.29285962534399324,
+                  "brier": 0.06729603072224746,
+                  "log_loss": 0.25398549544980925
+                },
+                "original_history": {
+                  "auprc": 0.28006489442271715,
+                  "brier": 0.06825459444828227,
+                  "log_loss": 0.248027928439479
+                },
+                "selected_history": {
+                  "auprc": 0.28431590410820484,
+                  "brier": 0.06782668059395164,
+                  "log_loss": 0.2447467046887256
+                },
+                "competition": {
+                  "auprc": 0.28360187705981377,
+                  "brier": 0.06791937429007094,
+                  "log_loss": 0.2432353217171013
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 631,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.30387909883834774,
+                  "brier": 0.06799795142701862,
+                  "log_loss": 0.23561523575360604
+                },
+                "original_static": {
+                  "auprc": 0.29799204886593955,
+                  "brier": 0.06868185330309289,
+                  "log_loss": 0.23478672033830014
+                },
+                "selected_static": {
+                  "auprc": 0.3006867911864015,
+                  "brier": 0.06824577170700988,
+                  "log_loss": 0.23309224319254412
+                },
+                "original_history": {
+                  "auprc": 0.3268077555826191,
+                  "brier": 0.06798501420275864,
+                  "log_loss": 0.23169085692348523
+                },
+                "selected_history": {
+                  "auprc": 0.31795671818231863,
+                  "brier": 0.06814478705041471,
+                  "log_loss": 0.23354694581959262
+                },
+                "competition": {
+                  "auprc": 0.28985462974179005,
+                  "brier": 0.07045028117597738,
+                  "log_loss": 0.23938419511844208
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 693,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.21326299198933943,
+                  "brier": 0.06042985509928915,
+                  "log_loss": 0.22996393089270792
+                },
+                "original_static": {
+                  "auprc": 0.2117556447115834,
+                  "brier": 0.061398325217858825,
+                  "log_loss": 0.22900050111099302
+                },
+                "selected_static": {
+                  "auprc": 0.21302368490068896,
+                  "brier": 0.06116085167140161,
+                  "log_loss": 0.22737348480835345
+                },
+                "original_history": {
+                  "auprc": 0.2069720079260232,
+                  "brier": 0.06316068542130486,
+                  "log_loss": 0.22745310961337367
+                },
+                "selected_history": {
+                  "auprc": 0.20565898918675254,
+                  "brier": 0.062463947401506625,
+                  "log_loss": 0.22574949127848995
+                },
+                "competition": {
+                  "auprc": 0.2069717418145325,
+                  "brier": 0.06266137919255291,
+                  "log_loss": 0.22576956613385843
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 654,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.4494240975075412,
+                  "brier": 0.06698352933052125,
+                  "log_loss": 0.23744748973811877
+                },
+                "original_static": {
+                  "auprc": 0.4467362520485128,
+                  "brier": 0.06682522793551242,
+                  "log_loss": 0.2341555813596715
+                },
+                "selected_static": {
+                  "auprc": 0.4485230210527093,
+                  "brier": 0.06666873763044713,
+                  "log_loss": 0.23313779694550815
+                },
+                "original_history": {
+                  "auprc": 0.39380302734127115,
+                  "brier": 0.0685059033299073,
+                  "log_loss": 0.23347594212129172
+                },
+                "selected_history": {
+                  "auprc": 0.39577760227231534,
+                  "brier": 0.06816007436882425,
+                  "log_loss": 0.23112798465738657
+                },
+                "competition": {
+                  "auprc": 0.40849189225972776,
+                  "brier": 0.06749638042804551,
+                  "log_loss": 0.2297457120550487
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 684,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.32579705260961556,
+                  "brier": 0.08109145596498213,
+                  "log_loss": 0.28009464967060227
+                },
+                "original_static": {
+                  "auprc": 0.3268232832054679,
+                  "brier": 0.08038540459544857,
+                  "log_loss": 0.27313212427953704
+                },
+                "selected_static": {
+                  "auprc": 0.3258212004215967,
+                  "brier": 0.08020917122468739,
+                  "log_loss": 0.2718765066292177
+                },
+                "original_history": {
+                  "auprc": 0.34343589805873675,
+                  "brier": 0.08093534361612434,
+                  "log_loss": 0.2736309513464059
+                },
+                "selected_history": {
+                  "auprc": 0.34890821746523887,
+                  "brier": 0.08057747524247204,
+                  "log_loss": 0.27214057783103884
+                },
+                "competition": {
+                  "auprc": 0.3240856247350546,
+                  "brier": 0.08180269170942422,
+                  "log_loss": 0.2761426270793884
+                }
+              }
+            }
+          ]
+        },
+        "750": {
+          "candidates": 5314,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.30441332968389384,
+              "brier": 0.06700702326839562,
+              "log_loss": 0.24414793154200928
+            },
+            "original_static": {
+              "auprc": 0.30298341417354385,
+              "brier": 0.06733350330612929,
+              "log_loss": 0.2413245086351113
+            },
+            "selected_static": {
+              "auprc": 0.3037189884804302,
+              "brier": 0.06714607211068843,
+              "log_loss": 0.24010922836340767
+            },
+            "original_history": {
+              "auprc": 0.31243746664508154,
+              "brier": 0.06702834462939682,
+              "log_loss": 0.23678198198067918
+            },
+            "selected_history": {
+              "auprc": 0.3141889798283019,
+              "brier": 0.06674370029357922,
+              "log_loss": 0.23621500327649683
+            },
+            "competition": {
+              "auprc": 0.30589097589268566,
+              "brier": 0.06691761175505558,
+              "log_loss": 0.23599061447281375
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 614,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.24168634636017686,
+                  "brier": 0.0701073624937863,
+                  "log_loss": 0.25228281060222196
+                },
+                "original_static": {
+                  "auprc": 0.24100396396442844,
+                  "brier": 0.07086337814709869,
+                  "log_loss": 0.24998578760143894
+                },
+                "selected_static": {
+                  "auprc": 0.2416060919857638,
+                  "brier": 0.07058888737708216,
+                  "log_loss": 0.24854800783798406
+                },
+                "original_history": {
+                  "auprc": 0.2558364346892906,
+                  "brier": 0.0708191247268943,
+                  "log_loss": 0.24849438082989248
+                },
+                "selected_history": {
+                  "auprc": 0.25740844731196566,
+                  "brier": 0.0701288023559429,
+                  "log_loss": 0.2471897428081706
+                },
+                "competition": {
+                  "auprc": 0.2704359119396772,
+                  "brier": 0.06929982590112843,
+                  "log_loss": 0.2442180169749819
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 644,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3457620609658943,
+                  "brier": 0.07149523539306614,
+                  "log_loss": 0.267129077644739
+                },
+                "original_static": {
+                  "auprc": 0.3424424575511091,
+                  "brier": 0.0718116116834605,
+                  "log_loss": 0.2637808558207912
+                },
+                "selected_static": {
+                  "auprc": 0.34512160398236746,
+                  "brier": 0.07163078343389442,
+                  "log_loss": 0.2623193013954179
+                },
+                "original_history": {
+                  "auprc": 0.35883019585447684,
+                  "brier": 0.07109080644299046,
+                  "log_loss": 0.25599238706544697
+                },
+                "selected_history": {
+                  "auprc": 0.366552069852584,
+                  "brier": 0.07046749552868907,
+                  "log_loss": 0.25508714480562295
+                },
+                "competition": {
+                  "auprc": 0.35527723574196396,
+                  "brier": 0.07038285092855999,
+                  "log_loss": 0.2535167182385768
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 692,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3335535588521038,
+                  "brier": 0.06397183607843963,
+                  "log_loss": 0.22680739057470306
+                },
+                "original_static": {
+                  "auprc": 0.32621240933653667,
+                  "brier": 0.06372355055909626,
+                  "log_loss": 0.223745688829298
+                },
+                "selected_static": {
+                  "auprc": 0.3274112299954712,
+                  "brier": 0.0635179772967869,
+                  "log_loss": 0.22260377296798192
+                },
+                "original_history": {
+                  "auprc": 0.3657762360591895,
+                  "brier": 0.062192532097559323,
+                  "log_loss": 0.2179698072716953
+                },
+                "selected_history": {
+                  "auprc": 0.372458726472467,
+                  "brier": 0.06221448291231867,
+                  "log_loss": 0.21844497705557303
+                },
+                "competition": {
+                  "auprc": 0.3474939814064124,
+                  "brier": 0.0627772274441685,
+                  "log_loss": 0.22029006865695444
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 702,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3052603026433387,
+                  "brier": 0.06257888604833006,
+                  "log_loss": 0.2327366917465917
+                },
+                "original_static": {
+                  "auprc": 0.30544938309361563,
+                  "brier": 0.06273637669934451,
+                  "log_loss": 0.23043215824749735
+                },
+                "selected_static": {
+                  "auprc": 0.3060891366191215,
+                  "brier": 0.06266722825200641,
+                  "log_loss": 0.22961606256032707
+                },
+                "original_history": {
+                  "auprc": 0.3315987903791718,
+                  "brier": 0.06102726946318722,
+                  "log_loss": 0.22060703281015207
+                },
+                "selected_history": {
+                  "auprc": 0.33773486922731955,
+                  "brier": 0.06073560146494397,
+                  "log_loss": 0.218611749143561
+                },
+                "competition": {
+                  "auprc": 0.3293971474815611,
+                  "brier": 0.0607554100882082,
+                  "log_loss": 0.21885947341116982
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 631,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3436502172499017,
+                  "brier": 0.06182022392283934,
+                  "log_loss": 0.2106985126683121
+                },
+                "original_static": {
+                  "auprc": 0.3404953104961334,
+                  "brier": 0.06263491145595321,
+                  "log_loss": 0.2103732283386602
+                },
+                "selected_static": {
+                  "auprc": 0.34080888533415843,
+                  "brier": 0.06231425623900872,
+                  "log_loss": 0.20944299205692646
+                },
+                "original_history": {
+                  "auprc": 0.3546407116139509,
+                  "brier": 0.0617050593265597,
+                  "log_loss": 0.20594997597879827
+                },
+                "selected_history": {
+                  "auprc": 0.3440821326364441,
+                  "brier": 0.061961053852615466,
+                  "log_loss": 0.20814788777762933
+                },
+                "competition": {
+                  "auprc": 0.32011956261075103,
+                  "brier": 0.06356429396648063,
+                  "log_loss": 0.211720364441342
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 693,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.38688213214245154,
+                  "brier": 0.07478858337551235,
+                  "log_loss": 0.28430682962171294
+                },
+                "original_static": {
+                  "auprc": 0.3872330288781216,
+                  "brier": 0.07465864394121301,
+                  "log_loss": 0.27803201800411226
+                },
+                "selected_static": {
+                  "auprc": 0.3857701955709115,
+                  "brier": 0.07455278670294128,
+                  "log_loss": 0.27636059083729453
+                },
+                "original_history": {
+                  "auprc": 0.3776382779023361,
+                  "brier": 0.07485241597787828,
+                  "log_loss": 0.27131744148515397
+                },
+                "selected_history": {
+                  "auprc": 0.3816084657217635,
+                  "brier": 0.07421424462730954,
+                  "log_loss": 0.2695839897588314
+                },
+                "competition": {
+                  "auprc": 0.3811924697312789,
+                  "brier": 0.0742311044046963,
+                  "log_loss": 0.2683546236819521
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 654,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.36471682378606574,
+                  "brier": 0.06828981096519604,
+                  "log_loss": 0.2416728628980258
+                },
+                "original_static": {
+                  "auprc": 0.3626115110738749,
+                  "brier": 0.06848737145432714,
+                  "log_loss": 0.23853202356933997
+                },
+                "selected_static": {
+                  "auprc": 0.3630744882189082,
+                  "brier": 0.0683575205111259,
+                  "log_loss": 0.23772746852547508
+                },
+                "original_history": {
+                  "auprc": 0.3383467722647329,
+                  "brier": 0.07023851387274418,
+                  "log_loss": 0.24066567260513874
+                },
+                "selected_history": {
+                  "auprc": 0.3374743409112811,
+                  "brier": 0.07019410621049728,
+                  "log_loss": 0.23965680202505552
+                },
+                "competition": {
+                  "auprc": 0.33912807621410557,
+                  "brier": 0.0691475326196093,
+                  "log_loss": 0.23630709845922826
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 684,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.21722862664962647,
+                  "brier": 0.06328800433618006,
+                  "log_loss": 0.23700002611198606
+                },
+                "original_static": {
+                  "auprc": 0.21640496547567772,
+                  "brier": 0.06412865602539831,
+                  "log_loss": 0.2354024318985356
+                },
+                "selected_static": {
+                  "auprc": 0.2170407638632078,
+                  "brier": 0.06389531579930953,
+                  "log_loss": 0.23394132155987934
+                },
+                "original_history": {
+                  "auprc": 0.22041049182467276,
+                  "brier": 0.06476640537111653,
+                  "log_loss": 0.23355378626504866
+                },
+                "selected_history": {
+                  "auprc": 0.21907421749094422,
+                  "brier": 0.06449154271922362,
+                  "log_loss": 0.2334326921580252
+                },
+                "competition": {
+                  "auprc": 0.196102376792528,
+                  "brier": 0.0655814171246561,
+                  "log_loss": 0.23486735662073313
+                }
+              }
+            }
+          ]
+        },
+        "900": {
+          "candidates": 5314,
+          "trajectory_origin_groups": 8,
+          "metrics": {
+            "frozen_T3": {
+              "auprc": 0.2586460710041691,
+              "brier": 0.0696664203197081,
+              "log_loss": 0.25183920467428794
+            },
+            "original_static": {
+              "auprc": 0.2575221183762403,
+              "brier": 0.07014526775779602,
+              "log_loss": 0.2491267539609924
+            },
+            "selected_static": {
+              "auprc": 0.25813297304008775,
+              "brier": 0.06987335025553365,
+              "log_loss": 0.24760894934132247
+            },
+            "original_history": {
+              "auprc": 0.2648233977704155,
+              "brier": 0.07050511015933324,
+              "log_loss": 0.24626467188449458
+            },
+            "selected_history": {
+              "auprc": 0.265253740851156,
+              "brier": 0.07021000071019787,
+              "log_loss": 0.24559770208372841
+            },
+            "competition": {
+              "auprc": 0.260152889353247,
+              "brier": 0.07046288730899455,
+              "log_loss": 0.24653285881520787
+            }
+          },
+          "by_origin_track": [
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 614,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2329429029488594,
+                  "brier": 0.07673127018479367,
+                  "log_loss": 0.27525105014102613
+                },
+                "original_static": {
+                  "auprc": 0.23147886132306641,
+                  "brier": 0.07750434825322487,
+                  "log_loss": 0.27212942548741076
+                },
+                "selected_static": {
+                  "auprc": 0.23227066179070202,
+                  "brier": 0.07707338071422327,
+                  "log_loss": 0.2700855647643867
+                },
+                "original_history": {
+                  "auprc": 0.25820406222760683,
+                  "brier": 0.07606727870566367,
+                  "log_loss": 0.26363845350326887
+                },
+                "selected_history": {
+                  "auprc": 0.25811607946013326,
+                  "brier": 0.0753594090561068,
+                  "log_loss": 0.26235230237758855
+                },
+                "competition": {
+                  "auprc": 0.2610712101958103,
+                  "brier": 0.07545934312884515,
+                  "log_loss": 0.26345648968811314
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 644,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.22338974742386608,
+                  "brier": 0.07649582791010288,
+                  "log_loss": 0.2810460475661737
+                },
+                "original_static": {
+                  "auprc": 0.22108740929309742,
+                  "brier": 0.0773227693541594,
+                  "log_loss": 0.2782681568598336
+                },
+                "selected_static": {
+                  "auprc": 0.22243884838450664,
+                  "brier": 0.07693003313978328,
+                  "log_loss": 0.276201226511827
+                },
+                "original_history": {
+                  "auprc": 0.2425399660985376,
+                  "brier": 0.07780268940703532,
+                  "log_loss": 0.27585308275801673
+                },
+                "selected_history": {
+                  "auprc": 0.24290940187384535,
+                  "brier": 0.07704917983685507,
+                  "log_loss": 0.2752099038270581
+                },
+                "competition": {
+                  "auprc": 0.23634682734911408,
+                  "brier": 0.07763814528207004,
+                  "log_loss": 0.2753036027598962
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 692,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.30661913336875174,
+                  "brier": 0.05648318969357135,
+                  "log_loss": 0.2048113949053862
+                },
+                "original_static": {
+                  "auprc": 0.3117207081387851,
+                  "brier": 0.056734327103049,
+                  "log_loss": 0.20335232795269267
+                },
+                "selected_static": {
+                  "auprc": 0.3119424087891808,
+                  "brier": 0.0566375043153668,
+                  "log_loss": 0.2027137224062033
+                },
+                "original_history": {
+                  "auprc": 0.29936448960837103,
+                  "brier": 0.057166222471807034,
+                  "log_loss": 0.2036336269682286
+                },
+                "selected_history": {
+                  "auprc": 0.30594013776118734,
+                  "brier": 0.05724381153933468,
+                  "log_loss": 0.20494944467212817
+                },
+                "competition": {
+                  "auprc": 0.2797809593955661,
+                  "brier": 0.05754817060545948,
+                  "log_loss": 0.2064060477214554
+                }
+              }
+            },
+            {
+              "track": "001_150_r2_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 702,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2239224644269579,
+                  "brier": 0.05821365923807989,
+                  "log_loss": 0.2149782284066539
+                },
+                "original_static": {
+                  "auprc": 0.2229143354708278,
+                  "brier": 0.05882057762357698,
+                  "log_loss": 0.21468331401829147
+                },
+                "selected_static": {
+                  "auprc": 0.22346974744050657,
+                  "brier": 0.058606671533340406,
+                  "log_loss": 0.21372748880770157
+                },
+                "original_history": {
+                  "auprc": 0.2524421612122297,
+                  "brier": 0.057581755210146024,
+                  "log_loss": 0.2075598023521728
+                },
+                "selected_history": {
+                  "auprc": 0.25881746648307463,
+                  "brier": 0.05702526189274276,
+                  "log_loss": 0.20490012646979378
+                },
+                "competition": {
+                  "auprc": 0.25716409407167184,
+                  "brier": 0.057257411795417636,
+                  "log_loss": 0.20595051831258523
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 1,
+              "n": 631,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.3696421858087391,
+                  "brier": 0.08114736254436317,
+                  "log_loss": 0.26827307546922985
+                },
+                "original_static": {
+                  "auprc": 0.36799170959159827,
+                  "brier": 0.08074611390371442,
+                  "log_loss": 0.2632222651202405
+                },
+                "selected_static": {
+                  "auprc": 0.36728610548407936,
+                  "brier": 0.08049786775945145,
+                  "log_loss": 0.2618740743706509
+                },
+                "original_history": {
+                  "auprc": 0.36913566809790865,
+                  "brier": 0.08066188778231448,
+                  "log_loss": 0.26073136753878734
+                },
+                "selected_history": {
+                  "auprc": 0.35512998227294323,
+                  "brier": 0.08150894512072794,
+                  "log_loss": 0.2643365553638829
+                },
+                "competition": {
+                  "auprc": 0.3417189717296751,
+                  "brier": 0.08328321769491018,
+                  "log_loss": 0.27059254517651876
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 31,
+              "n": 693,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.2757689804826921,
+                  "brier": 0.06486214847642996,
+                  "log_loss": 0.24618561906599531
+                },
+                "original_static": {
+                  "auprc": 0.2762691578626695,
+                  "brier": 0.06563495014461361,
+                  "log_loss": 0.24366921690508772
+                },
+                "selected_static": {
+                  "auprc": 0.2748015518460039,
+                  "brier": 0.06543353558084043,
+                  "log_loss": 0.24200273350150792
+                },
+                "original_history": {
+                  "auprc": 0.2808474307319942,
+                  "brier": 0.06729542833470026,
+                  "log_loss": 0.24211026134943872
+                },
+                "selected_history": {
+                  "auprc": 0.27859885823223995,
+                  "brier": 0.06697866120223096,
+                  "log_loss": 0.24220704577448285
+                },
+                "competition": {
+                  "auprc": 0.280200755823082,
+                  "brier": 0.06702794440127528,
+                  "log_loss": 0.24208731978380693
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 61,
+              "n": 654,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.31858893429358004,
+                  "brier": 0.07654167534730619,
+                  "log_loss": 0.2805007850663614
+                },
+                "original_static": {
+                  "auprc": 0.3181665975579686,
+                  "brier": 0.0768820274328011,
+                  "log_loss": 0.27630293869732975
+                },
+                "selected_static": {
+                  "auprc": 0.318811935731342,
+                  "brier": 0.07663813956296857,
+                  "log_loss": 0.2745960413662238
+                },
+                "original_history": {
+                  "auprc": 0.269462112727833,
+                  "brier": 0.08014933891005575,
+                  "log_loss": 0.28001419654657944
+                },
+                "selected_history": {
+                  "auprc": 0.2740100243515763,
+                  "brier": 0.07969624549922409,
+                  "log_loss": 0.27732421399585055
+                },
+                "competition": {
+                  "auprc": 0.2799773435835006,
+                  "brier": 0.07867331546913162,
+                  "log_loss": 0.27466455247611055
+                }
+              }
+            },
+            {
+              "track": "007_150_r3_all_1000ns_filtered_skip10_protein.xtc",
+              "origin_ns": 91,
+              "n": 684,
+              "metrics": {
+                "frozen_T3": {
+                  "auprc": 0.225621771508839,
+                  "brier": 0.06968856450508541,
+                  "log_loss": 0.2518963078022558
+                },
+                "original_static": {
+                  "auprc": 0.22333568883678823,
+                  "brier": 0.07032098751724475,
+                  "log_loss": 0.24924236020973034
+                },
+                "selected_static": {
+                  "auprc": 0.22462083817624084,
+                  "brier": 0.06994884761227456,
+                  "log_loss": 0.2474225011912316
+                },
+                "original_history": {
+                  "auprc": 0.24947355831011112,
+                  "brier": 0.07006059283846709,
+                  "log_loss": 0.24425794000028653
+                },
+                "selected_history": {
+                  "auprc": 0.25347349380569095,
+                  "brier": 0.06957813190623428,
+                  "log_loss": 0.24138290576600416
+                },
+                "competition": {
+                  "auprc": 0.23570123114122268,
+                  "brier": 0.06964374214252592,
+                  "log_loss": 0.2419101346250295
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

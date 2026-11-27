@@ -1,0 +1,337 @@
+{
+  "fs": {
+    "residues": 21,
+    "same_sequence_or_subsequence": {
+      "t3_training": [],
+      "t3_validation": [],
+      "history_training": [],
+      "history_validation": []
+    },
+    "closest_global": {
+      "t3_training": [
+        {
+          "pdb": "1cpq_A",
+          "identity_over_shorter": 0.47619047619047616
+        },
+        {
+          "pdb": "3mwz_A",
+          "identity_over_shorter": 0.3333333333333333
+        },
+        {
+          "pdb": "2y39_A",
+          "identity_over_shorter": 0.3333333333333333
+        }
+      ],
+      "t3_validation": [
+        {
+          "pdb": "2i5u_A",
+          "identity_over_shorter": 0.38095238095238093
+        },
+        {
+          "pdb": "1rlk_A",
+          "identity_over_shorter": 0.3333333333333333
+        },
+        {
+          "pdb": "3ic3_B",
+          "identity_over_shorter": 0.23809523809523808
+        }
+      ],
+      "history_training": [
+        {
+          "pdb": "6ovk_R",
+          "identity_over_shorter": 0.42857142857142855
+        },
+        {
+          "pdb": "6ndw_B",
+          "identity_over_shorter": 0.3333333333333333
+        },
+        {
+          "pdb": "7rm7_A",
+          "identity_over_shorter": 0.2857142857142857
+        }
+      ],
+      "history_validation": [
+        {
+          "pdb": "6rwt_A",
+          "identity_over_shorter": 0.47619047619047616
+        },
+        {
+          "pdb": "6q10_A",
+          "identity_over_shorter": 0.38095238095238093
+        },
+        {
+          "pdb": "6pxz_B",
+          "identity_over_shorter": 0.3333333333333333
+        }
+      ]
+    }
+  },
+  "bpti": {
+    "residues": 57,
+    "same_sequence_or_subsequence": {
+      "t3_training": [],
+      "t3_validation": [],
+      "history_training": [],
+      "history_validation": []
+    },
+    "closest_global": {
+      "t3_training": [
+        {
+          "pdb": "2pyq_B",
+          "identity_over_shorter": 0.2631578947368421
+        },
+        {
+          "pdb": "3pes_A",
+          "identity_over_shorter": 0.24561403508771928
+        },
+        {
+          "pdb": "1cpq_A",
+          "identity_over_shorter": 0.22807017543859648
+        }
+      ],
+      "t3_validation": [
+        {
+          "pdb": "3p4h_A",
+          "identity_over_shorter": 0.21052631578947367
+        },
+        {
+          "pdb": "3v0r_A",
+          "identity_over_shorter": 0.19298245614035087
+        },
+        {
+          "pdb": "3ofg_B",
+          "identity_over_shorter": 0.19298245614035087
+        }
+      ],
+      "history_training": [
+        {
+          "pdb": "7rm7_A",
+          "identity_over_shorter": 0.22807017543859648
+        },
+        {
+          "pdb": "7la6_A",
+          "identity_over_shorter": 0.22807017543859648
+        },
+        {
+          "pdb": "6tly_A",
+          "identity_over_shorter": 0.21052631578947367
+        }
+      ],
+      "history_validation": [
+        {
+          "pdb": "7e2s_A",
+          "identity_over_shorter": 0.22807017543859648
+        },
+        {
+          "pdb": "6yhu_B",
+          "identity_over_shorter": 0.15789473684210525
+        },
+        {
+          "pdb": "6pxz_B",
+          "identity_over_shorter": 0.15789473684210525
+        }
+      ]
+    }
+  },
+  "flu_80": {
+    "residues": 205,
+    "same_sequence_or_subsequence": {
+      "t3_training": [],
+      "t3_validation": [],
+      "history_training": [],
+      "history_validation": []
+    },
+    "closest_global": {
+      "t3_training": [
+        {
+          "pdb": "3pkz_A",
+          "identity_over_shorter": 0.25
+        },
+        {
+          "pdb": "3fkc_A",
+          "identity_over_shorter": 0.25
+        },
+        {
+          "pdb": "1ikt_A",
+          "identity_over_shorter": 0.23333333333333334
+        }
+      ],
+      "t3_validation": [
+        {
+          "pdb": "1rlk_A",
+          "identity_over_shorter": 0.23076923076923078
+        },
+        {
+          "pdb": "4ykd_A",
+          "identity_over_shorter": 0.20833333333333334
+        },
+        {
+          "pdb": "3onj_A",
+          "identity_over_shorter": 0.20618556701030927
+        }
+      ],
+      "history_training": [
+        {
+          "pdb": "6ro6_A",
+          "identity_over_shorter": 0.27586206896551724
+        },
+        {
+          "pdb": "7a66_B",
+          "identity_over_shorter": 0.23255813953488372
+        },
+        {
+          "pdb": "6tly_A",
+          "identity_over_shorter": 0.2222222222222222
+        }
+      ],
+      "history_validation": [
+        {
+          "pdb": "7n0j_E",
+          "identity_over_shorter": 0.18811881188118812
+        },
+        {
+          "pdb": "6yhu_B",
+          "identity_over_shorter": 0.18803418803418803
+        },
+        {
+          "pdb": "6l4p_B",
+          "identity_over_shorter": 0.18620689655172415
+        }
+      ]
+    }
+  },
+  "flu_110": {
+    "residues": 175,
+    "same_sequence_or_subsequence": {
+      "t3_training": [],
+      "t3_validation": [],
+      "history_training": [],
+      "history_validation": []
+    },
+    "closest_global": {
+      "t3_training": [
+        {
+          "pdb": "1ok0_A",
+          "identity_over_shorter": 0.22972972972972974
+        },
+        {
+          "pdb": "1ikt_A",
+          "identity_over_shorter": 0.21666666666666667
+        },
+        {
+          "pdb": "4q0y_A",
+          "identity_over_shorter": 0.21641791044776118
+        }
+      ],
+      "t3_validation": [
+        {
+          "pdb": "1y0n_A",
+          "identity_over_shorter": 0.23076923076923078
+        },
+        {
+          "pdb": "2i5u_A",
+          "identity_over_shorter": 0.1927710843373494
+        },
+        {
+          "pdb": "3ofg_B",
+          "identity_over_shorter": 0.18947368421052632
+        }
+      ],
+      "history_training": [
+        {
+          "pdb": "6ro6_A",
+          "identity_over_shorter": 0.22413793103448276
+        },
+        {
+          "pdb": "6l34_A",
+          "identity_over_shorter": 0.22058823529411764
+        },
+        {
+          "pdb": "7jfl_C",
+          "identity_over_shorter": 0.2127659574468085
+        }
+      ],
+      "history_validation": [
+        {
+          "pdb": "7k7p_B",
+          "identity_over_shorter": 0.22033898305084745
+        },
+        {
+          "pdb": "7n0j_E",
+          "identity_over_shorter": 0.18811881188118812
+        },
+        {
+          "pdb": "7e2s_A",
+          "identity_over_shorter": 0.16
+        }
+      ]
+    }
+  },
+  "flu_150": {
+    "residues": 135,
+    "same_sequence_or_subsequence": {
+      "t3_training": [],
+      "t3_validation": [],
+      "history_training": [],
+      "history_validation": []
+    },
+    "closest_global": {
+      "t3_training": [
+        {
+          "pdb": "1ok0_A",
+          "identity_over_shorter": 0.22972972972972974
+        },
+        {
+          "pdb": "1t8k_A",
+          "identity_over_shorter": 0.2077922077922078
+        },
+        {
+          "pdb": "5by8_B",
+          "identity_over_shorter": 0.2
+        }
+      ],
+      "t3_validation": [
+        {
+          "pdb": "2i5u_A",
+          "identity_over_shorter": 0.1927710843373494
+        },
+        {
+          "pdb": "4ksn_C",
+          "identity_over_shorter": 0.16666666666666666
+        },
+        {
+          "pdb": "3ofg_B",
+          "identity_over_shorter": 0.15789473684210525
+        }
+      ],
+      "history_training": [
+        {
+          "pdb": "6ro6_A",
+          "identity_over_shorter": 0.25862068965517243
+        },
+        {
+          "pdb": "6xb3_H",
+          "identity_over_shorter": 0.2
+        },
+        {
+          "pdb": "7rm7_A",
+          "identity_over_shorter": 0.1925925925925926
+        }
+      ],
+      "history_validation": [
+        {
+          "pdb": "6rwt_A",
+          "identity_over_shorter": 0.2
+        },
+        {
+          "pdb": "7k7p_B",
+          "identity_over_shorter": 0.17796610169491525
+        },
+        {
+          "pdb": "6q10_A",
+          "identity_over_shorter": 0.16296296296296298
+        }
+      ]
+    }
+  }
+}

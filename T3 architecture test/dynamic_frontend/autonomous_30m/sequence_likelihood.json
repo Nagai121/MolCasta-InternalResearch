@@ -1,0 +1,77 @@
+{
+  "80": {
+    "candidate_paths": 8104,
+    "groups": 8,
+    "horizons_ns": [
+      100,
+      300,
+      500,
+      750,
+      900
+    ],
+    "path_log_loss": {
+      "independent": 1.1392687286940804,
+      "coherent": 1.0867076255899846
+    }
+  },
+  "110": {
+    "candidate_paths": 3739,
+    "groups": 4,
+    "horizons_ns": [
+      100,
+      300,
+      500,
+      750,
+      900
+    ],
+    "path_log_loss": {
+      "independent": 1.1078512390377184,
+      "coherent": 1.0751207244277354
+    }
+  },
+  "150": {
+    "candidate_paths": 5314,
+    "groups": 8,
+    "horizons_ns": [
+      100,
+      300,
+      500,
+      750,
+      900
+    ],
+    "path_log_loss": {
+      "independent": 1.1711042557211804,
+      "coherent": 1.1452096169585488
+    }
+  },
+  "fs": {
+    "candidate_paths": 1463,
+    "groups": 28,
+    "horizons_ns": [
+      100,
+      200,
+      300,
+      400,
+      490
+    ],
+    "path_log_loss": {
+      "independent": 1.9697717929269056,
+      "coherent": 1.9508427195079943
+    }
+  },
+  "bpti": {
+    "candidate_paths": 1365,
+    "groups": 5,
+    "horizons_ns": [
+      100,
+      200,
+      300,
+      400,
+      490
+    ],
+    "path_log_loss": {
+      "independent": 0.7720569010643487,
+      "coherent": 0.7369127588813433
+    }
+  }
+}

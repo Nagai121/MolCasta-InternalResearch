@@ -1,0 +1,17 @@
+{
+  "selected": "full_0.001",
+  "feature_names": [
+    "bias",
+    "log_gap",
+    "mean_propensity",
+    "propensity_difference",
+    "earlier_time"
+  ],
+  "weights": [
+    0.16286223680909082,
+    -0.09789005352823865,
+    -0.11021502066269259,
+    -0.014664631818736493,
+    0.1873203044838786
+  ]
+}
