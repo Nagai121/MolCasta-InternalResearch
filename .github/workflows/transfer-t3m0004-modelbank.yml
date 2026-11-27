@@ -1,0 +1,42 @@
+name: Export T3M0004 dependency blobs for ModelBank migration
+on:
+  push:
+    branches: [transfer/t3m0004-modelbank]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: cat9
+            ref: 386d5aee6378cc689411e11b2e2a21464c0ce8c7
+            path: T3 architecture test/target_30pct/static_catboost_augmented/cat9.cbm
+            sha: baffda3b3fb4209e6dd81fcf0c1e29bd9f045e88
+          - name: m01
+            ref: 3aa4d539f3ed86d614000fa11f2d2fcb6350a3c0
+            path: research/m01-system1-3stage-20261126/colab300/full_3stage_nall/checkpoint.pt
+            sha: 9853117b16c5da6ca8da25c9603af542db8fb47d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          sparse-checkout: |
+            ${{ matrix.path }}
+          sparse-checkout-cone-mode: false
+      - name: Verify and encode original binary
+        env:
+          SOURCE_FILE: ${{ matrix.path }}
+          BLOB_SHA: ${{ matrix.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, os, pathlib, base64
+          b=pathlib.Path(os.environ["SOURCE_FILE"]).read_bytes()
+          assert hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()==os.environ["BLOB_SHA"]
+          s=base64.b64encode(b).decode()
+          print("MODEL_BYTES:"+str(len(b)))
+          for i in range(0,len(s),3000):
+              print("MODEL_B64:"+s[i:i+3000])
+          print("MODEL_END")
+          PY
