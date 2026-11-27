@@ -58,7 +58,11 @@ def main():
         heavy_labels.append(d.reshape(len(ca),len(ca))[ij])
     md = np.stack([calc_bonds(ca.positions[ij[0]],ca.positions[ij[1]],box=ts.dimensions)
                    for ts in u.trajectory[chosen[0]:chosen[-1]+1]])
-    np.savez_compressed(args.out/"truth.npz", pairs=np.column_stack(ij), times_ns=horizons,
+    window_90 = np.searchsorted(times[chosen[0]:chosen[-1]+1], origin+90_000.0, side="right")
+    dense_90 = md[:window_90]
+    np.savez_compressed(args.out/"truth.npz",
+                        dynamic_90=(dense_90.min(0)<7.5)&(dense_90.max(0)>8.5),
+                        occupancy_90=(dense_90<8).mean(0), pairs=np.column_stack(ij), times_ns=horizons,
                         ca_distance=np.stack(ca_labels,axis=1), heavy_distance=np.stack(heavy_labels,axis=1),
                         dynamic=(md.min(0)<7.5)&(md.max(0)>8.5), occupancy=(md<8).mean(0))
     (args.out/"source.json").write_text(json.dumps({"sequence":sequence,"topology":args.topology.name,

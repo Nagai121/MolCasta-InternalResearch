@@ -1,0 +1,213 @@
+{
+  "molcasta_counts": {
+    "train": 225,
+    "val": 28
+  },
+  "alignment": "Global Needleman-Wunsch with affine gaps. No exclusion implied by this diagnostic alone.",
+  "molcasta": {
+    "1mix_A": {
+      "nearest": [
+        {
+          "id": "1b2s_E",
+          "split": "train",
+          "identity_per_shorter_length": 0.4157303370786517,
+          "identity_per_alignment_column": 0.1796116504854369,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2e6x_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.4117647058823529,
+          "identity_per_alignment_column": 0.1320754716981132,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1mk0_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.40625,
+          "identity_per_alignment_column": 0.18660287081339713,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "5jx1_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3918918918918919,
+          "identity_per_alignment_column": 0.1407766990291262,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "3fp5_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3904761904761905,
+          "identity_per_alignment_column": 0.19248826291079812,
+          "exact_or_subsequence": false
+        }
+      ],
+      "exact_or_subsequence_matches": []
+    },
+    "5wfy_A": {
+      "nearest": [
+        {
+          "id": "3ipf_A",
+          "split": "val",
+          "identity_per_shorter_length": 0.44285714285714284,
+          "identity_per_alignment_column": 0.22794117647058823,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2dlb_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.4177215189873418,
+          "identity_per_alignment_column": 0.23404255319148937,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "3wx4_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.37373737373737376,
+          "identity_per_alignment_column": 0.2569444444444444,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "4ykd_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3684210526315789,
+          "identity_per_alignment_column": 0.23178807947019867,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "5v03_B",
+          "split": "val",
+          "identity_per_shorter_length": 0.3564356435643564,
+          "identity_per_alignment_column": 0.24489795918367346,
+          "exact_or_subsequence": false
+        }
+      ],
+      "exact_or_subsequence_matches": []
+    },
+    "6bk4_A": {
+      "nearest": [
+        {
+          "id": "4h4n_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3787878787878788,
+          "identity_per_alignment_column": 0.1968503937007874,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2oxl_B",
+          "split": "train",
+          "identity_per_shorter_length": 0.3492063492063492,
+          "identity_per_alignment_column": 0.16417910447761194,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1yu5_X",
+          "split": "train",
+          "identity_per_shorter_length": 0.3484848484848485,
+          "identity_per_alignment_column": 0.184,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2p9x_D",
+          "split": "train",
+          "identity_per_shorter_length": 0.3469387755102041,
+          "identity_per_alignment_column": 0.2361111111111111,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1t8k_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.34210526315789475,
+          "identity_per_alignment_column": 0.203125,
+          "exact_or_subsequence": false
+        }
+      ],
+      "exact_or_subsequence_matches": []
+    },
+    "6crk_G": {
+      "nearest": [
+        {
+          "id": "3fyb_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.39436619718309857,
+          "identity_per_alignment_column": 0.26666666666666666,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "3hvv_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.39436619718309857,
+          "identity_per_alignment_column": 0.16470588235294117,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "4zi3_D",
+          "split": "train",
+          "identity_per_shorter_length": 0.38028169014084506,
+          "identity_per_alignment_column": 0.19424460431654678,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1b2s_E",
+          "split": "train",
+          "identity_per_shorter_length": 0.36619718309859156,
+          "identity_per_alignment_column": 0.26262626262626265,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1sei_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.36619718309859156,
+          "identity_per_alignment_column": 0.1897810218978102,
+          "exact_or_subsequence": false
+        }
+      ],
+      "exact_or_subsequence_matches": []
+    },
+    "6fc0_B": {
+      "nearest": [
+        {
+          "id": "1m5q_I",
+          "split": "train",
+          "identity_per_shorter_length": 0.345679012345679,
+          "identity_per_alignment_column": 0.1891891891891892,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1yoz_B",
+          "split": "train",
+          "identity_per_shorter_length": 0.345679012345679,
+          "identity_per_alignment_column": 0.2222222222222222,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "3cyi_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.345679012345679,
+          "identity_per_alignment_column": 0.22950819672131148,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1c52_A",
+          "split": "val",
+          "identity_per_shorter_length": 0.345679012345679,
+          "identity_per_alignment_column": 0.2014388489208633,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2qev_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3333333333333333,
+          "identity_per_alignment_column": 0.18120805369127516,
+          "exact_or_subsequence": false
+        }
+      ],
+      "exact_or_subsequence_matches": []
+    }
+  },
+  "esmdynamic": {
+    "status": "unverified: official supervised split archives unavailable"
+  },
+  "foundation_pretraining": "not certified: complete source inventories not audited"
+}

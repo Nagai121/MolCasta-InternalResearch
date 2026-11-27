@@ -4,6 +4,10 @@ import io
 import json
 from pathlib import Path
 import tarfile
+import re
+import shutil
+import subprocess
+import tempfile
 import zipfile
 
 from Bio.Align import PairwiseAligner
@@ -18,34 +22,51 @@ def load_reference(where, name):
         splits = {split:set(z.read(f"{prefix}{split}.csv").decode().split())
                   for split in ("train", "val", "test")}
         wanted = splits["train"] | splits["val"]
-        with z.open(archive_name) as f, tarfile.open(fileobj=f, mode="r|*") as t:
+        if name == "rcsb":
+            with tempfile.TemporaryDirectory() as tmp:
+                tar_path = Path(tmp)/"rcsb.tar.gz"
+                with z.open(archive_name) as source, tar_path.open("wb") as target:
+                    shutil.copyfileobj(source,target,8*1024*1024)
+                bundle=subprocess.check_output(
+                    ["tar","-xOf",str(tar_path),"--include","*/consensus.fasta"])
+            for fasta in bundle.split(b">"):
+                header, _, seq=fasta.partition(b"\n")
+                match=re.match(rb"RCSB_SEQ_ALIGNMENT_(\d+)_",header)
+                if match:
+                    ident=match[1].decode().zfill(8)
+                    if ident in wanted:
+                        references[ident]=b"".join(seq.split()).decode()
+            if len(references) != len(wanted):
+                raise ValueError(f"RCSB split coverage {len(references)}/{len(wanted)}")
+            return splits,wanted,references
+        with z.open(archive_name) as f, tarfile.open(fileobj=f, mode="r|*", bufsize=1024*1024) as t:
             for entry in t:
                 path = Path(entry.name)
                 member_id = path.parent.name if name=="rcsb" else path.stem
                 if not entry.isfile() or member_id not in wanted:
                     continue
-                if name=="rcsb" and path.name=="consensus.fasta":
-                    lines = t.extractfile(entry).read().decode().splitlines()
-                    references[member_id]="".join(line.strip() for line in lines if not line.startswith(">"))
-                elif name=="mdcath" and path.suffix==".npz":
+                if path.suffix==".npz":
                     with np.load(io.BytesIO(t.extractfile(entry).read()), allow_pickle=False) as data:
                         references[member_id]=str(data["seq"].item())
     return splits, wanted, references
 
 
-def audit(seq, references, aln, query_id):
+def audit(seq, references, aln, query_id, exact_only):
     hits, suspects = [], []
     target_pdb = query_id[:4].lower() if "_" in query_id else None
     pdb_hits=[]
     for ident, ref in references.items():
         if target_pdb is not None and ident[:4].lower() == target_pdb:
             pdb_hits.append(ident)
+        is_contained=seq in ref or ref in seq
+        if exact_only and not is_contained:
+            continue
         a=aln.align(seq,ref)[0]
         ident_count=a.counts().identities
         fraction=ident_count/a.length
         aligned_coverage=min(1.,min(len(seq),len(ref))/max(len(seq),len(ref)))
         record={"id":ident,"identity_in_global_alignment":fraction,"length_ratio":aligned_coverage}
-        if seq in ref or ref in seq:
+        if is_contained:
             hits.append(record)
         if fraction>=.20:
             suspects.append(record)
@@ -59,6 +80,8 @@ def main():
     ap.add_argument("archives",type=Path)
     ap.add_argument("cases",type=Path,nargs="+")
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--datasets",choices=("rcsb","mdcath"),nargs="+",default=("rcsb","mdcath"))
+    ap.add_argument("--exact-only",action="store_true")
     args=ap.parse_args()
     aligner=PairwiseAligner(mode="global",match_score=2,mismatch_score=-1,
                            open_gap_score=-4,extend_gap_score=-.5)
@@ -66,13 +89,13 @@ def main():
     for folder in args.cases:
         for f in folder.glob("*/source.json"):
             cases[f.parent.name]=json.loads(f.read_text())["sequence"]
-    result={"scope":"Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.","datasets":{}}
-    for name in ("rcsb","mdcath"):
+    result={"exact_only":args.exact_only,"scope":"Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.","datasets":{}}
+    for name in args.datasets:
         splits,wanted,references=load_reference(args.archives, name)
         print(name,"sequences",len(references),"expected",len(wanted),flush=True)
         findings={}
         for query,seq in cases.items():
-            findings[query]=audit(seq,references,aligner,query)
+            findings[query]=audit(seq,references,aligner,query,args.exact_only)
             print(name,query,findings[query]["matches_ge_20_percent"],len(findings[query]["contains_or_contained"]),flush=True)
         result["datasets"][name]={"published_split_counts":{k:len(v) for k,v in splits.items()},
             "sequence_representatives_found":len(references),"expected_train_val":len(wanted),

@@ -1,0 +1,53 @@
+{
+  "molcasta_counts": {
+    "train": 225,
+    "val": 28
+  },
+  "alignment": "Global Needleman-Wunsch with affine gaps. No exclusion implied by this diagnostic alone.",
+  "molcasta": {
+    "fluc_d4_80_r2": {
+      "nearest": [
+        {
+          "id": "2oxl_B",
+          "split": "train",
+          "identity_per_shorter_length": 0.42857142857142855,
+          "identity_per_alignment_column": 0.13170731707317074,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2e6x_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.4117647058823529,
+          "identity_per_alignment_column": 0.1339712918660287,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "4h4n_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3939393939393939,
+          "identity_per_alignment_column": 0.12682926829268293,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "5jx1_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3918918918918919,
+          "identity_per_alignment_column": 0.13942307692307693,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2nqw_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.391304347826087,
+          "identity_per_alignment_column": 0.17061611374407584,
+          "exact_or_subsequence": false
+        }
+      ],
+      "exact_or_subsequence_matches": []
+    }
+  },
+  "esmdynamic": {
+    "status": "unverified: official supervised split archives unavailable"
+  },
+  "foundation_pretraining": "not certified: complete source inventories not audited"
+}

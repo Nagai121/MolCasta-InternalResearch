@@ -49,6 +49,18 @@ def candidates(esm, pairs, times, is_form):
             pi_kin=np.divide(k_on if is_form else k_off,total,out=np.zeros_like(total),where=total>0)
         result[f"kinetic_ctmc_tail{int(tail)}"]=pi_kin[:,None]*decay
         result[f"occupancy_ctmc_tail{int(tail)}"]=(pi if is_form else 1-pi)[:,None]*decay
+        if tail == 600:
+            # Integrate over independent categorical dwell-head posteriors.
+            # This contrasts averaging transition rates before applying the
+            # nonlinear Markov propagator with averaging probabilities after it.
+            class_rates=np.r_[0.,1/durations,1.]
+            off=class_rates[:,None]
+            on=class_rates[None,:]
+            summed=off+on
+            weight=rates[0,:,:,None]*rates[1,:,None,:]
+            decay_by_class=-np.expm1(-summed[None,:,:,None]*times)
+            mean_decay=(weight[...,None]*decay_by_class).sum((1,2))
+            result["occupancy_mixture_ctmc_tail600"]=(pi if is_form else 1-pi)[:,None]*mean_decay
     return result
 
 

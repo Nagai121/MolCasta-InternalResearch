@@ -1,0 +1,466 @@
+{
+  "exact_only": false,
+  "scope": "Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.",
+  "datasets": {
+    "mdcath": {
+      "published_split_counts": {
+        "train": 4858,
+        "val": 270,
+        "test": 270
+      },
+      "sequence_representatives_found": 5128,
+      "expected_train_val": 5128,
+      "cases": {
+        "bpti1": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 120,
+          "best_ge_20_percent": [
+            {
+              "id": "4bqdB00",
+              "identity_in_global_alignment": 0.3384615384615385,
+              "length_ratio": 0.8923076923076924
+            },
+            {
+              "id": "1hcnA00",
+              "identity_in_global_alignment": 0.25287356321839083,
+              "length_ratio": 0.6823529411764706
+            },
+            {
+              "id": "1tocR02",
+              "identity_in_global_alignment": 0.2459016393442623,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "2ztdA02",
+              "identity_in_global_alignment": 0.24324324324324326,
+              "length_ratio": 0.8529411764705882
+            },
+            {
+              "id": "2eyqA05",
+              "identity_in_global_alignment": 0.24242424242424243,
+              "length_ratio": 0.9830508474576272
+            },
+            {
+              "id": "3girA02",
+              "identity_in_global_alignment": 0.2413793103448276,
+              "length_ratio": 0.6744186046511628
+            },
+            {
+              "id": "3fxdB00",
+              "identity_in_global_alignment": 0.23943661971830985,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "3swxA02",
+              "identity_in_global_alignment": 0.23943661971830985,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "5fhiA01",
+              "identity_in_global_alignment": 0.2375,
+              "length_ratio": 0.7631578947368421
+            },
+            {
+              "id": "2m7fA00",
+              "identity_in_global_alignment": 0.2361111111111111,
+              "length_ratio": 0.8169014084507042
+            }
+          ]
+        },
+        "fs1": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 7,
+          "best_ge_20_percent": [
+            {
+              "id": "3js8A04",
+              "identity_in_global_alignment": 0.24,
+              "length_ratio": 0.42
+            },
+            {
+              "id": "1dd3A01",
+              "identity_in_global_alignment": 0.22807017543859648,
+              "length_ratio": 0.3684210526315789
+            },
+            {
+              "id": "2f93B00",
+              "identity_in_global_alignment": 0.21568627450980393,
+              "length_ratio": 0.4117647058823529
+            },
+            {
+              "id": "2cmpA00",
+              "identity_in_global_alignment": 0.21428571428571427,
+              "length_ratio": 0.375
+            },
+            {
+              "id": "2lrdA00",
+              "identity_in_global_alignment": 0.21311475409836064,
+              "length_ratio": 0.3442622950819672
+            },
+            {
+              "id": "1rquA01",
+              "identity_in_global_alignment": 0.21153846153846154,
+              "length_ratio": 0.40384615384615385
+            },
+            {
+              "id": "3lnnB03",
+              "identity_in_global_alignment": 0.208955223880597,
+              "length_ratio": 0.31343283582089554
+            }
+          ]
+        },
+        "1mix_A": {
+          "contains_or_contained": [
+            {
+              "id": "1mixA01",
+              "identity_in_global_alignment": 0.47572815533980584,
+              "length_ratio": 0.47572815533980584
+            }
+          ],
+          "same_pdb_prefix": [
+            "1mixA01"
+          ],
+          "matches_ge_20_percent": 172,
+          "best_ge_20_percent": [
+            {
+              "id": "1mixA01",
+              "identity_in_global_alignment": 0.47572815533980584,
+              "length_ratio": 0.47572815533980584
+            },
+            {
+              "id": "1w4sA00",
+              "identity_in_global_alignment": 0.23076923076923078,
+              "length_ratio": 0.7087378640776699
+            },
+            {
+              "id": "3ar4A04",
+              "identity_in_global_alignment": 0.22556390977443608,
+              "length_ratio": 0.8442622950819673
+            },
+            {
+              "id": "3fcsB03",
+              "identity_in_global_alignment": 0.22433460076045628,
+              "length_ratio": 0.8442622950819673
+            },
+            {
+              "id": "4jzsA00",
+              "identity_in_global_alignment": 0.2237442922374429,
+              "length_ratio": 0.7669902912621359
+            },
+            {
+              "id": "1txlA00",
+              "identity_in_global_alignment": 0.2222222222222222,
+              "length_ratio": 0.912621359223301
+            },
+            {
+              "id": "1kfdA01",
+              "identity_in_global_alignment": 0.22093023255813954,
+              "length_ratio": 0.9406392694063926
+            },
+            {
+              "id": "1a9nC00",
+              "identity_in_global_alignment": 0.22033898305084745,
+              "length_ratio": 0.8446601941747572
+            },
+            {
+              "id": "2jokA01",
+              "identity_in_global_alignment": 0.22018348623853212,
+              "length_ratio": 0.8495145631067961
+            },
+            {
+              "id": "4ph8A00",
+              "identity_in_global_alignment": 0.22009569377990432,
+              "length_ratio": 0.7281553398058253
+            }
+          ]
+        },
+        "5wfy_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 440,
+          "best_ge_20_percent": [
+            {
+              "id": "2mq8A00",
+              "identity_in_global_alignment": 0.28368794326241137,
+              "length_ratio": 0.8235294117647058
+            },
+            {
+              "id": "2lioA00",
+              "identity_in_global_alignment": 0.2802547770700637,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "1u6tA00",
+              "identity_in_global_alignment": 0.25806451612903225,
+              "length_ratio": 0.8897058823529411
+            },
+            {
+              "id": "2mutA00",
+              "identity_in_global_alignment": 0.25735294117647056,
+              "length_ratio": 0.7058823529411765
+            },
+            {
+              "id": "2l9fA00",
+              "identity_in_global_alignment": 0.2517482517482518,
+              "length_ratio": 0.75
+            },
+            {
+              "id": "2ln3A00",
+              "identity_in_global_alignment": 0.2465753424657534,
+              "length_ratio": 0.6102941176470589
+            },
+            {
+              "id": "2kd1A00",
+              "identity_in_global_alignment": 0.24324324324324326,
+              "length_ratio": 0.8676470588235294
+            },
+            {
+              "id": "3wx4A00",
+              "identity_in_global_alignment": 0.24305555555555555,
+              "length_ratio": 0.7205882352941176
+            },
+            {
+              "id": "1v74B00",
+              "identity_in_global_alignment": 0.24285714285714285,
+              "length_ratio": 0.6397058823529411
+            },
+            {
+              "id": "2kl5A00",
+              "identity_in_global_alignment": 0.2413793103448276,
+              "length_ratio": 0.8088235294117647
+            }
+          ]
+        },
+        "6bk4_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 579,
+          "best_ge_20_percent": [
+            {
+              "id": "2vkjA00",
+              "identity_in_global_alignment": 0.2676056338028169,
+              "length_ratio": 0.8548387096774194
+            },
+            {
+              "id": "4tknA01",
+              "identity_in_global_alignment": 0.26356589147286824,
+              "length_ratio": 0.7741935483870968
+            },
+            {
+              "id": "2j3lA03",
+              "identity_in_global_alignment": 0.2606060606060606,
+              "length_ratio": 0.8435374149659864
+            },
+            {
+              "id": "1zo0A00",
+              "identity_in_global_alignment": 0.2589928057553957,
+              "length_ratio": 0.9841269841269841
+            },
+            {
+              "id": "1wp9B03",
+              "identity_in_global_alignment": 0.2578616352201258,
+              "length_ratio": 0.9538461538461539
+            },
+            {
+              "id": "3lmoA00",
+              "identity_in_global_alignment": 0.2578125,
+              "length_ratio": 0.7580645161290323
+            },
+            {
+              "id": "2v1xA03",
+              "identity_in_global_alignment": 0.25547445255474455,
+              "length_ratio": 0.8870967741935484
+            },
+            {
+              "id": "4jehA04",
+              "identity_in_global_alignment": 0.2553191489361702,
+              "length_ratio": 0.967741935483871
+            },
+            {
+              "id": "1hufA00",
+              "identity_in_global_alignment": 0.25,
+              "length_ratio": 0.9919354838709677
+            },
+            {
+              "id": "2wdqC00",
+              "identity_in_global_alignment": 0.24817518248175183,
+              "length_ratio": 0.9758064516129032
+            }
+          ]
+        },
+        "6crk_G": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 439,
+          "best_ge_20_percent": [
+            {
+              "id": "1gotG00",
+              "identity_in_global_alignment": 0.2972972972972973,
+              "length_ratio": 0.8169014084507042
+            },
+            {
+              "id": "4g08A01",
+              "identity_in_global_alignment": 0.2682926829268293,
+              "length_ratio": 0.9859154929577465
+            },
+            {
+              "id": "3o4xE01",
+              "identity_in_global_alignment": 0.2631578947368421,
+              "length_ratio": 0.8732394366197183
+            },
+            {
+              "id": "1iufA02",
+              "identity_in_global_alignment": 0.2597402597402597,
+              "length_ratio": 0.9014084507042254
+            },
+            {
+              "id": "3pyoY00",
+              "identity_in_global_alignment": 0.2597402597402597,
+              "length_ratio": 0.8732394366197183
+            },
+            {
+              "id": "1d1lA00",
+              "identity_in_global_alignment": 0.25925925925925924,
+              "length_ratio": 0.8591549295774648
+            },
+            {
+              "id": "3rrkA03",
+              "identity_in_global_alignment": 0.25882352941176473,
+              "length_ratio": 0.9594594594594594
+            },
+            {
+              "id": "1balA00",
+              "identity_in_global_alignment": 0.2564102564102564,
+              "length_ratio": 0.7183098591549296
+            },
+            {
+              "id": "1grjA01",
+              "identity_in_global_alignment": 0.2558139534883721,
+              "length_ratio": 0.9594594594594594
+            },
+            {
+              "id": "2riqA01",
+              "identity_in_global_alignment": 0.2558139534883721,
+              "length_ratio": 0.9295774647887324
+            }
+          ]
+        },
+        "6fc0_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 406,
+          "best_ge_20_percent": [
+            {
+              "id": "1ccwB02",
+              "identity_in_global_alignment": 0.2619047619047619,
+              "length_ratio": 0.8148148148148148
+            },
+            {
+              "id": "4g08A01",
+              "identity_in_global_alignment": 0.25842696629213485,
+              "length_ratio": 0.8641975308641975
+            },
+            {
+              "id": "4ykdA00",
+              "identity_in_global_alignment": 0.25510204081632654,
+              "length_ratio": 0.9642857142857143
+            },
+            {
+              "id": "3ztdF01",
+              "identity_in_global_alignment": 0.2549019607843137,
+              "length_ratio": 0.9
+            },
+            {
+              "id": "1ccdA00",
+              "identity_in_global_alignment": 0.25287356321839083,
+              "length_ratio": 0.9506172839506173
+            },
+            {
+              "id": "1pv4B01",
+              "identity_in_global_alignment": 0.25274725274725274,
+              "length_ratio": 0.9382716049382716
+            },
+            {
+              "id": "2ld7A00",
+              "identity_in_global_alignment": 0.2523364485981308,
+              "length_ratio": 0.8617021276595744
+            },
+            {
+              "id": "3e58A02",
+              "identity_in_global_alignment": 0.25,
+              "length_ratio": 0.8148148148148148
+            },
+            {
+              "id": "2va0A00",
+              "identity_in_global_alignment": 0.24778761061946902,
+              "length_ratio": 0.8181818181818182
+            },
+            {
+              "id": "2b97A00",
+              "identity_in_global_alignment": 0.24731182795698925,
+              "length_ratio": 0.8641975308641975
+            }
+          ]
+        },
+        "fluc_d4_80_r2": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 176,
+          "best_ge_20_percent": [
+            {
+              "id": "1fpzC00",
+              "identity_in_global_alignment": 0.24017467248908297,
+              "length_ratio": 0.8682926829268293
+            },
+            {
+              "id": "2akcA00",
+              "identity_in_global_alignment": 0.23236514522821577,
+              "length_ratio": 0.9403669724770642
+            },
+            {
+              "id": "3tdvA02",
+              "identity_in_global_alignment": 0.23107569721115537,
+              "length_ratio": 0.9951456310679612
+            },
+            {
+              "id": "4c91A04",
+              "identity_in_global_alignment": 0.22943722943722944,
+              "length_ratio": 0.9219512195121952
+            },
+            {
+              "id": "4krdB00",
+              "identity_in_global_alignment": 0.2290748898678414,
+              "length_ratio": 0.926829268292683
+            },
+            {
+              "id": "3abgB03",
+              "identity_in_global_alignment": 0.22821576763485477,
+              "length_ratio": 0.9073170731707317
+            },
+            {
+              "id": "4fr2A01",
+              "identity_in_global_alignment": 0.22685185185185186,
+              "length_ratio": 0.8975609756097561
+            },
+            {
+              "id": "3r8jA00",
+              "identity_in_global_alignment": 0.22624434389140272,
+              "length_ratio": 0.8780487804878049
+            },
+            {
+              "id": "4az3B00",
+              "identity_in_global_alignment": 0.22321428571428573,
+              "length_ratio": 0.7560975609756098
+            },
+            {
+              "id": "2io2C00",
+              "identity_in_global_alignment": 0.22274881516587677,
+              "length_ratio": 0.7609756097560976
+            }
+          ]
+        }
+      }
+    }
+  }
+}
