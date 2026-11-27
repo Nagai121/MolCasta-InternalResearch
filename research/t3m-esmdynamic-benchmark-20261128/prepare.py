@@ -16,7 +16,11 @@ def main():
     cli.add_argument("topology", type=Path)
     cli.add_argument("trajectory", type=Path)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--times", nargs="+", type=int, default=TIMES.tolist())
     args = cli.parse_args()
+    horizons = np.asarray(args.times)
+    if horizons[0] < 1 or np.any(np.diff(horizons) <= 0):
+        raise ValueError("Times must be positive and increasing")
     u = mda.Universe(str(args.topology), str(args.trajectory))
     times = np.array([frame.time for frame in u.trajectory], dtype=float)
     if np.any(np.diff(times) <= 0):
@@ -33,7 +37,7 @@ def main():
     ij = np.triu_indices(len(ca), k=2)
     pair_ids = res_index[:,None]*len(ca) + res_index[None,:]
     origin = times[0]+1000
-    targets = origin + 1000*np.r_[0,TIMES]
+    targets = origin + 1000*np.r_[0,horizons]
     chosen = np.searchsorted(times, targets)
     chosen = np.minimum(chosen, len(times)-1)
     previous = np.maximum(chosen-1,0)
@@ -54,7 +58,7 @@ def main():
         heavy_labels.append(d.reshape(len(ca),len(ca))[ij])
     md = np.stack([calc_bonds(ca.positions[ij[0]],ca.positions[ij[1]],box=ts.dimensions)
                    for ts in u.trajectory[chosen[0]:chosen[-1]+1]])
-    np.savez_compressed(args.out/"truth.npz", pairs=np.column_stack(ij), times_ns=TIMES,
+    np.savez_compressed(args.out/"truth.npz", pairs=np.column_stack(ij), times_ns=horizons,
                         ca_distance=np.stack(ca_labels,axis=1), heavy_distance=np.stack(heavy_labels,axis=1),
                         dynamic=(md.min(0)<7.5)&(md.max(0)>8.5), occupancy=(md<8).mean(0))
     (args.out/"source.json").write_text(json.dumps({"sequence":sequence,"topology":args.topology.name,

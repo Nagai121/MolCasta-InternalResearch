@@ -1,0 +1,36 @@
+diff --git a/openfold/model/structure_module.py b/openfold/model/structure_module.py
+index 2136554..3474d1d 100644
+--- a/openfold/model/structure_module.py
++++ b/openfold/model/structure_module.py
+@@ -41,7 +41,12 @@ from openfold.utils.tensor_utils import (
+     flatten_final_dims,
+ )
+ 
+-attn_core_inplace_cuda = importlib.import_module("attn_core_inplace_cuda")
++try:
++    attn_core_inplace_cuda = importlib.import_module("attn_core_inplace_cuda")
++except ModuleNotFoundError as exc:
++    if exc.name != "attn_core_inplace_cuda":
++        raise
++    attn_core_inplace_cuda = None
+ 
+ 
+ class AngleResnetBlock(nn.Module):
+diff --git a/openfold/utils/kernel/attention_core.py b/openfold/utils/kernel/attention_core.py
+index 362ea30..f373392 100644
+--- a/openfold/utils/kernel/attention_core.py
++++ b/openfold/utils/kernel/attention_core.py
+@@ -17,7 +17,12 @@ from operator import mul
+ 
+ import torch
+ 
+-attn_core_inplace_cuda = importlib.import_module("attn_core_inplace_cuda")
++try:
++    attn_core_inplace_cuda = importlib.import_module("attn_core_inplace_cuda")
++except ModuleNotFoundError as exc:
++    if exc.name != "attn_core_inplace_cuda":
++        raise
++    attn_core_inplace_cuda = None
+ 
+ 
+ SUPPORTED_DTYPES = [torch.float32, torch.bfloat16]
