@@ -62,7 +62,16 @@ def main():
     ESMDynamic.predict_from_seqs = measured
     started = time.perf_counter()
     predict()
-    print(json.dumps({"whole_cli_s":time.perf_counter()-started}), flush=True)
+    wall = {"whole_cli_s":time.perf_counter()-started}
+    try:
+        import psutil
+    except ImportError:
+        pass
+    else:
+        mem=psutil.Process().memory_info()
+        wall["peak_process_rss_bytes"]=getattr(mem,"peak_wset",None)
+        wall["process_rss_at_end_bytes"]=mem.rss
+    print(json.dumps(wall), flush=True)
 
 
 if __name__ == "__main__":

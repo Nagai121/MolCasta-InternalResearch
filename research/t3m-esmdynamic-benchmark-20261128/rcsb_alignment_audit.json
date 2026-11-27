@@ -1,0 +1,496 @@
+{
+  "exact_only": false,
+  "scope": "Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.",
+  "datasets": {
+    "rcsb": {
+      "published_split_counts": {
+        "train": 78326,
+        "val": 4352,
+        "test": 4351
+      },
+      "sequence_representatives_found": 82678,
+      "expected_train_val": 82678,
+      "cases": {
+        "bpti1": {
+          "contains_or_contained": [
+            {
+              "id": "00032685",
+              "identity_in_global_alignment": 0.58,
+              "length_ratio": 0.58
+            },
+            {
+              "id": "00000521",
+              "identity_in_global_alignment": 1.0,
+              "length_ratio": 1.0
+            }
+          ],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 386,
+          "best_ge_20_percent": [
+            {
+              "id": "00000521",
+              "identity_in_global_alignment": 1.0,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "00012232",
+              "identity_in_global_alignment": 0.9137931034482759,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "00016139",
+              "identity_in_global_alignment": 0.6896551724137931,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "00032685",
+              "identity_in_global_alignment": 0.58,
+              "length_ratio": 0.58
+            },
+            {
+              "id": "00035978",
+              "identity_in_global_alignment": 0.45,
+              "length_ratio": 0.9830508474576272
+            },
+            {
+              "id": "00017472",
+              "identity_in_global_alignment": 0.4482758620689655,
+              "length_ratio": 0.9655172413793104
+            },
+            {
+              "id": "00102391",
+              "identity_in_global_alignment": 0.4406779661016949,
+              "length_ratio": 0.9830508474576272
+            },
+            {
+              "id": "00096115",
+              "identity_in_global_alignment": 0.43103448275862066,
+              "length_ratio": 0.9827586206896551
+            },
+            {
+              "id": "00106570",
+              "identity_in_global_alignment": 0.4166666666666667,
+              "length_ratio": 0.9830508474576272
+            },
+            {
+              "id": "00080616",
+              "identity_in_global_alignment": 0.4153846153846154,
+              "length_ratio": 0.8923076923076924
+            }
+          ]
+        },
+        "fs1": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 43,
+          "best_ge_20_percent": [
+            {
+              "id": "00051419",
+              "identity_in_global_alignment": 0.5714285714285714,
+              "length_ratio": 0.7142857142857143
+            },
+            {
+              "id": "00081867",
+              "identity_in_global_alignment": 0.45454545454545453,
+              "length_ratio": 0.9545454545454546
+            },
+            {
+              "id": "00097261",
+              "identity_in_global_alignment": 0.375,
+              "length_ratio": 0.875
+            },
+            {
+              "id": "00058101",
+              "identity_in_global_alignment": 0.37142857142857144,
+              "length_ratio": 0.6
+            },
+            {
+              "id": "00087863",
+              "identity_in_global_alignment": 0.36,
+              "length_ratio": 0.84
+            },
+            {
+              "id": "00087634",
+              "identity_in_global_alignment": 0.34782608695652173,
+              "length_ratio": 0.9130434782608695
+            },
+            {
+              "id": "00114085",
+              "identity_in_global_alignment": 0.34782608695652173,
+              "length_ratio": 0.9130434782608695
+            },
+            {
+              "id": "00052175",
+              "identity_in_global_alignment": 0.32,
+              "length_ratio": 0.9130434782608695
+            },
+            {
+              "id": "00087462",
+              "identity_in_global_alignment": 0.30434782608695654,
+              "length_ratio": 0.9130434782608695
+            },
+            {
+              "id": "00002862",
+              "identity_in_global_alignment": 0.2857142857142857,
+              "length_ratio": 0.9047619047619048
+            }
+          ]
+        },
+        "1mix_A": {
+          "contains_or_contained": [
+            {
+              "id": "00018706",
+              "identity_in_global_alignment": 0.9320388349514563,
+              "length_ratio": 0.9320388349514563
+            }
+          ],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 3876,
+          "best_ge_20_percent": [
+            {
+              "id": "00018706",
+              "identity_in_global_alignment": 0.9320388349514563,
+              "length_ratio": 0.9320388349514563
+            },
+            {
+              "id": "00019393",
+              "identity_in_global_alignment": 0.48661800486618007,
+              "length_ratio": 0.5012165450121655
+            },
+            {
+              "id": "00019322",
+              "identity_in_global_alignment": 0.4380952380952381,
+              "length_ratio": 0.470873786407767
+            },
+            {
+              "id": "00031766",
+              "identity_in_global_alignment": 0.24472573839662448,
+              "length_ratio": 0.9223300970873787
+            },
+            {
+              "id": "00038652",
+              "identity_in_global_alignment": 0.24347826086956523,
+              "length_ratio": 0.8786407766990292
+            },
+            {
+              "id": "00105400",
+              "identity_in_global_alignment": 0.24152542372881355,
+              "length_ratio": 0.9809523809523809
+            },
+            {
+              "id": "00125969",
+              "identity_in_global_alignment": 0.24087591240875914,
+              "length_ratio": 0.8207171314741036
+            },
+            {
+              "id": "00034525",
+              "identity_in_global_alignment": 0.24050632911392406,
+              "length_ratio": 0.9809523809523809
+            },
+            {
+              "id": "00019360",
+              "identity_in_global_alignment": 0.2391304347826087,
+              "length_ratio": 0.8398058252427184
+            },
+            {
+              "id": "00018429",
+              "identity_in_global_alignment": 0.23843416370106763,
+              "length_ratio": 0.7923076923076923
+            }
+          ]
+        },
+        "5wfy_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 4165,
+          "best_ge_20_percent": [
+            {
+              "id": "00003768",
+              "identity_in_global_alignment": 0.29285714285714287,
+              "length_ratio": 0.8455882352941176
+            },
+            {
+              "id": "00127872",
+              "identity_in_global_alignment": 0.28662420382165604,
+              "length_ratio": 0.9379310344827586
+            },
+            {
+              "id": "00117643",
+              "identity_in_global_alignment": 0.2766990291262136,
+              "length_ratio": 0.7010309278350515
+            },
+            {
+              "id": "00081538",
+              "identity_in_global_alignment": 0.2751677852348993,
+              "length_ratio": 0.8088235294117647
+            },
+            {
+              "id": "00093764",
+              "identity_in_global_alignment": 0.275,
+              "length_ratio": 0.875
+            },
+            {
+              "id": "00087978",
+              "identity_in_global_alignment": 0.2702702702702703,
+              "length_ratio": 0.8823529411764706
+            },
+            {
+              "id": "00113753",
+              "identity_in_global_alignment": 0.2692307692307692,
+              "length_ratio": 0.8382352941176471
+            },
+            {
+              "id": "00117804",
+              "identity_in_global_alignment": 0.2681564245810056,
+              "length_ratio": 0.7861271676300579
+            },
+            {
+              "id": "00010238",
+              "identity_in_global_alignment": 0.267515923566879,
+              "length_ratio": 0.951048951048951
+            },
+            {
+              "id": "00038766",
+              "identity_in_global_alignment": 0.26627218934911245,
+              "length_ratio": 0.8242424242424242
+            }
+          ]
+        },
+        "6bk4_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 2797,
+          "best_ge_20_percent": [
+            {
+              "id": "00030058",
+              "identity_in_global_alignment": 0.2714285714285714,
+              "length_ratio": 0.9193548387096774
+            },
+            {
+              "id": "00099097",
+              "identity_in_global_alignment": 0.2676056338028169,
+              "length_ratio": 0.8548387096774194
+            },
+            {
+              "id": "00020986",
+              "identity_in_global_alignment": 0.26490066225165565,
+              "length_ratio": 0.9435483870967742
+            },
+            {
+              "id": "00039430",
+              "identity_in_global_alignment": 0.25675675675675674,
+              "length_ratio": 0.9612403100775194
+            },
+            {
+              "id": "00044762",
+              "identity_in_global_alignment": 0.25675675675675674,
+              "length_ratio": 0.9919354838709677
+            },
+            {
+              "id": "00005776",
+              "identity_in_global_alignment": 0.25609756097560976,
+              "length_ratio": 0.775
+            },
+            {
+              "id": "00038078",
+              "identity_in_global_alignment": 0.2534246575342466,
+              "length_ratio": 0.9117647058823529
+            },
+            {
+              "id": "00047884",
+              "identity_in_global_alignment": 0.25,
+              "length_ratio": 0.6451612903225806
+            },
+            {
+              "id": "00047891",
+              "identity_in_global_alignment": 0.25,
+              "length_ratio": 0.6935483870967742
+            },
+            {
+              "id": "00029265",
+              "identity_in_global_alignment": 0.2483221476510067,
+              "length_ratio": 0.8435374149659864
+            }
+          ]
+        },
+        "6crk_G": {
+          "contains_or_contained": [
+            {
+              "id": "00010520",
+              "identity_in_global_alignment": 0.7395833333333334,
+              "length_ratio": 0.7395833333333334
+            }
+          ],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 1670,
+          "best_ge_20_percent": [
+            {
+              "id": "00000006",
+              "identity_in_global_alignment": 0.9859154929577465,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "00029290",
+              "identity_in_global_alignment": 0.7466666666666667,
+              "length_ratio": 0.9466666666666667
+            },
+            {
+              "id": "00010520",
+              "identity_in_global_alignment": 0.7395833333333334,
+              "length_ratio": 0.7395833333333334
+            },
+            {
+              "id": "00047411",
+              "identity_in_global_alignment": 0.6901408450704225,
+              "length_ratio": 0.9859154929577465
+            },
+            {
+              "id": "00027973",
+              "identity_in_global_alignment": 0.6481481481481481,
+              "length_ratio": 0.6574074074074074
+            },
+            {
+              "id": "00077190",
+              "identity_in_global_alignment": 0.5753424657534246,
+              "length_ratio": 0.9861111111111112
+            },
+            {
+              "id": "00035399",
+              "identity_in_global_alignment": 0.5352112676056338,
+              "length_ratio": 0.9577464788732394
+            },
+            {
+              "id": "00103613",
+              "identity_in_global_alignment": 0.38028169014084506,
+              "length_ratio": 0.971830985915493
+            },
+            {
+              "id": "00004025",
+              "identity_in_global_alignment": 0.35135135135135137,
+              "length_ratio": 0.9594594594594594
+            },
+            {
+              "id": "00044022",
+              "identity_in_global_alignment": 0.30985915492957744,
+              "length_ratio": 0.9436619718309859
+            }
+          ]
+        },
+        "6fc0_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 1311,
+          "best_ge_20_percent": [
+            {
+              "id": "00126522",
+              "identity_in_global_alignment": 0.2872340425531915,
+              "length_ratio": 0.9876543209876543
+            },
+            {
+              "id": "00075081",
+              "identity_in_global_alignment": 0.2857142857142857,
+              "length_ratio": 0.84375
+            },
+            {
+              "id": "00081822",
+              "identity_in_global_alignment": 0.27472527472527475,
+              "length_ratio": 0.8888888888888888
+            },
+            {
+              "id": "00010925",
+              "identity_in_global_alignment": 0.2727272727272727,
+              "length_ratio": 0.9135802469135802
+            },
+            {
+              "id": "00058945",
+              "identity_in_global_alignment": 0.2727272727272727,
+              "length_ratio": 0.8765432098765432
+            },
+            {
+              "id": "00070712",
+              "identity_in_global_alignment": 0.26595744680851063,
+              "length_ratio": 0.9259259259259259
+            },
+            {
+              "id": "00021410",
+              "identity_in_global_alignment": 0.26506024096385544,
+              "length_ratio": 0.7530864197530864
+            },
+            {
+              "id": "00018539",
+              "identity_in_global_alignment": 0.26436781609195403,
+              "length_ratio": 0.8395061728395061
+            },
+            {
+              "id": "00063091",
+              "identity_in_global_alignment": 0.26436781609195403,
+              "length_ratio": 0.7901234567901234
+            },
+            {
+              "id": "00014707",
+              "identity_in_global_alignment": 0.2641509433962264,
+              "length_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "fluc_d4_80_r2": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 3490,
+          "best_ge_20_percent": [
+            {
+              "id": "00068879",
+              "identity_in_global_alignment": 0.46788990825688076,
+              "length_ratio": 0.4701834862385321
+            },
+            {
+              "id": "00005142",
+              "identity_in_global_alignment": 0.37272727272727274,
+              "length_ratio": 0.37272727272727274
+            },
+            {
+              "id": "00031466",
+              "identity_in_global_alignment": 0.24892703862660945,
+              "length_ratio": 0.9560975609756097
+            },
+            {
+              "id": "00018817",
+              "identity_in_global_alignment": 0.24621212121212122,
+              "length_ratio": 0.8874458874458875
+            },
+            {
+              "id": "00017008",
+              "identity_in_global_alignment": 0.24603174603174602,
+              "length_ratio": 0.9151785714285714
+            },
+            {
+              "id": "00081966",
+              "identity_in_global_alignment": 0.24347826086956523,
+              "length_ratio": 0.8682926829268293
+            },
+            {
+              "id": "00074079",
+              "identity_in_global_alignment": 0.2422907488986784,
+              "length_ratio": 0.8439024390243902
+            },
+            {
+              "id": "00026298",
+              "identity_in_global_alignment": 0.24193548387096775,
+              "length_ratio": 0.9318181818181818
+            },
+            {
+              "id": "00052834",
+              "identity_in_global_alignment": 0.24166666666666667,
+              "length_ratio": 0.8731707317073171
+            },
+            {
+              "id": "00060274",
+              "identity_in_global_alignment": 0.24110671936758893,
+              "length_ratio": 0.9669811320754716
+            }
+          ]
+        }
+      }
+    }
+  }
+}

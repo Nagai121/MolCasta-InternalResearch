@@ -82,13 +82,15 @@ def main():
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--datasets",choices=("rcsb","mdcath"),nargs="+",default=("rcsb","mdcath"))
     ap.add_argument("--exact-only",action="store_true")
+    ap.add_argument("--include",nargs="+")
     args=ap.parse_args()
     aligner=PairwiseAligner(mode="global",match_score=2,mismatch_score=-1,
                            open_gap_score=-4,extend_gap_score=-.5)
     cases={}
     for folder in args.cases:
         for f in folder.glob("*/source.json"):
-            cases[f.parent.name]=json.loads(f.read_text())["sequence"]
+            if args.include is None or f.parent.name in args.include:
+                cases[f.parent.name]=json.loads(f.read_text())["sequence"]
     result={"exact_only":args.exact_only,"scope":"Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.","datasets":{}}
     for name in args.datasets:
         splits,wanted,references=load_reference(args.archives, name)

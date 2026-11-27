@@ -1,0 +1,22 @@
+{
+  "sequence": "MEDCSENSLQFFMPVLGALFIGVAVAPANDIYNERELLNSMNISQPTVVFVSKKGLQKILNVQKKLPIIQKIIIMDSKTDYQGFQSMYTFVTSHLPPGFNEYDFVPESFDRDKTIALIMNSSGSTGLPKGVALPHRTACVRFSHARDPIFGNQIIPDTAILSVVPFHHGFGMFTTLGYLICGFRVVLMYRFEEELFLRSLQDYKI",
+  "topology": "004_em_protein.pdb",
+  "trajectory": "007_80_r2_all_1000ns_filtered_skip10_protein.xtc",
+  "origin_after_first_frame_ns": 1,
+  "actual_ps": [
+    1000.0,
+    2000.0,
+    6000.0,
+    11000.0,
+    31000.0,
+    51000.0,
+    91000.0,
+    101000.0,
+    201000.0,
+    301000.0,
+    501000.0,
+    751000.0,
+    991000.0
+  ],
+  "frames_for_native_metrics": 9901
+}

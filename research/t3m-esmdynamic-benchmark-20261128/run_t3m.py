@@ -6,7 +6,11 @@ import time
 from pathlib import Path
 
 TOP = Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(TOP/"T3M_v1_6phen"))
+candidate = TOP/"T3M_v1_6phen"
+if not candidate.is_dir():
+    candidate = TOP/"t3m-series-20261127/T3M_v1_6phen"
+source = Path(os.environ.get("T3M_SOURCE_DIR",str(candidate)))
+sys.path.insert(0,str(source))
 import predict_pdb as official
 
 

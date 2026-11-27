@@ -1,0 +1,370 @@
+{
+  "exact_only": false,
+  "scope": "Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.",
+  "datasets": {
+    "rcsb": {
+      "published_split_counts": {
+        "train": 78326,
+        "val": 4352,
+        "test": 4351
+      },
+      "sequence_representatives_found": 82678,
+      "expected_train_val": 82678,
+      "cases": {
+        "3bri_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 1525,
+          "best_ge_20_percent": [
+            {
+              "id": "00001009",
+              "identity_in_global_alignment": 0.9887640449438202,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "00015985",
+              "identity_in_global_alignment": 0.9010989010989011,
+              "length_ratio": 0.978021978021978
+            },
+            {
+              "id": "00070430",
+              "identity_in_global_alignment": 0.7058823529411765,
+              "length_ratio": 0.8725490196078431
+            },
+            {
+              "id": "00016301",
+              "identity_in_global_alignment": 0.532608695652174,
+              "length_ratio": 0.967391304347826
+            },
+            {
+              "id": "00065485",
+              "identity_in_global_alignment": 0.4888888888888889,
+              "length_ratio": 0.9888888888888889
+            },
+            {
+              "id": "00023443",
+              "identity_in_global_alignment": 0.4782608695652174,
+              "length_ratio": 0.967391304347826
+            },
+            {
+              "id": "00014984",
+              "identity_in_global_alignment": 0.44680851063829785,
+              "length_ratio": 0.956989247311828
+            },
+            {
+              "id": "00079762",
+              "identity_in_global_alignment": 0.42105263157894735,
+              "length_ratio": 0.9368421052631579
+            },
+            {
+              "id": "00032887",
+              "identity_in_global_alignment": 0.35833333333333334,
+              "length_ratio": 0.7416666666666667
+            },
+            {
+              "id": "00016303",
+              "identity_in_global_alignment": 0.34782608695652173,
+              "length_ratio": 0.8090909090909091
+            }
+          ]
+        },
+        "3x38_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 2436,
+          "best_ge_20_percent": [
+            {
+              "id": "00080489",
+              "identity_in_global_alignment": 0.34408602150537637,
+              "length_ratio": 0.898876404494382
+            },
+            {
+              "id": "00107530",
+              "identity_in_global_alignment": 0.32967032967032966,
+              "length_ratio": 0.8764044943820225
+            },
+            {
+              "id": "00062176",
+              "identity_in_global_alignment": 0.32,
+              "length_ratio": 0.9270833333333334
+            },
+            {
+              "id": "00104240",
+              "identity_in_global_alignment": 0.3173076923076923,
+              "length_ratio": 0.9550561797752809
+            },
+            {
+              "id": "00097926",
+              "identity_in_global_alignment": 0.3076923076923077,
+              "length_ratio": 0.9887640449438202
+            },
+            {
+              "id": "00089105",
+              "identity_in_global_alignment": 0.3020833333333333,
+              "length_ratio": 0.8202247191011236
+            },
+            {
+              "id": "00111676",
+              "identity_in_global_alignment": 0.2972972972972973,
+              "length_ratio": 0.8811881188118812
+            },
+            {
+              "id": "00124195",
+              "identity_in_global_alignment": 0.2967032967032967,
+              "length_ratio": 0.7640449438202247
+            },
+            {
+              "id": "00041704",
+              "identity_in_global_alignment": 0.29245283018867924,
+              "length_ratio": 0.9438202247191011
+            },
+            {
+              "id": "00109399",
+              "identity_in_global_alignment": 0.2912621359223301,
+              "length_ratio": 0.9887640449438202
+            }
+          ]
+        },
+        "4jqu_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 909,
+          "best_ge_20_percent": [
+            {
+              "id": "00126362",
+              "identity_in_global_alignment": 0.2982456140350877,
+              "length_ratio": 0.7962962962962963
+            },
+            {
+              "id": "00058886",
+              "identity_in_global_alignment": 0.29411764705882354,
+              "length_ratio": 0.8059701492537313
+            },
+            {
+              "id": "00037028",
+              "identity_in_global_alignment": 0.2911392405063291,
+              "length_ratio": 0.7714285714285715
+            },
+            {
+              "id": "00114484",
+              "identity_in_global_alignment": 0.288135593220339,
+              "length_ratio": 0.9629629629629629
+            },
+            {
+              "id": "00103036",
+              "identity_in_global_alignment": 0.2833333333333333,
+              "length_ratio": 0.8148148148148148
+            },
+            {
+              "id": "00059849",
+              "identity_in_global_alignment": 0.28125,
+              "length_ratio": 0.8703703703703703
+            },
+            {
+              "id": "00005565",
+              "identity_in_global_alignment": 0.2777777777777778,
+              "length_ratio": 0.7407407407407407
+            },
+            {
+              "id": "00123143",
+              "identity_in_global_alignment": 0.27692307692307694,
+              "length_ratio": 0.9473684210526315
+            },
+            {
+              "id": "00058519",
+              "identity_in_global_alignment": 0.273972602739726,
+              "length_ratio": 0.75
+            },
+            {
+              "id": "00045659",
+              "identity_in_global_alignment": 0.26865671641791045,
+              "length_ratio": 0.9152542372881356
+            }
+          ]
+        }
+      }
+    },
+    "mdcath": {
+      "published_split_counts": {
+        "train": 4858,
+        "val": 270,
+        "test": 270
+      },
+      "sequence_representatives_found": 5128,
+      "expected_train_val": 5128,
+      "cases": {
+        "3bri_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 353,
+          "best_ge_20_percent": [
+            {
+              "id": "3dvhA00",
+              "identity_in_global_alignment": 0.9438202247191011,
+              "length_ratio": 0.9550561797752809
+            },
+            {
+              "id": "3tupA02",
+              "identity_in_global_alignment": 0.26666666666666666,
+              "length_ratio": 0.9270833333333334
+            },
+            {
+              "id": "3h6zA03",
+              "identity_in_global_alignment": 0.2564102564102564,
+              "length_ratio": 0.7946428571428571
+            },
+            {
+              "id": "1knzA01",
+              "identity_in_global_alignment": 0.2523364485981308,
+              "length_ratio": 0.8725490196078431
+            },
+            {
+              "id": "2k54A00",
+              "identity_in_global_alignment": 0.24806201550387597,
+              "length_ratio": 0.7235772357723578
+            },
+            {
+              "id": "2hbpA00",
+              "identity_in_global_alignment": 0.24731182795698925,
+              "length_ratio": 0.7415730337078652
+            },
+            {
+              "id": "2knyA00",
+              "identity_in_global_alignment": 0.24509803921568626,
+              "length_ratio": 0.898876404494382
+            },
+            {
+              "id": "1eo0A00",
+              "identity_in_global_alignment": 0.24489795918367346,
+              "length_ratio": 0.8651685393258427
+            },
+            {
+              "id": "3lmoA00",
+              "identity_in_global_alignment": 0.24324324324324326,
+              "length_ratio": 0.9468085106382979
+            },
+            {
+              "id": "1iwpG02",
+              "identity_in_global_alignment": 0.24299065420560748,
+              "length_ratio": 0.956989247311828
+            }
+          ]
+        },
+        "3x38_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 575,
+          "best_ge_20_percent": [
+            {
+              "id": "2l7kA00",
+              "identity_in_global_alignment": 0.3118279569892473,
+              "length_ratio": 0.8539325842696629
+            },
+            {
+              "id": "2kjgA00",
+              "identity_in_global_alignment": 0.3055555555555556,
+              "length_ratio": 0.898989898989899
+            },
+            {
+              "id": "2kd1A00",
+              "identity_in_global_alignment": 0.2916666666666667,
+              "length_ratio": 0.7542372881355932
+            },
+            {
+              "id": "2k49A00",
+              "identity_in_global_alignment": 0.2777777777777778,
+              "length_ratio": 0.7542372881355932
+            },
+            {
+              "id": "2k5lA00",
+              "identity_in_global_alignment": 0.2765957446808511,
+              "length_ratio": 0.9101123595505618
+            },
+            {
+              "id": "2l01A00",
+              "identity_in_global_alignment": 0.2755102040816326,
+              "length_ratio": 0.8651685393258427
+            },
+            {
+              "id": "3vkgA03",
+              "identity_in_global_alignment": 0.26785714285714285,
+              "length_ratio": 0.89
+            },
+            {
+              "id": "2mutA00",
+              "identity_in_global_alignment": 0.2653061224489796,
+              "length_ratio": 0.9270833333333334
+            },
+            {
+              "id": "1fokA02",
+              "identity_in_global_alignment": 0.2604166666666667,
+              "length_ratio": 0.9775280898876404
+            },
+            {
+              "id": "2kdoA03",
+              "identity_in_global_alignment": 0.25806451612903225,
+              "length_ratio": 0.898876404494382
+            }
+          ]
+        },
+        "4jqu_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 370,
+          "best_ge_20_percent": [
+            {
+              "id": "2bnkA00",
+              "identity_in_global_alignment": 0.2923076923076923,
+              "length_ratio": 0.84375
+            },
+            {
+              "id": "1d2nA02",
+              "identity_in_global_alignment": 0.2777777777777778,
+              "length_ratio": 0.8059701492537313
+            },
+            {
+              "id": "1vf6A00",
+              "identity_in_global_alignment": 0.27419354838709675,
+              "length_ratio": 0.9310344827586207
+            },
+            {
+              "id": "1dh3A00",
+              "identity_in_global_alignment": 0.2727272727272727,
+              "length_ratio": 0.9818181818181818
+            },
+            {
+              "id": "2k57A00",
+              "identity_in_global_alignment": 0.2727272727272727,
+              "length_ratio": 0.9818181818181818
+            },
+            {
+              "id": "2af5A01",
+              "identity_in_global_alignment": 0.2711864406779661,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "3pyoY00",
+              "identity_in_global_alignment": 0.26865671641791045,
+              "length_ratio": 0.8709677419354839
+            },
+            {
+              "id": "2oyhA00",
+              "identity_in_global_alignment": 0.2676056338028169,
+              "length_ratio": 0.84375
+            },
+            {
+              "id": "2kjzA01",
+              "identity_in_global_alignment": 0.26666666666666666,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "2d7lA01",
+              "identity_in_global_alignment": 0.265625,
+              "length_ratio": 0.9814814814814815
+            }
+          ]
+        }
+      }
+    }
+  }
+}

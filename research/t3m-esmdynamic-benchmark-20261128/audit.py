@@ -39,6 +39,7 @@ def main():
                                 "exact_or_subsequence":seq in ref or ref in seq})
         ranking.sort(key=lambda row:row["identity_per_shorter_length"],reverse=True)
         result[src.parent.name]={"nearest":ranking[:5],
+              "max_by_alignment_columns":max(ranking,key=lambda row:row["identity_per_alignment_column"]),
               "exact_or_subsequence_matches":[row for row in ranking if row["exact_or_subsequence"]]}
     record={"molcasta_counts":{k:len(v) for k,v in references.items()},
             "alignment":"Global Needleman-Wunsch with affine gaps. No exclusion implied by this diagnostic alone.",

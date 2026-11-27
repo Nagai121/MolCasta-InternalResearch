@@ -1,0 +1,220 @@
+{
+  "exact_only": true,
+  "scope": "Supervised mdCATH domain sequences and RCSB cluster consensus sequences. RCSB member sequences and ESM foundation pretraining are outside this audit.",
+  "datasets": {
+    "rcsb": {
+      "published_split_counts": {
+        "train": 78326,
+        "val": 4352,
+        "test": 4351
+      },
+      "sequence_representatives_found": 82678,
+      "expected_train_val": 82678,
+      "cases": {
+        "bpti1": {
+          "contains_or_contained": [
+            {
+              "id": "00032685",
+              "identity_in_global_alignment": 0.58,
+              "length_ratio": 0.58
+            },
+            {
+              "id": "00000521",
+              "identity_in_global_alignment": 1.0,
+              "length_ratio": 1.0
+            }
+          ],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 2,
+          "best_ge_20_percent": [
+            {
+              "id": "00000521",
+              "identity_in_global_alignment": 1.0,
+              "length_ratio": 1.0
+            },
+            {
+              "id": "00032685",
+              "identity_in_global_alignment": 0.58,
+              "length_ratio": 0.58
+            }
+          ]
+        },
+        "fs1": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "1mix_A": {
+          "contains_or_contained": [
+            {
+              "id": "00018706",
+              "identity_in_global_alignment": 0.9320388349514563,
+              "length_ratio": 0.9320388349514563
+            }
+          ],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 1,
+          "best_ge_20_percent": [
+            {
+              "id": "00018706",
+              "identity_in_global_alignment": 0.9320388349514563,
+              "length_ratio": 0.9320388349514563
+            }
+          ]
+        },
+        "3bri_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "3x38_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "4jqu_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "5wfy_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "6bk4_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "6crk_G": {
+          "contains_or_contained": [
+            {
+              "id": "00010520",
+              "identity_in_global_alignment": 0.7395833333333334,
+              "length_ratio": 0.7395833333333334
+            }
+          ],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 1,
+          "best_ge_20_percent": [
+            {
+              "id": "00010520",
+              "identity_in_global_alignment": 0.7395833333333334,
+              "length_ratio": 0.7395833333333334
+            }
+          ]
+        },
+        "6fc0_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "fluc_d4_80_r2": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        }
+      }
+    },
+    "mdcath": {
+      "published_split_counts": {
+        "train": 4858,
+        "val": 270,
+        "test": 270
+      },
+      "sequence_representatives_found": 5128,
+      "expected_train_val": 5128,
+      "cases": {
+        "bpti1": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "fs1": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "1mix_A": {
+          "contains_or_contained": [
+            {
+              "id": "1mixA01",
+              "identity_in_global_alignment": 0.47572815533980584,
+              "length_ratio": 0.47572815533980584
+            }
+          ],
+          "same_pdb_prefix": [
+            "1mixA01"
+          ],
+          "matches_ge_20_percent": 1,
+          "best_ge_20_percent": [
+            {
+              "id": "1mixA01",
+              "identity_in_global_alignment": 0.47572815533980584,
+              "length_ratio": 0.47572815533980584
+            }
+          ]
+        },
+        "3bri_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "3x38_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "4jqu_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "5wfy_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "6bk4_A": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "6crk_G": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "6fc0_B": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        },
+        "fluc_d4_80_r2": {
+          "contains_or_contained": [],
+          "same_pdb_prefix": [],
+          "matches_ge_20_percent": 0,
+          "best_ge_20_percent": []
+        }
+      }
+    }
+  }
+}

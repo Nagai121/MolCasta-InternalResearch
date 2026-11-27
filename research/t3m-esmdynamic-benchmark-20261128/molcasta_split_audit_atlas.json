@@ -43,6 +43,154 @@
           "exact_or_subsequence": false
         }
       ],
+      "max_by_alignment_columns": {
+        "id": "1sei_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.3333333333333333,
+        "identity_per_alignment_column": 0.20574162679425836,
+        "exact_or_subsequence": false
+      },
+      "exact_or_subsequence_matches": []
+    },
+    "3bri_A": {
+      "nearest": [
+        {
+          "id": "3rjs_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.8522727272727273,
+          "identity_per_alignment_column": 0.8426966292134831,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1sei_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3258426966292135,
+          "identity_per_alignment_column": 0.2230769230769231,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1tzw_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3258426966292135,
+          "identity_per_alignment_column": 0.19727891156462585,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2y1q_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3258426966292135,
+          "identity_per_alignment_column": 0.19205298013245034,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2end_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3146067415730337,
+          "identity_per_alignment_column": 0.19444444444444445,
+          "exact_or_subsequence": false
+        }
+      ],
+      "max_by_alignment_columns": {
+        "id": "3rjs_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.8522727272727273,
+        "identity_per_alignment_column": 0.8426966292134831,
+        "exact_or_subsequence": false
+      },
+      "exact_or_subsequence_matches": []
+    },
+    "3x38_B": {
+      "nearest": [
+        {
+          "id": "3ipf_A",
+          "split": "val",
+          "identity_per_shorter_length": 0.38571428571428573,
+          "identity_per_alignment_column": 0.2621359223300971,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2ysk_A",
+          "split": "val",
+          "identity_per_shorter_length": 0.3707865168539326,
+          "identity_per_alignment_column": 0.21568627450980393,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2e8e_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3595505617977528,
+          "identity_per_alignment_column": 0.23529411764705882,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "3zfn_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.3595505617977528,
+          "identity_per_alignment_column": 0.20512820512820512,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "3nrl_B",
+          "split": "train",
+          "identity_per_shorter_length": 0.35,
+          "identity_per_alignment_column": 0.25925925925925924,
+          "exact_or_subsequence": false
+        }
+      ],
+      "max_by_alignment_columns": {
+        "id": "4ykd_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.3258426966292135,
+        "identity_per_alignment_column": 0.27358490566037735,
+        "exact_or_subsequence": false
+      },
+      "exact_or_subsequence_matches": []
+    },
+    "4jqu_B": {
+      "nearest": [
+        {
+          "id": "2b0a_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.42592592592592593,
+          "identity_per_alignment_column": 0.12299465240641712,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "4cv4_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.42592592592592593,
+          "identity_per_alignment_column": 0.16911764705882354,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1doi_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.4074074074074074,
+          "identity_per_alignment_column": 0.1732283464566929,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "1m5q_I",
+          "split": "train",
+          "identity_per_shorter_length": 0.4074074074074074,
+          "identity_per_alignment_column": 0.17054263565891473,
+          "exact_or_subsequence": false
+        },
+        {
+          "id": "2cyj_A",
+          "split": "train",
+          "identity_per_shorter_length": 0.4074074074074074,
+          "identity_per_alignment_column": 0.18803418803418803,
+          "exact_or_subsequence": false
+        }
+      ],
+      "max_by_alignment_columns": {
+        "id": "1utg_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.3148148148148148,
+        "identity_per_alignment_column": 0.23943661971830985,
+        "exact_or_subsequence": false
+      },
       "exact_or_subsequence_matches": []
     },
     "5wfy_A": {
@@ -83,6 +231,13 @@
           "exact_or_subsequence": false
         }
       ],
+      "max_by_alignment_columns": {
+        "id": "3wx4_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.37373737373737376,
+        "identity_per_alignment_column": 0.2569444444444444,
+        "exact_or_subsequence": false
+      },
       "exact_or_subsequence_matches": []
     },
     "6bk4_A": {
@@ -123,6 +278,13 @@
           "exact_or_subsequence": false
         }
       ],
+      "max_by_alignment_columns": {
+        "id": "4gn0_A",
+        "split": "val",
+        "identity_per_shorter_length": 0.2980769230769231,
+        "identity_per_alignment_column": 0.2440944881889764,
+        "exact_or_subsequence": false
+      },
       "exact_or_subsequence_matches": []
     },
     "6crk_G": {
@@ -163,6 +325,13 @@
           "exact_or_subsequence": false
         }
       ],
+      "max_by_alignment_columns": {
+        "id": "3fyb_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.39436619718309857,
+        "identity_per_alignment_column": 0.26666666666666666,
+        "exact_or_subsequence": false
+      },
       "exact_or_subsequence_matches": []
     },
     "6fc0_B": {
@@ -203,6 +372,13 @@
           "exact_or_subsequence": false
         }
       ],
+      "max_by_alignment_columns": {
+        "id": "4ykd_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.32098765432098764,
+        "identity_per_alignment_column": 0.2524271844660194,
+        "exact_or_subsequence": false
+      },
       "exact_or_subsequence_matches": []
     }
   },

@@ -35,7 +35,12 @@ def candidates(esm, pairs, times, is_form):
     rates=(kinetics[:,i,j]+kinetics[:,j,i])/2
     if not np.allclose(rates.sum(-1),1,atol=2e-3) or np.any(rates<0):
         raise ValueError("Kinetics must be a categorical distribution")
-    result={"occupancy_only": np.broadcast_to((pi if is_form else 1-pi)[:,None],(len(pi),len(times)))}
+    dynamic=np.asarray(esm["dynamic_prob"][0], dtype=float)
+    p_dynamic=(dynamic[i,j]+dynamic[j,i])/2
+    result={
+        "occupancy_only": np.broadcast_to((pi if is_form else 1-pi)[:,None],(len(pi),len(times))),
+        "dynamic_head_time_agnostic": np.broadcast_to(p_dynamic[:,None],(len(pi),len(times))),
+    }
     for tail in (300.,600.,1200.):
         durations=np.array([MEAN_NS[0],MEAN_NS[1],MEAN_NS[2],tail])
         # Finite classes use exponential dwell distributions. The endpoint
@@ -165,10 +170,14 @@ def main():
     cli.add_argument("cases",type=Path)
     cli.add_argument("out",type=Path)
     cli.add_argument("--esm",type=Path,help="Official ESMDynamic output directory")
+    cli.add_argument("--include",nargs="+")
+    cli.add_argument("--skip-pooled-bootstrap",action="store_true")
     args=cli.parse_args()
     summaries={}
     clustered=defaultdict(list)
     for folder in sorted(args.cases.iterdir()):
+        if args.include is not None and folder.name not in args.include:
+            continue
         if not (folder/"molcasta.npz").is_file():
             continue
         baseline=None
@@ -185,7 +194,7 @@ def main():
     if not summaries:
         raise ValueError("No real T3M inference artifacts")
     outcome={"status":"paired" if args.esm is not None else "T3M only",
-             "cases":summaries,"sequence_clustered_ap":clustered_ap_delta(clustered)}
+             "cases":summaries,"sequence_clustered_ap":None if args.skip_pooled_bootstrap else clustered_ap_delta(clustered)}
     args.out.write_text(json.dumps(outcome,indent=2,allow_nan=False)+"\n")
 
 

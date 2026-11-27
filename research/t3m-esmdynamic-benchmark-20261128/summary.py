@@ -8,7 +8,7 @@ from scipy.stats import binomtest
 
 METRICS = {"auprc": 1, "auroc": 1, "brier": -1, "log_loss": -1, "ece_10": -1}
 BRIDGES=("occupancy_only","occupancy_ctmc_tail600","occupancy_mixture_ctmc_tail600",
-         "kinetic_ctmc_tail600")
+         "kinetic_ctmc_tail600","dynamic_head_time_agnostic")
 HORIZONS=(1,5,10,30,50,90)
 
 
@@ -62,8 +62,18 @@ def main():
                                 values[k].append(sign*(t[k]-e[k]))
                     rows[case]={k:float(np.mean(v)) for k,v in values.items() if v}
                 result[definition][phenom][bridge]=paired_summary(rows)
+    primary = []
+    for definition, phenomena in result.items():
+        for event, bridges in phenomena.items():
+            row=bridges["occupancy_ctmc_tail600"]["auprc"]
+            if "paired_two_sided_sign_p" in row:
+                primary.append((row["paired_two_sided_sign_p"], definition, event, row))
+    adjusted=0.
+    for rank,(p, _, _, row) in enumerate(sorted(primary, key=lambda item:item[:3])):
+        adjusted=max(adjusted,min(1.,p*(len(primary)-rank)))
+        row["holm_p_for_four_primary_auprc_comparisons"]=adjusted
     protocol={"cases":names,"time_horizons":HORIZONS,
-              "target":"Mean of valid times per protein, then equal protein weight. Sign tests and 95% intervals are descriptive and unadjusted for multiplicity. Input must contain at most one case per protein family."}
+              "target":"Mean of valid times per protein, then equal protein weight. The four primary AUPRC sign tests use Holm correction when available; all other tests and 95% intervals are exploratory. Input must contain at most one case per protein family."}
     args.out.write_text(json.dumps({"protocol":protocol,"results":result},indent=2,allow_nan=False)+"\n")
 
 

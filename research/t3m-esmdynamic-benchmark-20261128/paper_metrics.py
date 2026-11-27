@@ -77,9 +77,12 @@ def main():
     cli.add_argument("cases",type=Path)
     cli.add_argument("esm",type=Path)
     cli.add_argument("out",type=Path)
+    cli.add_argument("--include",nargs="+")
     args=cli.parse_args()
     all_cases={}
     for folder in sorted(args.cases.iterdir()):
+        if args.include is not None and folder.name not in args.include:
+            continue
         if not (folder/"molcasta.npz").exists():
             continue
         name=folder.name

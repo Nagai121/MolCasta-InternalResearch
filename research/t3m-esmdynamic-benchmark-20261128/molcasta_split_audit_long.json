@@ -43,6 +43,13 @@
           "exact_or_subsequence": false
         }
       ],
+      "max_by_alignment_columns": {
+        "id": "2dt4_A",
+        "split": "train",
+        "identity_per_shorter_length": 0.323943661971831,
+        "identity_per_alignment_column": 0.20175438596491227,
+        "exact_or_subsequence": false
+      },
       "exact_or_subsequence_matches": []
     }
   },

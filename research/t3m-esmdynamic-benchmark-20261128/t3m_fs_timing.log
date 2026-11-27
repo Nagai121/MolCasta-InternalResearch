@@ -1,0 +1,2 @@
+Predicted all 6 phenomena for origin.pdb in 22.8s -> experiments\t3m-esmdynamic\fs_timing_repeat.npz
+{"openmm_platform": "OpenCL", "structure_preprocessing_s": 0.059993800008669496, "dual_probe_s": 22.318613399984315, "forward_s": 0.2779262000694871, "whole_s": 22.84631110006012, "torch_peak_cuda_bytes": 20914176}

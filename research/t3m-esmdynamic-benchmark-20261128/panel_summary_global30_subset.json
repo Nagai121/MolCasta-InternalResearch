@@ -1,0 +1,1073 @@
+{
+  "protocol": {
+    "cases": [
+      "4jqu_B",
+      "5wfy_A",
+      "6bk4_A",
+      "6fc0_B"
+    ],
+    "time_horizons": [
+      1,
+      5,
+      10,
+      30,
+      50,
+      90
+    ],
+    "target": "Mean of valid times per protein, then equal protein weight. The four primary AUPRC sign tests use Holm correction when available; all other tests and 95% intervals are exploratory. Input must contain at most one case per protein family."
+  },
+  "results": {
+    "ca_8_common": {
+      "ct_form": {
+        "occupancy_only": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.011591664786581163,
+              "5wfy_A": -0.3578598797255661,
+              "6bk4_A": 0.16931634270623266,
+              "6fc0_B": 0.16575095333453527
+            },
+            "mean_delta_favors_t3m_if_positive": -0.008596062117844826
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.06313330829129343,
+              "5wfy_A": -0.16489341757694648,
+              "6bk4_A": 0.1505450607344579,
+              "6fc0_B": 0.09587834164841963
+            },
+            "mean_delta_favors_t3m_if_positive": 0.004599169128659403
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.0009757266603523917,
+              "5wfy_A": -0.02567836885868537,
+              "6bk4_A": -0.010335794341890182,
+              "6fc0_B": -0.012335529473953182
+            },
+            "mean_delta_favors_t3m_if_positive": -0.01233135483372028
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.01305728221797448,
+              "5wfy_A": -0.09978034051382682,
+              "6bk4_A": -0.016891798744770894,
+              "6fc0_B": -0.01052930754764708
+            },
+            "mean_delta_favors_t3m_if_positive": -0.035064682256054816
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.004071751278388548,
+              "5wfy_A": -0.02770032343586146,
+              "6bk4_A": -0.023445676370591917,
+              "6fc0_B": -0.05043452580089438
+            },
+            "mean_delta_favors_t3m_if_positive": -0.026413069221434077
+          }
+        },
+        "occupancy_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.019566943292665853,
+              "5wfy_A": -0.3592973318778177,
+              "6bk4_A": 0.17055654961960287,
+              "6fc0_B": 0.1602148002228606
+            },
+            "mean_delta_favors_t3m_if_positive": -0.0022397596856720964
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.05662851602830443,
+              "5wfy_A": -0.16446792443312616,
+              "6bk4_A": 0.15470589317549788,
+              "6fc0_B": 0.0735144702337215
+            },
+            "mean_delta_favors_t3m_if_positive": 0.0017809807369471957
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.0004039446744280445,
+              "5wfy_A": -0.024555963980177554,
+              "6bk4_A": -0.011253202154835565,
+              "6fc0_B": -0.01088706478501711
+            },
+            "mean_delta_favors_t3m_if_positive": -0.011775043898614567
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.006326343169868219,
+              "5wfy_A": -0.09737872676543585,
+              "6bk4_A": -0.014949872984031711,
+              "6fc0_B": 0.003313705514527395
+            },
+            "mean_delta_favors_t3m_if_positive": -0.028835309351202095
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.0035108601415395524,
+              "5wfy_A": -0.028107481831509545,
+              "6bk4_A": -0.026469398219565978,
+              "6fc0_B": -0.047216269923835534
+            },
+            "mean_delta_favors_t3m_if_positive": -0.02632600252911265
+          }
+        },
+        "occupancy_mixture_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.0019978366705673545,
+              "5wfy_A": -0.36285391179930615,
+              "6bk4_A": 0.1707625151613846,
+              "6fc0_B": 0.15983345569664262
+            },
+            "mean_delta_favors_t3m_if_positive": -0.0075650260676778935
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.05697438297253208,
+              "5wfy_A": -0.1654269139950227,
+              "6bk4_A": 0.15410251250657808,
+              "6fc0_B": 0.0701287711718564
+            },
+            "mean_delta_favors_t3m_if_positive": 0.00045749667771992353
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.00014955985166008323,
+              "5wfy_A": -0.02450229926892328,
+              "6bk4_A": -0.012198354807841505,
+              "6fc0_B": -0.010728325715876078
+            },
+            "mean_delta_favors_t3m_if_positive": -0.011894634911075237
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.004890094411312255,
+              "5wfy_A": -0.09852522640577586,
+              "6bk4_A": -0.014456481989100956,
+              "6fc0_B": 0.008236224573759622
+            },
+            "mean_delta_favors_t3m_if_positive": -0.027408894558107365
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.0006006216419451865,
+              "5wfy_A": -0.026038168893215977,
+              "6bk4_A": -0.02615384733841249,
+              "6fc0_B": -0.04817636978512224
+            },
+            "mean_delta_favors_t3m_if_positive": -0.025242251914673976
+          }
+        },
+        "kinetic_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.20537367810934715,
+              "5wfy_A": 0.17970326617427212,
+              "6bk4_A": 0.21929373689250084,
+              "6fc0_B": 0.38336313059502375
+            },
+            "mean_delta_favors_t3m_if_positive": 0.24693345294278596
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.30975021964247246,
+              "5wfy_A": 0.27718896614695027,
+              "6bk4_A": 0.37391373100561437,
+              "6fc0_B": 0.18129222868988526
+            },
+            "mean_delta_favors_t3m_if_positive": 0.2855362863712306
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.4015052216563575,
+              "5wfy_A": 0.5402219913287419,
+              "6bk4_A": 0.6738561350613673,
+              "6fc0_B": 0.4475356306847855
+            },
+            "mean_delta_favors_t3m_if_positive": 0.5157797446828131
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 1.0535286085072981,
+              "5wfy_A": 1.6128936835924985,
+              "6bk4_A": 2.334701669682619,
+              "6fc0_B": 1.1966075409351296
+            },
+            "mean_delta_favors_t3m_if_positive": 1.5494328756793863
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.5635924818379967,
+              "5wfy_A": 0.661267705605635,
+              "6bk4_A": 0.7403259588135006,
+              "6fc0_B": 0.5420185512678829
+            },
+            "mean_delta_favors_t3m_if_positive": 0.6268011743812538
+          }
+        },
+        "dynamic_head_time_agnostic": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.08966070279740844,
+              "5wfy_A": -0.013908911633615864,
+              "6bk4_A": 0.17280976069680398,
+              "6fc0_B": 0.31494463997497796
+            },
+            "mean_delta_favors_t3m_if_positive": 0.09604619656018941
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.005900058478059522,
+              "5wfy_A": -0.0653916128797144,
+              "6bk4_A": 0.1525780423314619,
+              "6fc0_B": 0.3114606964804842
+            },
+            "mean_delta_favors_t3m_if_positive": 0.10113679610257281
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.4091461253726721,
+              "5wfy_A": 0.25569313684510503,
+              "6bk4_A": 0.22440542788093834,
+              "6fc0_B": 0.38395183605111627
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3182991315374579
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.9842739763563358,
+              "5wfy_A": 0.6166327009654402,
+              "6bk4_A": 0.5509166977711047,
+              "6fc0_B": 0.9117427336949561
+            },
+            "mean_delta_favors_t3m_if_positive": 0.7658915271969593
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.6064873844297836,
+              "5wfy_A": 0.46066030022034066,
+              "6bk4_A": 0.4117889608170757,
+              "6fc0_B": 0.52982404062601
+            },
+            "mean_delta_favors_t3m_if_positive": 0.5021901715233025
+          }
+        }
+      },
+      "ct_diss": {
+        "occupancy_only": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.16334060963194794,
+              "5wfy_A": -0.04974615455237368,
+              "6bk4_A": 0.13787739802780818,
+              "6fc0_B": -0.23034641473137427
+            },
+            "mean_delta_favors_t3m_if_positive": -0.07638894522197193
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.09456959950381007,
+              "5wfy_A": -0.11827902348812798,
+              "6bk4_A": 0.016286599023134823,
+              "6fc0_B": -0.3162482579149246
+            },
+            "mean_delta_favors_t3m_if_positive": -0.12820257047093198
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.054617034170514646,
+              "5wfy_A": 0.06995643249579594,
+              "6bk4_A": 0.6790255432314923,
+              "6fc0_B": 0.012054568477622573
+            },
+            "mean_delta_favors_t3m_if_positive": 0.20391339459385638
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.07652267160212345,
+              "5wfy_A": 0.14616420948123035,
+              "6bk4_A": 3.251299330930753,
+              "6fc0_B": 0.2434861378241336
+            },
+            "mean_delta_favors_t3m_if_positive": 0.9293680874595601
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.13185258295446162,
+              "5wfy_A": 0.18346675466510312,
+              "6bk4_A": 0.7278334804062472,
+              "6fc0_B": 0.05806578285733451
+            },
+            "mean_delta_favors_t3m_if_positive": 0.27530465022078665
+          }
+        },
+        "occupancy_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.15731191610325437,
+              "5wfy_A": -0.06830573046891221,
+              "6bk4_A": 0.08803568814766549,
+              "6fc0_B": -0.24859733048228996
+            },
+            "mean_delta_favors_t3m_if_positive": -0.09654482222669777
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.09271774765195821,
+              "5wfy_A": -0.12002024369162441,
+              "6bk4_A": -3.289467967569163e-05,
+              "6fc0_B": -0.3214430631097298
+            },
+            "mean_delta_favors_t3m_if_positive": -0.13355348728324704
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.013791097300455144,
+              "5wfy_A": 0.03611373235803024,
+              "6bk4_A": 0.5414300510423037,
+              "6fc0_B": -0.099814725169798
+            },
+            "mean_delta_favors_t3m_if_positive": 0.11598449023252021
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.08394861607317128,
+              "5wfy_A": 0.05112199179491216,
+              "6bk4_A": 2.4132337127193417,
+              "6fc0_B": -0.19518828465285318
+            },
+            "mean_delta_favors_t3m_if_positive": 0.5463047009470573
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.030131451185219694,
+              "5wfy_A": 0.11797137119674254,
+              "6bk4_A": 0.6192710263000292,
+              "6fc0_B": -0.04405481272751081
+            },
+            "mean_delta_favors_t3m_if_positive": 0.18082975898862017
+          }
+        },
+        "occupancy_mixture_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.11408773287907119,
+              "5wfy_A": -0.04054265651056301,
+              "6bk4_A": -0.006598067780083534,
+              "6fc0_B": -0.10469672257843365
+            },
+            "mean_delta_favors_t3m_if_positive": -0.06648129493703785
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.046394869750132885,
+              "5wfy_A": -0.10648568617192422,
+              "6bk4_A": -0.020775758020893115,
+              "6fc0_B": -0.18946115612782286
+            },
+            "mean_delta_favors_t3m_if_positive": -0.09077936751769328
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.02738693550198712,
+              "5wfy_A": 0.02536804144652331,
+              "6bk4_A": 0.38150850765493,
+              "6fc0_B": -0.11065905431023339
+            },
+            "mean_delta_favors_t3m_if_positive": 0.06720763982230821
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.11337197155714794,
+              "5wfy_A": 0.015417804568944963,
+              "6bk4_A": 1.0097818156700729,
+              "6fc0_B": -0.25783926646865646
+            },
+            "mean_delta_favors_t3m_if_positive": 0.16349709555330338
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.027517103150339114,
+              "5wfy_A": 0.09187386539164223,
+              "6bk4_A": 0.5121193795857992,
+              "6fc0_B": -0.15997718160693808
+            },
+            "mean_delta_favors_t3m_if_positive": 0.10412474005504108
+          }
+        },
+        "kinetic_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.23541737685155217,
+              "5wfy_A": -0.048869657671373024,
+              "6bk4_A": 0.28959904828888283,
+              "6fc0_B": -0.10992165137977479
+            },
+            "mean_delta_favors_t3m_if_positive": -0.02615240940345429
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.1210714602161971,
+              "5wfy_A": -0.025031908438574817,
+              "6bk4_A": 0.5262207995262782,
+              "6fc0_B": -0.1178771845438512
+            },
+            "mean_delta_favors_t3m_if_positive": 0.06556006158191377
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.0038258792174342415,
+              "5wfy_A": 0.012425592548335059,
+              "6bk4_A": 0.017946791137112502,
+              "6fc0_B": 0.11518558527958594
+            },
+            "mean_delta_favors_t3m_if_positive": 0.03734596204561694
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.035781296890075205,
+              "5wfy_A": 0.027534296660361963,
+              "6bk4_A": 0.17981983338322913,
+              "6fc0_B": 0.39372695013766384
+            },
+            "mean_delta_favors_t3m_if_positive": 0.15921559426783255
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.017777693624907,
+              "5wfy_A": 0.022041921030890244,
+              "6bk4_A": 0.0027263581934560016,
+              "6fc0_B": 0.10134138770343198
+            },
+            "mean_delta_favors_t3m_if_positive": 0.027082993325717807
+          }
+        },
+        "dynamic_head_time_agnostic": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.021193792514917875,
+              "5wfy_A": 0.22567714690129415,
+              "6bk4_A": 0.2808695263979763,
+              "6fc0_B": 0.10636464150683533
+            },
+            "mean_delta_favors_t3m_if_positive": 0.1585262768302559
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.12136385787701576,
+              "5wfy_A": 0.21106096867429147,
+              "6bk4_A": 0.5289512629761209,
+              "6fc0_B": 0.32886157052823717
+            },
+            "mean_delta_favors_t3m_if_positive": 0.29755941501391636
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.18801487604085668,
+              "5wfy_A": 0.3176000032092482,
+              "6bk4_A": 0.25738338696997537,
+              "6fc0_B": 0.0740157974201987
+            },
+            "mean_delta_favors_t3m_if_positive": 0.20925351591006974
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.396392095280069,
+              "5wfy_A": 0.687493392355969,
+              "6bk4_A": 0.5937706490846394,
+              "6fc0_B": 0.17109956058336975
+            },
+            "mean_delta_favors_t3m_if_positive": 0.4621889243260118
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.2265647286992698,
+              "5wfy_A": 0.453956147695141,
+              "6bk4_A": 0.3810141462466267,
+              "6fc0_B": 0.1583680707133479
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3049757733385964
+          }
+        }
+      }
+    },
+    "heavy_4.5_common": {
+      "ct_form": {
+        "occupancy_only": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.18652873441153886,
+              "5wfy_A": 0.3336305595075964,
+              "6bk4_A": 0.6204275055389334,
+              "6fc0_B": 0.10945659516212243
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3125108486550478
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.23207780379911527,
+              "5wfy_A": 0.15924366889192576,
+              "6bk4_A": 0.5061908136422785,
+              "6fc0_B": 0.10191013990399413
+            },
+            "mean_delta_favors_t3m_if_positive": 0.2498556065593284
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.007956167745528401,
+              "5wfy_A": 0.02529730066178933,
+              "6bk4_A": 0.0431120108899424,
+              "6fc0_B": -0.00466532295966821
+            },
+            "mean_delta_favors_t3m_if_positive": 0.01792503908439798
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.07540492387102514,
+              "5wfy_A": 0.11109452492164085,
+              "6bk4_A": 0.2829877291191292,
+              "6fc0_B": 0.04366802760911124
+            },
+            "mean_delta_favors_t3m_if_positive": 0.1282888013802266
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.008858122233505128,
+              "5wfy_A": 0.015456831889436475,
+              "6bk4_A": 0.052281980411450095,
+              "6fc0_B": -0.007887796835854778
+            },
+            "mean_delta_favors_t3m_if_positive": 0.012748223307881666
+          }
+        },
+        "occupancy_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.1734813198736379,
+              "5wfy_A": 0.3343131618063591,
+              "6bk4_A": 0.6195532720675698,
+              "6fc0_B": 0.10387534588403173
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3078057749078997
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.23867174531391608,
+              "5wfy_A": 0.16158444293290927,
+              "6bk4_A": 0.5052556543840429,
+              "6fc0_B": 0.08506056425283814
+            },
+            "mean_delta_favors_t3m_if_positive": 0.24764310172092657
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.007871922549609918,
+              "5wfy_A": 0.02609923450534714,
+              "6bk4_A": 0.04264728238631199,
+              "6fc0_B": -0.004777191667962974
+            },
+            "mean_delta_favors_t3m_if_positive": 0.01796031194332652
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.0767150315940387,
+              "5wfy_A": 0.11920983559897741,
+              "6bk4_A": 0.2882289652969576,
+              "6fc0_B": 0.05498857565452864
+            },
+            "mean_delta_favors_t3m_if_positive": 0.13478560203612558
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.009915656028561443,
+              "5wfy_A": 0.022095063825915532,
+              "6bk4_A": 0.04954152152562025,
+              "6fc0_B": -0.009704708474734347
+            },
+            "mean_delta_favors_t3m_if_positive": 0.013004055212059997
+          }
+        },
+        "occupancy_mixture_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.2097186848132607,
+              "5wfy_A": 0.3313841542176709,
+              "6bk4_A": 0.619881365404031,
+              "6fc0_B": 0.1038708655740564
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3162137675022548
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.24174159017290728,
+              "5wfy_A": 0.16019062959392008,
+              "6bk4_A": 0.5040892100950652,
+              "6fc0_B": 0.08581760157703962
+            },
+            "mean_delta_favors_t3m_if_positive": 0.24795975785973307
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.00813661078640126,
+              "5wfy_A": 0.02653460332407868,
+              "6bk4_A": 0.04208528656142161,
+              "6fc0_B": -0.0043627118124834885
+            },
+            "mean_delta_favors_t3m_if_positive": 0.018098447214854516
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.08188924727512648,
+              "5wfy_A": 0.12554856777690512,
+              "6bk4_A": 0.2938530652560552,
+              "6fc0_B": 0.06584352523776522
+            },
+            "mean_delta_favors_t3m_if_positive": 0.141783601386463
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.008393374623743032,
+              "5wfy_A": 0.02321234460523598,
+              "6bk4_A": 0.0481523305892149,
+              "6fc0_B": -0.008540251827502593
+            },
+            "mean_delta_favors_t3m_if_positive": 0.013607762185801314
+          }
+        },
+        "kinetic_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.333643032131599,
+              "5wfy_A": 0.6128512201105883,
+              "6bk4_A": 0.6268184181962778,
+              "6fc0_B": 0.20392301238559715
+            },
+            "mean_delta_favors_t3m_if_positive": 0.4443089207060156
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.44505796477249276,
+              "5wfy_A": 0.5087392455072972,
+              "6bk4_A": 0.4157404315326409,
+              "6fc0_B": 0.17478769888778667
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3860813351750544
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.3841301416758527,
+              "5wfy_A": 0.5336520612521305,
+              "6bk4_A": 0.6499039451822354,
+              "6fc0_B": 0.4234781542259427
+            },
+            "mean_delta_favors_t3m_if_positive": 0.4977910755840403
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 1.0265220083742328,
+              "5wfy_A": 1.6324298997177078,
+              "6bk4_A": 2.2683910281213167,
+              "6fc0_B": 1.132845414725312
+            },
+            "mean_delta_favors_t3m_if_positive": 1.5150470877346423
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.5336711153928975,
+              "5wfy_A": 0.6428460251242845,
+              "6bk4_A": 0.7302298099697023,
+              "6fc0_B": 0.5437795099575519
+            },
+            "mean_delta_favors_t3m_if_positive": 0.6126316151111091
+          }
+        },
+        "dynamic_head_time_agnostic": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.09824163672202889,
+              "5wfy_A": 0.44239004075956956,
+              "6bk4_A": 0.6679282583489585,
+              "6fc0_B": 0.17167305495242047
+            },
+            "mean_delta_favors_t3m_if_positive": 0.34505824769574434
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.16280945202652383,
+              "5wfy_A": 0.1465574789172781,
+              "6bk4_A": 0.5013004809390824,
+              "6fc0_B": 0.21439482622537934
+            },
+            "mean_delta_favors_t3m_if_positive": 0.2562655595270659
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.3919498687052965,
+              "5wfy_A": 0.2552205292218515,
+              "6bk4_A": 0.24400413381741679,
+              "6fc0_B": 0.3642675896713532
+            },
+            "mean_delta_favors_t3m_if_positive": 0.31386053035397954
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.958502704512087,
+              "5wfy_A": 0.6575523069157937,
+              "6bk4_A": 0.6399862409241242,
+              "6fc0_B": 0.8624591164071508
+            },
+            "mean_delta_favors_t3m_if_positive": 0.7796250921897889
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.5765660179846842,
+              "5wfy_A": 0.4422386197389902,
+              "6bk4_A": 0.40324928361002516,
+              "6fc0_B": 0.5316433481804039
+            },
+            "mean_delta_favors_t3m_if_positive": 0.4884243173785259
+          }
+        }
+      },
+      "ct_diss": {
+        "occupancy_only": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.24680190742206998,
+              "5wfy_A": 0.23145379848283013,
+              "6bk4_A": 0.2966371106933415,
+              "6fc0_B": -0.04159170489316897
+            },
+            "mean_delta_favors_t3m_if_positive": 0.18332527792626815
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.1885290148448043,
+              "5wfy_A": 0.12078470699638182,
+              "6bk4_A": 0.1647749660401408,
+              "6fc0_B": -0.09165940054097943
+            },
+            "mean_delta_favors_t3m_if_positive": 0.09560732183508687
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.23285327241502174,
+              "5wfy_A": 0.1203265707757953,
+              "6bk4_A": 0.629932673015673,
+              "6fc0_B": 0.09019487989934556
+            },
+            "mean_delta_favors_t3m_if_positive": 0.26832684902645887
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.5147213879339491,
+              "5wfy_A": 0.3318142808158944,
+              "6bk4_A": 3.0705247067937886,
+              "6fc0_B": 0.4798100557795524
+            },
+            "mean_delta_favors_t3m_if_positive": 1.099217607830796
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.3007969562082536,
+              "5wfy_A": 0.19509922011995115,
+              "6bk4_A": 0.6880347221336566,
+              "6fc0_B": 0.16532580506625694
+            },
+            "mean_delta_favors_t3m_if_positive": 0.33731417588202955
+          }
+        },
+        "occupancy_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.24357642919659175,
+              "5wfy_A": 0.23578878029105743,
+              "6bk4_A": 0.21796947857548743,
+              "6fc0_B": -0.04950535876641884
+            },
+            "mean_delta_favors_t3m_if_positive": 0.16195733232417944
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.1926185210176438,
+              "5wfy_A": 0.12080626987373218,
+              "6bk4_A": 0.1307619548258717,
+              "6fc0_B": -0.10232373620531506
+            },
+            "mean_delta_favors_t3m_if_positive": 0.08546575237798316
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.17359121686516424,
+              "5wfy_A": 0.08408083891157525,
+              "6bk4_A": 0.5004204148139529,
+              "6fc0_B": -0.014967641618632071
+            },
+            "mean_delta_favors_t3m_if_positive": 0.18578120724301508
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.37289685737979367,
+              "5wfy_A": 0.2331544322046302,
+              "6bk4_A": 2.2716380550102184,
+              "6fc0_B": 0.033962311068893546
+            },
+            "mean_delta_favors_t3m_if_positive": 0.727912913915884
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.21668491568955808,
+              "5wfy_A": 0.12511792055167698,
+              "6bk4_A": 0.5794722680274386,
+              "6fc0_B": 0.05634536620831182
+            },
+            "mean_delta_favors_t3m_if_positive": 0.24440511761924638
+          }
+        },
+        "occupancy_mixture_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.25478989166005417,
+              "5wfy_A": 0.23606084412434977,
+              "6bk4_A": 0.13540843117020815,
+              "6fc0_B": 0.09419253135116358
+            },
+            "mean_delta_favors_t3m_if_positive": 0.18011292457644393
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.20753986104863295,
+              "5wfy_A": 0.12672835785414432,
+              "6bk4_A": 0.12032711504336485,
+              "6fc0_B": 0.016004585322180798
+            },
+            "mean_delta_favors_t3m_if_positive": 0.11764997981708072
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.1412308777601333,
+              "5wfy_A": 0.06920135734546284,
+              "6bk4_A": 0.35038900610033963,
+              "6fc0_B": -0.04716882661738032
+            },
+            "mean_delta_favors_t3m_if_positive": 0.12841310364713887
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.29439672700211905,
+              "5wfy_A": 0.1784019588232015,
+              "6bk4_A": 0.9228471628628111,
+              "6fc0_B": -0.1074593395675097
+            },
+            "mean_delta_favors_t3m_if_positive": 0.32204662728015554
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.1757091192137513,
+              "5wfy_A": 0.09471850641859651,
+              "6bk4_A": 0.4723206213132087,
+              "6fc0_B": -0.07225614199735585
+            },
+            "mean_delta_favors_t3m_if_positive": 0.16762302623705014
+          }
+        },
+        "kinetic_ctmc_tail600": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.1442748412649729,
+              "5wfy_A": 0.25632139471024723,
+              "6bk4_A": 0.3531769696636202,
+              "6fc0_B": 0.16653362983087044
+            },
+            "mean_delta_favors_t3m_if_positive": 0.2300767088674277
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.012813327835257607,
+              "5wfy_A": 0.2162679696972616,
+              "6bk4_A": 0.3908553394530432,
+              "6fc0_B": 0.1523714732693061
+            },
+            "mean_delta_favors_t3m_if_positive": 0.1930770275637171
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.04381367645935793,
+              "5wfy_A": 0.038878587164996765,
+              "6bk4_A": 0.036944635780270664,
+              "6fc0_B": 0.15284671102373265
+            },
+            "mean_delta_favors_t3m_if_positive": 0.0681209026070895
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.13742262179517264,
+              "5wfy_A": 0.15849672617362107,
+              "6bk4_A": 0.22540394231493974,
+              "6fc0_B": 0.5297168840254911
+            },
+            "mean_delta_favors_t3m_if_positive": 0.26276004357730615
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": -0.015340730292575724,
+              "5wfy_A": 0.021527153416467326,
+              "6bk4_A": 0.009688788535365074,
+              "6fc0_B": 0.167892746316326
+            },
+            "mean_delta_favors_t3m_if_positive": 0.04594198949389567
+          }
+        },
+        "dynamic_head_time_agnostic": {
+          "auprc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.26199258455563285,
+              "5wfy_A": 0.27398177241823446,
+              "6bk4_A": 0.3665938199291345,
+              "6fc0_B": 0.2537660263806562
+            },
+            "mean_delta_favors_t3m_if_positive": 0.2890835508209145
+          },
+          "auroc": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.18734224271504973,
+              "5wfy_A": 0.23888364087355396,
+              "6bk4_A": 0.42985529623492175,
+              "6fc0_B": 0.40111340137139934
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3142986452987312
+          },
+          "brier": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.3569766776809547,
+              "5wfy_A": 0.3325374730471602,
+              "6bk4_A": 0.23085819500725635,
+              "6fc0_B": 0.10208282163791027
+            },
+            "mean_delta_favors_t3m_if_positive": 0.25561379184332034
+          },
+          "log_loss": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.8018127838660362,
+              "5wfy_A": 0.769900990904115,
+              "6bk4_A": 0.5194990650415617,
+              "6fc0_B": 0.23965383351952277
+            },
+            "mean_delta_favors_t3m_if_positive": 0.5827166683328089
+          },
+          "ece_10": {
+            "n_proteins": 4,
+            "delta_by_protein": {
+              "4jqu_B": 0.41938541631495196,
+              "5wfy_A": 0.46007835261429414,
+              "6bk4_A": 0.34980138331203836,
+              "6fc0_B": 0.16310636854420113
+            },
+            "mean_delta_favors_t3m_if_positive": 0.3480928801963714
+          }
+        }
+      }
+    }
+  }
+}

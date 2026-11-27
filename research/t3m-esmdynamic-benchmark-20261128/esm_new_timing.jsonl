@@ -1,0 +1,4 @@
+{"sequence_lengths": [89], "forward_s": 30.51740539993625, "peak_cuda_allocated_bytes": null, "peak_cuda_reserved_bytes": null, "device": "cpu"}
+{"sequence_lengths": [89], "forward_s": 30.60684120003134, "peak_cuda_allocated_bytes": null, "peak_cuda_reserved_bytes": null, "device": "cpu"}
+{"sequence_lengths": [54], "forward_s": 14.229190499987453, "peak_cuda_allocated_bytes": null, "peak_cuda_reserved_bytes": null, "device": "cpu"}
+{"whole_cli_s": 103.57102150004357, "peak_process_rss_bytes": 17700749312, "process_rss_at_end_bytes": 9292009472}

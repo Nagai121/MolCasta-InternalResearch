@@ -1,0 +1,18 @@
+{
+  "sequence": "MLLDKFHVDLNEDMSNLSFKDLDIEERKRLLVWQARKNLETKLQSDKDLQSLLT",
+  "topology": "4jqu_B.pdb",
+  "trajectory": "4jqu_B_R1.xtc",
+  "origin_after_first_frame_ns": 1,
+  "actual_ps": [
+    1000.0,
+    2000.0,
+    6000.0,
+    11000.0,
+    31000.0,
+    51000.0,
+    91000.0
+  ],
+  "frames_for_native_metrics": 901,
+  "atlas_analysis_zip_sha256": "e1dc373c0a272c95ff18d3b95699976a528ae1192f12a059d7cf16ce8037f70c",
+  "atlas_analysis_url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/analysis/4jqu_B"
+}
