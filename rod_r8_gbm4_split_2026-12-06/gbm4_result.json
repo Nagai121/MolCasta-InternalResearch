@@ -1,0 +1,46 @@
+{
+  "experiment": "gbm4",
+  "pilot": false,
+  "question": "training-protein-count split of GBM38 vs R8 T3 AUC gap",
+  "training_proteins": [
+    "1bgf_A",
+    "1ifg_A",
+    "1j8r_A",
+    "2b0a_A"
+  ],
+  "cap_per_protein": 120000,
+  "config": {
+    "kind": "base+rich",
+    "max_iter": 1500,
+    "lr": 0.02,
+    "leaves": 127,
+    "min_leaf": 60,
+    "l2": 0.0,
+    "cap": 120000,
+    "ntrain": 13,
+    "seed": 0
+  },
+  "test_protein": "1mix_A",
+  "test_rows": 591546,
+  "test_positives": 38993,
+  "metrics_1mix_A": {
+    "auc": 0.9240978849556644,
+    "brier": 0.04527779922691809,
+    "logloss": 0.14994105359780524,
+    "ece": 0.007883303968522219
+  },
+  "reference": {
+    "GBM_trial38_13proteins": {
+      "auc": 0.9293429187938976,
+      "brier": 0.0441,
+      "logloss": 0.1454
+    },
+    "R8_T3_4proteins_endtoend": {
+      "auc": 0.9028791880935766,
+      "brier": 0.04794402514156073,
+      "logloss": 0.16350866650837395
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "seconds": 693.6
+}
