@@ -1,0 +1,40 @@
+{
+  "ESM_ON": {
+    "flagship_u21": 0.5836,
+    "flagship_u22": 0.5787,
+    "flagship_u22_u21_H6": 0.5857,
+    "flagship_u22_u21_H20": 0.5879,
+    "flagship_u22_u21_AUC": 0.8703,
+    "distill_gear0_H6": 0.5117,
+    "distill_gear0_H20": 0.5182,
+    "distill_gear0_AUC": 0.8295,
+    "distill_gear1_dual_H6": 0.5184,
+    "distill_gear1_dual_H20": 0.5244,
+    "distill_gear1_dual_AUC": 0.8335,
+    "distill_gear2_4ps_H6": 0.5424,
+    "distill_gear2_4ps_H20": 0.5463,
+    "distill_gear2_4ps_AUC": 0.8455,
+    "distill_gear3_gbn2_H6": 0.5792,
+    "distill_gear3_gbn2_H20": 0.5835,
+    "distill_gear3_gbn2_AUC": 0.8664
+  },
+  "ESM_OFF": {
+    "flagship_u21": 0.5795,
+    "flagship_u22": 0.5704,
+    "flagship_u22_u21_H6": 0.579,
+    "flagship_u22_u21_H20": 0.5808,
+    "flagship_u22_u21_AUC": 0.8666,
+    "distill_gear0_H6": 0.4898,
+    "distill_gear0_H20": 0.4962,
+    "distill_gear0_AUC": 0.818,
+    "distill_gear1_dual_H6": 0.4992,
+    "distill_gear1_dual_H20": 0.504,
+    "distill_gear1_dual_AUC": 0.8225,
+    "distill_gear2_4ps_H6": 0.5282,
+    "distill_gear2_4ps_H20": 0.5314,
+    "distill_gear2_4ps_AUC": 0.8363,
+    "distill_gear3_gbn2_H6": 0.5695,
+    "distill_gear3_gbn2_H20": 0.5725,
+    "distill_gear3_gbn2_AUC": 0.8597
+  }
+}

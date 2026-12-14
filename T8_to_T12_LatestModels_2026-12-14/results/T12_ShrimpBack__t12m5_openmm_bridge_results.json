@@ -1,0 +1,50 @@
+{
+  "6l4l_A": {
+    "time_s": 16.4,
+    "E_nat_kJ": -34712.0,
+    "E_raw_lifted_kJ": 850558.0,
+    "E_min_kJ": 98171.0,
+    "dE_raw_kJ": 885269.0,
+    "dE_min_kJ": 132883.0,
+    "ca_shift_by_min_A": 0.402,
+    "ca_rmsd_from_X0_A": 1.137,
+    "bond_mae_after_A": 0.1453,
+    "clashes_after": 0
+  },
+  "6o6y_A": {
+    "time_s": 9.3,
+    "E_nat_kJ": -63858.0,
+    "E_raw_lifted_kJ": -21971.0,
+    "E_min_kJ": -63845.0,
+    "dE_raw_kJ": 41888.0,
+    "dE_min_kJ": 14.0,
+    "ca_shift_by_min_A": 0.349,
+    "ca_rmsd_from_X0_A": 0.923,
+    "bond_mae_after_A": 0.0593,
+    "clashes_after": 0
+  },
+  "6pnv_A": {
+    "time_s": 8.8,
+    "E_nat_kJ": -54990.0,
+    "E_raw_lifted_kJ": 989670.0,
+    "E_min_kJ": -51922.0,
+    "dE_raw_kJ": 1044659.0,
+    "dE_min_kJ": 3068.0,
+    "ca_shift_by_min_A": 0.272,
+    "ca_rmsd_from_X0_A": 0.929,
+    "bond_mae_after_A": 0.0455,
+    "clashes_after": 0
+  },
+  "6q9c_B": {
+    "time_s": 10.9,
+    "E_nat_kJ": -56628.0,
+    "E_raw_lifted_kJ": 171524.0,
+    "E_min_kJ": -55589.0,
+    "dE_raw_kJ": 228152.0,
+    "dE_min_kJ": 1039.0,
+    "ca_shift_by_min_A": 0.38,
+    "ca_rmsd_from_X0_A": 1.151,
+    "bond_mae_after_A": 0.0682,
+    "clashes_after": 0
+  }
+}

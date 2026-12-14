@@ -1,0 +1,78 @@
+{
+  "dynamic_anm_rollout": {
+    "50ns": {
+      "One-Shot (T12M6 MolCasta)": {
+        "es_landmark": 5.459507428789415,
+        "rmsd_mean": 2.0521471837682115,
+        "rmsd_min": 1.6320097462477843,
+        "spread_P": 7.832413960234011,
+        "spread_Y": 7.433333971973606,
+        "fludec_internal_frac": 0.30824293417487847,
+        "fludec_rigid_frac": 0.7113115706008369,
+        "order_gain": 0.2307888177401357,
+        "bond_mae_A": 0.29227664729490715,
+        "clashes_lt35": 0.0234375
+      },
+      "Closed-Loop Dynamic-ANM Rollout": {
+        "es_landmark": 5.293488613681297,
+        "rmsd_mean": 2.133742324542933,
+        "rmsd_min": 1.681622454173943,
+        "spread_P": 9.61759123457751,
+        "spread_Y": 7.433333971973606,
+        "fludec_internal_frac": 0.3309206623779744,
+        "fludec_rigid_frac": 0.6820451085601018,
+        "order_gain": 0.40751157933786014,
+        "bond_mae_A": 0.35841457128005844,
+        "clashes_lt35": 0.057291666666666664
+      }
+    },
+    "100ns": {
+      "One-Shot (T12M6 MolCasta)": {
+        "es_landmark": 5.59484955381933,
+        "rmsd_mean": 2.1378764270031936,
+        "rmsd_min": 1.687128318570874,
+        "spread_P": 8.116021478062663,
+        "spread_Y": 7.922844811642958,
+        "fludec_internal_frac": 0.3237590760679609,
+        "fludec_rigid_frac": 0.7032013547767382,
+        "order_gain": 0.2307888177401357,
+        "bond_mae_A": 0.32846516979483925,
+        "clashes_lt35": 0.0234375
+      },
+      "Closed-Loop Dynamic-ANM Rollout": {
+        "es_landmark": 5.425771078696666,
+        "rmsd_mean": 2.3063993744173925,
+        "rmsd_min": 1.8098601214409598,
+        "spread_P": 11.899376075640168,
+        "spread_Y": 7.922844811642958,
+        "fludec_internal_frac": 0.35585792328824367,
+        "fludec_rigid_frac": 0.6581667060108564,
+        "order_gain": 0.40751157933786014,
+        "bond_mae_A": 0.5013671476738281,
+        "clashes_lt35": 0.07552083333333333
+      }
+    }
+  },
+  "backward_3d_to_res7": {
+    "sasa_expose": {
+      "zero_shot_3d_auroc": 0.551,
+      "zero_shot_3d_auprc": NaN
+    },
+    "sasa_bury": {
+      "zero_shot_3d_auroc": 0.4982,
+      "zero_shot_3d_auprc": NaN
+    },
+    "pocket_open": {
+      "zero_shot_3d_auroc": 0.4991,
+      "zero_shot_3d_auprc": NaN
+    },
+    "pocket_close": {
+      "zero_shot_3d_auroc": 0.4479,
+      "zero_shot_3d_auprc": NaN
+    },
+    "rot_flip": {
+      "zero_shot_3d_auroc": 0.5873,
+      "zero_shot_3d_auprc": NaN
+    }
+  }
+}
